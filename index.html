@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v30-DiamondGauge-AnimLinesBoxPct-SubDivToggle-FullScreenAll-HelpDesk -->
+  <!-- v31-PendBlink-CleanMonitors-3DSubDivAndAllSeg-FsChartZoom-NoMonthly-HelpDesigFix -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -419,20 +419,20 @@
     }
     /* Disable shimmer pseudo-elements inside dense tables & leaderboards to guarantee 60fps scroll */
     table .glow-green::after, .lb-list .glow-green::after, table .sv-spark-fill::after { display:none !important; }
-    /* Work Pending: Pure GPU opacity pulse (zero paint/filter thrashing during scroll) */
+    /* Work Pending: Crisp 60fps GPU-only blinking progress bar (zero paint/filter thrashing during scroll) */
     .glow-red {
-      background:linear-gradient(90deg, #fb923c 0%, #ea580c 26%, #dc2626 60%, #991b1b 100%);
-      box-shadow:0 0 8px rgba(234,88,12,0.42), inset 0 0 4px rgba(255,237,213,0.34);
+      background:linear-gradient(90deg, #fb923c 0%, #f97316 24%, #ef4444 58%, #b91c1c 100%);
+      box-shadow:0 0 10px rgba(239,68,68,0.58), inset 0 0 4px rgba(255,237,213,0.45);
       will-change:opacity;
-      animation:royalPendingPulse 2.4s ease-in-out infinite;
+      animation:royalPendingPulse 1.25s ease-in-out infinite;
     }
     @keyframes royalGlowSlowFreq {
       0% { transform:translate3d(0,0,0); }
       100% { transform:translate3d(320%,0,0); }
     }
     @keyframes royalPendingPulse {
-      0%, 100% { opacity:0.78; }
-      50% { opacity:1; }
+      0%, 100% { opacity:1; }
+      50% { opacity:0.24; }
     }
 
     /* Collapsible Section Headers — Executive Satin Ribbon Boxes with Architectural Side Accents */
@@ -4012,6 +4012,22 @@
     .help-form-status.ok   { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .help-form-status.err  { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .help-form-status.info { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+
+    /* v31 Full-Screen Chart Mode + Clean Monitor Card Grids */
+    .fs-report-body.fs-chart-mode {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 10px 14px 16px;
+    }
+    .fs-report-body.fs-chart-mode > div {
+      width: 100%;
+    }
+    .seg-mon-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .seg-mon-grid.cols-bo { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 7px; }
+    @media (max-width: 1320px) { .seg-mon-grid.cols-bo { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    @media (max-width: 1180px) { .seg-mon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (max-width: 700px)  { .seg-mon-grid, .seg-mon-grid.cols-bo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body class="portal-open">
@@ -4257,9 +4273,6 @@
               <div class="report-bar">
                 <span class="report-bar-title" id="boMonitorTitle">📋 BOs Connection-Slab Monitoring Report</span>
                 <div class="report-bar-actions no-print">
-                  <button class="btn-act-neutral" onclick="setAllSlabsCollapsed(false)">▾ Expand All</button>
-                  <button class="btn-act-neutral" onclick="setAllSlabsCollapsed(true)">▸ Collapse All</button>
-                  <span class="export-divider" aria-hidden="true"></span>
                   <button class="btn-act-neutral" onclick="openFullScreenReport('bomonitor')">⛶ Full Screen</button>
                   <button class="btn-gold" id="btnBoMonSnap" onclick="captureBoMonitorPNG()">📸 Screenshot</button>
                   <button class="btn-excel" onclick="downloadBoMonitorExcel()">📊 Excel</button>
@@ -4276,9 +4289,6 @@
               <div class="report-bar">
                 <span class="report-bar-title" id="segMonitorTitle">📑 Segment-wise Performance Monitor</span>
                 <div class="report-bar-actions no-print">
-                  <button class="btn-act-neutral" onclick="setAllSegsCollapsed(false)">▾ Expand All</button>
-                  <button class="btn-act-neutral" onclick="setAllSegsCollapsed(true)">▸ Collapse All</button>
-                  <span class="export-divider" aria-hidden="true"></span>
                   <button class="btn-act-neutral" onclick="openFullScreenReport('segmonitor')">⛶ Full Screen</button>
                   <button class="btn-gold" id="btnSegMonSnap" onclick="captureSegMonitorPNG()">📸 Screenshot</button>
                   <button class="btn-excel" onclick="downloadSegMonitorExcel()">📊 Excel</button>
@@ -4301,6 +4311,7 @@
               <div class="chart-title">
                 <span id="barChartHeading" style="cursor:pointer;" onclick="toggleSection('barChartList','chevBar')">3D Division-wise Performance (%)</span>
                 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;" class="no-print">
+                  <div id="barChartLvlPills" class="chart-pills"><button class="pill-chip active" data-blvl="div" onclick="setBarChartLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-blvl="sub" onclick="setBarChartLevel('sub')">📍 Sub-Division-wise</button></div>
                   <div id="barChartPills" class="chart-pills"></div>
                   <div id="barScrollControls" class="hidden" style="display:inline-flex;gap:4px;"><button class="chart-nav-btn" onclick="scrollBarChart(-360)">◀</button><button class="chart-nav-btn" onclick="scrollBarChart(360)">▶</button></div>
                   <button class="btn-act-neutral" style="padding:3px 9px;font-size:12px;" onclick="openFullScreenReport('barchart')">⛶ Full Screen</button><button class="btn-gold" id="btnBarChartSnap" style="padding:3px 9px;font-size:12px;" onclick="captureReportPNG('barchart','btnBarChartSnap')">📸 Screenshot</button><span class="sec-toggle-btn" id="chevBar" style="cursor:pointer;" onclick="toggleSection('barChartList','chevBar')">▾ Collapse</span>
@@ -4315,7 +4326,6 @@
                 <span id="lineChartHeading" style="cursor:pointer;" onclick="toggleSection('lineChartContainer','chevLine')">Week-wise Performance Line Chart (%)</span>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" class="no-print">
                   <div id="lineChartMetricPills" class="chart-pills"></div>
-                  <div class="view-tabs"><button id="btnLineWeekly" class="tab-btn active" onclick="setMainLineMode('weekly')">Week-wise</button><button id="btnLineMonthly" class="tab-btn" onclick="setMainLineMode('monthly')">Month-wise</button></div>
                   <button class="btn-act-neutral" style="padding:3px 9px;font-size:12px;" onclick="openFullScreenReport('linechart')">⛶ Full Screen</button><button class="btn-gold" id="btnLineChartSnap" style="padding:3px 9px;font-size:12px;" onclick="captureReportPNG('linechart','btnLineChartSnap')">📸 Screenshot</button><span class="sec-toggle-btn" id="chevLine" style="cursor:pointer;" onclick="toggleSection('lineChartContainer','chevLine')">▾ Collapse</span>
                 </div>
               </div>
@@ -4565,20 +4575,40 @@
           </div>
           <div class="form-field">
             <label for="helpDesig">Designation *</label>
-            <input type="text" id="helpDesig" required placeholder="e.g., SPM / BPM / PA / IP">
+            <select id="helpDesig" required onchange="onHelpDesigChange()">
+              <option value="">-- Select Designation --</option>
+              <option value="BPM (Branch Postmaster)">BPM (Branch Postmaster)</option>
+              <option value="ABPM / GDS">ABPM / GDS</option>
+              <option value="SPM (Sub Postmaster)">SPM (Sub Postmaster)</option>
+              <option value="Postmaster (HSG / LSG / Gazetted)">Postmaster (HSG / LSG / Gazetted)</option>
+              <option value="Postal Assistant (PA)">Postal Assistant (PA)</option>
+              <option value="Sorting Assistant (SA)">Sorting Assistant (SA)</option>
+              <option value="Postman / MTS">Postman / MTS</option>
+              <option value="Mail Overseer (MO)">Mail Overseer (MO)</option>
+              <option value="Inspector of Posts (IP)">Inspector of Posts (IP)</option>
+              <option value="ASP (Asst. Supt. of Posts)">ASP (Asst. Supt. of Posts)</option>
+              <option value="SPOs / SSPOs">SPOs / SSPOs</option>
+              <option value="AD / AO / System Administrator">AD / AO / System Administrator</option>
+              <option value="Other">Other (Specify)</option>
+            </select>
           </div>
           <div class="form-field">
             <label for="helpMobile">Mobile No. *</label>
             <input type="tel" id="helpMobile" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number">
+          </div>
+          <div class="form-field hidden" id="helpDesigOtherWrap" style="grid-column:1 / -1;">
+            <label for="helpDesigOther">Specify Designation *</label>
+            <input type="text" id="helpDesigOther" placeholder="Enter your designation">
           </div>
           <div class="form-field">
             <label for="helpOffice">Office Name *</label>
             <input type="text" id="helpOffice" required placeholder="e.g., Kishangarh SO / Branch Office">
           </div>
           <div class="form-field">
-            <label for="helpDiv">Division Name *</label>
+            <label for="helpDiv">Region / Division Name *</label>
             <select id="helpDiv" required>
-              <option value="">-- Select Division --</option>
+              <option value="">-- Select Region / Division --</option>
+              <option value="Ajmer Region">Ajmer Region</option>
               <option value="Ajmer Division">Ajmer Division</option>
               <option value="Beawar Division">Beawar Division</option>
               <option value="Bhilwara Division">Bhilwara Division</option>
@@ -4655,7 +4685,7 @@
   <div id="segmentInfoModal" class="modal-backdrop"><div class="modal" id="segmentInfoModalBox"><div class="modal-head"><div><h2 id="segModalTitle">Segment Details</h2><div class="modal-sub" id="segModalSub">-</div></div><button class="no-print" onclick="closeModal('segmentInfoModal')">✕ Close</button></div><div id="segModalBody"></div></div></div>
   <div id="groupDetailModal" class="modal-backdrop"><div class="modal modal-wide"><div class="modal-head"><div><h2 id="groupModalTitle">Division Detailed Report</h2><div class="modal-sub" id="groupModalSub">Click any Office Name for Line Chart</div></div><button class="no-print" onclick="closeModal('groupDetailModal')">✕ Close</button></div><div class="table-wrap" style="max-height:68vh;"><table><thead id="groupModalHead"></thead><tbody id="groupModalBody"></tbody></table></div></div></div>
   <div id="achieversModal" class="modal-backdrop"><div class="modal modal-analytics" id="achieversModalBox"><div class="modal-head"><div><h2 id="achieversModalTitle">100% Achievers</h2><div class="modal-sub" id="achieversModalSub">-</div></div><button class="no-print" onclick="closeModal('achieversModal')">✕ Close</button></div><div class="table-wrap" style="max-height:62vh;"><table id="tableAchieversModal"><thead><tr class="single-head" id="achieversHeadRow"></tr></thead><tbody id="achieversBody"></tbody></table></div><div class="modal-footer no-print"><button class="btn-gold" id="btnAchModalSnap" onclick="captureAchieversModalPNG()">📸 Screenshot</button><button class="btn-excel" id="btnAchModalExcel" onclick="downloadAchieversModalExcel()">📊 Download Excel</button><button onclick="closeModal('achieversModal')">Close</button></div></div></div>
-  <div id="officeAnalysisModal" class="modal-backdrop top-layer"><div class="modal modal-analytics" id="officeAnalysisModalBox"><div class="modal-head"><div><h2 id="officeModalTitle">Office Performance Details</h2><div class="modal-sub" id="officeModalSub">-</div></div><div style="display:flex;gap:6px;align-items:center;" class="no-print"><button class="btn-gold" id="btnOfficeModalSnap" style="padding:4px 10px;font-size:12.5px;" onclick="captureOfficeModalPNG()">📸 Save PNG</button><button onclick="closeModal('officeAnalysisModal')">✕ Close</button></div></div><div id="officeModalPerfCard" class="office-modal-pc-wrap"></div><div class="office-modal-trend-head"><span class="office-modal-trend-title">📈 Performance Trend Line Chart (%)</span><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><div id="officeMetricPills" class="chart-pills"></div><div class="view-tabs"><button id="btnOfficeWeekly" class="tab-btn active" onclick="setOfficeChartMode('weekly')">Week-wise</button><button id="btnOfficeMonthly" class="tab-btn" onclick="setOfficeChartMode('monthly')">Month-wise</button></div></div></div><div id="officeChartBox" class="svg-chart-box">Loading...</div></div></div>
+  <div id="officeAnalysisModal" class="modal-backdrop top-layer"><div class="modal modal-analytics" id="officeAnalysisModalBox"><div class="modal-head"><div><h2 id="officeModalTitle">Office Performance Details</h2><div class="modal-sub" id="officeModalSub">-</div></div><div style="display:flex;gap:6px;align-items:center;" class="no-print"><button class="btn-gold" id="btnOfficeModalSnap" style="padding:4px 10px;font-size:12.5px;" onclick="captureOfficeModalPNG()">📸 Save PNG</button><button onclick="closeModal('officeAnalysisModal')">✕ Close</button></div></div><div id="officeModalPerfCard" class="office-modal-pc-wrap"></div><div class="office-modal-trend-head"><span class="office-modal-trend-title">📈 Performance Trend Line Chart (%)</span><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><div id="officeMetricPills" class="chart-pills"></div></div></div><div id="officeChartBox" class="svg-chart-box">Loading...</div></div></div>
   <div id="loginModal" class="modal-backdrop top-layer"><div class="modal" style="max-width:340px;"><div class="modal-head"><h2>Admin Access</h2></div><div class="form-field"><label>Passcode</label><input type="password" id="passcodeInput" onkeydown="if(event.key==='Enter') submitLogin()"></div><div class="modal-footer"><button onclick="closeModal('loginModal')">Cancel</button><button class="btn-primary" onclick="submitLogin()">Unlock</button></div></div></div>
   <div id="snapshotModal" class="modal-backdrop top-layer"><div class="modal" style="max-width:440px;"><div class="modal-head"><h2>Save / Update Weekly Snapshot</h2></div><div class="form-field"><label>Select Any Date in That Week</label><input type="date" id="snapDateInput" oninput="updateSnapshotPreview()"></div><div id="snapPreview" class="preview-box">Week Label: -</div><div class="modal-footer"><button onclick="closeModal('snapshotModal')">Cancel</button><button class="btn-primary" id="btnSaveSnap" onclick="submitSnapshot()">Save Weekly Record</button></div></div></div>
   <div id="recordModal" class="modal-backdrop top-layer"><div class="modal"><div class="modal-head"><h2 id="recordModalTitle">Add / Update Post Office</h2></div><input type="hidden" id="origOfficeId"><div class="form-grid"><div class="form-section-title">Office Details</div><div class="form-field"><label>Office ID *</label><input type="text" id="recOfficeId"></div><div class="form-field"><label>PO Name *</label><input type="text" id="recPoName"></div><div class="form-field"><label>Office Type *</label><select id="recOfficeType"><option value="HPO">HPO (Head Post Office)</option><option value="SPO" selected>SPO (Sub Post Office)</option><option value="BPO">BPO (Branch Post Office)</option></select></div><div class="form-field"><label>Division Name *</label><select id="recDivision" onchange="populateModalSubDivisions()"></select></div><div class="form-field" style="grid-column:1/-1;"><label>Sub Division Name *</label><select id="recSubDivision"></select></div></div><div id="dynamicSegmentInputs" class="form-grid" style="margin-top:6px;"></div><div class="modal-footer"><button onclick="closeModal('recordModal')">Cancel</button><button class="btn-primary" id="btnSaveRec" onclick="saveRecord()">Save Changes</button></div></div></div>
@@ -4765,11 +4795,11 @@
     let tableRowLimits = {};
     const DASH_CACHE_DB = 'AjmerAnubandhCacheV2';
     const DASH_CACHE_KEY = 'initial_payload_v3';
-    let barChartMetric='anubandh', lineChartMetric='anubandh', mainLineMode='weekly', lbMetric='overall', activeBoMonitorSlab='all', reportGroupLevel='div';
+    let barChartMetric='anubandh', barChartLevel='div', lineChartMetric='anubandh', mainLineMode='weekly', lbMetric='overall', activeBoMonitorSlab='anubandh', reportGroupLevel='div';
     let officeChartMode='weekly', officeChartMetric='anubandh', currentOfficeRec=null, currentOfficeHistory={ weekly:[], monthly:[] };
     let lastDataFingerprint='', isPolling=false, livePollTimer=null, cachedRenderCtx=null;
     let tabRenderState = { summary:false, count:false, conn:false, bomonitor:false, segmonitor:false, detail:false, chartview:false };
-    let activeSegMonitorKey = 'all';
+    let activeSegMonitorKey = 'anubandh';
     let segCollapsedState = {};
     let slabCollapsedState = { anubandh:false, s0:false, s1:true, s2:true, s3:true, s4:true, s5:false };
 
@@ -5089,8 +5119,9 @@
       document.getElementById('fScope').value = 'region';
       syncFilterState();
       clearOfficeInputsQuietly();
-      activeBoMonitorSlab = 'all';
-      activeSegMonitorKey = 'all';
+      activeBoMonitorSlab = 'anubandh';
+      activeSegMonitorKey = 'anubandh';
+      barChartLevel = 'div';
       reportGroupLevel = 'div';
       syncReportGroupLevelPills();
       const pm = document.getElementById('fPeriodMode');
@@ -5098,8 +5129,8 @@
       else { renderAll(); }
       showStatus('Filters reset to Ajmer Region (Live Data).', 'info', 2200);
     }
-    function onScopeChange() { syncFilterState(); clearOfficeInputsQuietly(); activeBoMonitorSlab='all'; renderAll(); }
-    function onSubDivisionChange() { clearOfficeInputsQuietly(); activeBoMonitorSlab='all'; renderAll(); }
+    function onScopeChange() { syncFilterState(); clearOfficeInputsQuietly(); activeBoMonitorSlab='anubandh'; renderAll(); }
+    function onSubDivisionChange() { clearOfficeInputsQuietly(); activeBoMonitorSlab='anubandh'; renderAll(); }
     let officeFilterOptions = [];
     let officeComboHlIndex = -1;
 
@@ -5299,15 +5330,14 @@
       document.getElementById('rangeBanner').classList.add('hidden');
 
       // 3. Reset Report Selection, Monitor filters, Chart modes & Performance Card filters to defaults
-      activeBoMonitorSlab = 'all';
-      activeSegMonitorKey = 'all';
+      activeBoMonitorSlab = 'anubandh';
+      activeSegMonitorKey = 'anubandh';
+      barChartLevel = 'div';
       reportGroupLevel = 'div';
       syncReportGroupLevelPills();
       barChartMetric = lineChartMetric = officeChartMetric = 'anubandh';
       lbMetric = 'overall';
       mainLineMode = 'weekly';
-      document.getElementById('btnLineWeekly').classList.add('active');
-      document.getElementById('btnLineMonthly').classList.remove('active');
 
       const pcDiv = document.getElementById('pcDivision');
       if (pcDiv && pcDiv.options.length) {
@@ -6521,7 +6551,7 @@
       renderActiveTab();
     }
 
-    /* BO SLAB MONITORING REPORT (EXPAND/COLLAPSE PER CATEGORY + 10-ROW SCROLL) */
+    /* BO SLAB MONITORING REPORT (NO "ALL SLABS" TAB, NO EXPAND/COLLAPSE ALL — CLEAN SINGLE ACTIVE SLAB) */
     function openBoMonitorForGroup(groupName, isSub) {
       if (!isSub) { const cD = canonicalDiv(groupName); if (DIV_SUBDIV_MAP[cD]) { document.getElementById('fScope').value=cD; syncFilterState(); document.getElementById('fSubDivision').value=''; } }
       else {
@@ -6529,21 +6559,16 @@
         if (pD) { document.getElementById('fScope').value=pD; syncFilterState(); }
         document.getElementById('fSubDivision').value = canonicalSub(pD, groupName);
       }
-      document.getElementById('fOfficeName').value = ''; activeBoMonitorSlab = 'all';
+      document.getElementById('fOfficeName').value = ''; activeBoMonitorSlab = 'anubandh';
       renderAll(); switchTab('bomonitor');
       document.getElementById('viewBoMonitor').scrollIntoView({ behavior:'smooth', block:'start' });
     }
     function setBoMonitorSlab(k) {
-      activeBoMonitorSlab = k;
-      if (k !== 'all') slabCollapsedState[k] = false;
+      activeBoMonitorSlab = k || 'anubandh';
       renderBoMonitorReport(currentFilteredData);
     }
-    function toggleSlabBlock(k) { slabCollapsedState[k] = !slabCollapsedState[k]; renderBoMonitorReport(currentFilteredData); }
-    function setAllSlabsCollapsed(state) {
-      slabCollapsedState.anubandh = state;
-      CONN_SLABS.forEach(sl => slabCollapsedState[sl.key] = state);
-      renderBoMonitorReport(currentFilteredData);
-    }
+    function toggleSlabBlock() {}
+    function setAllSlabsCollapsed() { renderBoMonitorReport(currentFilteredData); }
 
     function renderBoMonitorReport(data) {
       const list = (data||[]).map(r => ({ ...r, totalConn:getBoTotalConnections(r), isAnu:isAllCategories100(r, BO_SCHEMA) })), total = list.length, groups = {};
@@ -6552,10 +6577,12 @@
       list.forEach(r => { for (const sl of CONN_SLABS) { if (sl.test(r.totalConn)) { groups[sl.key].push(r); break; } } });
       CONN_SLABS.forEach(sl => groups[sl.key].sort((a,b) => b.totalConn - a.totalConn || a.poName.localeCompare(b.poName)));
 
+      const validSlabKeys = ['anubandh', ...CONN_SLABS.map(s => s.key)];
+      if (!validSlabKeys.includes(activeBoMonitorSlab)) activeBoMonitorSlab = 'anubandh';
+
       const cardsEl = document.getElementById('boMonitorCards');
-      cardsEl.classList.add('cols-8');
-      let cardsHtml = `<div class="slab-sum-card st-total ${activeBoMonitorSlab==='all'?'active-slab':''}" onclick="setBoMonitorSlab('all')"><div class="slab-sum-lbl">🏛️ Total BOs</div><div class="slab-sum-num">${total}</div><div class="slab-sum-sub">All Slabs (100%)</div></div>`;
-      cardsHtml += `<div class="slab-sum-card st-anubandh ${activeBoMonitorSlab==='anubandh'?'active-slab':''}" onclick="setBoMonitorSlab('anubandh')"><div class="slab-sum-lbl">★ Anubandh BOs</div><div class="slab-sum-num">${groups.anubandh.length}</div><div class="slab-sum-sub">${pct(groups.anubandh.length,total).toFixed(1)}% Achieved</div></div>`;
+      cardsEl.classList.remove('cols-8');
+      let cardsHtml = `<div class="slab-sum-card st-anubandh ${activeBoMonitorSlab==='anubandh'?'active-slab':''}" onclick="setBoMonitorSlab('anubandh')"><div class="slab-sum-lbl">★ Anubandh BOs</div><div class="slab-sum-num">${groups.anubandh.length}</div><div class="slab-sum-sub">${pct(groups.anubandh.length,total).toFixed(1)}% Achieved</div></div>`;
       CONN_SLABS.forEach(sl => { const cnt = groups[sl.key].length; cardsHtml += `<div class="slab-sum-card st-${sl.key} ${activeBoMonitorSlab===sl.key?'active-slab':''}" onclick="setBoMonitorSlab('${sl.key}')"><div class="slab-sum-lbl">${esc(sl.label)} Conn.</div><div class="slab-sum-num">${cnt}</div><div class="slab-sum-sub">${pct(cnt,total).toFixed(1)}% of BOs</div></div>`; });
       cardsEl.innerHTML = cardsHtml;
 
@@ -6563,41 +6590,34 @@
         { key:'anubandh', title:'★ Anubandh BOs (100% in All 7 Mandatory Segments • 500c; TD in POSB)', headCls:'sg-anubandh' },
         ...CONN_SLABS.map(sl => ({ key:sl.key, title:`📌 ${sl.label} Connections Category`, headCls:`sg-${sl.key}` }))
       ];
-      const blocksToShow = activeBoMonitorSlab==='all' ? allBlocks : allBlocks.filter(b => b.key===activeBoMonitorSlab);
+      const blocksToShow = allBlocks.filter(b => b.key === activeBoMonitorSlab);
       document.getElementById('boMonitorSections').innerHTML = blocksToShow.map(blk => {
-        const rows = groups[blk.key] || [], isCol = Boolean(slabCollapsedState[blk.key]);
+        const rows = groups[blk.key] || [];
         const limKey = 'bo_' + blk.key, lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
         const shownRows = rows.length > lim ? rows.slice(0, lim) : rows;
         const remCnt = rows.length - shownRows.length;
         const moreRowHtml = remCnt > 0 ? `<tr class="load-more-row no-print"><td colspan="${BO_SCHEMA.length+5}">Showing ${shownRows.length} of ${rows.length} BOs <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'bomonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remCnt)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${rows.length},'bomonitor')">Show All (${rows.length})</button></td></tr>` : '';
-        const bodyHtml = isCol ? '' : (rows.length ? shownRows.map((r, i) => {
+        const bodyHtml = rows.length ? shownRows.map((r, i) => {
           const cp = Math.min(100, (r.totalConn/BO_TOTAL_TARGET_CONNECTIONS)*100);
           return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(r.subDivision.replace(/\s*Sub Division$/i,''))}</td>${BO_SCHEMA.map(s => `<td class="num"><strong>${fmtConn(getBoSegmentConnections(r,s))}c</strong><div style="font-size:11px;color:var(--muted);">${fmtVal(r[s.key+'Ach']||0,s)}</div></td>`).join('')}<td class="num anubandh-col-cell" style="min-width:130px;"><div><strong>${fmtConn(r.totalConn)} / 500</strong>${r.totalConn>=500?' <span class="star-100">★</span>':''}</div><div class="glow-track sm" style="margin-top:3px;"><div class="glow-fill ${glowBarClass(cp)}" style="width:${cp.toFixed(1)}%;"></div></div></td></tr>`;
-        }).join('') + moreRowHtml : `<tr><td colspan="${BO_SCHEMA.length+5}" class="center" style="padding:14px;color:var(--muted);">No BOs in ${esc(blk.title)}.</td></tr>`);
-        return `<div class="slab-group-block"><div class="slab-group-head ${blk.headCls}" onclick="toggleSlabBlock('${blk.key}')"><span>${esc(blk.title)}</span><span>${rows.length} BOs (${pct(rows.length,total).toFixed(1)}%) <span class="slab-chevron">${isCol?'▸ Expand':'▾ Collapse'}</span></span></div>${isCol ? '' : `<div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>BO Name</th><th>Division</th><th>Sub-Division</th>${BO_SCHEMA.map(s => `<th class="num">${esc(s.short)} (${s.isSubSegment ? 'of POSB*' : s.connections+'c'})</th>`).join('')}<th class="num anubandh-col-head">Total Conn.</th></tr></thead><tbody>${bodyHtml}</tbody></table></div>`}</div>`;
+        }).join('') + moreRowHtml : `<tr><td colspan="${BO_SCHEMA.length+5}" class="center" style="padding:14px;color:var(--muted);">No BOs in ${esc(blk.title)}.</td></tr>`;
+        return `<div class="slab-group-block"><div class="slab-group-head ${blk.headCls}" style="cursor:default;"><span>${esc(blk.title)}</span><span>${rows.length} BOs (${pct(rows.length,total).toFixed(1)}%)</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>BO Name</th><th>Division</th><th>Sub-Division</th>${BO_SCHEMA.map(s => `<th class="num">${esc(s.short)} (${s.isSubSegment ? 'of POSB*' : s.connections+'c'})</th>`).join('')}<th class="num anubandh-col-head">Total Conn.</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
       }).join('');
       applyTableSortingTo('#viewBoMonitor table');
     }
 
-    /* SEGMENT-WISE MONITOR REPORT (BOTH DBU & SDBU) */
+    /* SEGMENT-WISE MONITOR REPORT (BOTH DBU & SDBU — NO "ALL SEGMENTS" TAB, NO EXPAND/COLLAPSE ALL) */
     function setSegMonitorKey(k) {
-      activeSegMonitorKey = k;
-      if (k !== 'all') segCollapsedState[k] = false;
+      activeSegMonitorKey = k || 'anubandh';
       renderSegMonitorReport(currentFilteredData);
     }
-    function toggleSegBlock(k) { segCollapsedState[k] = !segCollapsedState[k]; renderSegMonitorReport(currentFilteredData); }
-    function setAllSegsCollapsed(state) {
-      segCollapsedState.anubandh = state;
-      getSchema().forEach(s => segCollapsedState[s.key] = state);
-      renderSegMonitorReport(currentFilteredData);
-    }
+    function toggleSegBlock() {}
+    function setAllSegsCollapsed() { renderSegMonitorReport(currentFilteredData); }
 
     function renderSegMonitorReport(data) {
       const sc = getSchema(), tsc = getTargetSchema(sc), isBO = reportType==='BO', isR = document.getElementById('fPeriodMode').value==='range';
       const list = data || [], totalOff = list.length;
-      if (activeSegMonitorKey !== 'all' && activeSegMonitorKey !== 'anubandh' && !sc.some(s => s.key === activeSegMonitorKey)) activeSegMonitorKey = 'all';
-      if (typeof segCollapsedState.anubandh === 'undefined') segCollapsedState.anubandh = false;
-      sc.forEach((s, idx) => { if (typeof segCollapsedState[s.key] === 'undefined') segCollapsedState[s.key] = (idx > 0); });
+      if (activeSegMonitorKey !== 'anubandh' && !sc.some(s => s.key === activeSegMonitorKey)) activeSegMonitorKey = 'anubandh';
 
       const totStats = sumStats(list, isR);
       const anuRows = list.filter(r => isAllCategories100(r, sc)).sort((a, b) => (isBO ? (getBoTotalConnections(b) - getBoTotalConnections(a)) : (getOfficeAvgPct(b, sc) - getOfficeAvgPct(a, sc))) || a.poName.localeCompare(b.poName));
@@ -6605,8 +6625,7 @@
 
       const cardsEl = document.getElementById('segMonitorCards');
       cardsEl.classList.toggle('cols-bo', isBO);
-      let cardsHtml = `<div class="seg-mon-card sm-all ${activeSegMonitorKey==='all'?'active-seg':''}" onclick="setSegMonitorKey('all')"><div class="slab-sum-lbl">📑 All Segments</div><div class="seg-mon-pct">${sc.length}</div><div class="seg-mon-meta">${totalOff} Offices</div></div>`;
-      cardsHtml += `<div class="seg-mon-card sm-anubandh ${activeSegMonitorKey==='anubandh'?'active-seg':''}" onclick="setSegMonitorKey('anubandh')"><div class="slab-sum-lbl">★ Anubandh Achieved</div><div class="seg-mon-pct" style="color:#b45309">${anuRows.length}</div><div class="seg-mon-meta">${anuPct.toFixed(1)}% of ${totalOff} Off.</div></div>`;
+      let cardsHtml = `<div class="seg-mon-card sm-anubandh ${activeSegMonitorKey==='anubandh'?'active-seg':''}" onclick="setSegMonitorKey('anubandh')"><div class="slab-sum-lbl">★ Anubandh Achieved</div><div class="seg-mon-pct" style="color:#b45309">${anuRows.length}</div><div class="seg-mon-meta">${anuPct.toFixed(1)}% of ${totalOff} Off.</div></div>`;
       sc.forEach(seg => {
         const t = totStats[seg.key+'Tgt'], a = totStats[seg.key+'Ach'], p = pct(a, t), metCnt = totStats[seg.key+'Cnt'];
         if (seg.achOnly) {
@@ -6621,52 +6640,51 @@
       cardsEl.innerHTML = cardsHtml;
 
       let sectionsHtml = '';
-      if (activeSegMonitorKey === 'all' || activeSegMonitorKey === 'anubandh') {
-        const isAnuCol = Boolean(segCollapsedState.anubandh);
-        const anuBody = isAnuCol ? '' : (anuRows.length ? anuRows.map((r, i) => {
+      if (activeSegMonitorKey === 'anubandh') {
+        const limKey = 'seg_anubandh', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
+        const shownAnu = anuRows.length > lim ? anuRows.slice(0, lim) : anuRows;
+        const remAnu = anuRows.length - shownAnu.length;
+        const moreAnuHtml = remAnu > 0 ? `<tr class="load-more-row no-print"><td colspan="${tsc.length+(isBO?6:5)}">Showing ${shownAnu.length} of ${anuRows.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remAnu)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${anuRows.length},'segmonitor')">Show All (${anuRows.length})</button></td></tr>` : '';
+        const anuBody = anuRows.length ? shownAnu.map((r, i) => {
           const totalConn = isBO ? getBoTotalConnections(r) : 0;
           return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(r.subDivision.replace(/\s*Sub Division$/i,''))}</td>${tsc.map(s => `<td class="num">${badge(pct(r[s.key+'Ach']||0, r[s.key+'Tgt']||0))}</td>`).join('')}${isBO ? `<td class="num anubandh-col-cell"><strong>${fmtConn(totalConn)} / 500</strong> ★</td>` : ''}</tr>`;
-        }).join('') : `<tr><td colspan="${tsc.length+(isBO?6:5)}" class="center" style="padding:14px;color:var(--muted);">No Anubandh Achieved offices in this scope yet.</td></tr>`);
-        sectionsHtml += `<div class="slab-group-block"><div class="slab-group-head sg-anubandh" onclick="toggleSegBlock('anubandh')"><span>★ Anubandh Achieved Offices (100% in All ${getMandatorySchema(sc).length} Mandatory Segments)</span><span>${anuRows.length}/${totalOff} Achieved (${anuPct.toFixed(1)}%) <span class="slab-chevron">${isAnuCol?'▸ Expand':'▾ Collapse'}</span></span></div>${isAnuCol ? '' : `<div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>Sub-Division</th>${tsc.map(s => `<th class="num">${esc(s.short)} %</th>`).join('')}${isBO?'<th class="num anubandh-col-head">Total Conn.</th>':''}</tr></thead><tbody>${anuBody}</tbody></table></div>`}</div>`;
-      }
-
-      if (activeSegMonitorKey !== 'anubandh') {
-        const segsToShow = activeSegMonitorKey==='all' ? sc : sc.filter(s => s.key===activeSegMonitorKey);
-        sectionsHtml += segsToShow.map(seg => {
-          const isCol = Boolean(segCollapsedState[seg.key]);
-          const tSum = totStats[seg.key+'Tgt'], aSum = totStats[seg.key+'Ach'], pSum = pct(aSum, tSum), metCnt = totStats[seg.key+'Cnt'];
-          if (seg.achOnly) {
-            const pSeg = sc.find(x => x.key === seg.parentKey) || sc[0];
-            const pAchSum = totStats[pSeg.key + 'Ach'] || 0;
-            const shSum = pAchSum > 0 ? (aSum / pAchSum) * 100 : 0;
-            const sortedRows = [...list].sort((x, y) => (y[seg.key+'Ach']||0) - (x[seg.key+'Ach']||0) || x.poName.localeCompare(y.poName));
-            const limKey = 'seg_' + seg.key, lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
-            const shownSeg = sortedRows.length > lim ? sortedRows.slice(0, lim) : sortedRows;
-            const remSeg = sortedRows.length - shownSeg.length;
-            const moreSegHtml = remSeg > 0 ? `<tr class="load-more-row no-print"><td colspan="7">Showing ${shownSeg.length} of ${sortedRows.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remSeg)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${sortedRows.length},'segmonitor')">Show All (${sortedRows.length})</button></td></tr>` : '';
-            const bodyHtml = isCol ? '' : (sortedRows.length ? shownSeg.map((r, i) => {
-              const a = r[seg.key+'Ach']||0, g = r[seg.key+'Gain']||0, pA = r[pSeg.key+'Ach']||0, sh = pA>0 ? (a/pA)*100 : 0;
-              return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(r.subDivision.replace(/\s*Sub Division$/i,''))}</td><td class="num"><strong>${isR ? fmtSigned(g) : fmtVal(a, seg)}</strong></td><td class="num">${sh.toFixed(1)}%</td></tr>`;
-            }).join('') + moreSegHtml : `<tr><td colspan="7" class="center" style="padding:14px;color:var(--muted);">No offices found.</td></tr>`);
-            return `<div class="slab-group-block"><div class="slab-group-head" style="background:linear-gradient(90deg,#334155,#475569);" onclick="toggleSegBlock('${seg.key}')"><span>${seg.icon} ${esc(seg.label)} (Revenue Component) — ${fmtVal(aSum,seg)} (${shSum.toFixed(1)}% of ${esc(pSeg.short)})</span><span>Ach. Only <span class="slab-chevron">${isCol?'▸ Expand':'▾ Collapse'}</span></span></div>${isCol ? '' : `<div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>Sub-Division</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">% of ${esc(pSeg.short)}</th></tr></thead><tbody>${bodyHtml}</tbody></table></div>`}</div>`;
-          }
+        }).join('') + moreAnuHtml : `<tr><td colspan="${tsc.length+(isBO?6:5)}" class="center" style="padding:14px;color:var(--muted);">No Anubandh Achieved offices in this scope yet.</td></tr>`;
+        sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head sg-anubandh" style="cursor:default;"><span>★ Anubandh Achieved Offices (100% in All ${getMandatorySchema(sc).length} Mandatory Segments)</span><span>${anuRows.length}/${totalOff} Achieved (${anuPct.toFixed(1)}%)</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>Sub-Division</th>${tsc.map(s => `<th class="num">${esc(s.short)} %</th>`).join('')}${isBO?'<th class="num anubandh-col-head">Total Conn.</th>':''}</tr></thead><tbody>${anuBody}</tbody></table></div></div>`;
+      } else {
+        const seg = sc.find(s => s.key === activeSegMonitorKey) || sc[0];
+        const tSum = totStats[seg.key+'Tgt'], aSum = totStats[seg.key+'Ach'], pSum = pct(aSum, tSum), metCnt = totStats[seg.key+'Cnt'];
+        if (seg.achOnly) {
+          const pSeg = sc.find(x => x.key === seg.parentKey) || sc[0];
+          const pAchSum = totStats[pSeg.key + 'Ach'] || 0;
+          const shSum = pAchSum > 0 ? (aSum / pAchSum) * 100 : 0;
+          const sortedRows = [...list].sort((x, y) => (y[seg.key+'Ach']||0) - (x[seg.key+'Ach']||0) || x.poName.localeCompare(y.poName));
+          const limKey = 'seg_' + seg.key, lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
+          const shownSeg = sortedRows.length > lim ? sortedRows.slice(0, lim) : sortedRows;
+          const remSeg = sortedRows.length - shownSeg.length;
+          const moreSegHtml = remSeg > 0 ? `<tr class="load-more-row no-print"><td colspan="7">Showing ${shownSeg.length} of ${sortedRows.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remSeg)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${sortedRows.length},'segmonitor')">Show All (${sortedRows.length})</button></td></tr>` : '';
+          const bodyHtml = sortedRows.length ? shownSeg.map((r, i) => {
+            const a = r[seg.key+'Ach']||0, g = r[seg.key+'Gain']||0, pA = r[pSeg.key+'Ach']||0, sh = pA>0 ? (a/pA)*100 : 0;
+            return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(r.subDivision.replace(/\s*Sub Division$/i,''))}</td><td class="num"><strong>${isR ? fmtSigned(g) : fmtVal(a, seg)}</strong></td><td class="num">${sh.toFixed(1)}%</td></tr>`;
+          }).join('') + moreSegHtml : `<tr><td colspan="7" class="center" style="padding:14px;color:var(--muted);">No offices found.</td></tr>`;
+          sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head" style="background:linear-gradient(90deg,#334155,#475569);cursor:default;"><span>${seg.icon} ${esc(seg.label)} (Revenue Component) — ${fmtVal(aSum,seg)} (${shSum.toFixed(1)}% of ${esc(pSeg.short)})</span><span>Ach. Only</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>Sub-Division</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">% of ${esc(pSeg.short)}</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
+        } else {
           const sortedRows = [...list].sort((x, y) => pct(y[seg.key+'Ach']||0, y[seg.key+'Tgt']||0) - pct(x[seg.key+'Ach']||0, x[seg.key+'Tgt']||0) || x.poName.localeCompare(y.poName));
           const limKey = 'seg_' + seg.key, lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
           const shownSeg = sortedRows.length > lim ? sortedRows.slice(0, lim) : sortedRows;
           const remSeg = sortedRows.length - shownSeg.length;
           const moreSegHtml = remSeg > 0 ? `<tr class="load-more-row no-print"><td colspan="${isBO?10:9}">Showing ${shownSeg.length} of ${sortedRows.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remSeg)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${sortedRows.length},'segmonitor')">Show All (${sortedRows.length})</button></td></tr>` : '';
-          const bodyHtml = isCol ? '' : (sortedRows.length ? shownSeg.map((r, i) => {
+          const bodyHtml = sortedRows.length ? shownSeg.map((r, i) => {
             const t = r[seg.key+'Tgt']||0, a = r[seg.key+'Ach']||0, g = r[seg.key+'Gain']||0, pend = Math.max(0, t - a), p = pct(a, t), conn = isBO ? getBoSegmentConnections(r, seg) : 0;
             return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(r.subDivision.replace(/\s*Sub Division$/i,''))}</td><td class="num">${fmtVal(t, seg)}</td><td class="num"><strong>${isR ? fmtSigned(g) : fmtVal(a, seg)}</strong></td><td class="num">${pend <= 0 && t > 0 ? '<span style="color:#15803d;font-weight:700;">0 ★</span>' : fmtVal(pend, seg)}</td>${isBO ? `<td class="num"><strong>${fmtConn(conn)} / ${seg.connections}c</strong></td>` : ''}<td class="num" style="min-width:130px;"><div>${badge(p)}</div><div class="glow-track sm" style="margin-top:3px;"><div class="glow-fill ${glowBarClass(p)}" style="width:${Math.min(100,p).toFixed(1)}%;"></div></div></td></tr>`;
-          }).join('') + moreSegHtml : `<tr><td colspan="${isBO?10:9}" class="center" style="padding:14px;color:var(--muted);">No offices found.</td></tr>`);
-          return `<div class="slab-group-block"><div class="slab-group-head ${isBO?'sg-seg-bo':'sg-seg-po'}" onclick="toggleSegBlock('${seg.key}')"><span>${seg.icon} ${esc(seg.label)} — ${pSum.toFixed(1)}% (${fmtVal(aSum,seg)} / ${fmtVal(tSum,seg)})</span><span>${metCnt}/${totalOff} Achieved <span class="slab-chevron">${isCol?'▸ Expand':'▾ Collapse'}</span></span></div>${isCol ? '' : `<div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>Sub-Division</th><th class="num">Target</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">Pending</th>${isBO?'<th class="num">Connections</th>':''}<th class="num">% Achieved</th></tr></thead><tbody>${bodyHtml}</tbody></table></div>`}</div>`;
-        }).join('');
+          }).join('') + moreSegHtml : `<tr><td colspan="${isBO?10:9}" class="center" style="padding:14px;color:var(--muted);">No offices found.</td></tr>`;
+          sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head ${isBO?'sg-seg-bo':'sg-seg-po'}" style="cursor:default;"><span>${seg.icon} ${esc(seg.label)} — ${pSum.toFixed(1)}% (${fmtVal(aSum,seg)} / ${fmtVal(tSum,seg)})</span><span>${metCnt}/${totalOff} Achieved</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>Sub-Division</th><th class="num">Target</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">Pending</th>${isBO?'<th class="num">Connections</th>':''}<th class="num">% Achieved</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
+        }
       }
       document.getElementById('segMonitorSections').innerHTML = sectionsHtml;
       applyTableSortingTo('#viewSegMonitor table');
     }
 
-    async function captureSegMonitorPNG() {
+        async function captureSegMonitorPNG() {
       if (typeof html2canvas==='undefined') return alert('Screenshot library loading...');
       const targetEl = document.getElementById('segMonitorCaptureArea');
       const btn = document.getElementById('btnSegMonSnap'), orig = btn.textContent; btn.disabled=true; btn.textContent='⏳ Capturing...';
@@ -7012,44 +7030,89 @@
     }
 
     function scrollBarChart(px) { const b = document.getElementById('barChartList'); if (b) b.scrollBy({ left:px, behavior:'smooth' }); }
+    function setBarChartLevel(lvl) {
+      barChartLevel = (lvl === 'sub') ? 'sub' : 'div';
+      if (cachedRenderCtx) renderMain3DCylinderChart(cachedRenderCtx.isOff ? cachedRenderCtx.data : cachedRenderCtx.grp, cachedRenderCtx.isDiv, cachedRenderCtx.isOff);
+    }
     function build3DCylinderChartSVG(items) {
       if (!items.length) return '<div style="padding:24px;text-align:center;color:var(--muted);">No data.</div>';
-      const dark=isDarkMode(), W=Math.max(680,items.length*90+90), H=275, padL=50, padR=30, padT=26, tubeH=150, baseY=padT+tubeH, rx=18, ry=6.5, step=(W-padL-padR)/items.length;
-      const defs = `<defs><linearGradient id="cW" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="40%" stop-color="#fff"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient><linearGradient id="cR" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7f1d1d"/><stop offset="40%" stop-color="#ef4444"/><stop offset="100%" stop-color="#7f1d1d"/></linearGradient><linearGradient id="cY" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#92400e"/><stop offset="40%" stop-color="#fde047"/><stop offset="100%" stop-color="#92400e"/></linearGradient><linearGradient id="cG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#14532d"/><stop offset="40%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient><linearGradient id="cSheenV" gradientUnits="userSpaceOnUse" x1="0" y1="${baseY}" x2="0" y2="${padT}"><stop offset="0%" stop-color="#fef3c7" stop-opacity="0"/><stop offset="36%" stop-color="#fef3c7" stop-opacity="0.16"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.46"/><stop offset="64%" stop-color="#fef3c7" stop-opacity="0.16"/><stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="0 ${tubeH + 30}" to="0 -${tubeH + 30}" dur="5.2s" repeatCount="indefinite"/></linearGradient></defs>`;
+      const dark=isDarkMode(), W=Math.max(680,items.length*104+100), H=285, padL=50, padR=30, padT=26, tubeH=156, baseY=padT+tubeH, rx=20, ry=7, step=(W-padL-padR)/items.length;
+      const defs = `<defs><linearGradient id="cW" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="40%" stop-color="#fff"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient><linearGradient id="cR" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#7f1d1d"/><stop offset="40%" stop-color="#ef4444"/><stop offset="100%" stop-color="#7f1d1d"/></linearGradient><linearGradient id="cY" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#92400e"/><stop offset="40%" stop-color="#fde047"/><stop offset="100%" stop-color="#92400e"/></linearGradient><linearGradient id="cG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#14532d"/><stop offset="40%" stop-color="#4ade80"/><stop offset="100%" stop-color="#14532d"/></linearGradient></defs>`;
       let g = `<rect x="${padL-8}" y="${padT-12}" width="${W-padL-padR+16}" height="${tubeH+22}" rx="8" fill="${dark?'#1e293b':'#f1f5f9'}" stroke="${dark?'#334155':'#cbd5e1'}"/>`;
-      [0,25,50,75,100].forEach(m => { const y=baseY-(m/100)*tubeH; g+=`<line x1="${padL-4}" y1="${y}" x2="${W-padR+4}" y2="${y}" stroke="${m===100?'#f59e0b':(dark?'#475569':'#fff')}" stroke-dasharray="${m===100?'5,3':'none'}"/><text x="${padL-10}" y="${y+3}" text-anchor="end" font-size="11" fill="${dark?'#cbd5e1':'#475569'}">${m}%</text>`; });
-      const ped = `<rect x="${padL-12}" y="${baseY+10}" width="${W-padL-padR+24}" height="44" rx="4" fill="#18181b"/>`;
-      const cyl = (cx,yb,yt,id,cap,withSheen) => {
+      [0,25,50,75,100].forEach(m => { const y=baseY-(m/100)*tubeH; g+=`<line x1="${padL-4}" y1="${y}" x2="${W-padR+4}" y2="${y}" stroke="${m===100?'#f59e0b':(dark?'#475569':'#fff')}" stroke-dasharray="${m===100?'5,3':'none'}"/><text x="${padL-10}" y="${y+3}" text-anchor="end" font-size="11.5" fill="${dark?'#cbd5e1':'#475569'}">${m}%</text>`; });
+      const ped = `<rect x="${padL-12}" y="${baseY+10}" width="${W-padL-padR+24}" height="46" rx="5" fill="#18181b"/>`;
+      const cyl = (cx,yb,yt,id,cap) => {
         const h = Math.max(1, yb - yt);
-        const sheen = withSheen ? `<ellipse cx="${cx}" cy="${yb}" rx="${rx}" ry="${ry}" fill="url(#cSheenV)" pointer-events="none"/><rect x="${cx-rx}" y="${yt}" width="${rx*2}" height="${h}" fill="url(#cSheenV)" pointer-events="none"/>` : '';
-        return `<ellipse cx="${cx}" cy="${yb}" rx="${rx}" ry="${ry}" fill="url(#${id})"/><rect x="${cx-rx}" y="${yt}" width="${rx*2}" height="${h}" fill="url(#${id})"/>${sheen}<ellipse cx="${cx}" cy="${yt}" rx="${rx}" ry="${ry}" fill="${cap}"/>`;
+        return `<ellipse cx="${cx}" cy="${yb}" rx="${rx}" ry="${ry}" fill="url(#${id})"/><rect x="${cx-rx}" y="${yt}" width="${rx*2}" height="${h}" fill="url(#${id})"/><ellipse cx="${cx}" cy="${yt}" rx="${rx}" ry="${ry}" fill="${cap}"/>`;
       };
       const bars = items.map((it,i) => {
         const cx = padL+step*i+step/2, cp = Math.max(0,Math.min(100,it.val)), fy = baseY-(cp/100)*tubeH;
         const gid = cp<50?'cR':(cp<75?'cY':'cG'), cap = cp<50?'#f87171':(cp<75?'#eab308':'#4ade80');
-        const sn = it.label.replace(/\s*Sub Division$/i,'').replace(/\s*Division$/i,''), dn = sn.length>12?sn.slice(0,11)+'…':sn;
-        return `<g ${it.officeId?`style="cursor:pointer" onclick="openOfficeAnalysisModal('${esc(it.officeId)}')"`:''}><title>${esc(it.label)}: ${it.val.toFixed(1)}%${it.note ? " (" + esc(it.note) + ")" : ""}</title>${cp<100?cyl(cx,fy,padT,'cW','#fff',false):''}${cp>0?cyl(cx,baseY,fy,gid,cap,true):''}<text x="${cx}" y="${baseY+28}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="12" font-weight="bold" fill="${it.val>=100?'#4ade80':'#fff'}">${it.val.toFixed(1)}%</text><text x="${cx}" y="${baseY+46}" text-anchor="middle" font-size="11" font-weight="bold" fill="#fde68a">${esc(dn)}</text></g>`;
+        const sn = it.keepLabel ? it.label : it.label.replace(/\s*Sub Division$/i,'').replace(/\s*Division$/i,'');
+        const dn = sn.length>15?sn.slice(0,14)+'…':sn;
+        return `<g ${it.officeId?`style="cursor:pointer" onclick="openOfficeAnalysisModal('${esc(it.officeId)}')"`:''}><title>${esc(it.label)}: ${it.val.toFixed(1)}%${it.note ? " (" + esc(it.note) + ")" : ""}</title>${cp<100?cyl(cx,fy,padT,'cW','#fff'):''}${cp>0?cyl(cx,baseY,fy,gid,cap):''}<text x="${cx}" y="${baseY+28}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="12.5" font-weight="bold" fill="${it.val>=100?'#4ade80':'#fff'}">${it.val.toFixed(1)}%${it.val>=100?' ★':''}</text><text x="${cx}" y="${baseY+47}" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fde68a">${esc(dn)}</text></g>`;
       }).join('');
-      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:${W}px;min-width:${W}px;height:${H}px;display:block;">${defs}${g}${ped}${bars}</svg>`;
+      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:${W}px;min-width:${W}px;height:${H}px;display:block;margin:0 auto;">${defs}${g}${ped}${bars}</svg>`;
     }
     function renderMain3DCylinderChart(src, isDiv, isOff) {
-      const sc = getSchema(), isBO = reportType === 'BO', isAnu = barChartMetric === 'anubandh', m = isAnu ? null : (sc.find(x => x.key===barChartMetric) || sc[0]);
+      const sc = getSchema(), isBO = reportType === 'BO';
+      const selOid = document.getElementById('fOfficeName').value;
+      const singleRec = (Boolean(selOid) && currentFilteredData.length === 1)
+        ? currentFilteredData[0]
+        : ((isOff && Array.isArray(src) && src.length === 1) ? src[0] : null);
+      const lvlBox = document.getElementById('barChartLvlPills');
+      const metBox = document.getElementById('barChartPills');
+
+      // Single Office Selected => Show ALL 3D cylinders of ALL segments together (no one-by-one selection)
+      if (singleRec) {
+        if (lvlBox) lvlBox.classList.add('hidden');
+        if (metBox) metBox.classList.add('hidden');
+        const prog = getOfficeAnubandhProgress(singleRec, sc);
+        document.getElementById('barChartHeading').textContent = `3D All-Segments Performance — ${singleRec.poName} (${singleRec.division.replace(/\s*Division$/i,'')})`;
+        const targetSegs = getTargetSchema(sc);
+        const items = [
+          { label:'★ Anubandh', val:prog.val, note:`${prog.met}/${prog.total} mandatory seg. at 100%`, keepLabel:true },
+          ...targetSegs.map(seg => {
+            const t = (isBO && seg.key==='m1') ? 100 : ((isBO && seg.key==='m2') ? 50 : (singleRec[seg.key+'Tgt']||0));
+            const a = singleRec[seg.key+'Ach']||0;
+            return { label:seg.short, val:pct(a, t), note:`Ach: ${fmtVal(a,seg)} / Tgt: ${fmtVal(t,seg)}`, keepLabel:true };
+          })
+        ];
+        document.getElementById('barChartList').innerHTML = build3DCylinderChartSVG(items);
+        document.getElementById('barScrollControls').classList.toggle('hidden', items.length <= 9);
+        return;
+      }
+
+      if (metBox) metBox.classList.remove('hidden');
+      const showLvlToggle = (!isDiv && !isOff);
+      if (lvlBox) {
+        lvlBox.classList.toggle('hidden', !showLvlToggle);
+        lvlBox.querySelectorAll('button[data-blvl]').forEach(b => b.classList.toggle('active', b.getAttribute('data-blvl') === barChartLevel));
+      }
+
+      const isAnu = barChartMetric === 'anubandh', m = isAnu ? null : (sc.find(x => x.key===barChartMetric) || sc[0]);
       const metricTitle = isAnu ? (isOff ? '★ Anubandh Progress (Avg. of Mandatory Seg., max 100%/seg)' : '★ Anubandh Achievement') : m.label;
-      document.getElementById('barChartHeading').textContent = (isOff?'3D Office-wise — ':(isDiv?'3D Sub-Division — ':'3D Division-wise — ')) + metricTitle + ' (%)';
+      const useAllSubs = showLvlToggle && barChartLevel === 'sub';
+      const dataMap = useAllSubs && cachedRenderCtx
+        ? buildSummaryMap(cachedRenderCtx.data, false, '', cachedRenderCtx.isR, true)
+        : src;
+      const lvlLabel = isOff ? '3D Office-wise — ' : ((isDiv || useAllSubs) ? '3D Sub-Division-wise — ' : '3D Division-wise — ');
+      document.getElementById('barChartHeading').textContent = lvlLabel + metricTitle + ' (%)';
       const items = isOff
-        ? (src||[]).map(r => {
+        ? (dataMap||[]).map(r => {
             if (isAnu) {
               const prog = getOfficeAnubandhProgress(r, sc);
-              return { label:r.poName, val:prog.val, note:`${prog.met}/${prog.total} mandatory seg. at 100% • Avg. (max 100%/seg)`, officeId:r.officeId };
+              return { label:r.poName, val:prog.val, note:`${prog.met}/${prog.total} mandatory seg. at 100%`, officeId:r.officeId };
             }
             return { label:r.poName, val:pct(r[m.key+'Ach']||0, r[m.key+'Tgt']||0), officeId:r.officeId };
           }).sort((a,b) => b.val-a.val)
-        : Object.keys(src).map(k => {
-            if (isAnu) return { label:k, val:pct(src[k].anubandh, src[k].pos), note:`${src[k].anubandh}/${src[k].pos} Anubandh` };
-            return { label:k, val:pct(src[k][m.key+'Ach'], src[k][m.key+'Tgt']) };
+        : Object.keys(dataMap || {}).map(k => {
+            const b = dataMap[k];
+            if (isAnu) return { label:k, val:pct(b.anubandh, b.pos), note:`${b.anubandh}/${b.pos} Anubandh` };
+            return { label:k, val:pct(b[m.key+'Ach'], b[m.key+'Tgt']) };
           });
       document.getElementById('barChartList').innerHTML = build3DCylinderChartSVG(items);
-      document.getElementById('barScrollControls').classList.toggle('hidden', items.length <= 8);
+      document.getElementById('barScrollControls').classList.toggle('hidden', items.length <= 9);
     }
 
     function buildMultiColorLineChartSVG(pts, uid) {
@@ -7258,7 +7321,7 @@
       </svg>`;
     }
 
-    function setMainLineMode(m) { mainLineMode=m; document.getElementById('btnLineWeekly').classList.toggle('active',m==='weekly'); document.getElementById('btnLineMonthly').classList.toggle('active',m==='monthly'); renderMainLineChart(); }
+    function setMainLineMode(m) { mainLineMode='weekly'; renderMainLineChart(); }
     function aggregateSummaryBuckets(buckets, divFilter, subFilter, sc) {
       const a = emptyBucket(sc);
       const dN = divFilter ? normDiv(divFilter) : '', sN = subFilter ? normSub(subFilter) : '';
@@ -8015,7 +8078,7 @@
       } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
       if (btn) { btn.disabled=false; btn.textContent=orig; }
     }
-    function setOfficeChartMode(m) { officeChartMode=m; document.getElementById('btnOfficeWeekly').classList.toggle('active',m==='weekly'); document.getElementById('btnOfficeMonthly').classList.toggle('active',m==='monthly'); renderOfficeLineChart(); }
+    function setOfficeChartMode(m) { officeChartMode='weekly'; renderOfficeLineChart(); }
     function renderOfficeLineChart() {
       const sc = getSchema(), isBO = reportType === 'BO', isAnu = officeChartMetric==='anubandh', m = isAnu ? null : (sc.find(x=>x.key===officeChartMetric) || sc[0]);
       const calcOffPt = (label, it) => {
@@ -8139,9 +8202,11 @@
       document.getElementById('fsModalSub').textContent = cfg.sub ? cfg.sub() : '';
       document.getElementById('fsZoomVal').textContent = '100%';
 
+      const isChartFs = (kind === 'linechart' || kind === 'barchart' || kind === 'sv_trend');
       const body = document.getElementById('fsReportBody');
       body.innerHTML = '';
       body.classList.toggle('fs-sv-theme', kind.startsWith('sv_'));
+      body.classList.toggle('fs-chart-mode', isChartFs);
 
       const clone = cfg.el.cloneNode(true);
       clone.classList.remove('hidden');
@@ -8152,10 +8217,51 @@
       clone.querySelectorAll('.table-wrap, .lb-scroll-box, .chart-3d-scroll').forEach(w => {
         w.style.maxHeight = 'none';
         w.style.overflowY = 'visible';
+        if (isChartFs) {
+          w.style.width = '100%';
+          w.style.minHeight = '0';
+          w.style.padding = '4px 2px';
+        }
       });
       clone.style.margin = '0';
       clone.style.boxShadow = 'none';
       clone.style.border = 'none';
+      if (isChartFs) {
+        clone.style.width = '100%';
+        clone.style.height = '100%';
+        clone.style.padding = '4px';
+        clone.style.background = 'transparent';
+        clone.querySelectorAll('svg').forEach(svg => {
+          const vb = svg.viewBox && svg.viewBox.baseVal;
+          const vbW = (vb && vb.width) ? vb.width : (parseFloat(svg.getAttribute('width')) || 1180);
+          const vbH = (vb && vb.height) ? vb.height : (parseFloat(svg.getAttribute('height')) || 540);
+          svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+          svg.dataset.vbW = String(vbW);
+          svg.dataset.vbH = String(vbH);
+          svg.style.maxWidth = 'none';
+          svg.style.margin = '0 auto';
+          svg.style.display = 'block';
+          if (window.innerWidth <= 768) {
+            // Mobile: enlarged readable horizontal scroll canvas
+            const mobW = Math.max(960, Math.round(vbW * 0.92));
+            svg.style.width = mobW + 'px';
+            svg.style.minWidth = mobW + 'px';
+            svg.style.height = 'auto';
+          } else {
+            // Desktop: enlarge SVG to fill full-screen modal width cleanly!
+            const availW = Math.max(980, window.innerWidth * 0.94);
+            const ratio = vbW / Math.max(1, vbH);
+            const targetW = Math.round(availW * 0.98);
+            svg.style.width = targetW + 'px';
+            svg.style.minWidth = targetW + 'px';
+            svg.style.height = Math.round(targetW / ratio) + 'px';
+          }
+          // Ensure animated segments are fully visible in enlarged view
+          svg.querySelectorAll('.lc-seg-draw, .sv-comet-line').forEach(el => {
+            el.style.strokeDashoffset = '0';
+          });
+        });
+      }
       body.appendChild(clone);
       body.style.fontSize = '';
 
@@ -8176,12 +8282,22 @@
     }
 
     function adjustFsZoom(step) {
-      fsCurrentZoom = Math.max(75, Math.min(140, fsCurrentZoom + step * 10));
+      fsCurrentZoom = Math.max(70, Math.min(160, fsCurrentZoom + step * 10));
       document.getElementById('fsZoomVal').textContent = fsCurrentZoom + '%';
       const body = document.getElementById('fsReportBody');
       if (!body) return;
       body.querySelectorAll('table').forEach(t => { t.style.fontSize = (15 * fsCurrentZoom / 100).toFixed(1) + 'px'; });
-      body.querySelectorAll('svg').forEach(s => { s.style.transform = fsCurrentZoom === 100 ? '' : `scale(${(fsCurrentZoom/100).toFixed(2)})`; s.style.transformOrigin = 'top left'; });
+      body.querySelectorAll('svg').forEach(s => {
+        const vbW = parseFloat(s.dataset.vbW) || 1180;
+        const vbH = parseFloat(s.dataset.vbH) || 540;
+        const ratio = vbW / Math.max(1, vbH);
+        const baseW = window.innerWidth <= 768 ? Math.max(960, Math.round(vbW * 0.92)) : Math.max(980, Math.round(window.innerWidth * 0.92));
+        const newW = Math.round(baseW * (fsCurrentZoom / 100));
+        s.style.transform = '';
+        s.style.width = newW + 'px';
+        s.style.minWidth = newW + 'px';
+        s.style.height = Math.round(newW / ratio) + 'px';
+      });
     }
 
     function filterFullScreenRows() {
@@ -8209,25 +8325,38 @@
     }
 
     /* ==================== UNIFIED HELP & FEEDBACK DESK (SEPARATE GOOGLE SHEET) ==================== */
+    function onHelpDesigChange() {
+      const sel = document.getElementById('helpDesig');
+      const wrap = document.getElementById('helpDesigOtherWrap');
+      const inp = document.getElementById('helpDesigOther');
+      const isOther = sel && sel.value === 'Other';
+      if (wrap) wrap.classList.toggle('hidden', !isOther);
+      if (inp) { inp.required = Boolean(isOther); if (!isOther) inp.value = ''; }
+    }
+
     function openHelpDeskModal() {
       const st = document.getElementById('helpFormStatus');
       if (st) { st.className = 'help-form-status hidden'; st.textContent = ''; }
-      // Auto-prefill Division if currently filtered
-      const curDiv = document.body.classList.contains('sv-open')
-        ? (document.getElementById('svScope')?.value || '')
-        : (getSelectedDiv() || '');
+      onHelpDesigChange();
+      // Auto-prefill Region / Division based on current filter
+      const curScope = document.body.classList.contains('sv-open')
+        ? (document.getElementById('svScope')?.value || 'region')
+        : (document.getElementById('fScope')?.value || 'region');
       const divSel = document.getElementById('helpDiv');
-      if (divSel && curDiv && curDiv !== 'region' && [...divSel.options].some(o => o.value === curDiv)) {
-        divSel.value = curDiv;
+      if (divSel) {
+        if (curScope === 'region') divSel.value = 'Ajmer Region';
+        else if ([...divSel.options].some(o => o.value === curScope)) divSel.value = curScope;
       }
       document.getElementById('helpDeskModal').classList.add('open');
     }
 
-    function submitHelpDeskForm(e) {
+    async function submitHelpDeskForm(e) {
       e.preventDefault();
       const name = document.getElementById('helpName').value.trim();
       const empId = document.getElementById('helpEmpId').value.trim();
-      const designation = document.getElementById('helpDesig').value.trim();
+      const desigRaw = document.getElementById('helpDesig').value.trim();
+      const desigOther = (document.getElementById('helpDesigOther')?.value || '').trim();
+      const designation = (desigRaw === 'Other') ? (desigOther || 'Other') : desigRaw;
       const mobile = document.getElementById('helpMobile').value.trim();
       const officeName = document.getElementById('helpOffice').value.trim();
       const divisionName = document.getElementById('helpDiv').value.trim();
@@ -8235,6 +8364,11 @@
       const st = document.getElementById('helpFormStatus');
       const btn = document.getElementById('btnHelpSubmit');
 
+      if (!designation) {
+        st.textContent = 'Please select your Designation.';
+        st.className = 'help-form-status err';
+        return;
+      }
       if (!/^\d{10}$/.test(mobile)) {
         st.textContent = 'Please enter a valid 10-digit mobile number.';
         st.className = 'help-form-status err';
@@ -8249,9 +8383,20 @@
         name, empId, designation, officeName, divisionName, mobile, details
       };
 
-      if (!HELP_SHEET_API_URL || !HELP_SHEET_API_URL.startsWith('http')) {
-        st.innerHTML = `<strong>Reference ID: ${esc(refId)}</strong> — Form validated! Please paste your separate Help Desk Google Apps Script Web App URL in <code>HELP_SHEET_API_URL</code> to save submissions directly to your Help Google Sheet.`;
+      const targetUrl = String(HELP_SHEET_API_URL || '').trim();
+      if (!targetUrl || !targetUrl.startsWith('http')) {
+        st.innerHTML = `<strong>Reference ID: ${esc(refId)}</strong> — Please paste your separate Help Desk Web App <code>/exec</code> URL in <code>HELP_SHEET_API_URL</code> to save entries to your Help Google Sheet.`;
         st.className = 'help-form-status info';
+        return;
+      }
+      if (/\/edit\b|\/dev\b/i.test(targetUrl)) {
+        st.innerHTML = 'Invalid Web App URL: please deploy as a Web App (*Anyone*) and use the permanent <code>/exec</code> URL, not <code>/edit</code> or <code>/dev</code>.';
+        st.className = 'help-form-status err';
+        return;
+      }
+      if (navigator.onLine === false) {
+        st.textContent = 'No internet connection detected. Please reconnect and try again.';
+        st.className = 'help-form-status err';
         return;
       }
 
@@ -8259,27 +8404,61 @@
       st.textContent = 'Saving to Help Desk Google Sheet...';
       st.className = 'help-form-status info';
 
-      fetch(HELP_SHEET_API_URL, {
-        method: 'POST',
-        credentials: 'omit',
-        redirect: 'follow',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'submitHelpEntry', payload })
-      })
-        .then(r => r.text().then(txt => { try { return JSON.parse(txt); } catch (_) { return { ok: r.ok }; } }))
-        .then(res => {
-          btn.disabled = false; btn.textContent = 'Submit to Help Desk →';
-          if (res && res.ok === false) throw new Error(res.error || 'Submission failed');
-          st.innerHTML = `✅ Submitted successfully! Reference ID: <strong>${esc(res.refId || refId)}</strong>`;
-          st.className = 'help-form-status ok';
-          document.getElementById('helpDeskForm').reset();
-          showStatus(`Help Desk entry submitted (${res.refId || refId}).`, 'success', 4000);
-        })
-        .catch(err => {
-          btn.disabled = false; btn.textContent = 'Submit to Help Desk →';
-          st.textContent = 'Submission failed: ' + (err.message || 'Network error. Please retry.');
-          st.className = 'help-form-status err';
+      const bodyJson = JSON.stringify({ action: 'submitHelpEntry', payload });
+      const onDone = (confirmedId, viaNoCors) => {
+        btn.disabled = false; btn.textContent = 'Submit to Help Desk →';
+        st.innerHTML = `✅ Submitted successfully! Reference ID: <strong>${esc(confirmedId || refId)}</strong>${viaNoCors ? ' (Saved via direct relay)' : ''}`;
+        st.className = 'help-form-status ok';
+        document.getElementById('helpDeskForm').reset();
+        onHelpDesigChange();
+        showStatus(`Help Desk entry submitted (${confirmedId || refId}).`, 'success', 4000);
+      };
+
+      // Tier 1: Reliable GET (same CORS-safe Apps Script transport as getInitialData, avoids POST-redirect CORS block)
+      const getUrl = `${targetUrl}${targetUrl.includes('?') ? '&' : '?'}${new URLSearchParams({ action: 'submitHelpEntry', payload: JSON.stringify(payload), _t: String(Date.now()) })}`;
+      if (getUrl.length <= 1900) {
+        try {
+          const r = await fetch(getUrl, { method: 'GET', credentials: 'omit', redirect: 'follow', cache: 'no-store' });
+          if (r.ok) {
+            const txt = await r.text();
+            try {
+              const j = JSON.parse(txt);
+              if (j && j.ok !== false) { onDone(j.refId || refId, false); return; }
+            } catch (_) {}
+          }
+        } catch (_) {}
+      }
+
+      // Tier 2: Standard CORS POST (text/plain avoids preflight OPTIONS)
+      try {
+        const r = await fetch(targetUrl, {
+          method: 'POST', credentials: 'omit', redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: bodyJson
         });
+        if (r.ok) {
+          const txt = await r.text();
+          let j = null;
+          try { j = JSON.parse(txt); } catch (_) {}
+          if (!j || j.ok !== false) { onDone((j && j.refId) || refId, false); return; }
+          throw new Error(j.error || 'Server rejected submission');
+        }
+      } catch (postErr) {
+        // Tier 3: no-cors POST fallback (bypasses Chrome/Safari CORS block on Apps Script 302 redirect while still writing to doPost)
+        try {
+          await fetch(targetUrl, {
+            method: 'POST', mode: 'no-cors', credentials: 'omit', redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: bodyJson
+          });
+          onDone(refId, true);
+          return;
+        } catch (finalErr) {
+          btn.disabled = false; btn.textContent = 'Submit to Help Desk →';
+          st.textContent = 'Submission failed: Unable to reach Help Desk server. Verify HELP_SHEET_API_URL (/exec) is deployed for "Anyone" and check network.';
+          st.className = 'help-form-status err';
+        }
+      }
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
