@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v28-SvMarqueeRTL -->
+  <!-- v30-DiamondGauge-AnimLinesBoxPct-SubDivToggle-FullScreenAll-HelpDesk -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,12 +19,12 @@
     body.dark-mode { --bg:#0f172a; --surface:rgba(15,23,42,0.90); --surface-alt:rgba(15,23,42,0.86); --input-bg:#0f172a; --border:#334155; --shadow-edge:#020617; --text:#f8fafc; --muted:#cbd5e1; --ip-red-light:#3b1111; --ip-gold-soft:#2e2008; --control-bg:linear-gradient(135deg,#1e293b,#2b1414); --tfoot-bg:#2b1414; --hover-row:#273549; --glow-hover:0 0 0 2px rgba(251,191,36,0.58),0 12px 28px rgba(0,0,0,0.50); }
     * { box-sizing:border-box; margin:0; padding:0; }
     body.portal-open { overflow:hidden; }
-    body { font-family:'Bookman Old Style',Bookman,Georgia,serif; color:var(--text); font-size:14.5px; line-height:1.45; padding:clamp(74px, 12vh, 118px) 16px clamp(165px, 24vh, 235px); min-height:100vh; background-color:var(--bg); transition:background-color 0.2s,color 0.2s; }
+    body { font-family:'Bookman Old Style',Bookman,Georgia,serif; color:var(--text); font-size:15px; line-height:1.46; padding:clamp(58px, 9.5vh, 94px) 13px clamp(132px, 19vh, 188px); min-height:100vh; background-color:var(--bg); transition:background-color 0.2s,color 0.2s; }
     #dashBgLayer { position:fixed; inset:0; z-index:1; pointer-events:none; background-color:#f6f1e4; background-image:url('dashboard_bg.webp'); background-position:center bottom; background-size:cover; background-repeat:no-repeat; transform:translateZ(0); will-change:transform; contain:strict; }
     body.dark-mode #dashBgLayer { background-color:transparent; opacity:0.28; filter:brightness(0.45) saturate(0.85); }
     h1 { font-family:Cambria,Georgia,serif; font-size:22px; font-weight:700; }
     h2, h3, .chart-title, .report-bar-title, .modal-head h2 { font-family:Cambria,Georgia,serif; font-size:17.5px; font-weight:700; }
-    .container { position:relative; z-index:2; width:100%; max-width:1340px; margin:0 auto; }
+    .container { position:relative; z-index:2; width:100%; max-width:1500px; margin:0 auto; }
     @media (max-width:768px) { body { padding:clamp(46px, 8vh, 66px) 8px clamp(115px, 19vh, 155px); } }
     .hidden { display:none !important; }
 
@@ -1750,8 +1750,8 @@
 
     .gauge-hero-card { position:relative; border-radius:15px; padding:3px; overflow:hidden; cursor:pointer; box-shadow:0 14px 34px rgba(127,29,29,0.34); transition:transform 0.25s; display:flex; flex-direction:column; contain:layout paint; isolation:isolate; }
     .gauge-hero-card:hover { transform:translateY(-4px) scale(1.025); }
-    .gauge-hero-card::before { content:""; position:absolute; inset:-65%; z-index:0; background:conic-gradient(#fbbf24,#b91c1c,#fde047,#f59e0b,#7f1d1d,#fbbf24); will-change:transform; animation:gaugeBorderSpin 8s linear infinite; }
-    body.bo-theme .gauge-hero-card::before { background:conic-gradient(#38bdf8,#1e3a8a,#fde047,#2563eb,#0f172a,#38bdf8); }
+    .gauge-hero-card::before { content:""; position:absolute; inset:0; z-index:0; background:linear-gradient(135deg,#fde047 0%,#b45309 38%,#fef08a 65%,#92400e 100%); }
+    body.bo-theme .gauge-hero-card::before { background:linear-gradient(135deg,#38bdf8 0%,#1d4ed8 38%,#fde047 68%,#1e3a8a 100%); }
     .gauge-hero-inner { position:relative; z-index:1; flex:1; border-radius:12px; padding:14px; background:linear-gradient(155deg,#4a0a0a,#7f1d1d 45%,#3b0808); color:#fff; display:flex; flex-direction:column; justify-content:space-between; }
     body.bo-theme .gauge-hero-inner { background:linear-gradient(155deg,#0b1636,#1e3a8a 48%,#0f172a); }
     .gauge-hero-head { display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid rgba(251,191,36,0.42); padding-bottom:8px; margin-bottom:6px; }
@@ -2815,7 +2815,7 @@
     }
     #sahastraveerSection {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1300px;
       margin: 0 auto;
     }
     #sahastraveerSection table.sv-table td:not(.sv-num),
@@ -3030,10 +3030,8 @@
     .sv-gauge-card:hover { transform: translateY(-2px); }
     .sv-gauge-card::before {
       content: "";
-      position: absolute; inset: -70%; z-index: 0;
-      background: conic-gradient(#fde047, #b91c1c, #f59e0b, #7f1d1d, #fbbf24, #991b1b, #fde047);
-      will-change: transform;
-      animation: gaugeBorderSpin 8s linear infinite;
+      position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(135deg, #fde047 0%, #b45309 40%, #fef08a 68%, #991b1b 100%);
     }
     .sv-gauge-inner {
       position: relative; z-index: 1; flex: 1;
@@ -3094,20 +3092,12 @@
       cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.16s ease;
     }
-    .sv-kpi-card::after {
-      content: "";
-      position: absolute; top: -30%; bottom: -30%; left: -120%; width: 55%;
-      background: linear-gradient(110deg, transparent, rgba(254, 240, 138, 0.34), transparent);
-      transform: skewX(-22deg);
-      pointer-events: none;
-      transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+
     .sv-kpi-card:hover {
       transform: translateY(-3px);
       border-color: #d97706;
       box-shadow: 0 10px 22px rgba(185, 28, 28, 0.16), 0 0 0 1.5px rgba(245, 158, 11, 0.35);
     }
-    .sv-kpi-card:hover::after { left: 155%; }
     .sv-kpi-card.sv-kpi-gold { border-top-color: #d97706; background: linear-gradient(160deg, rgba(255,251,235,0.95), rgba(254,243,199,0.92)); }
     .sv-kpi-card.sv-kpi-green { border-top-color: #059669; border-color: #7cd4a8; background: linear-gradient(160deg, rgba(240,253,247,0.95), rgba(216,245,230,0.92)); }
     .sv-kpi-card.sv-kpi-red { border-top-color: #b91c1c; border-color: #eaa8a8; background: linear-gradient(160deg, rgba(255,247,247,0.95), rgba(253,228,228,0.92)); }
@@ -3561,6 +3551,467 @@
     body.mobile-view #sahastraveerSection .report-bar { padding: 8px 10px; gap: 6px; }
     body.mobile-view #sahastraveerSection .report-bar-title { font-size: 14px; }
     body.mobile-view #svViewSub .table-wrap { max-height: 390px !important; }
+
+    /* ==================== v29 UPGRADES: MOBILE HEADER, 6-DOT GAUGE, BLINK KPI, ROYAL GOLD BARS, COMPACT ROW 2-3, LARGER REPORT FONTS ==================== */
+
+    /* 1. Main Anubandh Dashboard Header — Clean Mobile Responsiveness */
+    @media (max-width: 768px) {
+      #mainAnubandhHeader .hero-header {
+        padding: 10px 12px; gap: 8px;
+        flex-direction: column; align-items: stretch;
+        border-radius: 0 0 10px 10px;
+      }
+      #mainAnubandhHeader .hero-brand {
+        gap: 10px; align-items: center;
+      }
+      #mainAnubandhHeader .ip-rect-logo {
+        width: 112px; height: 40px; flex-shrink: 0;
+      }
+      #mainAnubandhHeader .hero-title-wrap { min-width: 0; flex: 1; }
+      #mainAnubandhHeader .hero-sub-brand {
+        font-size: 9.8px; letter-spacing: 0.25px; line-height: 1.25;
+      }
+      #mainAnubandhHeader .hero-title-wrap h1 {
+        font-size: 16px; line-height: 1.24; margin-top: 2px;
+      }
+      #mainAnubandhHeader .header-actions {
+        justify-content: flex-start;
+        padding-top: 5px;
+        border-top: 1px dashed rgba(253, 224, 71, 0.34);
+      }
+      #mainAnubandhHeader .meta-pill { font-size: 11.5px; padding: 3px 10px; }
+    }
+    body.mobile-view #mainAnubandhHeader .hero-header {
+      padding: 10px 12px; gap: 8px;
+      flex-direction: column; align-items: stretch;
+      border-radius: 0 0 10px 10px;
+    }
+    body.mobile-view #mainAnubandhHeader .hero-brand { gap: 10px; align-items: center; }
+    body.mobile-view #mainAnubandhHeader .ip-rect-logo { width: 112px; height: 40px; flex-shrink: 0; }
+    body.mobile-view #mainAnubandhHeader .hero-title-wrap { min-width: 0; flex: 1; }
+    body.mobile-view #mainAnubandhHeader .hero-sub-brand { font-size: 9.8px; letter-spacing: 0.25px; line-height: 1.25; }
+    body.mobile-view #mainAnubandhHeader .hero-title-wrap h1 { font-size: 16px; line-height: 1.24; margin-top: 2px; }
+    body.mobile-view #mainAnubandhHeader .header-actions {
+      justify-content: flex-start; padding-top: 5px;
+      border-top: 1px dashed rgba(253, 224, 71, 0.34);
+    }
+    body.mobile-view #mainAnubandhHeader .meta-pill { font-size: 11.5px; padding: 3px 10px; }
+
+    /* 2. 6-Dot Orbiting & Glowing/Enlarging Gauge Animation (Strictly GPU transform + opacity, 60fps) */
+    .gauge-dots-orbit {
+      transform-origin: 110px 96px;
+      will-change: transform;
+      animation: ipSpin 16s linear infinite;
+    }
+    .gauge-dot-node {
+      will-change: transform, opacity;
+      animation: gaugeDotGlowPulse 1.92s ease-in-out infinite;
+    }
+    @keyframes gaugeDotGlowPulse {
+      0%, 100% { transform: scale(0.84); opacity: 0.62; }
+      50%      { transform: scale(1.28); opacity: 1; }
+    }
+
+    /* 3. Row 1 Achieved KPI Card — Rhythmic Blink (NO diagonal sheen sweep) + Sparkle-Pop & 3D Tilt-Twinkle Star */
+    .kpi-card.kpi-achieved {
+      position: relative;
+      isolation: isolate;
+    }
+    .kpi-card.kpi-achieved::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: inherit;
+      pointer-events: none;
+      border: 2.5px solid #facc15;
+      background: radial-gradient(circle at 82% 18%, rgba(254, 240, 138, 0.36) 0%, rgba(34, 197, 94, 0.22) 52%, rgba(22, 163, 74, 0.08) 100%);
+      will-change: opacity;
+      animation: kpiCardBlinkGpu 1.65s ease-in-out infinite;
+    }
+    @keyframes kpiCardBlinkGpu {
+      0%, 100% { opacity: 0.06; }
+      50%      { opacity: 0.94; }
+    }
+    .kpi-star-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .kpi-star-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.8px solid #f59e0b;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: kpiStarHaloRing 1.6s ease-out infinite;
+    }
+    .kpi-card.kpi-achieved .kpi-star-wrap .star-100 {
+      display: inline-block;
+      margin-left: 0;
+      color: #f59e0b;
+      will-change: transform;
+      animation: kpiStarPopTwinkle 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes kpiStarPopTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25%      { transform: scale(1.26) rotate(-14deg); }
+      50%      { transform: scale(0.95) rotate(12deg); }
+      75%      { transform: scale(1.22) rotate(-7deg); }
+    }
+    @keyframes kpiStarHaloRing {
+      0%   { transform: scale(0.55); opacity: 0.92; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    /* 4. Royal Golden-Yellowish Pattern for Work Done & Work Pending Header Boxes */
+    .sec-toggle-bar.sec-bar-done,
+    .sec-toggle-bar.sec-bar-pend {
+      background:
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.24) 0px, rgba(255,255,255,0.24) 8px, rgba(180,83,9,0.06) 8px, rgba(180,83,9,0.06) 16px),
+        linear-gradient(135deg, #fef9e7 0%, #fde68a 52%, #f8d468 100%) !important;
+      border: 1.5px solid #d97706 !important;
+      box-shadow: 0 4px 14px rgba(180, 83, 9, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    }
+    .sec-toggle-bar.sec-bar-done {
+      border-left: 5px solid #059669 !important;
+      border-right: 5px solid #059669 !important;
+    }
+    .sec-toggle-bar.sec-bar-pend {
+      border-left: 5px solid #b91c1c !important;
+      border-right: 5px solid #b91c1c !important;
+    }
+    .sec-toggle-bar.sec-bar-done:hover,
+    .sec-toggle-bar.sec-bar-pend:hover {
+      border-color: #b45309 !important;
+      box-shadow: 0 6px 18px rgba(180, 83, 9, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+    }
+    .sec-bar-done .seg-strip-title.done-t { color: #064e3b !important; }
+    .sec-bar-pend .seg-strip-title.pend-t { color: #7f1d1d !important; }
+    .sec-bar-done .sec-bar-chev {
+      background: rgba(255, 255, 255, 0.72) !important;
+      color: #065f46 !important;
+      border-color: rgba(5, 150, 105, 0.36) !important;
+    }
+    .sec-bar-pend .sec-bar-chev {
+      background: rgba(255, 255, 255, 0.72) !important;
+      color: #991b1b !important;
+      border-color: rgba(185, 28, 28, 0.36) !important;
+    }
+
+    /* 5. Compact Reduced Size for Row 2 (Work Done) & Row 3 (Work Pending) Cards (Exact Earlier Design + All Text Preserved) */
+    #doneGrid, #pendingGrid { gap: 8px; margin-bottom: 8px; }
+    #doneGrid .mini-stat-card:not(.dbu-pillar-card):not(.merged-posb-card),
+    #pendingGrid .mini-stat-card:not(.dbu-pillar-card):not(.merged-posb-card) {
+      padding: 6px 8px; gap: 2px; border-radius: 8px;
+    }
+    #doneGrid .ms-name, #pendingGrid .ms-name { font-size: 12px; }
+    #doneGrid .ms-val, #pendingGrid .ms-val { font-size: 13.8px; line-height: 1.15; }
+    #doneGrid .ms-sym, #pendingGrid .ms-sym { font-size: 17px; }
+    #doneGrid .ms-conn-pill, #pendingGrid .ms-conn-pill { font-size: 10px; padding: 0.5px 5px; }
+    #doneGrid .ms-sub, #pendingGrid .ms-sub { font-size: 10.2px; }
+    #doneGrid .merged-pane, #pendingGrid .merged-pane { padding: 6px 8px 4px; }
+    #doneGrid .inv-t-bottom, #pendingGrid .inv-t-bottom { padding: 3px 8px 5px; }
+    #doneGrid .dbu-upper, #pendingGrid .dbu-upper { padding: 7px 11px 7px; gap: 4px; }
+    #doneGrid .dbu-lower, #pendingGrid .dbu-lower { padding: 6px 11px 7px; }
+    #doneGrid .dbu-sub-cell, #pendingGrid .dbu-sub-cell { padding: 6px 9px 7px; }
+    #doneGrid .dbu-seg-heading, #pendingGrid .dbu-seg-heading { font-size: 14.5px; }
+    #doneGrid .dbu-icon-badge, #pendingGrid .dbu-icon-badge { width: 25px; height: 25px; font-size: 14px; border-radius: 7px; }
+    #doneGrid .dbu-hero-val, #pendingGrid .dbu-hero-val { font-size: 17px; }
+    #doneGrid .dbu-pct-pill, #pendingGrid .dbu-pct-pill { font-size: 13.5px; padding: 2px 8px; }
+    #doneGrid .dbu-upper-meta, #pendingGrid .dbu-upper-meta { font-size: 11px; }
+    #doneGrid .dbu-comp-note, #pendingGrid .dbu-pend-hint { font-size: 11px; }
+    #doneGrid .glow-track.sm, #pendingGrid .glow-track.sm { height: 6px; }
+
+    /* 6. Increased Font Sizes Across ALL Types of Reports (Main Dashboard + Sahastraveer + Modals + Leaderboards + Perf Card) */
+    h2, h3, .chart-title, .report-bar-title, .modal-head h2 { font-size: 19px; }
+    table { font-size: 15px; }
+    th, td { padding: 8px 9px; }
+    thead tr.grp-row th { font-size: 14.5px; }
+    thead tr.sub-row th, thead tr.single-head th { font-size: 14px; }
+    table td .badge { font-size: 13px; }
+    .otype-tag { font-size: 12px; padding: 1.5px 7px; }
+    .badge { font-size: 13.5px; }
+    .modal-sub { font-size: 14.5px; }
+
+    .lb-toolbar-title { font-size: 18px; }
+    .lb-name { font-size: 15.5px; }
+    .lb-meta { font-size: 13px; }
+    .lb-rank-badge { font-size: 14.5px; }
+
+    .slab-group-head { font-size: 16.5px; }
+    .slab-sum-lbl { font-size: 14px; }
+    .slab-sum-num { font-size: 25px; }
+    .slab-sum-sub, .seg-mon-meta { font-size: 12.5px; }
+    .seg-mon-pct { font-size: 22.5px; }
+
+    .pc-banner-title { font-size: 24.5px; }
+    .pc-banner-sub { font-size: 14.5px; }
+    .pc-ring-title { font-size: 17px; }
+    .pc-mt-name { font-size: 16px; }
+    .pc-mt-foot { font-size: 13.5px; }
+    .pc-spot-title { font-size: 16.5px; }
+    .pc-rank-name { font-size: 14.5px; }
+    .pc-card-footer { font-size: 13.5px; }
+
+    .pend-top-table-wrap table { font-size: 14px; }
+    .lb-pop-seg-name { font-size: 15.5px; }
+    .lb-pop-seg-nums { font-size: 13.5px; }
+    .lb-pop-seg-ach-row { font-size: 13px; }
+
+    #sahastraveerSection .report-bar-title { font-size: 17.5px; }
+    #sahastraveerSection table.sv-table { font-size: 15.5px; }
+    #sahastraveerSection table.sv-table thead th,
+    #svDetailModal table.sv-table thead th { font-size: 14.5px; padding: 9.5px 11px; }
+    #sahastraveerSection table.sv-table td,
+    #svDetailModal table.sv-table td { font-size: 15.5px; padding: 9px 11px; }
+    .sv-num-link { font-size: 15px; }
+    .sv-crest-badge, .sv-pend-tag { font-size: 12.5px; }
+    .sv-chart-legend { font-size: 13px; }
+
+    @media (max-width: 768px) {
+      table { font-size: 14px; }
+      thead tr.grp-row th { font-size: 13.5px; }
+      thead tr.sub-row th, thead tr.single-head th { font-size: 13px; }
+      .report-bar-title, .chart-title, .modal-head h2 { font-size: 16.5px; }
+      #sahastraveerSection .report-bar-title { font-size: 15.5px; }
+      #sahastraveerSection table.sv-table { font-size: 14.5px; }
+      #sahastraveerSection table.sv-table td,
+      #svDetailModal table.sv-table td { font-size: 14.5px; }
+    }
+    body.mobile-view table { font-size: 14px; }
+    body.mobile-view thead tr.grp-row th { font-size: 13.5px; }
+    body.mobile-view thead tr.sub-row th, body.mobile-view thead tr.single-head th { font-size: 13px; }
+    body.mobile-view .report-bar-title, body.mobile-view .chart-title, body.mobile-view .modal-head h2 { font-size: 16.5px; }
+    body.mobile-view #sahastraveerSection .report-bar-title { font-size: 15.5px; }
+    body.mobile-view #sahastraveerSection table.sv-table { font-size: 14.5px; }
+    body.mobile-view #sahastraveerSection table.sv-table td,
+    body.mobile-view #svDetailModal table.sv-table td { font-size: 14.5px; }
+
+    /* 7. Complete Unclipped Screenshot Clone Helpers */
+    .capture-exporting, .capture-exporting * {
+      animation: none !important;
+      transition: none !important;
+    }
+    .capture-exporting .sv-comet-line {
+      stroke-dashoffset: 0 !important;
+    }
+    .capture-exporting tbody tr {
+      content-visibility: visible !important;
+    }
+
+    /* ==================== v30 UPGRADES: DIAMOND-LATTICE GAUGE, ANIMATED LINE CHARTS, FULL-SCREEN REPORTS, FLOATING i HELP ==================== */
+
+    /* 1. Restored Diamond-Lattice Pattern on Main Anubandh Gauge + Criteria Badge Above Achieved Pill */
+    .gauge-hero-inner {
+      background:
+        repeating-linear-gradient(45deg, rgba(253,224,71,0.065) 0px, rgba(253,224,71,0.065) 1px, transparent 1px, transparent 22px),
+        repeating-linear-gradient(-45deg, rgba(253,224,71,0.065) 0px, rgba(253,224,71,0.065) 1px, transparent 1px, transparent 22px),
+        radial-gradient(circle at 28% 54%, rgba(220,38,38,0.34), transparent 56%),
+        linear-gradient(155deg, #4a0a0a 0%, #7f1d1d 48%, #3b0808 100%) !important;
+    }
+    body.bo-theme .gauge-hero-inner {
+      background:
+        repeating-linear-gradient(45deg, rgba(125,211,252,0.07) 0px, rgba(125,211,252,0.07) 1px, transparent 1px, transparent 22px),
+        repeating-linear-gradient(-45deg, rgba(125,211,252,0.07) 0px, rgba(125,211,252,0.07) 1px, transparent 1px, transparent 22px),
+        radial-gradient(circle at 28% 54%, rgba(56,189,248,0.28), transparent 56%),
+        linear-gradient(155deg, #0b1636 0%, #1e3a8a 48%, #0f172a 100%) !important;
+    }
+    .gauge-criteria-badge {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.25px;
+      text-align: center;
+      color: #fef08a;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(253, 224, 71, 0.46);
+      border-radius: 7px;
+      padding: 4px 8px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    body.bo-theme .gauge-criteria-badge {
+      color: #bae6fd;
+      border-color: rgba(125, 211, 252, 0.48);
+    }
+
+    /* 2. Taller, Low-Margin Line Charts + 60fps Sequential Weekly Segment Draw Animation */
+    #viewChartView .chart-card,
+    #viewChartView .line-chart-card {
+      padding: 10px 10px 8px;
+    }
+    #viewChartView .line-chart-card { margin-top: 12px; }
+    #viewChartView .chart-title { margin-bottom: 6px; padding-bottom: 6px; }
+    #lineChartContainer { min-height: 550px; padding: 2px 2px 6px; }
+    #svTrendSvgBox { min-height: 530px; padding: 4px 4px 8px; }
+    .lc-seg-draw {
+      will-change: stroke-dashoffset;
+      animation: lcSegTrace 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes lcSegTrace { to { stroke-dashoffset: 0; } }
+    .capture-exporting .lc-seg-draw { stroke-dashoffset: 0 !important; }
+
+    /* 3. Full-Screen Report Pop-Up Modal + Proper Modal Z-Index Layering */
+    #groupDetailModal, #achieversModal, #segmentInfoModal, #lbGroupPerfModal { z-index: 1180; }
+    .modal-backdrop.fs-layer { z-index: 1120; padding: 8px; }
+    .modal-backdrop.top-layer { z-index: 1250; }
+    .modal.fs-modal-box {
+      width: 98vw;
+      max-width: 98vw;
+      height: 95vh;
+      max-height: 95vh;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 14px;
+      border-top: 5px solid var(--ip-red);
+    }
+    body.bo-theme .modal.fs-modal-box { border-top-color: var(--ip-navy); }
+    .fs-modal-head {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 16px;
+      background: var(--surface-alt);
+      border-bottom: 2px solid var(--border);
+    }
+    .fs-title-wrap { min-width: 0; }
+    .fs-title-wrap h2 { color: var(--ip-red-dark); font-size: 19px; line-height: 1.2; }
+    body.bo-theme .fs-title-wrap h2 { color: var(--ip-navy); }
+    .fs-toolbar { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .fs-search-input {
+      font-family: inherit; font-size: 13.5px; padding: 5px 10px; width: 200px;
+      border: 1.5px solid var(--border); border-radius: 7px;
+      background: var(--input-bg); color: var(--text);
+    }
+    .fs-zoom-group {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 6px; border-radius: 8px;
+      background: var(--input-bg); border: 1px solid var(--border);
+      font-family: 'Roboto', sans-serif; font-size: 12.5px; font-weight: 700;
+    }
+    .fs-zoom-group button { padding: 3px 8px; font-size: 12px; box-shadow: none; }
+    .fs-report-body {
+      flex: 1;
+      overflow: auto;
+      padding: 10px 14px 16px;
+      background: var(--input-bg);
+      -webkit-overflow-scrolling: touch;
+    }
+    .fs-report-body.fs-sv-theme {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    }
+    @media (max-width: 768px) {
+      .modal-backdrop.fs-layer { padding: 4px; }
+      .modal.fs-modal-box { width: 99vw; max-width: 99vw; height: 96vh; max-height: 96vh; border-radius: 10px; }
+      .fs-modal-head { padding: 9px 10px; gap: 6px; }
+      .fs-title-wrap h2 { font-size: 15.5px; }
+      .fs-search-input { width: 140px; font-size: 12.5px; }
+      .fs-report-body { padding: 8px; }
+    }
+
+    /* 4. Compact Floating Help Button ("i Help" on Desktop | Simple Round "i" Circle on Mobile) */
+    body.portal-open #helpFabBtn { display: none !important; }
+    #helpFabBtn {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 890;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 6px 13px 6px 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7f1d1d, #b91c1c);
+      color: #fef9c3;
+      border: 2px solid #fde047;
+      box-shadow: 0 8px 20px rgba(92, 15, 15, 0.36);
+      font-family: 'Inter', Cambria, sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    body.bo-theme #helpFabBtn {
+      background: linear-gradient(135deg, #172554, #1d4ed8);
+      border-color: #7dd3fc;
+      box-shadow: 0 8px 20px rgba(23, 37, 84, 0.38);
+    }
+    body.sv-strip-visible:not(.sv-open) #helpFabBtn { bottom: 48px; }
+    #helpFabBtn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
+    }
+    .help-i-dot {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fef08a, #f59e0b);
+      color: #450a0a;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: Georgia, Cambria, serif;
+      font-style: italic;
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    /* Stack Back-to-Top neatly above Help button so zero overlap */
+    #backToTopBtn { bottom: 64px; }
+    body.sv-strip-visible:not(.sv-open) #backToTopBtn { bottom: 96px; }
+
+    /* Mobile View: Simple Round "i" Circle ONLY (No "Help" Text!) */
+    @media (max-width: 768px) {
+      #helpFabBtn {
+        width: 42px; height: 42px;
+        padding: 0; gap: 0;
+        border-radius: 50%;
+        right: 12px;
+      }
+      #helpFabBtn .help-btn-lbl { display: none !important; }
+      #helpFabBtn .help-i-dot { width: 28px; height: 28px; font-size: 17px; }
+      #backToTopBtn { right: 12px; bottom: 66px; }
+      body.sv-strip-visible:not(.sv-open) #backToTopBtn { bottom: 98px; }
+    }
+    body.mobile-view #helpFabBtn {
+      width: 42px; height: 42px;
+      padding: 0; gap: 0;
+      border-radius: 50%;
+      right: 12px;
+    }
+    body.mobile-view #helpFabBtn .help-btn-lbl { display: none !important; }
+    body.mobile-view #helpFabBtn .help-i-dot { width: 28px; height: 28px; font-size: 17px; }
+    body.mobile-view #backToTopBtn { right: 12px; bottom: 66px; }
+    body.mobile-view.sv-strip-visible:not(.sv-open) #backToTopBtn { bottom: 98px; }
+    @media print { #helpFabBtn { display: none !important; } }
+
+    /* 5. Unified Help Desk Modal Form Styling */
+    .modal.help-modal-box { max-width: 640px; }
+    .form-field textarea {
+      width: 100%; font-family: inherit; font-size: 14px;
+      padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 6px;
+      background: var(--input-bg); color: var(--text); resize: vertical; min-height: 92px;
+    }
+    .form-field textarea:focus {
+      outline: none; border-color: var(--ip-gold); box-shadow: 0 0 0 2.5px rgba(245,158,11,0.25);
+    }
+    .help-form-status {
+      margin-top: 10px; padding: 9px 12px; border-radius: 7px;
+      font-size: 13.5px; font-weight: 700; line-height: 1.4;
+    }
+    .help-form-status.ok   { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .help-form-status.err  { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .help-form-status.info { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
   </style>
 </head>
 <body class="portal-open">
@@ -3639,8 +4090,8 @@
     <div class="tiranga-bar"></div>
     <div class="hero-header">
       <div class="hero-brand">
-        <div class="ip-rect-logo" title="भारतीय डाक — डाक सेवा - जन सेवा | India Post — Dak Sewa - Jan Sewa">
-          <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="India Post Rectangular Logo">
+        <div class="ip-rect-logo" title="भारतीय डाक — डाक सेवा - जन सेवा">
+          <svg viewBox="0 0 280 96" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="भारतीय डाक लोगो">
             <defs>
               <linearGradient id="ipRectBg" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#f03e22"/>
@@ -3667,13 +4118,11 @@
               <path d="M22 52 C30 53, 36 57, 43 63 C50 69, 57 70, 67 65 C84 58, 101 40, 117 24 C99 45, 80 64, 60 69 C48 72, 41 68, 35 61 C31 57, 27 54, 22 52 Z" fill="url(#ipGoldWing)"/>
             </g>
             <!-- Subtle Vertical Golden Separator -->
-            <line x1="132" y1="14" x2="132" y2="82" stroke="#fde68a" stroke-opacity="0.45" stroke-width="1.2"/>
-            <!-- Right Side: Crisp Bilingual Titles & Slogans -->
-            <text x="204" y="29" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="19.5" font-weight="800" fill="#ffffff" letter-spacing="0.2">भारतीय डाक</text>
-            <text x="204" y="45" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="11.8" font-weight="700" fill="#fef08a">डाक सेवा - जन सेवा</text>
-            <line x1="146" y1="52" x2="262" y2="52" stroke="#fde68a" stroke-opacity="0.42" stroke-width="1"/>
-            <text x="204" y="70" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="19" font-weight="700" fill="#ffffff" letter-spacing="0.3">India Post</text>
-            <text x="204" y="85" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="11.5" font-weight="700" fill="#fef08a">Dak Sewa - Jan Sewa</text>
+            <line x1="130" y1="14" x2="130" y2="82" stroke="#fde68a" stroke-opacity="0.50" stroke-width="1.3"/>
+            <!-- Right Side: Crisp Hindi-Only Title & Slogan -->
+            <text x="204" y="45" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="25" font-weight="800" fill="#ffffff" letter-spacing="0.2">भारतीय डाक</text>
+            <line x1="148" y1="54" x2="260" y2="54" stroke="#fde68a" stroke-opacity="0.45" stroke-width="1"/>
+            <text x="204" y="73" text-anchor="middle" font-family="'Noto Sans Devanagari',sans-serif" font-size="14" font-weight="700" fill="#fef08a">डाक सेवा - जन सेवा</text>
           </svg>
         </div>
         <div class="hero-title-wrap">
@@ -3768,7 +4217,7 @@
           <!-- TAB 1: Summary + Collapsible Side-by-Side Leaderboards -->
           <div id="viewSummary">
             <div class="table-card">
-              <div class="report-bar"><span class="report-bar-title" id="summaryReportTitle">Summary Report</span><div class="report-bar-actions no-print"><button class="btn-gold" id="btnSummarySnap" onclick="captureReportPNG('summary','btnSummarySnap')">📸 Screenshot</button><button class="btn-excel" onclick="downloadReportExcel('summary')">📊 Excel</button><button class="btn-pdf" onclick="downloadReportPDF('summary')">📄 PDF</button></div></div>
+              <div class="report-bar"><span class="report-bar-title" id="summaryReportTitle">Summary Report</span><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;" class="no-print"><div class="chart-pills rep-lvl-toggle" data-rep-lvl><button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button></div><div class="report-bar-actions"><button class="btn-act-neutral" onclick="openFullScreenReport('summary')">⛶ Full Screen</button><button class="btn-gold" id="btnSummarySnap" onclick="captureReportPNG('summary','btnSummarySnap')">📸 Screenshot</button><button class="btn-excel" onclick="downloadReportExcel('summary')">📊 Excel</button><button class="btn-pdf" onclick="downloadReportPDF('summary')">📄 PDF</button></div></div></div>
               <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
               <div class="table-wrap"><table id="tableSummary"><thead id="summaryHead"></thead><tbody id="summaryBody"></tbody><tfoot id="summaryFoot"></tfoot></table></div>
             </div>
@@ -3777,7 +4226,7 @@
                 <span class="lb-toolbar-title" id="leaderboardHeading" style="cursor:pointer;" onclick="toggleSection('lbDualWrap','chevLb')">🏆 Performance Leaderboards</span>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" class="no-print">
                   <div id="leaderboardPills" class="chart-pills"></div>
-                  <button class="btn-gold" id="btnLbBothSnap" style="padding:4px 10px;font-size:12.5px;" onclick="captureLeaderboardPNG('both','btnLbBothSnap')">📸 Snapshot Both</button>
+                  <button class="btn-act-neutral" style="padding:4px 10px;font-size:12.5px;" onclick="openFullScreenReport('lb')">⛶ Full Screen</button><button class="btn-gold" id="btnLbBothSnap" style="padding:4px 10px;font-size:12.5px;" onclick="captureLeaderboardPNG('both','btnLbBothSnap')">📸 Snapshot Both</button>
                   <span class="sec-toggle-btn" id="chevLb" style="cursor:pointer;" onclick="toggleSection('lbDualWrap','chevLb')">▾ Collapse</span>
                 </div>
               </div>
@@ -3790,14 +4239,14 @@
 
           <!-- TAB 2: Offices Achieved -->
           <div id="viewCount" class="table-card hidden">
-            <div class="report-bar"><span class="report-bar-title" id="countReportTitle">Offices Target Achieved Report</span><div class="report-bar-actions no-print"><button class="btn-gold" id="btnCountSnap" onclick="captureReportPNG('count','btnCountSnap')">📸 Screenshot</button><button class="btn-excel" onclick="downloadReportExcel('count')">📊 Excel</button><button class="btn-pdf" onclick="downloadReportPDF('count')">📄 PDF</button></div></div>
+            <div class="report-bar"><span class="report-bar-title" id="countReportTitle">Offices Target Achieved Report</span><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;" class="no-print"><div class="chart-pills rep-lvl-toggle" data-rep-lvl><button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button></div><div class="report-bar-actions"><button class="btn-act-neutral" onclick="openFullScreenReport('count')">⛶ Full Screen</button><button class="btn-gold" id="btnCountSnap" onclick="captureReportPNG('count','btnCountSnap')">📸 Screenshot</button><button class="btn-excel" onclick="downloadReportExcel('count')">📊 Excel</button><button class="btn-pdf" onclick="downloadReportPDF('count')">📄 PDF</button></div></div></div>
             <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
             <div class="table-wrap"><table id="tableCount"><thead id="countHead"></thead><tbody id="countBody"></tbody><tfoot id="countFoot"></tfoot></table></div>
           </div>
 
           <!-- TAB 3: BO Connections Slab -->
           <div id="viewConn" class="table-card hidden">
-            <div class="report-bar"><span class="report-bar-title" id="connReportTitle">BOs Connections Progress Report</span><div class="report-bar-actions no-print"><button class="btn-gold" id="btnConnSnap" onclick="captureReportPNG('conn','btnConnSnap')">📸 Screenshot</button><button class="btn-excel" onclick="downloadReportExcel('conn')">📊 Excel</button><button class="btn-pdf" onclick="downloadReportPDF('conn')">📄 PDF</button></div></div>
+            <div class="report-bar"><span class="report-bar-title" id="connReportTitle">BOs Connections Progress Report</span><div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;" class="no-print"><div class="chart-pills rep-lvl-toggle" data-rep-lvl><button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button></div><div class="report-bar-actions"><button class="btn-act-neutral" onclick="openFullScreenReport('conn')">⛶ Full Screen</button><button class="btn-gold" id="btnConnSnap" onclick="captureReportPNG('conn','btnConnSnap')">📸 Screenshot</button><button class="btn-excel" onclick="downloadReportExcel('conn')">📊 Excel</button><button class="btn-pdf" onclick="downloadReportPDF('conn')">📄 PDF</button></div></div></div>
             <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
             <div class="table-wrap"><table id="tableConn"><thead id="connHead"></thead><tbody id="connBody"></tbody><tfoot id="connFoot"></tfoot></table></div>
           </div>
@@ -3811,6 +4260,7 @@
                   <button class="btn-act-neutral" onclick="setAllSlabsCollapsed(false)">▾ Expand All</button>
                   <button class="btn-act-neutral" onclick="setAllSlabsCollapsed(true)">▸ Collapse All</button>
                   <span class="export-divider" aria-hidden="true"></span>
+                  <button class="btn-act-neutral" onclick="openFullScreenReport('bomonitor')">⛶ Full Screen</button>
                   <button class="btn-gold" id="btnBoMonSnap" onclick="captureBoMonitorPNG()">📸 Screenshot</button>
                   <button class="btn-excel" onclick="downloadBoMonitorExcel()">📊 Excel</button>
                   <button class="btn-pdf" onclick="downloadBoMonitorPDF()">📄 PDF</button>
@@ -3829,6 +4279,7 @@
                   <button class="btn-act-neutral" onclick="setAllSegsCollapsed(false)">▾ Expand All</button>
                   <button class="btn-act-neutral" onclick="setAllSegsCollapsed(true)">▸ Collapse All</button>
                   <span class="export-divider" aria-hidden="true"></span>
+                  <button class="btn-act-neutral" onclick="openFullScreenReport('segmonitor')">⛶ Full Screen</button>
                   <button class="btn-gold" id="btnSegMonSnap" onclick="captureSegMonitorPNG()">📸 Screenshot</button>
                   <button class="btn-excel" onclick="downloadSegMonitorExcel()">📊 Excel</button>
                   <button class="btn-pdf" onclick="downloadSegMonitorPDF()">📄 PDF</button>
@@ -3840,7 +4291,7 @@
 
           <!-- TAB 5: Detailed -->
           <div id="viewDetail" class="table-card hidden">
-            <div class="report-bar"><span class="report-bar-title" id="detailReportTitle">Detailed Offices Report</span><div class="report-bar-actions no-print"><button class="btn-gold" id="btnDetailSnap" onclick="captureReportPNG('detail','btnDetailSnap')">📸 Screenshot</button><button class="btn-excel" onclick="downloadReportExcel('detail')">📊 Excel</button><button class="btn-pdf" onclick="downloadReportPDF('detail')">📄 PDF</button></div></div>
+            <div class="report-bar"><span class="report-bar-title" id="detailReportTitle">Detailed Offices Report</span><div class="report-bar-actions no-print"><button class="btn-act-neutral" onclick="openFullScreenReport('detail')">⛶ Full Screen</button><button class="btn-gold" id="btnDetailSnap" onclick="captureReportPNG('detail','btnDetailSnap')">📸 Screenshot</button><button class="btn-excel" onclick="downloadReportExcel('detail')">📊 Excel</button><button class="btn-pdf" onclick="downloadReportPDF('detail')">📄 PDF</button></div></div>
             <div class="table-wrap"><table id="tableDetail"><thead id="detailHead"></thead><tbody id="detailBody"></tbody></table></div>
           </div>
 
@@ -3852,7 +4303,7 @@
                 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;" class="no-print">
                   <div id="barChartPills" class="chart-pills"></div>
                   <div id="barScrollControls" class="hidden" style="display:inline-flex;gap:4px;"><button class="chart-nav-btn" onclick="scrollBarChart(-360)">◀</button><button class="chart-nav-btn" onclick="scrollBarChart(360)">▶</button></div>
-                  <button class="btn-gold" id="btnBarChartSnap" style="padding:3px 9px;font-size:12px;" onclick="captureReportPNG('barchart','btnBarChartSnap')">📸 Screenshot</button><span class="sec-toggle-btn" id="chevBar" style="cursor:pointer;" onclick="toggleSection('barChartList','chevBar')">▾ Collapse</span>
+                  <button class="btn-act-neutral" style="padding:3px 9px;font-size:12px;" onclick="openFullScreenReport('barchart')">⛶ Full Screen</button><button class="btn-gold" id="btnBarChartSnap" style="padding:3px 9px;font-size:12px;" onclick="captureReportPNG('barchart','btnBarChartSnap')">📸 Screenshot</button><span class="sec-toggle-btn" id="chevBar" style="cursor:pointer;" onclick="toggleSection('barChartList','chevBar')">▾ Collapse</span>
                 </div>
               </div>
               <div id="barChartList" class="chart-3d-scroll"></div>
@@ -3865,7 +4316,7 @@
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" class="no-print">
                   <div id="lineChartMetricPills" class="chart-pills"></div>
                   <div class="view-tabs"><button id="btnLineWeekly" class="tab-btn active" onclick="setMainLineMode('weekly')">Week-wise</button><button id="btnLineMonthly" class="tab-btn" onclick="setMainLineMode('monthly')">Month-wise</button></div>
-                  <button class="btn-gold" id="btnLineChartSnap" style="padding:3px 9px;font-size:12px;" onclick="captureReportPNG('linechart','btnLineChartSnap')">📸 Screenshot</button><button class="btn-pdf" style="padding:3px 9px;font-size:12px;" onclick="printLineChartHalfA4()">🖨️ Print Half-A4</button><span class="sec-toggle-btn" id="chevLine" style="cursor:pointer;" onclick="toggleSection('lineChartContainer','chevLine')">▾ Collapse</span>
+                  <button class="btn-act-neutral" style="padding:3px 9px;font-size:12px;" onclick="openFullScreenReport('linechart')">⛶ Full Screen</button><button class="btn-gold" id="btnLineChartSnap" style="padding:3px 9px;font-size:12px;" onclick="captureReportPNG('linechart','btnLineChartSnap')">📸 Screenshot</button><span class="sec-toggle-btn" id="chevLine" style="cursor:pointer;" onclick="toggleSection('lineChartContainer','chevLine')">▾ Collapse</span>
                 </div>
               </div>
               <div id="lineChartContainer" class="chart-3d-scroll"></div>
@@ -3881,7 +4332,7 @@
               <div class="filter-group"><label>2. Select Sub-Division (Optional)</label><select id="pcSubDivision" onchange="onPcSubDivisionChange()"></select></div>
               <div class="filter-group"><label>3. Select Office Type</label><select id="pcOfficeType" onchange="onPcOfficeTypeChange()"><option value="">All Office Types</option><option value="HO">HO (Head Post Office)</option><option value="SO">SO (Sub Post Office)</option><option value="BO">BO (Branch Post Office)</option></select></div>
               <div class="filter-group"><label>4. Select Specific Office</label><select id="pcOffice" onchange="renderPerfCard()"></select></div>
-              <div class="pc-share-btns"><button class="btn-wa" id="btnPcSnap" onclick="capturePerfCard('download')">📸 Save PNG</button><button class="btn-gold" id="btnPcShare" onclick="capturePerfCard('share')">📤 Share WhatsApp</button></div>
+              <div class="pc-share-btns"><button class="btn-act-neutral" onclick="openFullScreenReport('perfcard')">⛶ Full Screen</button><button class="btn-wa" id="btnPcSnap" onclick="capturePerfCard('download')">📸 Save PNG</button><button class="btn-gold" id="btnPcShare" onclick="capturePerfCard('share')">📤 Share WhatsApp</button></div>
             </div>
           </div>
           <div id="perfCardCanvas"></div>
@@ -3970,6 +4421,7 @@
         <div class="report-bar">
           <span class="report-bar-title" id="svDivTitle">Division-wise Sahastraveer Status</span>
           <div class="report-bar-actions no-print">
+            <button class="btn-act-neutral" onclick="openFullScreenReport('sv_div')">⛶ Full Screen</button>
             <button class="btn-gold" id="btnSvDivSnap" onclick="captureSvReportPNG('div','btnSvDivSnap')">📸 Screenshot</button>
             <button class="btn-excel" onclick="downloadSvReportExcel('div')">📊 Excel</button>
             <button class="btn-pdf" onclick="downloadSvReportPDF('div')">📄 PDF</button>
@@ -3984,6 +4436,7 @@
         <div class="report-bar">
           <span class="report-bar-title" id="svSubTitle">All Sub-Divisions Sahastraveer Status</span>
           <div class="report-bar-actions no-print">
+            <button class="btn-act-neutral" onclick="openFullScreenReport('sv_sub')">⛶ Full Screen</button>
             <button class="btn-gold" id="btnSvSubSnap" onclick="captureSvReportPNG('sub','btnSvSubSnap')">📸 Screenshot</button>
             <button class="btn-excel" onclick="downloadSvReportExcel('sub')">📊 Excel</button>
             <button class="btn-pdf" onclick="downloadSvReportPDF('sub')">📄 PDF</button>
@@ -4003,6 +4456,7 @@
               <button id="svDmLvlSub" class="pill-chip" onclick="setSvDateMatLevel('sub')">Sub-Division-wise</button>
             </div>
             <div class="report-bar-actions">
+              <button class="btn-act-neutral" onclick="openFullScreenReport('sv_datemat')">⛶ Full Screen</button>
               <button class="btn-gold" id="btnSvDmSnap" onclick="captureSvReportPNG('datemat','btnSvDmSnap')">📸 Screenshot</button>
               <button class="btn-excel" onclick="downloadSvReportExcel('datemat')">📊 Excel</button>
               <button class="btn-pdf" onclick="downloadSvReportPDF('datemat')">📄 PDF</button>
@@ -4024,6 +4478,7 @@
               <button id="svBoFiltPend" class="pill-chip" onclick="setSvBoFilter('pend')">⏳ Pending</button>
             </div>
             <div class="report-bar-actions">
+              <button class="btn-act-neutral" onclick="openFullScreenReport('sv_bo')">⛶ Full Screen</button>
               <button class="btn-gold" id="btnSvBoSnap" onclick="captureSvReportPNG('bo','btnSvBoSnap')">📸 Screenshot</button>
               <button class="btn-excel" onclick="downloadSvReportExcel('bo')">📊 Excel</button>
               <button class="btn-pdf" onclick="downloadSvReportPDF('bo')">📄 PDF</button>
@@ -4044,12 +4499,12 @@
               <button id="svTrendDaily" class="pill-chip" onclick="setSvTrendMode('daily')">Daily New BOs</button>
             </div>
             <div class="report-bar-actions">
+              <button class="btn-act-neutral" onclick="openFullScreenReport('sv_trend')">⛶ Full Screen</button>
               <button class="btn-gold" id="btnSvTrendSnap" onclick="captureSvReportPNG('trend','btnSvTrendSnap')">📸 Screenshot</button>
               <button class="btn-pdf" onclick="downloadSvReportPDF('trend')">📄 PDF</button>
             </div>
           </div>
         </div>
-        <div id="svChartLegend" class="sv-chart-legend"></div>
         <div id="svTrendSvgBox" class="chart-3d-scroll"></div>
       </div>
     </div>
@@ -4058,6 +4513,97 @@
   </div>
 
   <button id="backToTopBtn" class="no-print" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top">↑ Top</button>
+
+  <!-- FLOATING HELP BUTTON (Desktop: "i Help" Pill | Mobile: Round "i" Circle Only) -->
+  <button id="helpFabBtn" class="no-print" type="button" onclick="openHelpDeskModal()" title="Help & Feedback Desk — Submit Discrepancy or Suggestion" aria-label="Help & Feedback Desk">
+    <span class="help-i-dot" aria-hidden="true">i</span>
+    <span class="help-btn-lbl">Help</span>
+  </button>
+
+  <!-- FULL-SCREEN REPORT / CHART POP-UP MODAL -->
+  <div id="fullScreenReportModal" class="modal-backdrop fs-layer" role="dialog" aria-modal="true">
+    <div class="modal fs-modal-box" id="fsModalBox">
+      <div class="fs-modal-head">
+        <div class="fs-title-wrap">
+          <h2 id="fsModalTitle">Full-Screen Report</h2>
+          <div class="modal-sub" id="fsModalSub">Ajmer Region</div>
+        </div>
+        <div class="fs-toolbar no-print">
+          <input type="text" id="fsSearchInput" class="fs-search-input hidden" placeholder="Quick filter rows..." oninput="filterFullScreenRows()">
+          <div class="fs-zoom-group" title="Adjust Font Size">
+            <button type="button" class="btn-act-neutral" onclick="adjustFsZoom(-1)">A-</button>
+            <span id="fsZoomVal">100%</span>
+            <button type="button" class="btn-act-neutral" onclick="adjustFsZoom(1)">A+</button>
+          </div>
+          <button type="button" class="btn-gold" id="btnFsSnap" onclick="captureFullScreenPNG()">📸 Screenshot</button>
+          <button type="button" class="btn-primary" onclick="closeFullScreenReport()">✕ Exit Full Screen</button>
+        </div>
+      </div>
+      <div id="fsReportBody" class="fs-report-body"></div>
+    </div>
+  </div>
+
+  <!-- UNIFIED HELP & FEEDBACK DESK MODAL (Single Form — Linked to Separate Google Sheet) -->
+  <div id="helpDeskModal" class="modal-backdrop top-layer" role="dialog" aria-modal="true">
+    <div class="modal help-modal-box">
+      <div class="modal-head">
+        <div>
+          <h2>ℹ️ Help &amp; Feedback Desk — Ajmer Region</h2>
+          <div class="modal-sub">Report any discrepancy, data correction, or share your suggestion</div>
+        </div>
+        <button type="button" class="no-print" onclick="closeModal('helpDeskModal')">✕ Close</button>
+      </div>
+      <form id="helpDeskForm" onsubmit="submitHelpDeskForm(event)">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="helpName">Full Name *</label>
+            <input type="text" id="helpName" required placeholder="e.g., Rajesh Kumar Sharma">
+          </div>
+          <div class="form-field">
+            <label for="helpEmpId">Employee ID *</label>
+            <input type="text" id="helpEmpId" required placeholder="e.g., 10245890">
+          </div>
+          <div class="form-field">
+            <label for="helpDesig">Designation *</label>
+            <input type="text" id="helpDesig" required placeholder="e.g., SPM / BPM / PA / IP">
+          </div>
+          <div class="form-field">
+            <label for="helpMobile">Mobile No. *</label>
+            <input type="tel" id="helpMobile" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number">
+          </div>
+          <div class="form-field">
+            <label for="helpOffice">Office Name *</label>
+            <input type="text" id="helpOffice" required placeholder="e.g., Kishangarh SO / Branch Office">
+          </div>
+          <div class="form-field">
+            <label for="helpDiv">Division Name *</label>
+            <select id="helpDiv" required>
+              <option value="">-- Select Division --</option>
+              <option value="Ajmer Division">Ajmer Division</option>
+              <option value="Beawar Division">Beawar Division</option>
+              <option value="Bhilwara Division">Bhilwara Division</option>
+              <option value="Chittorgarh Division">Chittorgarh Division</option>
+              <option value="Dungarpur Division">Dungarpur Division</option>
+              <option value="Jhalawar Division">Jhalawar Division</option>
+              <option value="Kota Division">Kota Division</option>
+              <option value="Tonk Division">Tonk Division</option>
+              <option value="Udaipur Division">Udaipur Division</option>
+              <option value="Regional Office, Ajmer">Regional Office, Ajmer</option>
+            </select>
+          </div>
+          <div class="form-field" style="grid-column:1 / -1;">
+            <label for="helpDetails">Details of Discrepancy or Suggestion *</label>
+            <textarea id="helpDetails" rows="4" required placeholder="Describe the data discrepancy, office/figure mismatch, or suggestion clearly..."></textarea>
+          </div>
+        </div>
+        <div id="helpFormStatus" class="help-form-status hidden"></div>
+        <div class="modal-footer no-print">
+          <button type="button" onclick="closeModal('helpDeskModal')">Cancel</button>
+          <button type="submit" id="btnHelpSubmit" class="btn-primary">Submit to Help Desk →</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- UNIQUE HANGING & BOUNCING "BACK TO ANUBANDH" FLOATING DOCK -->
   <div id="svFloatingBackDock" class="no-print">
@@ -4116,7 +4662,9 @@
 
   <script>
     // PASTE YOUR PERMANENT APPS SCRIPT /exec URL BELOW
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyiCNWnKxt7IQly7zMwa28RXMu0KuzeWiZqlO2-H0NA3q04CnqXZwkOgs37TVcUG7a5/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwer76SBx9ZtOBIrvS2LU7DP4qt4_SkBmdD9djL_oYXCF4YwCDa68Ra0AbyROdPJ27N/exec';
+    // PASTE YOUR SEPARATE HELP DESK GOOGLE SHEET APPS SCRIPT /exec URL BELOW
+    const HELP_SHEET_API_URL = '';
 
     (function setupApiBridge() {
       if (typeof google !== 'undefined' && google.script && google.script.run) return;
@@ -4217,7 +4765,7 @@
     let tableRowLimits = {};
     const DASH_CACHE_DB = 'AjmerAnubandhCacheV2';
     const DASH_CACHE_KEY = 'initial_payload_v3';
-    let barChartMetric='anubandh', lineChartMetric='anubandh', mainLineMode='weekly', lbMetric='overall', activeBoMonitorSlab='all';
+    let barChartMetric='anubandh', lineChartMetric='anubandh', mainLineMode='weekly', lbMetric='overall', activeBoMonitorSlab='all', reportGroupLevel='div';
     let officeChartMode='weekly', officeChartMetric='anubandh', currentOfficeRec=null, currentOfficeHistory={ weekly:[], monthly:[] };
     let lastDataFingerprint='', isPolling=false, livePollTimer=null, cachedRenderCtx=null;
     let tabRenderState = { summary:false, count:false, conn:false, bomonitor:false, segmonitor:false, detail:false, chartview:false };
@@ -4543,6 +5091,8 @@
       clearOfficeInputsQuietly();
       activeBoMonitorSlab = 'all';
       activeSegMonitorKey = 'all';
+      reportGroupLevel = 'div';
+      syncReportGroupLevelPills();
       const pm = document.getElementById('fPeriodMode');
       if (pm.value !== 'live') { pm.value = 'live'; onPeriodModeChange(); }
       else { renderAll(); }
@@ -4751,6 +5301,8 @@
       // 3. Reset Report Selection, Monitor filters, Chart modes & Performance Card filters to defaults
       activeBoMonitorSlab = 'all';
       activeSegMonitorKey = 'all';
+      reportGroupLevel = 'div';
+      syncReportGroupLevelPills();
       barChartMetric = lineChartMetric = officeChartMetric = 'anubandh';
       lbMetric = 'overall';
       mainLineMode = 'weekly';
@@ -5160,7 +5712,7 @@
               <div class="dbu-head-left">
                 <span class="dbu-seg-heading">${sTot.icon} ${esc(sTot.label)}</span>
               </div>
-              <div class="dbu-hero-val">${isR?fmtSigned(m1D):fmtVal(m1D,sTot)}${m1Met?'<span class="star-100">★</span>':''}</div>
+              <div class="dbu-hero-val">${isR?fmtSigned(m1D):fmtVal(m1D,sTot)}${m1Met?'<span class="kpi-star-wrap"><span class="star-100">★</span></span>':''}</div>
               <div class="dbu-upper-meta">
                 <span>Tgt: <strong>${fmtVal(m1T,sTot)}</strong></span>
                 <span class="dbu-meta-ach-tag">★ ${s.m1Cnt||0}/${s.pos||0} Off.</span>
@@ -5186,7 +5738,7 @@
               <div class="dbu-head-left">
                 <span class="dbu-seg-heading">${sComb.icon} ${esc(sComb.label)}</span>
               </div>
-              <div class="dbu-hero-val">${isR?fmtSigned(m6D):fmtVal(m6D,sComb)}${m6Met?'<span class="star-100">★</span>':''}</div>
+              <div class="dbu-hero-val">${isR?fmtSigned(m6D):fmtVal(m6D,sComb)}${m6Met?'<span class="kpi-star-wrap"><span class="star-100">★</span></span>':''}</div>
               <div class="dbu-upper-meta">
                 <span>Min. Tgt: <strong>${fmtVal(m6T,sComb)}</strong></span>
                 <span class="dbu-meta-ach-tag">★ ${s.m6Cnt||0}/${s.pos||0} Off.</span>
@@ -5212,7 +5764,7 @@
               <div class="dbu-head-left">
                 <span class="dbu-seg-heading">${sPosb.icon} ${esc(sPosb.label)}</span>
               </div>
-              <div class="dbu-hero-val">${isR?fmtSigned(m5D):fmt(m5D)} acc.${m5Met?'<span class="star-100">★</span>':''}</div>
+              <div class="dbu-hero-val">${isR?fmtSigned(m5D):fmt(m5D)} acc.${m5Met?'<span class="kpi-star-wrap"><span class="star-100">★</span></span>':''}</div>
               <div class="dbu-upper-meta">
                 <span>Tgt: <strong>${fmt(m5T)} acc.</strong></span>
                 <span class="dbu-meta-ach-tag">★ ${s.m5Cnt||0}/${s.pos||0} Off.</span>
@@ -5361,7 +5913,7 @@
                 <div class="kpi-title-row"><span class="kpi-label">POSB Net (incl. TD)</span><span class="kpi-pct-sm">${pPct.toFixed(1)}%${p100?' <span class="kpi-star-inline">★</span>':''}</span></div>
                 <span class="kpi-icon-mini">${posb.icon}</span>
               </div>
-              <div class="inv-t-val-row"><span class="kpi-value">${fmtConn(pAC)} conn.${p100?'<span class="star-100">★</span>':''}</span><span class="posb-mand-pill">Mandatory: 100c</span></div>
+              <div class="inv-t-val-row"><span class="kpi-value">${fmtConn(pAC)} conn.${p100?'<span class="kpi-star-wrap"><span class="star-100">★</span></span>':''}</span><span class="posb-mand-pill">Mandatory: 100c</span></div>
             </div>
             <div class="merged-pane merged-pane-right" onclick="openSegmentInfoModal('m2','done')" title="TD Net Addition — Desirable 50 conn./accounts out of POSB">
               <div class="kpi-top">
@@ -5431,7 +5983,7 @@
             <div class="kpi-title-row"><span class="kpi-label">${esc(seg.short)}</span><span class="kpi-pct-sm">${p.toFixed(1)}%${is100?' <span class="kpi-star-inline">★</span>':''}</span></div>
             <span class="kpi-icon-mini">${seg.icon}</span>
           </div>
-          <div class="kpi-value">${fmtConn(aC)} conn.${is100?'<span class="star-100">★</span>':''}</div>
+          <div class="kpi-value">${fmtConn(aC)} conn.${is100?'<span class="kpi-star-wrap"><span class="star-100">★</span></span>':''}</div>
           <div class="kpi-dual">
             <div class="kpi-dual-line"><span class="kpi-dual-lbl">Tgt:</span><strong>${fmtConn(tC)} conn.</strong></div>
             <div class="kpi-dual-line"><span class="kpi-dual-lbl">Ach:</span><span>${fmtUnitVal(achDisp,seg)}</span></div>
@@ -5713,31 +6265,18 @@
     async function captureCompModalPNG() {
       if (typeof html2canvas === 'undefined') return alert('Screenshot library loading...');
       const modalBox = document.getElementById('segmentInfoModalBox');
-      const wrap = document.getElementById('compModalTableWrap');
       const btn = document.getElementById('btnCompModalSnap'), orig = btn ? btn.textContent : '';
       if (!modalBox) return;
       if (btn) { btn.disabled = true; btn.textContent = '⏳ Capturing...'; }
-      const savedMh = wrap ? wrap.style.maxHeight : '', savedOv = wrap ? wrap.style.overflow : '';
-      const savedBoxMh = modalBox.style.maxHeight, savedBoxOv = modalBox.style.overflow;
-      if (wrap) { wrap.style.maxHeight = 'none'; wrap.style.overflow = 'visible'; }
-      modalBox.style.maxHeight = 'none'; modalBox.style.overflow = 'visible';
-      modalBox.classList.add('capture-exporting');
       try {
         const st = currentCompModalExport || {};
         const segNm = (st.seg && st.seg.short) ? st.seg.short : 'Component';
-        const canvas = await html2canvas(modalBox, {
-          scale: 2, useCORS: true,
-          backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff',
-          ignoreElements: el => el.classList && el.classList.contains('no-print')
-        });
+        const canvas = await captureElementFullCanvas(modalBox, { backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff' });
         downloadCanvasPng(canvas, `Component_${segNm.replace(/[^a-zA-Z0-9]+/g,'_')}_DBU_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
         showStatus('Component Breakdown HD Screenshot saved!', 'success', 3000);
       } catch(e) {
         showStatus('Screenshot failed: ' + e.message, 'error');
       }
-      modalBox.classList.remove('capture-exporting');
-      modalBox.style.maxHeight = savedBoxMh; modalBox.style.overflow = savedBoxOv;
-      if (wrap) { wrap.style.maxHeight = savedMh; wrap.style.overflow = savedOv; }
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
 
@@ -5770,22 +6309,15 @@
       const btn = document.getElementById('btnSegDetModalSnap'), orig = btn ? btn.textContent : '';
       if (!modalBox) return;
       if (btn) { btn.disabled = true; btn.textContent = '⏳ Capturing...'; }
-      const savedBoxMh = modalBox.style.maxHeight, savedBoxOv = modalBox.style.overflow;
-      modalBox.style.maxHeight = 'none'; modalBox.style.overflow = 'visible';
       try {
         const st = currentSegDetailExport || {};
         const segNm = (st.seg && st.seg.short) ? st.seg.short : 'Segment';
-        const canvas = await html2canvas(modalBox, {
-          scale: 2, useCORS: true,
-          backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff',
-          ignoreElements: el => el.classList && el.classList.contains('no-print')
-        });
+        const canvas = await captureElementFullCanvas(modalBox, { backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff' });
         downloadCanvasPng(canvas, `Segment_${segNm.replace(/[^a-zA-Z0-9]+/g,'_')}_${reportType==='BO'?'SDBU':'DBU'}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
         showStatus('Segment Summary HD Screenshot saved!', 'success', 3000);
       } catch(e) {
         showStatus('Screenshot failed: ' + e.message, 'error');
       }
-      modalBox.style.maxHeight = savedBoxMh; modalBox.style.overflow = savedBoxOv;
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
 
@@ -5847,31 +6379,18 @@
     async function capturePendingModalPNG() {
       if (typeof html2canvas === 'undefined') return alert('Screenshot library loading...');
       const modalBox = document.getElementById('segmentInfoModalBox');
-      const wrap = document.getElementById('pendModalTableWrap');
       const btn = document.getElementById('btnPendModalSnap'), orig = btn ? btn.textContent : '';
       if (!modalBox) return;
       if (btn) { btn.disabled = true; btn.textContent = '⏳ Capturing...'; }
-      const savedMh = wrap ? wrap.style.maxHeight : '', savedOv = wrap ? wrap.style.overflow : '';
-      const savedBoxMh = modalBox.style.maxHeight, savedBoxOv = modalBox.style.overflow;
-      if (wrap) { wrap.style.maxHeight = 'none'; wrap.style.overflow = 'visible'; }
-      modalBox.style.maxHeight = 'none'; modalBox.style.overflow = 'visible';
-      modalBox.classList.add('capture-exporting');
       try {
         const st = currentPendingModalExport || {};
         const segNm = (st.seg && st.seg.short) ? st.seg.short : 'Segment';
-        const canvas = await html2canvas(modalBox, {
-          scale: 2, useCORS: true,
-          backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff',
-          ignoreElements: el => el.classList && el.classList.contains('no-print')
-        });
+        const canvas = await captureElementFullCanvas(modalBox, { backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff' });
         downloadCanvasPng(canvas, `Pending_${segNm.replace(/[^a-zA-Z0-9]+/g,'_')}_${reportType==='BO'?'SDBU':'DBU'}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
         showStatus('Pending Offices HD Screenshot saved!', 'success', 3000);
       } catch(e) {
         showStatus('Screenshot failed: ' + e.message, 'error');
       }
-      modalBox.classList.remove('capture-exporting');
-      modalBox.style.maxHeight = savedBoxMh; modalBox.style.overflow = savedBoxOv;
-      if (wrap) { wrap.style.maxHeight = savedMh; wrap.style.overflow = savedOv; }
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
 
@@ -5959,9 +6478,10 @@
       const c = cachedRenderCtx;
       if (activeTab === 'perfcard') { populatePcOfficeDropdown(); renderPerfCard(); return; }
       if (tabRenderState[activeTab]) return;
-      if (activeTab === 'summary') { renderSummary(c.isOff ? c.data : c.grp, c.s, c.isDiv, c.isR, c.isOff); renderLeaderboard(c.data); }
-      else if (activeTab === 'count') { renderCountReport(c.data, c.s, c.isDiv, c.div, c.sub); }
-      else if (activeTab === 'conn' && reportType === 'BO') { renderConnSlabReport(c.data, c.isDiv, c.div, c.sub); }
+      const allSubs = (!c.isDiv && reportGroupLevel === 'sub');
+      if (activeTab === 'summary') { renderSummary(c.isOff ? c.data : c.grp, c.s, c.isDiv, c.isR, c.isOff, allSubs); renderLeaderboard(c.data); }
+      else if (activeTab === 'count') { renderCountReport(c.data, c.s, c.isDiv, c.div, c.sub, allSubs); }
+      else if (activeTab === 'conn' && reportType === 'BO') { renderConnSlabReport(c.data, c.isDiv, c.div, c.sub, allSubs); }
       else if (activeTab === 'bomonitor' && reportType === 'BO') { renderBoMonitorReport(c.data); }
       else if (activeTab === 'segmonitor') { renderSegMonitorReport(c.data); }
       else if (activeTab === 'detail') { renderDetail(c.data, c.isR); }
@@ -5991,7 +6511,9 @@
       document.getElementById('segMonitorTitle').textContent = `📑 Segment-wise Performance Monitor — ${repLbl} (${currentScopeText})`;
       document.getElementById('detailReportTitle').textContent = `Detailed Report — ${repLbl} (${currentScopeText})`;
 
-      const s = sumStats(data, isR), isOff = (isDiv && Boolean(sub)) || Boolean(oid), grp = isOff ? null : buildSummaryMap(data, isDiv, div, isR);
+      syncReportGroupLevelPills();
+      const allSubs = (!isDiv && reportGroupLevel === 'sub');
+      const s = sumStats(data, isR), isOff = (isDiv && Boolean(sub)) || Boolean(oid), grp = isOff ? null : buildSummaryMap(data, isDiv, div, isR, allSubs);
       cachedRenderCtx = { data, s, isDiv, div, sub, isR, isOff, grp };
       tabRenderState = { summary:false, count:false, conn:false, bomonitor:false, segmonitor:false, detail:false, chartview:false };
 
@@ -6148,7 +6670,7 @@
       if (typeof html2canvas==='undefined') return alert('Screenshot library loading...');
       const targetEl = document.getElementById('segMonitorCaptureArea');
       const btn = document.getElementById('btnSegMonSnap'), orig = btn.textContent; btn.disabled=true; btn.textContent='⏳ Capturing...';
-      try { const canvas = await html2canvas(targetEl, { scale:2, useCORS:true, backgroundColor:isDarkMode()?'#0f172a':'#ffffff', ignoreElements:el => el.classList && el.classList.contains('no-print') }); downloadCanvasPng(canvas, `Segment_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`); showStatus('Segment Monitor HD Screenshot saved!', 'success', 3000); } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
+      try { const canvas = await captureElementFullCanvas(targetEl, { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' }); downloadCanvasPng(canvas, `Segment_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`); showStatus('Segment Monitor HD Screenshot saved!', 'success', 3000); } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
       btn.disabled=false; btn.textContent=orig;
     }
     function downloadSegMonitorExcel() { getSchema().forEach(s => tableRowLimits['seg_'+s.key] = 99999); setAllSegsCollapsed(false); const c = document.getElementById('segMonitorSections').innerHTML, htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;margin-bottom:14px;}th{background:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}.slab-group-head{font-weight:bold;font-size:13pt;background:#fef3c7;padding:6px;margin-top:10px;}</style></head><body><h2>Segment-wise Monitor — ${esc(currentScopeText)}</h2><p>Period: ${esc(currentPeriodText)}</p>${c}</body></html>`; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff'+htmlDoc], { type:'application/vnd.ms-excel;charset=utf-8;' })); a.download = `Segment_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.xls`; a.click(); }
@@ -6157,7 +6679,7 @@
     async function captureBoMonitorPNG() {
       if (typeof html2canvas==='undefined') return alert('Screenshot library loading...');
       const btn = document.getElementById('btnBoMonSnap'), orig = btn.textContent; btn.disabled=true; btn.textContent='⏳ Capturing...';
-      try { const canvas = await html2canvas(document.getElementById('boMonitorCaptureArea'), { scale:2, useCORS:true, backgroundColor:isDarkMode()?'#0f172a':'#ffffff', ignoreElements:el => el.classList && el.classList.contains('no-print') }); downloadCanvasPng(canvas, `BO_Slab_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`); showStatus('Slab Monitor HD Screenshot saved!', 'success', 3000); } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
+      try { const canvas = await captureElementFullCanvas(document.getElementById('boMonitorCaptureArea'), { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' }); downloadCanvasPng(canvas, `BO_Slab_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`); showStatus('Slab Monitor HD Screenshot saved!', 'success', 3000); } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
       btn.disabled=false; btn.textContent=orig;
     }
     async function captureLeaderboardPNG(kind, btnId) {
@@ -6177,31 +6699,14 @@
       }
       const btn = btnId ? document.getElementById(btnId) : null, orig = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = '⏳ Capturing...'; }
-      const scrollBoxes = [...cfg.el.querySelectorAll('.lb-scroll-box')];
-      const saved = scrollBoxes.map(b => ({ el: b, mh: b.style.maxHeight, ov: b.style.overflow }));
-      scrollBoxes.forEach(b => { b.style.maxHeight = 'none'; b.style.overflow = 'visible'; });
       try {
-        const canvas = await html2canvas(cfg.el, {
-          scale: 2, useCORS: true,
-          backgroundColor: isDarkMode() ? '#0f172a' : '#fffdf9',
-          ignoreElements: el => el.classList && el.classList.contains('no-print')
-        });
+        const canvas = await captureElementFullCanvas(cfg.el, { backgroundColor: isDarkMode() ? '#0f172a' : '#fffdf9' });
         downloadCanvasPng(canvas, `${cfg.prefix}_${reportType==='BO'?'SDBU':'DBU'}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
         showStatus(`${cfg.label} HD Snapshot saved!`, 'success', 3000);
       } catch(e) {
         showStatus('Snapshot failed: ' + e.message, 'error');
       }
-      saved.forEach(s => { s.el.style.maxHeight = s.mh; s.el.style.overflow = s.ov; });
       if (btn) { btn.disabled = false; btn.textContent = orig; }
-    }
-
-    function printLineChartHalfA4() {
-      const title = document.getElementById('lineChartHeading')?.textContent || 'Performance Line Chart';
-      const svgHtml = document.getElementById('lineChartContainer')?.innerHTML || '';
-      const w = window.open('', '_blank');
-      if (!w) return alert('Please allow pop-ups to print.');
-      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:Cambria,Georgia,serif;margin:0;padding:0;background:#fff;color:#111;}.half-a4{width:100%;max-height:138mm;border:1.5px solid #cbd5e1;border-top:4px solid ${reportType==='BO'?'#1e3a8a':'#991b1b'};border-radius:8px;padding:10px 14px;box-sizing:border-box;}h2{margin:0 0 6px;font-size:15px;color:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};display:flex;justify-content:space-between;align-items:center;}.sub{font-size:11px;color:#4b5563;font-weight:400;}svg{width:100% !important;max-width:100% !important;min-width:0 !important;height:auto !important;max-height:116mm !important;display:block;margin:0 auto;}</style></head><body><div class="half-a4"><h2><span>${esc(title)}</span><span class="sub">Southern Region, Ajmer • ${new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}</span></h2>${svgHtml}</div><script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
-      w.document.close();
     }
 
     async function captureReportPNG(reportKind, btnId) {
@@ -6219,22 +6724,11 @@
       const targetEl = cfg.el;
       const btn = btnId ? document.getElementById(btnId) : null, orig = btn ? btn.textContent : '';
       if (btn) { btn.disabled=true; btn.textContent='⏳ Capturing...'; }
-      const wraps = [...targetEl.querySelectorAll('.table-wrap')];
-      const saved = wraps.map(w => ({ el:w, mh:w.style.maxHeight, ov:w.style.overflow }));
-      wraps.forEach(w => { w.style.maxHeight='none'; w.style.overflow='visible'; });
-      targetEl.classList.add('capture-exporting');
       try {
-        const fullW = Math.max(targetEl.scrollWidth, targetEl.offsetWidth);
-        const canvas = await html2canvas(targetEl, {
-          scale:2, useCORS:true, windowWidth:fullW + 40,
-          backgroundColor:isDarkMode()?'#0f172a':'#ffffff',
-          ignoreElements:el => el.classList && el.classList.contains('no-print')
-        });
+        const canvas = await captureElementFullCanvas(targetEl, { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' });
         downloadCanvasPng(canvas, `${cfg.prefix}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
         showStatus(`${cfg.label} HD Screenshot saved!`, 'success', 3000);
       } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
-      targetEl.classList.remove('capture-exporting');
-      saved.forEach(s => { s.el.style.maxHeight=s.mh; s.el.style.overflow=s.ov; });
       if (btn) { btn.disabled=false; btn.textContent=orig; }
     }
     function downloadBoMonitorExcel() { tableRowLimits['bo_anubandh']=99999; CONN_SLABS.forEach(s => tableRowLimits['bo_'+s.key] = 99999); setAllSlabsCollapsed(false); const c = document.getElementById('boMonitorSections').innerHTML, html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;margin-bottom:14px;}th{background:#1e3a8a;color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}.slab-group-head{font-weight:bold;font-size:13pt;background:#fef3c7;padding:6px;margin-top:10px;}</style></head><body><h2>BOs Connection-Slab Monitoring Report — ${esc(currentScopeText)}</h2><p>Period: ${esc(currentPeriodText)}</p>${c}</body></html>`; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff'+html], { type:'application/vnd.ms-excel;charset=utf-8;' })); a.download = `BO_Slab_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.xls`; a.click(); }
@@ -6449,28 +6943,72 @@
       const btn = document.getElementById('btnLbGroupSnap'), orig = btn ? btn.textContent : '';
       if (!box) return;
       if (btn) { btn.disabled = true; btn.textContent = '⏳ Capturing...'; }
-      const savedMh = box.style.maxHeight, savedOv = box.style.overflow;
-      box.style.maxHeight = 'none'; box.style.overflow = 'visible';
       try {
-        const canvas = await html2canvas(box, {
-          scale: 2, useCORS: true,
-          backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff',
-          ignoreElements: el => el.classList && el.classList.contains('no-print')
-        });
+        const canvas = await captureElementFullCanvas(box, { backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff' });
         const nm = (currentLbGroupCtx.name || 'Group').replace(/[^a-zA-Z0-9]+/g, '_');
         downloadCanvasPng(canvas, `Performance_${nm}_${reportType === 'BO' ? 'SDBU' : 'DBU'}.png`);
         showStatus('Division / Sub-Division Performance PNG saved!', 'success', 3000);
       } catch (e) {
         showStatus('Screenshot failed: ' + e.message, 'error');
       }
-      box.style.maxHeight = savedMh; box.style.overflow = savedOv;
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
 
 
     function render3DGauge(anu, tot) {
-      const p = tot>0 ? (anu/tot)*100 : 0, R=69, C=2*Math.PI*R, off=C-(Math.min(100,p)/100)*C;
-      document.getElementById('gauge3dContainer').innerHTML = `<svg width="174" height="174" viewBox="16 2 188 188" style="flex-shrink:0;"><defs><linearGradient id="gA" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${p>=75?'#86efac':'#fde047'}"/><stop offset="100%" stop-color="${p>=75?'#15803d':'#ea580c'}"/></linearGradient></defs><g class="gauge-orbit-cw"><circle cx="110" cy="96" r="86" fill="none" stroke="rgba(253,224,71,0.52)" stroke-width="2.5" stroke-dasharray="14 10 4 10"/><circle cx="110" cy="10" r="4.8" fill="#fde047"/></g><circle cx="110" cy="96" r="${R}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="15"/><circle cx="110" cy="96" r="${R}" fill="none" stroke="url(#gA)" stroke-width="15" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 110 96)"/><text x="110" y="88" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="27" font-weight="bold" fill="#fff">${anu} / ${tot}</text><text x="110" y="109" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="14.5" font-weight="bold" fill="#86efac">★ ${p.toFixed(1)}% Achieved</text><text x="110" y="127" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#fde68a">${reportType==='BO'?'500 Conn. (7 Seg • TD in POSB)':'All 3 Mandatory ≥100%'}</text></svg><div class="gauge-side-col"><div class="gauge-stat-strip"><div class="gauge-stat-pill"><div class="gauge-stat-lbl">★ Achieved</div><div class="gauge-stat-num">${anu}</div></div><div class="gauge-stat-pill"><div class="gauge-stat-lbl">Remaining</div><div class="gauge-stat-num">${Math.max(0,tot-anu)}</div></div></div><div class="gauge-cta-foot">View Anubandh list →</div></div>`;
+      const p = tot > 0 ? (anu / tot) * 100 : 0, clP = Math.max(0, Math.min(100, p));
+      const isBO = reportType === 'BO';
+      const R = 64, C = 2 * Math.PI * R, off = C - (clP / 100) * C;
+      const cx = 110, cy = 96;
+      const tipAng = (-90 + (clP / 100) * 360) * Math.PI / 180;
+      const tipX = (cx + R * Math.cos(tipAng)).toFixed(1), tipY = (cy + R * Math.sin(tipAng)).toFixed(1);
+      const tickCol = isBO ? 'rgba(125,211,252,0.44)' : 'rgba(253,224,71,0.46)';
+      const majorTickCol = isBO ? '#7dd3fc' : '#fde047';
+      let ticksSvg = '';
+      for (let i = 0; i < 36; i++) {
+        const a = (i * 10 - 90) * Math.PI / 180;
+        const isMaj = (i % 3 === 0);
+        const r1 = isMaj ? 78.5 : 81.5, r2 = 86.5;
+        ticksSvg += `<line x1="${(cx + r1 * Math.cos(a)).toFixed(1)}" y1="${(cy + r1 * Math.sin(a)).toFixed(1)}" x2="${(cx + r2 * Math.cos(a)).toFixed(1)}" y2="${(cy + r2 * Math.sin(a)).toFixed(1)}" stroke="${isMaj ? majorTickCol : tickCol}" stroke-width="${isMaj ? 1.9 : 1.1}" stroke-linecap="round"/>`;
+      }
+      const orbitDots = [0, 90, 180, 270].map((deg, idx) => {
+        const a = (deg - 90) * Math.PI / 180;
+        const dx = (cx + 89 * Math.cos(a)).toFixed(1), dy = (cy + 89 * Math.sin(a)).toFixed(1);
+        return idx % 2 === 0
+          ? `<rect x="${(Number(dx)-3.2).toFixed(1)}" y="${(Number(dy)-3.2).toFixed(1)}" width="6.4" height="6.4" fill="#fde047" transform="rotate(45 ${dx} ${dy})"/>`
+          : `<circle cx="${dx}" cy="${dy}" r="3.2" fill="${isBO ? '#38bdf8' : '#4ade80'}"/>`;
+      }).join('');
+      const criteriaTxt = isBO ? 'All 7 Mandatory ≥100%' : 'All 3 Mandatory ≥100%';
+      const arcStart = p >= 75 ? '#86efac' : (p >= 40 ? '#fde047' : '#fb923c');
+      const arcEnd = p >= 75 ? '#10b981' : (p >= 40 ? '#22c55e' : '#ef4444');
+      const fracFs = (String(anu).length + String(tot).length) >= 7 ? 20 : 24.5;
+      document.getElementById('gauge3dContainer').innerHTML = `
+        <svg width="174" height="174" viewBox="12 0 196 192" style="flex-shrink:0;">
+          <defs>
+            <linearGradient id="gA" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${arcStart}"/>
+              <stop offset="100%" stop-color="${arcEnd}"/>
+            </linearGradient>
+          </defs>
+          ${ticksSvg}
+          <g class="gauge-orbit-cw">
+            <circle cx="${cx}" cy="${cy}" r="89" fill="none" stroke="${isBO ? 'rgba(56,189,248,0.42)' : 'rgba(253,224,71,0.42)'}" stroke-width="1.3" stroke-dasharray="16 14 5 14"/>
+            ${orbitDots}
+          </g>
+          <circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(0,0,0,0.34)" stroke="rgba(255,255,255,0.14)" stroke-width="13.5"/>
+          <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="url(#gA)" stroke-width="13.5" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 ${cx} ${cy})"/>
+          ${clP > 0 ? `<circle cx="${tipX}" cy="${tipY}" r="5.5" fill="#ffffff" stroke="#f59e0b" stroke-width="2.4"/>` : ''}
+          <text x="${cx}" y="94" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${fracFs}" font-weight="900" fill="#ffffff">${anu} / ${tot}</text>
+          <text x="${cx}" y="114" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="13.5" font-weight="800" fill="#86efac">★ ${p.toFixed(1)}% Achieved</text>
+        </svg>
+        <div class="gauge-side-col">
+          <div class="gauge-criteria-badge">${esc(criteriaTxt)}</div>
+          <div class="gauge-stat-strip">
+            <div class="gauge-stat-pill"><div class="gauge-stat-lbl">★ Achieved</div><div class="gauge-stat-num">${anu}</div></div>
+            <div class="gauge-stat-pill"><div class="gauge-stat-lbl">Remaining</div><div class="gauge-stat-num">${Math.max(0, tot - anu)}</div></div>
+          </div>
+          <div class="gauge-cta-foot">View Anubandh list →</div>
+        </div>`;
     }
 
     function scrollBarChart(px) { const b = document.getElementById('barChartList'); if (b) b.scrollBy({ left:px, behavior:'smooth' }); }
@@ -6517,28 +7055,209 @@
     function buildMultiColorLineChartSVG(pts, uid) {
       if (!pts || !pts.length) return '<div style="padding:28px;text-align:center;color:var(--muted);">No trend data available yet.</div>';
       const dark = isDarkMode(), isMain = (uid === 'mainLine');
-      const W = isMain ? Math.max(1140, pts.length * 148 + 140) : Math.max(700, pts.length * 108 + 100);
-      const H = isMain ? 500 : 245;
-      const padL = isMain ? 66 : 50, padR = isMain ? 48 : 34, padT = isMain ? 44 : 28, padB = isMain ? 76 : 52;
+      const isMonthly = isMain ? (mainLineMode === 'monthly') : (officeChartMode === 'monthly');
+      const W = isMain ? Math.max(1180, pts.length * 140 + 180) : Math.max(760, pts.length * 112 + 120);
+      const H = isMain ? 560 : 300;
+      const padL = isMain ? 56 : 48, padR = isMain ? 30 : 24, padT = isMain ? 34 : 26, padB = isMain ? 62 : 48;
       const pW = W - padL - padR, pH = H - padT - padB, fY = padT + pH;
-      const maxV = Math.max(115, ...pts.map(p => p.val)), y100 = fY - (100 / maxV) * pH;
-      const defs = `<defs><linearGradient id="lg_${uid}" gradientUnits="userSpaceOnUse" x1="0" y1="${fY}" x2="0" y2="${y100}"><stop offset="0%" stop-color="#991b1b"/><stop offset="45%" stop-color="#ef4444"/><stop offset="70%" stop-color="#eab308"/><stop offset="100%" stop-color="#16a34a"/></linearGradient><linearGradient id="lgSheen_${uid}" gradientUnits="userSpaceOnUse" x1="${padL}" y1="0" x2="${W-padR}" y2="0"><stop offset="0%" stop-color="#fef3c7" stop-opacity="0"/><stop offset="38%" stop-color="#fef3c7" stop-opacity="0.22"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.78"/><stop offset="62%" stop-color="#fef3c7" stop-opacity="0.22"/><stop offset="100%" stop-color="#fef3c7" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="-${pW + 80} 0" to="${pW + 80} 0" dur="5.2s" repeatCount="indefinite"/></linearGradient></defs>`;
-      const gridMarks = isMain ? [0, 20, 40, 60, 80, 100] : [0, 25, 50, 75, 100];
-      let g = `<rect x="${padL}" y="${padT}" width="${pW}" height="${pH}" rx="8" fill="${dark ? 'rgba(15,23,42,0.45)' : 'rgba(255,251,235,0.42)'}" stroke="${dark ? '#334155' : '#e5dfd8'}"/>`;
-      gridMarks.forEach(m => {
-        const y = fY - (m / maxV) * pH;
-        g += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="${m===100?'#f59e0b':(dark?'#334155':'#e5dfd8')}" stroke-width="${m===100?(isMain?2:1.5):1}" stroke-dasharray="${m===100?'7,4':'3,3'}"/><text x="${padL-10}" y="${y+4}" text-anchor="end" font-family="'Roboto',sans-serif" font-size="${isMain?13:11}" font-weight="${m===100?'bold':'600'}" fill="${m===100?'#d97706':(dark?'#cbd5e1':'#4b5563')}">${m}%</text>`;
+
+      // Clean sequential weekly segment colours (distinct per period progression)
+      const SEG_COLS = ['#b91c1c', '#d97706', '#ca8a04', '#0d9488', '#2563eb', '#4f46e5', '#16a34a', '#047857'];
+
+      // Dynamic Y-Axis Scale:
+      // 1) <= 28%  => 0-30% equidistant (step 5%) + ... + 100% target line
+      // 2) 28-90%  => 0-40%, 0-50%, ..., 0-90% (+10% increments) + ... + 100% target line
+      // 3) 90-105% => continuous 0-100% (or 110%)
+      // 4) > 105%  => Professional Split-Scale (0-100% lower linear zone + golden 100% target + compressed Over-Target Zone up to 500%+)
+      const maxActual = Math.max(0, ...pts.map(p => Math.max(0, Number(p.val || 0))));
+      let yMode = 'broken', yLinearCap = 30, yOverMax = 100;
+      if (maxActual > 105) {
+        yMode = 'split';
+        yOverMax = Math.max(200, Math.ceil((maxActual * 1.10) / 50) * 50);
+      } else if (maxActual >= 90) {
+        yMode = 'full';
+        yLinearCap = maxActual > 100 ? 110 : 100;
+      } else {
+        yMode = 'broken';
+        if (maxActual <= 28) yLinearCap = 30;
+        else yLinearCap = Math.min(90, Math.ceil((maxActual + 4) / 10) * 10);
+      }
+
+      const lowerFrac = yMode === 'broken' ? 0.80 : (yMode === 'split' ? 0.60 : 1.0);
+      const y100Line = yMode === 'broken' ? (padT + 8) : (yMode === 'split' ? (fY - pH * lowerFrac) : (fY - (100 / yLinearCap) * pH));
+      const yLinearTop = fY - pH * lowerFrac;
+
+      const yOf = v => {
+        const val = Math.max(0, Number(v || 0));
+        if (yMode === 'full') return fY - (Math.min(yLinearCap, val) / yLinearCap) * pH;
+        if (yMode === 'broken') {
+          if (val <= yLinearCap) return fY - (val / yLinearCap) * (pH * lowerFrac);
+          const frac = Math.min(1, (val - yLinearCap) / (100 - yLinearCap));
+          return yLinearTop - frac * (yLinearTop - y100Line);
+        }
+        // split (>105% nominal outlier)
+        if (val <= 100) return fY - (val / 100) * (pH * lowerFrac);
+        const upperSpan = Math.max(10, y100Line - (padT + 14));
+        const frac = Math.min(1, (val - 100) / Math.max(50, yOverMax - 100));
+        return y100Line - frac * upperSpan;
+      };
+
+      // Dynamic X-Axis Slots (Weekly: Nov-I Wk Dec -> Wk 2 Jan '27 ... 31.03.2027, auto-expanding if more weeks exist)
+      const BASE_WEEK_SLOTS = ['Nov-I Wk Dec', 'Wk 2 Dec', 'Wk 3 Dec', 'Wk 4 Dec', 'Wk 5 Dec', 'Wk 1 Jan \'27', 'Wk 2 Jan \'27'];
+      const shortLbl = l => String(l || '')
+        .replace(/Nov-I Week of December/i, 'Nov-I Wk Dec')
+        .replace(/Week\s*(\d+)\s*\(([^)]+)\)/i, 'Wk $1 $2')
+        .replace(/December/i, 'Dec').replace(/January/i, 'Jan').replace(/February/i, 'Feb').replace(/March/i, 'Mar')
+        .replace(/2026/g, "'26").replace(/2027/g, "'27");
+
+      let xLabels = [], showXBreak = false;
+      if (!isMonthly) {
+        const minSlots = Math.max(BASE_WEEK_SLOTS.length, pts.length);
+        for (let i = 0; i < minSlots; i++) {
+          xLabels.push(pts[i] ? shortLbl(pts[i].label) : (BASE_WEEK_SLOTS[i] || `Wk ${i + 1}`));
+        }
+        const lastRaw = String(pts[pts.length - 1]?.label || '').toLowerCase();
+        showXBreak = !(pts.length >= 16 || /mar.*27|31[\.\-\/]03/.test(lastRaw));
+      } else {
+        xLabels = pts.map(p => shortLbl(p.label));
+        if (xLabels.length < 4) {
+          ['Dec \'26', 'Jan \'27', 'Feb \'27', 'Mar \'27'].forEach(m => {
+            if (!xLabels.some(x => x.toLowerCase().includes(m.slice(0, 3).toLowerCase()))) xLabels.push(m);
+          });
+        }
+        showXBreak = false;
+      }
+
+      const xPlotW = showXBreak ? (pW * 0.87) : pW;
+      const deadlineX = padL + pW;
+      const nX = xLabels.length;
+      const xOf = idx => nX <= 1 ? (padL + xPlotW / 2) : (padL + (xPlotW / (nX - 1)) * idx);
+
+      // Clean Unified Plot Canvas (No multi-colored strata, no legend boxes above chart)
+      const bgFill = dark ? 'rgba(15,23,42,0.52)' : '#fffdf8';
+      const gridStroke = dark ? '#334155' : '#e8e2d8';
+      const lblCol = dark ? '#cbd5e1' : '#4b5563';
+      let g = `<rect x="${padL}" y="${padT}" width="${pW}" height="${pH}" rx="8" fill="${bgFill}" stroke="${gridStroke}"/>`;
+
+      // Subtle Over-Target Zone tint ONLY when split-scale (>105%) is active
+      if (yMode === 'split') {
+        g += `<rect x="${padL + 1}" y="${padT + 1}" width="${pW - 2}" height="${Math.max(4, y100Line - padT - 1).toFixed(1)}" rx="7" fill="${dark ? 'rgba(16,185,129,0.09)' : 'rgba(16,185,129,0.06)'}"/>`;
+      }
+
+      // Y-Axis Ticks & Gridlines
+      let yTicks = [];
+      if (yMode === 'broken') {
+        const step = yLinearCap <= 30 ? 5 : 10;
+        for (let v = 0; v <= yLinearCap; v += step) yTicks.push(v);
+      } else if (yMode === 'full') {
+        const step = yLinearCap > 100 ? 20 : (isMain ? 10 : 25);
+        for (let v = 0; v <= yLinearCap; v += step) yTicks.push(v);
+        if (!yTicks.includes(100)) yTicks.push(100);
+      } else {
+        yTicks = [0, 25, 50, 75, 100];
+        const midOver = Math.round((100 + yOverMax) / 2 / 25) * 25;
+        if (midOver > 100 && midOver < yOverMax) yTicks.push(midOver);
+        yTicks.push(yOverMax);
+      }
+
+      yTicks.forEach(v => {
+        const y = yOf(v), isTgt = (v === 100);
+        g += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isTgt ? '#d97706' : gridStroke}" stroke-width="${isTgt ? 2 : 1}" stroke-dasharray="${isTgt ? '7,4' : '3,4'}"/>`;
+        g += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="'Roboto',sans-serif" font-size="${isMain ? 12.5 : 11}" font-weight="${isTgt ? '800' : '600'}" fill="${isTgt ? '#d97706' : lblCol}">${v}%</text>`;
       });
-      const co = pts.map((pt, i) => ({ ...pt, x: pts.length === 1 ? (padL + pW / 2) : (padL + (pW / (pts.length - 1)) * i), y: fY - (Math.max(0, pt.val) / maxV) * pH }));
-      const vGuides = isMain ? co.map(c => `<line x1="${c.x.toFixed(1)}" y1="${c.y.toFixed(1)}" x2="${c.x.toFixed(1)}" y2="${fY}" stroke="${dark?'rgba(148,163,184,0.22)':'rgba(180,83,9,0.16)'}" stroke-dasharray="3,4"/>`).join('') : '';
-      const ptsStr = co.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-      const lineW = isMain ? 4.8 : 4, sheenW = isMain ? 5.8 : 5;
-      const line = co.length > 1 ? `<polyline fill="none" stroke="url(#lg_${uid})" stroke-width="${lineW}" stroke-linecap="round" stroke-linejoin="round" points="${ptsStr}"/><polyline fill="none" stroke="url(#lgSheen_${uid})" stroke-width="${sheenW}" stroke-linecap="round" stroke-linejoin="round" points="${ptsStr}" pointer-events="none"/>` : '';
-      const nodeR = isMain ? 7.8 : 6, valFs = isMain ? 14 : 11.5, lblFs = isMain ? 13 : 11, maxLbl = isMain ? 24 : 16;
-      const nodes = co.map(c => `<g><title>${esc(c.label)}: ${c.val.toFixed(1)}%${c.note ? ' (' + esc(c.note) + ')' : ''}</title><circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${nodeR}" fill="${bandColor(c.val)}" stroke="#fff" stroke-width="2.5"/><text x="${c.x.toFixed(1)}" y="${(c.y - (isMain ? 14 : 10)).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${valFs}" font-weight="bold" fill="${dark?'#f8fafc':bandColor(c.val)}">${c.val.toFixed(1)}%</text><text x="${c.x.toFixed(1)}" y="${fY + (isMain ? 24 : 17)}" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="${lblFs}" font-weight="bold" fill="${dark?'#f1f5f9':'#1f2937'}">${esc(c.label.slice(0, maxLbl))}</text>${isMain && c.note ? `<text x="${c.x.toFixed(1)}" y="${fY + 43}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11.5" fill="${dark?'#94a3b8':'#6b7280'}">${esc(c.note.slice(0, 26))}</text>` : ''}</g>`).join('');
-      const minCssW = isMain ? '920px' : '520px';
-      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;min-width:${minCssW};height:auto;display:block;margin:0 auto;">${defs}${g}${vGuides}${line}${nodes}</svg>`;
+
+      if (yMode === 'broken') {
+        // Broken Y-Axis dots ("⋮") + 100% Target Dashed Line at top
+        const midBreakY = (yLinearTop + y100Line) / 2;
+        g += `<line x1="${padL}" y1="${y100Line.toFixed(1)}" x2="${W - padR}" y2="${y100Line.toFixed(1)}" stroke="#d97706" stroke-width="2" stroke-dasharray="7,4"/>`;
+        g += `<text x="${padL - 8}" y="${(y100Line + 4).toFixed(1)}" text-anchor="end" font-family="'Roboto',sans-serif" font-size="${isMain ? 12.5 : 11}" font-weight="800" fill="#d97706">100%</text>`;
+        [-10, 0, 10].forEach(dy => {
+          g += `<circle cx="${padL - 18}" cy="${(midBreakY + dy).toFixed(1)}" r="2" fill="#d97706"/>`;
+        });
+      }
+
+      // X-Axis Ticks & Vertical Guides
+      xLabels.forEach((lbl, idx) => {
+        const x = xOf(idx), hasData = idx < pts.length;
+        g += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${fY}" stroke="${hasData ? (dark ? 'rgba(148,163,184,0.18)' : 'rgba(180,83,9,0.12)') : (dark ? 'rgba(148,163,184,0.08)' : 'rgba(148,163,184,0.12)')}" stroke-dasharray="2,4"/>`;
+        g += `<text x="${x.toFixed(1)}" y="${(fY + (isMain ? 22 : 18)).toFixed(1)}" text-anchor="middle" font-family="Cambria,Georgia,serif" font-size="${isMain ? 12.5 : 10.5}" font-weight="${hasData ? '700' : '600'}" fill="${hasData ? (dark ? '#f1f5f9' : '#1f2937') : (dark ? '#64748b' : '#9ca3af')}">${esc(lbl.slice(0, isMain ? 18 : 13))}</text>`;
+      });
+
+      if (showXBreak) {
+        const lastSlotX = xOf(nX - 1), midBreakX = (lastSlotX + deadlineX) / 2;
+        [-11, 0, 11].forEach(dx => {
+          g += `<circle cx="${(midBreakX + dx).toFixed(1)}" cy="${(fY + (isMain ? 18 : 14)).toFixed(1)}" r="2" fill="#b91c1c"/>`;
+        });
+        g += `<line x1="${deadlineX.toFixed(1)}" y1="${padT}" x2="${deadlineX.toFixed(1)}" y2="${fY}" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,4"/>`;
+        g += `<text x="${deadlineX.toFixed(1)}" y="${(fY + (isMain ? 22 : 18)).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isMain ? 12 : 10.5}" font-weight="800" fill="${dark ? '#fca5a5' : '#b91c1c'}">31.03.2027</text>`;
+      }
+
+      // Compute plotted point coordinates
+      const co = pts.map((pt, i) => ({
+        ...pt,
+        val: Math.max(0, Number(pt.val || 0)),
+        x: xOf(i),
+        y: yOf(pt.val)
+      }));
+
+      // Subtle unified area tint under the actual data line
+      const areaPoly = co.length > 1
+        ? `<polygon points="${co[0].x.toFixed(1)},${fY} ${co.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ')} ${co[co.length-1].x.toFixed(1)},${fY}" fill="url(#lcArea_${uid})"/>`
+        : '';
+
+      // Sequential multi-color weekly line segments + Progress Δ% BELOW the line (NO box!)
+      let segsSvg = '', deltasSvg = '';
+      for (let i = 0; i < co.length - 1; i++) {
+        const a = co[i], b = co[i + 1];
+        const segCol = SEG_COLS[i % SEG_COLS.length];
+        const segLen = Math.max(10, Math.hypot(b.x - a.x, b.y - a.y));
+        const delay = (i * 0.22).toFixed(2);
+        segsSvg += `<line class="lc-seg-draw" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${segCol}" stroke-width="${isMain ? 4.4 : 3.6}" stroke-linecap="round" stroke-dasharray="${segLen.toFixed(1)}" stroke-dashoffset="${segLen.toFixed(1)}" style="animation-delay:${delay}s;"/>`;
+
+        const diff = b.val - a.val;
+        const diffTxt = (diff >= 0 ? '+' : '') + diff.toFixed(1) + '%';
+        const diffCol = diff >= 0 ? (dark ? '#4ade80' : '#15803d') : (dark ? '#f87171' : '#b91c1c');
+        const mx = (a.x + b.x) / 2;
+        const my = Math.min(fY - 10, (a.y + b.y) / 2 + (isMain ? 22 : 18));
+        deltasSvg += `<text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isMain ? 12.5 : 10.5}" font-weight="800" fill="${diffCol}" stroke="${dark ? '#0f172a' : '#ffffff'}" stroke-width="3.2" paint-order="stroke">${diffTxt}</text>`;
+      }
+
+      // Data Dots + Achievement % IN A BOX above each dot
+      const nodeR = isMain ? 6.8 : 5.5;
+      const nodesSvg = co.map((c, idx) => {
+        const isLast = (idx === co.length - 1);
+        const dotCol = idx === 0 ? SEG_COLS[0] : SEG_COLS[(idx - 1) % SEG_COLS.length];
+        const pctTxt = c.val.toFixed(1) + '%';
+        const boxW = Math.max(isMain ? 52 : 44, pctTxt.length * (isMain ? 8.2 : 7.0) + 12);
+        const boxH = isMain ? 22 : 18;
+        const boxY = Math.max(padT + 3, c.y - nodeR - boxH - 6);
+        const boxX = c.x - boxW / 2;
+        return `<g>
+          <title>${esc(c.label)}: ${pctTxt}${c.note ? ' (' + esc(c.note) + ')' : ''}</title>
+          ${isLast ? `<circle class="sv-radar-ring" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${nodeR + 2}" fill="none" stroke="${dotCol}" stroke-width="2.2"/>` : ''}
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${nodeR}" fill="${dotCol}" stroke="#ffffff" stroke-width="2.4"/>
+          <rect x="${boxX.toFixed(1)}" y="${boxY.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" rx="5" fill="${dark ? '#1e293b' : '#ffffff'}" stroke="${dotCol}" stroke-width="1.5"/>
+          <text x="${c.x.toFixed(1)}" y="${(boxY + boxH - (isMain ? 6 : 4.5)).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isMain ? 12.5 : 10.5}" font-weight="800" fill="${dark ? '#f8fafc' : dotCol}">${pctTxt}</text>
+          ${isMain && c.note ? `<text x="${c.x.toFixed(1)}" y="${(fY + 41).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11" font-weight="600" fill="${dark ? '#94a3b8' : '#6b7280'}">${esc(c.note.slice(0, 24))}</text>` : ''}
+        </g>`;
+      }).join('');
+
+      const minCssW = isMain ? '880px' : '540px';
+      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;min-width:${minCssW};height:auto;display:block;margin:0 auto;">
+        <defs>
+          <linearGradient id="lcArea_${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="${reportType === 'BO' ? '#2563eb' : '#b91c1c'}" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="${reportType === 'BO' ? '#2563eb' : '#b91c1c'}" stop-opacity="0.01"/>
+          </linearGradient>
+        </defs>
+        ${g}
+        ${areaPoly}
+        ${segsSvg}
+        ${deltasSvg}
+        ${nodesSvg}
+      </svg>`;
     }
+
     function setMainLineMode(m) { mainLineMode=m; document.getElementById('btnLineWeekly').classList.toggle('active',m==='weekly'); document.getElementById('btnLineMonthly').classList.toggle('active',m==='monthly'); renderMainLineChart(); }
     function aggregateSummaryBuckets(buckets, divFilter, subFilter, sc) {
       const a = emptyBucket(sc);
@@ -6622,36 +7341,93 @@
       document.getElementById('lineChartContainer').innerHTML = buildMultiColorLineChartSVG(pts, 'mainLine');
     }
 
-    function buildSummaryMap(data, isDiv, selD, isR) {
-      const sc=getSchema(), map={};
-      (!isDiv ? Object.keys(DIV_SUBDIV_MAP) : (DIV_SUBDIV_MAP[selD]||[])).forEach(k => map[k]=emptyBucket(sc));
-      data.forEach(r => { const k=(isDiv?r.subDivision:r.division)||'Unassigned'; if (!map[k]) map[k]=emptyBucket(sc); const m=map[k]; m.pos++; sc.forEach(s => { m[s.key+'Tgt']+=r[s.key+'Tgt']||0; m[s.key+'Ach']+=r[s.key+'Ach']||0; if (isR) m[s.key+'Gain']+=r[s.key+'Gain']||0; if (isSegmentAchieved(r,s.key)) m[s.key+'Cnt']++; }); if (isAllCategories100(r,sc)) m.anubandh++; });
+    function getParentDivForSub(subName) {
+      const n = normSub(subName);
+      for (const d of Object.keys(DIV_SUBDIV_MAP)) {
+        if ((DIV_SUBDIV_MAP[d] || []).some(s => normSub(s) === n)) return d;
+      }
+      return '';
+    }
+    function syncReportGroupLevelPills() {
+      const hasDivScope = Boolean(getSelectedDiv());
+      document.querySelectorAll('.rep-lvl-toggle').forEach(box => {
+        box.classList.toggle('hidden', hasDivScope);
+        box.querySelectorAll('button[data-lvl]').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-lvl') === reportGroupLevel);
+        });
+      });
+    }
+    function setReportGroupLevel(lvl) {
+      if (reportGroupLevel === lvl) return;
+      reportGroupLevel = (lvl === 'sub') ? 'sub' : 'div';
+      syncReportGroupLevelPills();
+      if (!cachedRenderCtx) return;
+      const c = cachedRenderCtx;
+      const effIsSub = c.isDiv || (reportGroupLevel === 'sub');
+      c.effIsSub = effIsSub;
+      if (!c.isOff) c.grp = buildSummaryMap(c.data, c.isDiv, c.div, c.isR, reportGroupLevel === 'sub' && !c.isDiv);
+      tabRenderState.summary = false;
+      tabRenderState.count = false;
+      tabRenderState.conn = false;
+      renderActiveTab();
+    }
+
+    function buildSummaryMap(data, isDiv, selD, isR, forceAllSubs) {
+      const sc = getSchema(), map = {};
+      const bySub = isDiv || Boolean(forceAllSubs);
+      const keys = !bySub
+        ? Object.keys(DIV_SUBDIV_MAP)
+        : (isDiv ? (DIV_SUBDIV_MAP[selD] || []) : Object.keys(DIV_SUBDIV_MAP).flatMap(d => DIV_SUBDIV_MAP[d] || []));
+      keys.forEach(k => map[k] = emptyBucket(sc));
+      data.forEach(r => {
+        const k = (bySub ? r.subDivision : r.division) || 'Unassigned';
+        if (!map[k]) map[k] = emptyBucket(sc);
+        const m = map[k];
+        m.pos++;
+        if (bySub && !m._div) m._div = r.division;
+        sc.forEach(s => {
+          m[s.key+'Tgt'] += r[s.key+'Tgt'] || 0;
+          m[s.key+'Ach'] += r[s.key+'Ach'] || 0;
+          if (isR) m[s.key+'Gain'] += r[s.key+'Gain'] || 0;
+          if (isSegmentAchieved(r, s.key)) m[s.key+'Cnt']++;
+        });
+        if (isAllCategories100(r, sc)) m.anubandh++;
+      });
       return map;
     }
 
-    function renderSummary(src, t, isDiv, isR, isOff) {
-      const sc=getSchema(), u=reportType==='BO'?'BOs':'POs';
+    function renderSummary(src, t, isDiv, isR, isOff, forceAllSubs) {
+      const sc = getSchema(), u = reportType === 'BO' ? 'BOs' : 'POs';
+      const bySub = isDiv || Boolean(forceAllSubs), showDivCol = (!isOff && !isDiv && Boolean(forceAllSubs));
       const fmtSumCell = (obj, s) => {
-        const v = isR ? (obj[s.key+'Gain']||0) : (obj[s.key+'Ach']||0);
+        const v = isR ? (obj[s.key+'Gain'] || 0) : (obj[s.key+'Ach'] || 0);
         if (s.achOnly) return isR ? `<span class="${v>=0?'delta-pos':'delta-neg'}">${fmtSigned(v)}</span>` : `<strong>${fmt(v)}</strong>`;
-        return inlineValPct(v, pct(obj[s.key+'Ach']||0, obj[s.key+'Tgt']||0), isR);
+        return inlineValPct(v, pct(obj[s.key+'Ach'] || 0, obj[s.key+'Tgt'] || 0), isR);
       };
-      document.getElementById('summaryHead').innerHTML = `<tr class="single-head"><th>${isOff?'Post Office Name':(isDiv?'Sub-Division Name':'Division Name')}</th><th class="num">${isOff?'Type':u}</th>${sc.map(s => `<th class="num ${s.achOnly?'comp-col-head':''}">${esc(isR?s.short+' Gain':s.label+' Ach.')}</th>`).join('')}</tr>`;
+      document.getElementById('summaryHead').innerHTML = `<tr class="single-head"><th>${isOff ? 'Post Office Name' : (bySub ? 'Sub-Division Name' : 'Division Name')}</th>${showDivCol ? '<th>Division</th>' : ''}<th class="num">${isOff ? 'Type' : u}</th>${sc.map(s => `<th class="num ${s.achOnly?'comp-col-head':''}">${esc(isR?s.short+' Gain':s.label+' Ach.')}</th>`).join('')}</tr>`;
       document.getElementById('summaryBody').innerHTML = isOff
         ? ((src||[]).map(r => `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td>${sc.map(s => `<td class="num ${s.achOnly?'comp-col-cell':''}">${fmtSumCell(r,s)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${sc.length+2}" class="center">No offices found.</td></tr>`)
-        : Object.keys(src).map(k => { const m=src[k], fn=`openGroupDetailModal('${esc(k)}',${isDiv})`; return `<tr><td><a href="javascript:void(0)" class="drill-link" onclick="${fn}">${esc(k)}</a></td><td class="num">${m.pos}</td>${sc.map(s => `<td class="num ${s.achOnly?'comp-col-cell':''}">${m.pos?fmtSumCell(m,s):'-'}</td>`).join('')}</tr>`; }).join('');
-      document.getElementById('summaryFoot').innerHTML = `<tr><td>Total</td><td class="${isOff?'center':'num'}">${t.pos}</td>${sc.map(s => `<td class="num ${s.achOnly?'comp-col-cell':''}">${t.pos?fmtSumCell(t,s):'-'}</td>`).join('')}</tr>`;
+        : Object.keys(src).map(k => {
+            const m = src[k], fn = `openGroupDetailModal('${esc(k)}',${bySub})`;
+            const divNm = showDivCol ? (m._div || getParentDivForSub(k)).replace(/\s*Division$/i, '') : '';
+            return `<tr><td><a href="javascript:void(0)" class="drill-link" onclick="${fn}">${esc(k)}</a></td>${showDivCol ? `<td>${esc(divNm)}</td>` : ''}<td class="num">${m.pos}</td>${sc.map(s => `<td class="num ${s.achOnly?'comp-col-cell':''}">${m.pos?fmtSumCell(m,s):'-'}</td>`).join('')}</tr>`;
+          }).join('');
+      document.getElementById('summaryFoot').innerHTML = `<tr><td>Total</td>${showDivCol ? '<td>All 9 Div.</td>' : ''}<td class="${isOff?'center':'num'}">${t.pos}</td>${sc.map(s => `<td class="num ${s.achOnly?'comp-col-cell':''}">${t.pos?fmtSumCell(t,s):'-'}</td>`).join('')}</tr>`;
       applyTableSortingTo('#tableSummary');
     }
 
-    function renderCountReport(data, t, isDiv, selD, selS) {
+    function renderCountReport(data, t, isDiv, selD, selS, forceAllSubs) {
       const sc=getSchema(), tsc=getTargetSchema(sc), u=reportType==='BO'?'BOs':'POs', map={};
-      (!isDiv ? Object.keys(DIV_SUBDIV_MAP) : (selS ? [selS] : (DIV_SUBDIV_MAP[selD]||[]))).forEach(k => map[k]=emptyBucket(sc));
-      data.forEach(r => { const k=(isDiv?r.subDivision:r.division)||'Unassigned'; if (!map[k]) map[k]=emptyBucket(sc); const m=map[k]; m.pos++; tsc.forEach(s => { if (isSegmentAchieved(r,s.key)) m[s.key+'Cnt']++; }); if (isAllCategories100(r,sc)) m.anubandh++; });
+      const bySub = isDiv || Boolean(forceAllSubs), showDivCol = (!isDiv && Boolean(forceAllSubs));
+      const keys = !bySub
+        ? Object.keys(DIV_SUBDIV_MAP)
+        : (isDiv ? (selS ? [selS] : (DIV_SUBDIV_MAP[selD]||[])) : Object.keys(DIV_SUBDIV_MAP).flatMap(d => DIV_SUBDIV_MAP[d]||[]));
+      keys.forEach(k => map[k]=emptyBucket(sc));
+      data.forEach(r => { const k=(bySub?r.subDivision:r.division)||'Unassigned'; if (!map[k]) map[k]=emptyBucket(sc); const m=map[k]; m.pos++; if (bySub && !m._div) m._div=r.division; tsc.forEach(s => { if (isSegmentAchieved(r,s.key)) m[s.key+'Cnt']++; }); if (isAllCategories100(r,sc)) m.anubandh++; });
       const cell = (c, tot, g, isS, k, l) => !tot ? '-' : (c===0 ? `<span style="color:var(--muted)">0</span> <span class="badge bg-dred">(0.0%)</span>` : `<a href="javascript:void(0)" class="ach-num-star" onclick="openCountDetailModal('${esc(g)}',${isS},'${k}','${esc(l)}')"><span>${c}</span><span class="ach-star-icon">★</span></a> <span class="badge ${badgeClass(pct(c,tot))}">(${pct(c,tot).toFixed(1)}%)</span>`);
-      document.getElementById('countHead').innerHTML = `<tr class="single-head"><th>${isDiv?'Sub-Division Name':'Division Name'}</th><th class="num">Total ${u}</th>${tsc.map(s => `<th class="num">${esc(s.short)}${s.isSubSegment?' (Des.)':''} Achieved (%)</th>`).join('')}<th class="num anubandh-col-head">★ Anubandh (%)</th></tr>`;
-      document.getElementById('countBody').innerHTML = Object.keys(map).map(k => { const m=map[k]; return `<tr><td><a href="javascript:void(0)" class="drill-link" onclick="openGroupDetailModal('${esc(k)}',${isDiv})">${esc(k)}</a></td><td class="num"><strong>${m.pos}</strong></td>${tsc.map(s => `<td class="num">${cell(m[s.key+'Cnt'],m.pos,k,isDiv,s.key,s.label)}</td>`).join('')}<td class="num anubandh-col-cell">${cell(m.anubandh,m.pos,k,isDiv,'all','Anubandh Offices')}</td></tr>`; }).join('');
-      document.getElementById('countFoot').innerHTML = `<tr><td>Total</td><td class="num">${t.pos}</td>${tsc.map(s => `<td class="num">${cell(t[s.key+'Cnt'],t.pos,'__ALL__',isDiv,s.key,s.label)}</td>`).join('')}<td class="num anubandh-col-cell">${cell(t.anubandh,t.pos,'__ALL__',isDiv,'all','Anubandh Offices')}</td></tr>`;
+      document.getElementById('countHead').innerHTML = `<tr class="single-head"><th>${bySub?'Sub-Division Name':'Division Name'}</th>${showDivCol?'<th>Division</th>':''}<th class="num">Total ${u}</th>${tsc.map(s => `<th class="num">${esc(s.short)}${s.isSubSegment?' (Des.)':''} Achieved (%)</th>`).join('')}<th class="num anubandh-col-head">★ Anubandh (%)</th></tr>`;
+      document.getElementById('countBody').innerHTML = Object.keys(map).map(k => { const m=map[k], divNm=showDivCol?(m._div||getParentDivForSub(k)).replace(/\s*Division$/i,''):''; return `<tr><td><a href="javascript:void(0)" class="drill-link" onclick="openGroupDetailModal('${esc(k)}',${bySub})">${esc(k)}</a></td>${showDivCol?`<td>${esc(divNm)}</td>`:''}<td class="num"><strong>${m.pos}</strong></td>${tsc.map(s => `<td class="num">${cell(m[s.key+'Cnt'],m.pos,k,bySub,s.key,s.label)}</td>`).join('')}<td class="num anubandh-col-cell">${cell(m.anubandh,m.pos,k,bySub,'all','Anubandh Offices')}</td></tr>`; }).join('');
+      document.getElementById('countFoot').innerHTML = `<tr><td>Total</td>${showDivCol?'<td>All 9 Div.</td>':''}<td class="num">${t.pos}</td>${tsc.map(s => `<td class="num">${cell(t[s.key+'Cnt'],t.pos,'__ALL__',bySub,s.key,s.label)}</td>`).join('')}<td class="num anubandh-col-cell">${cell(t.anubandh,t.pos,'__ALL__',bySub,'all','Anubandh Offices')}</td></tr>`;
       applyTableSortingTo('#tableCount');
     }
 
@@ -6703,45 +7479,34 @@
     async function captureAchieversModalPNG() {
       if (typeof html2canvas === 'undefined') return alert('Screenshot library loading...');
       const modalBox = document.getElementById('achieversModalBox');
-      const wrap = modalBox ? modalBox.querySelector('.table-wrap') : null;
       const btn = document.getElementById('btnAchModalSnap'), orig = btn ? btn.textContent : '';
       if (!modalBox) return;
       if (btn) { btn.disabled = true; btn.textContent = '⏳ Capturing...'; }
       const meta = currentAchieversModalExport || { filePrefix:'100Pct_Achievers', count:0 };
-      const expandFull = meta.count <= 50;
-      const savedMh = wrap ? wrap.style.maxHeight : '', savedOv = wrap ? wrap.style.overflow : '';
-      const savedBoxMh = modalBox.style.maxHeight, savedBoxOv = modalBox.style.overflow;
-      if (expandFull) {
-        if (wrap) { wrap.style.maxHeight = 'none'; wrap.style.overflow = 'visible'; }
-        modalBox.style.maxHeight = 'none'; modalBox.style.overflow = 'visible';
-      }
-      modalBox.classList.add('capture-exporting');
+      const expandFull = meta.count <= 120;
       try {
-        const canvas = await html2canvas(modalBox, {
-          scale: 2, useCORS: true,
-          backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff',
-          ignoreElements: el => el.classList && el.classList.contains('no-print')
-        });
+        const canvas = await captureElementFullCanvas(modalBox, { expandVertical: expandFull, backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff' });
         downloadCanvasPng(canvas, `${meta.filePrefix}.png`);
-        showStatus(expandFull ? '100% Achievers HD Screenshot saved!' : 'Screenshot of visible view saved! (Use Excel for all ' + meta.count + ' offices.)', 'success', 3500);
+        showStatus(expandFull ? '100% Achievers HD Screenshot saved!' : 'Screenshot of visible rows saved (all columns included; use Excel for all ' + meta.count + ' offices).', 'success', 3500);
       } catch(e) {
         showStatus('Screenshot failed: ' + e.message, 'error');
       }
-      modalBox.classList.remove('capture-exporting');
-      modalBox.style.maxHeight = savedBoxMh; modalBox.style.overflow = savedBoxOv;
-      if (wrap) { wrap.style.maxHeight = savedMh; wrap.style.overflow = savedOv; }
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
 
     function emptySlabBucket() { const b={total:0,anubandh:0}; CONN_SLABS.forEach(s => b[s.key]=0); return b; }
-    function renderConnSlabReport(data, isDiv, selD, selS) {
+    function renderConnSlabReport(data, isDiv, selD, selS, forceAllSubs) {
       const map={}, tot=emptySlabBucket();
-      (!isDiv ? Object.keys(DIV_SUBDIV_MAP) : (selS ? [selS] : (DIV_SUBDIV_MAP[selD]||[]))).forEach(k => map[k]=emptySlabBucket());
-      data.forEach(r => { const k=(isDiv?r.subDivision:r.division)||'Unassigned'; if (!map[k]) map[k]=emptySlabBucket(); const m=map[k], tc=getBoTotalConnections(r); m.total++; tot.total++; for (const sl of CONN_SLABS) { if (sl.test(tc)) { m[sl.key]++; tot[sl.key]++; break; } } if (isAllCategories100(r,BO_SCHEMA)) { m.anubandh++; tot.anubandh++; } });
-      document.getElementById('connHead').innerHTML = `<tr class="single-head"><th>${isDiv?'Sub-Division':'Division'} (Click for Slab Monitor)</th><th class="num">Total BOs</th>${CONN_SLABS.map(sl=>`<th class="num ${sl.key==='s5'?'slab-top-head':''}">${esc(sl.label)} Conn.</th>`).join('')}<th class="num anubandh-col-head">★ Anubandh BOs</th></tr>`;
+      const bySub = isDiv || Boolean(forceAllSubs), showDivCol = (!isDiv && Boolean(forceAllSubs));
+      const keys = !bySub
+        ? Object.keys(DIV_SUBDIV_MAP)
+        : (isDiv ? (selS ? [selS] : (DIV_SUBDIV_MAP[selD]||[])) : Object.keys(DIV_SUBDIV_MAP).flatMap(d => DIV_SUBDIV_MAP[d]||[]));
+      keys.forEach(k => map[k]=emptySlabBucket());
+      data.forEach(r => { const k=(bySub?r.subDivision:r.division)||'Unassigned'; if (!map[k]) map[k]=emptySlabBucket(); const m=map[k], tc=getBoTotalConnections(r); m.total++; tot.total++; if (bySub && !m._div) m._div=r.division; for (const sl of CONN_SLABS) { if (sl.test(tc)) { m[sl.key]++; tot[sl.key]++; break; } } if (isAllCategories100(r,BO_SCHEMA)) { m.anubandh++; tot.anubandh++; } });
+      document.getElementById('connHead').innerHTML = `<tr class="single-head"><th>${bySub?'Sub-Division':'Division'} (Click for Slab Monitor)</th>${showDivCol?'<th>Division</th>':''}<th class="num">Total BOs</th>${CONN_SLABS.map(sl=>`<th class="num ${sl.key==='s5'?'slab-top-head':''}">${esc(sl.label)} Conn.</th>`).join('')}<th class="num anubandh-col-head">★ Anubandh BOs</th></tr>`;
       const sCell = (c, t, g, k, isS, cls) => !t ? `<td class="num ${cls}">-</td>` : (c===0 ? `<td class="num ${cls}" style="color:var(--muted)">0 (0.0%)</td>` : `<td class="num ${cls}"><a href="javascript:void(0)" class="slab-link" onclick="openSlabDetailModal('${esc(g)}',${isS},'${k}')">${c}</a> <span class="badge ${k==='s5'?'bg-green':(k==='s0'?'bg-dred':(k==='s1'?'bg-lred':'bg-byel'))}">(${pct(c,t).toFixed(1)}%)</span></td>`);
-      document.getElementById('connBody').innerHTML = Object.keys(map).map(k => { const m=map[k]; return `<tr><td><a href="javascript:void(0)" class="drill-link" onclick="openBoMonitorForGroup('${esc(k)}',${isDiv})">${esc(k)}</a></td><td class="num"><strong>${m.total}</strong></td>${CONN_SLABS.map(sl=>sCell(m[sl.key],m.total,k,sl.key,isDiv,sl.key==='s5'?'slab-top-cell':'')).join('')}<td class="num anubandh-col-cell">${m.total?inlineCountPct(m.anubandh,m.total):'-'}</td></tr>`; }).join('');
-      document.getElementById('connFoot').innerHTML = `<tr><td>Total</td><td class="num">${tot.total}</td>${CONN_SLABS.map(sl=>sCell(tot[sl.key],tot.total,'__ALL__',sl.key,isDiv,sl.key==='s5'?'slab-top-cell':'')).join('')}<td class="num anubandh-col-cell">${tot.total?inlineCountPct(tot.anubandh,tot.total):'-'}</td></tr>`;
+      document.getElementById('connBody').innerHTML = Object.keys(map).map(k => { const m=map[k], divNm=showDivCol?(m._div||getParentDivForSub(k)).replace(/\s*Division$/i,''):''; return `<tr><td><a href="javascript:void(0)" class="drill-link" onclick="openBoMonitorForGroup('${esc(k)}',${bySub})">${esc(k)}</a></td>${showDivCol?`<td>${esc(divNm)}</td>`:''}<td class="num"><strong>${m.total}</strong></td>${CONN_SLABS.map(sl=>sCell(m[sl.key],m.total,k,sl.key,bySub,sl.key==='s5'?'slab-top-cell':'')).join('')}<td class="num anubandh-col-cell">${m.total?inlineCountPct(m.anubandh,m.total):'-'}</td></tr>`; }).join('');
+      document.getElementById('connFoot').innerHTML = `<tr><td>Total</td>${showDivCol?'<td>All 9 Div.</td>':''}<td class="num">${tot.total}</td>${CONN_SLABS.map(sl=>sCell(tot[sl.key],tot.total,'__ALL__',sl.key,bySub,sl.key==='s5'?'slab-top-cell':'')).join('')}<td class="num anubandh-col-cell">${tot.total?inlineCountPct(tot.anubandh,tot.total):'-'}</td></tr>`;
       applyTableSortingTo('#tableConn');
     }
     function openSlabDetailModal(g, isS, k) {
@@ -7025,7 +7790,7 @@
       if (typeof html2canvas==='undefined') return;
       const btn = document.getElementById(act==='share'?'btnPcShare':'btnPcSnap'), orig = btn.textContent; btn.disabled=true; btn.textContent='⏳ Capturing...';
       try {
-        const canvas = await html2canvas(document.getElementById('perfCardCanvas'), { scale:2, useCORS:true, backgroundColor:isDarkMode()?'#0f172a':'#fffdf9' });
+        const canvas = await captureElementFullCanvas(document.getElementById('perfCardCanvas'), { backgroundColor:isDarkMode()?'#0f172a':'#fffdf9' });
         const pcD = document.getElementById('pcDivision').value, pcS = document.getElementById('pcSubDivision').value;
         const pcLabel = pcD === 'region' ? 'Ajmer_Region' : (pcS || pcD || 'Ajmer');
         const fn = `Anubandh_Card_${pcLabel.replace(/[^a-zA-Z0-9]+/g,'_')}.png`;
@@ -7033,6 +7798,157 @@
         else { downloadCanvasPng(canvas,fn); btn.disabled=false; btn.textContent=orig; }
       } catch(e) { btn.disabled=false; btn.textContent=orig; }
     }
+    async function captureElementFullCanvas(targetEl, opts) {
+      opts = opts || {};
+      const expandVertical = (opts.expandVertical !== false);
+      const bgColor = opts.backgroundColor || (isDarkMode() ? '#0f172a' : '#ffffff');
+
+      // Measure true natural width from live element + all wide inner tables & SVGs
+      let desiredW = Math.ceil(Math.max(targetEl.offsetWidth || 0, targetEl.scrollWidth || 0, opts.minWidth || 0));
+      targetEl.querySelectorAll('table').forEach(t => {
+        desiredW = Math.max(desiredW, Math.ceil(t.scrollWidth + 28));
+      });
+      targetEl.querySelectorAll('svg').forEach(svg => {
+        const vb = svg.viewBox && svg.viewBox.baseVal;
+        const vbW = (vb && vb.width) ? vb.width : (parseFloat(svg.getAttribute('width')) || 0);
+        if (vbW >= 260) desiredW = Math.max(desiredW, Math.ceil(vbW + 44));
+        const sw = svg.scrollWidth || 0;
+        if (sw >= 260) desiredW = Math.max(desiredW, Math.ceil(sw + 44));
+      });
+      targetEl.querySelectorAll('.table-wrap, .chart-3d-scroll, .svg-chart-box, .pend-top-table-wrap').forEach(wEl => {
+        desiredW = Math.max(desiredW, Math.ceil(wEl.scrollWidth + 32));
+      });
+
+      // Build an off-screen clone hidden behind #dashBgLayer (zero screen flicker, full unclipped layout)
+      const host = document.createElement('div');
+      host.setAttribute('data-capture-host', '1');
+      host.style.cssText = 'position:absolute;left:0;top:0;z-index:-50;pointer-events:none;overflow:visible;width:max-content;max-width:none;height:auto;margin:0;padding:0;';
+
+      // Preserve parent ID/class context so scoped CSS (e.g. #sahastraveerSection, #svDetailModal, #viewSummary) applies identically
+      const ctxIds = ['sahastraveerSection', 'svDetailModal', 'groupDetailModal', 'viewSummary', 'viewCount', 'viewConn', 'viewBoMonitor', 'viewSegMonitor', 'viewChartView'];
+      let mountPoint = host;
+      ctxIds.forEach(cid => {
+        const anc = targetEl.closest('#' + cid);
+        if (anc && anc !== targetEl) {
+          const shell = document.createElement('div');
+          shell.id = cid;
+          shell.style.cssText = 'display:block;position:static;width:max-content;max-width:none;height:auto;max-height:none;overflow:visible;margin:0;padding:0;background:transparent;border:none;box-shadow:none;';
+          mountPoint.appendChild(shell);
+          mountPoint = shell;
+        }
+      });
+
+      const clone = targetEl.cloneNode(true);
+      clone.classList.remove('hidden');
+      clone.classList.add('capture-exporting');
+      clone.querySelectorAll('.no-print').forEach(n => n.remove());
+
+      clone.style.position = 'static';
+      clone.style.margin = '0';
+      clone.style.boxSizing = 'border-box';
+      clone.style.width = desiredW + 'px';
+      clone.style.minWidth = desiredW + 'px';
+      clone.style.maxWidth = 'none';
+      clone.style.overflow = 'visible';
+      if (expandVertical) {
+        clone.style.maxHeight = 'none';
+        clone.style.height = 'auto';
+      }
+
+      // Un-clip all inner scroll/overflow containers so complete charts & tables are captured
+      clone.querySelectorAll('.table-wrap, .chart-3d-scroll, .svg-chart-box, .lb-scroll-box, .pend-top-table-wrap, .table-card, .sv-table-card, .chart-card, .line-chart-card, .slab-group-block, .modal').forEach(el => {
+        el.style.overflow = 'visible';
+        el.style.overflowX = 'visible';
+        el.style.overflowY = 'visible';
+        el.style.maxWidth = 'none';
+        el.style.width = 'auto';
+        if (expandVertical) {
+          el.style.maxHeight = 'none';
+          el.style.height = 'auto';
+        }
+        el.scrollLeft = 0;
+        el.scrollTop = 0;
+      });
+
+      // Expand wide tables & fix chart SVGs to explicit pixel dimensions matching their viewBox
+      clone.querySelectorAll('table').forEach(t => {
+        t.style.width = '100%';
+        t.style.minWidth = 'max-content';
+      });
+      clone.querySelectorAll('svg').forEach(svg => {
+        const vb = svg.viewBox && svg.viewBox.baseVal;
+        const vbW = (vb && vb.width) ? vb.width : (parseFloat(svg.getAttribute('width')) || 0);
+        const vbH = (vb && vb.height) ? vb.height : (parseFloat(svg.getAttribute('height')) || 0);
+        if (vbW >= 260 && vbH > 0) {
+          const pw = Math.ceil(vbW), ph = Math.ceil(vbH);
+          svg.setAttribute('width', String(pw));
+          svg.setAttribute('height', String(ph));
+          svg.style.width = pw + 'px';
+          svg.style.minWidth = pw + 'px';
+          svg.style.maxWidth = 'none';
+          svg.style.height = ph + 'px';
+          svg.style.display = 'block';
+          svg.style.margin = '0 auto';
+        }
+      });
+
+      mountPoint.appendChild(clone);
+      document.body.appendChild(host);
+
+      try {
+        // Re-measure true laid-out dimensions after expansion
+        let finalW = Math.ceil(Math.max(clone.scrollWidth, clone.offsetWidth, desiredW));
+        clone.querySelectorAll('table, svg').forEach(el => {
+          const r = el.getBoundingClientRect();
+          const sw = Math.max(el.scrollWidth || 0, Math.ceil(r.width || 0));
+          if (sw + 28 > finalW) finalW = Math.ceil(sw + 28);
+        });
+        clone.style.width = finalW + 'px';
+        clone.style.minWidth = finalW + 'px';
+        const finalH = Math.ceil(Math.max(clone.scrollHeight, clone.offsetHeight));
+
+        // Mobile-safe HD scale (prevents blank PNGs on iOS/Android >16MP canvas cap)
+        const maxPixels = 15500000;
+        let scale = 2;
+        if (finalW * scale > 7600 || finalH * scale > 7600 || (finalW * finalH * scale * scale) > maxPixels) {
+          scale = Math.min(2, 7600 / Math.max(1, finalW, finalH), Math.sqrt(maxPixels / Math.max(1, finalW * finalH)));
+          scale = Math.max(1, Math.floor(scale * 10) / 10);
+        }
+
+        return await html2canvas(clone, {
+          scale,
+          useCORS: true,
+          backgroundColor: bgColor,
+          width: finalW,
+          height: finalH,
+          windowWidth: Math.max(finalW + 100, window.innerWidth),
+          windowHeight: Math.max(finalH + 100, window.innerHeight),
+          x: 0,
+          y: 0,
+          scrollX: 0,
+          scrollY: 0,
+          onclone: (clonedDoc) => {
+            clonedDoc.documentElement.style.overflow = 'visible';
+            clonedDoc.body.style.overflow = 'visible';
+            clonedDoc.body.style.overflowX = 'visible';
+            clonedDoc.body.style.width = (finalW + 120) + 'px';
+            clonedDoc.body.style.maxWidth = 'none';
+            clonedDoc.body.style.margin = '0';
+            clonedDoc.body.style.padding = '0';
+            const cHost = clonedDoc.querySelector('[data-capture-host="1"]');
+            if (cHost) {
+              cHost.style.zIndex = '99999';
+              cHost.style.position = 'absolute';
+              cHost.style.left = '0px';
+              cHost.style.top = '0px';
+            }
+          }
+        });
+      } finally {
+        host.remove();
+      }
+    }
+
     function downloadCanvasPng(cv, fn) { const a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download=fn; a.click(); }
 
     function getExportableTableClone(t) {
@@ -7091,19 +8007,12 @@
       const btn = document.getElementById('btnOfficeModalSnap'), orig = btn ? btn.textContent : '';
       if (!box) return;
       if (btn) { btn.disabled=true; btn.textContent='⏳ Capturing...'; }
-      const savedMh = box.style.maxHeight, savedOv = box.style.overflow;
-      box.style.maxHeight = 'none'; box.style.overflow = 'visible';
       try {
-        const canvas = await html2canvas(box, {
-          scale:2, useCORS:true,
-          backgroundColor:isDarkMode()?'#0f172a':'#ffffff',
-          ignoreElements:el => el.classList && el.classList.contains('no-print')
-        });
+        const canvas = await captureElementFullCanvas(box, { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' });
         const nm = currentOfficeRec ? currentOfficeRec.poName.replace(/[^a-zA-Z0-9]+/g,'_') : 'Office';
         downloadCanvasPng(canvas, `Office_Card_${nm}_${reportType==='BO'?'SDBU':'DBU'}.png`);
         showStatus('Office Performance Card & Trend PNG saved!', 'success', 3000);
       } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
-      box.style.maxHeight = savedMh; box.style.overflow = savedOv;
       if (btn) { btn.disabled=false; btn.textContent=orig; }
     }
     function setOfficeChartMode(m) { officeChartMode=m; document.getElementById('btnOfficeWeekly').classList.toggle('active',m==='weekly'); document.getElementById('btnOfficeMonthly').classList.toggle('active',m==='monthly'); renderOfficeLineChart(); }
@@ -7199,16 +8108,195 @@
     function openRecordModal(oid) { const r=oid?activeRecords.find(x=>x.officeId===oid):null, sc=getSchema(); document.getElementById('origOfficeId').value=r?r.officeId:''; document.getElementById('recOfficeId').value=r?r.officeId:''; document.getElementById('recPoName').value=r?r.poName:''; document.getElementById('recOfficeType').value=r?(getOfficeCategory(r.officeType)==='HO'?'HPO':(getOfficeCategory(r.officeType)==='BO'?'BPO':'SPO')):(reportType==='BO'?'BPO':'SPO'); document.getElementById('recDivision').value=(r&&DIV_SUBDIV_MAP[r.division])?r.division:Object.keys(DIV_SUBDIV_MAP)[0]; populateModalSubDivisions(r?r.subDivision:''); document.getElementById('dynamicSegmentInputs').innerHTML=sc.map(s=>{const defTgt=(reportType==='BO'&&(s.key==='m1'||s.key==='m2'))?(s.key==='m1'?100:50):(r?(r[s.key+'Tgt']||0):0);if(s.achOnly){return `<div class="form-section-title">${esc(s.label)} (Achievement Only)</div><input type="hidden" id="rec_${s.key}_tgt" value="0"><div class="form-field" style="grid-column:1/-1;"><label>Achieved</label><input type="number" step="0.01" id="rec_${s.key}_ach" value="${r?(r[s.key+'Ach']||0):0}"></div>`;}return `<div class="form-section-title">${esc(s.label)}${s.mandBadge?' ('+esc(s.mandBadge)+')':''}</div><div class="form-field"><label>Target</label><input type="number" step="0.01" id="rec_${s.key}_tgt" value="${defTgt}"></div><div class="form-field"><label>Achieved</label><input type="number" step="0.01" id="rec_${s.key}_ach" value="${r?(r[s.key+'Ach']||0):0}"></div>`;}).join(''); document.getElementById('recordModal').classList.add('open'); }
     function saveRecord() { const wk=getActiveEditWeekKey(), sc=getSchema(), p={ originalOfficeId:document.getElementById('origOfficeId').value, officeId:document.getElementById('recOfficeId').value.trim(), poName:document.getElementById('recPoName').value.trim(), officeType:document.getElementById('recOfficeType').value, division:document.getElementById('recDivision').value, subDivision:document.getElementById('recSubDivision').value }; sc.forEach(s => { const tEl=document.getElementById(`rec_${s.key}_tgt`); p[s.key+'Tgt']=tEl?(parseFloat(tEl.value)||0):0; p[s.key+'Ach']=parseFloat(document.getElementById(`rec_${s.key}_ach`).value)||0; }); if (reportType!=='BO') { if (!(p.m6Ach>0) && ((p.m3Ach||0)+(p.m4Ach||0)>0)) p.m6Ach=(p.m3Ach||0)+(p.m4Ach||0); if (!(p.m1Ach>0) && ((p.m2Ach||0)+(p.m6Ach||0)>0)) p.m1Ach=(p.m2Ach||0)+(p.m6Ach||0); } google.script.run.withSuccessHandler(res => { closeModal('recordModal'); activeRecords=normalizeRecords(res.records); if (wk==='LIVE') { if (reportType==='BO') boLiveRecords=activeRecords; else poLiveRecords=activeRecords; } renderAll(); showStatus('Saved.','success',2500); }).saveRecord(adminPasscode, p, wk, reportType); }
     function deleteRec(id, nm) { if (!confirm(`Delete ${nm}?`)) return; google.script.run.withSuccessHandler(res => { activeRecords=normalizeRecords(res.records); if (getActiveEditWeekKey()==='LIVE') { if (reportType==='BO') boLiveRecords=activeRecords; else poLiveRecords=activeRecords; } renderAll(); showStatus('Deleted.','success',2500); }).deleteRecord(adminPasscode, id, getActiveEditWeekKey(), reportType); }
+    /* ==================== FULL-SCREEN REPORT POP-UP ENGINE (ANUBANDH + SAHASTRAVEER) ==================== */
+    let fsCurrentZoom = 100, fsCurrentTitle = 'Report', fsCurrentSourceKey = '';
+
+    function openFullScreenReport(kind) {
+      const cfgMap = {
+        summary:    { el: document.querySelector('#viewSummary .table-card'), titleEl: 'summaryReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
+        lb:         { el: document.getElementById('lbCaptureBoth'), titleEl: 'leaderboardHeading', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
+        count:      { el: document.getElementById('viewCount'), titleEl: 'countReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
+        conn:       { el: document.getElementById('viewConn'), titleEl: 'connReportTitle', sub: () => `SDBU (BOs) • ${currentScopeText} • ${currentPeriodText}` },
+        bomonitor:  { el: document.getElementById('boMonitorCaptureArea'), titleEl: 'boMonitorTitle', sub: () => `SDBU (BOs) • ${currentScopeText} • ${currentPeriodText}` },
+        segmonitor: { el: document.getElementById('segMonitorCaptureArea'), titleEl: 'segMonitorTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
+        detail:     { el: document.getElementById('viewDetail'), titleEl: 'detailReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
+        barchart:   { el: document.querySelector('#viewChartView .bar-chart-section'), titleEl: 'barChartHeading', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
+        linechart:  { el: document.querySelector('#viewChartView .line-chart-card'), titleEl: 'lineChartHeading', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
+        perfcard:   { el: document.getElementById('perfCardCanvas'), titleEl: null, titleText: 'Anubandh Performance Card', sub: () => `${currentScopeText} • ${currentPeriodText}` },
+        sv_div:     { el: document.getElementById('svViewDiv'), titleEl: 'svDivTitle', sub: () => `Sahastraveer Drive • ${svScopeText}` },
+        sv_sub:     { el: document.getElementById('svViewSub'), titleEl: 'svSubTitle', sub: () => `Sahastraveer Drive • ${svScopeText}` },
+        sv_datemat: { el: document.getElementById('svViewDateMat'), titleEl: 'svDateMatTitle', sub: () => `Sahastraveer Drive • ${svScopeText}` },
+        sv_bo:      { el: document.getElementById('svViewBo'), titleEl: 'svBoTitle', sub: () => `Sahastraveer Drive • ${svScopeText}` },
+        sv_trend:   { el: document.getElementById('svViewTrend'), titleEl: 'svTrendTitle', sub: () => `Sahastraveer Drive • ${svScopeText}` }
+      };
+      const cfg = cfgMap[kind];
+      if (!cfg || !cfg.el) return;
+      fsCurrentSourceKey = kind;
+      fsCurrentZoom = 100;
+      const tEl = cfg.titleEl ? document.getElementById(cfg.titleEl) : null;
+      fsCurrentTitle = (tEl ? tEl.textContent : (cfg.titleText || 'Full-Screen Report')).trim();
+      document.getElementById('fsModalTitle').textContent = fsCurrentTitle;
+      document.getElementById('fsModalSub').textContent = cfg.sub ? cfg.sub() : '';
+      document.getElementById('fsZoomVal').textContent = '100%';
+
+      const body = document.getElementById('fsReportBody');
+      body.innerHTML = '';
+      body.classList.toggle('fs-sv-theme', kind.startsWith('sv_'));
+
+      const clone = cfg.el.cloneNode(true);
+      clone.classList.remove('hidden');
+      clone.removeAttribute('id');
+      clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+      // Remove inner report-bar / chart-title / toolbar / no-print controls (already shown in FS modal header)
+      clone.querySelectorAll('.no-print, .report-bar, .chart-title, .lb-toolbar, .mobile-scroll-hint').forEach(n => n.remove());
+      clone.querySelectorAll('.table-wrap, .lb-scroll-box, .chart-3d-scroll').forEach(w => {
+        w.style.maxHeight = 'none';
+        w.style.overflowY = 'visible';
+      });
+      clone.style.margin = '0';
+      clone.style.boxShadow = 'none';
+      clone.style.border = 'none';
+      body.appendChild(clone);
+      body.style.fontSize = '';
+
+      const hasTbl = Boolean(body.querySelector('table tbody tr'));
+      const searchInp = document.getElementById('fsSearchInput');
+      searchInp.value = '';
+      searchInp.classList.toggle('hidden', !hasTbl);
+
+      if (hasTbl) applyTableSortingTo('#fsReportBody table');
+      document.getElementById('fullScreenReportModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeFullScreenReport() {
+      const m = document.getElementById('fullScreenReportModal');
+      if (m) m.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function adjustFsZoom(step) {
+      fsCurrentZoom = Math.max(75, Math.min(140, fsCurrentZoom + step * 10));
+      document.getElementById('fsZoomVal').textContent = fsCurrentZoom + '%';
+      const body = document.getElementById('fsReportBody');
+      if (!body) return;
+      body.querySelectorAll('table').forEach(t => { t.style.fontSize = (15 * fsCurrentZoom / 100).toFixed(1) + 'px'; });
+      body.querySelectorAll('svg').forEach(s => { s.style.transform = fsCurrentZoom === 100 ? '' : `scale(${(fsCurrentZoom/100).toFixed(2)})`; s.style.transformOrigin = 'top left'; });
+    }
+
+    function filterFullScreenRows() {
+      const q = (document.getElementById('fsSearchInput').value || '').trim().toLowerCase();
+      document.querySelectorAll('#fsReportBody table tbody tr').forEach(tr => {
+        if (tr.classList.contains('load-more-row')) return;
+        tr.style.display = (!q || (tr.textContent || '').toLowerCase().includes(q)) ? '' : 'none';
+      });
+    }
+
+    async function captureFullScreenPNG() {
+      if (typeof html2canvas === 'undefined') return alert('Screenshot library loading...');
+      const btn = document.getElementById('btnFsSnap'), orig = btn ? btn.textContent : '';
+      const box = document.getElementById('fsModalBox');
+      if (!box) return;
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Capturing...'; }
+      try {
+        const canvas = await captureElementFullCanvas(box, { backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff' });
+        downloadCanvasPng(canvas, `FullScreen_${fsCurrentTitle.replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 56)}.png`);
+        showStatus('Full-Screen HD Screenshot saved!', 'success', 3000);
+      } catch (e) {
+        showStatus('Screenshot failed: ' + e.message, 'error');
+      }
+      if (btn) { btn.disabled = false; btn.textContent = orig; }
+    }
+
+    /* ==================== UNIFIED HELP & FEEDBACK DESK (SEPARATE GOOGLE SHEET) ==================== */
+    function openHelpDeskModal() {
+      const st = document.getElementById('helpFormStatus');
+      if (st) { st.className = 'help-form-status hidden'; st.textContent = ''; }
+      // Auto-prefill Division if currently filtered
+      const curDiv = document.body.classList.contains('sv-open')
+        ? (document.getElementById('svScope')?.value || '')
+        : (getSelectedDiv() || '');
+      const divSel = document.getElementById('helpDiv');
+      if (divSel && curDiv && curDiv !== 'region' && [...divSel.options].some(o => o.value === curDiv)) {
+        divSel.value = curDiv;
+      }
+      document.getElementById('helpDeskModal').classList.add('open');
+    }
+
+    function submitHelpDeskForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('helpName').value.trim();
+      const empId = document.getElementById('helpEmpId').value.trim();
+      const designation = document.getElementById('helpDesig').value.trim();
+      const mobile = document.getElementById('helpMobile').value.trim();
+      const officeName = document.getElementById('helpOffice').value.trim();
+      const divisionName = document.getElementById('helpDiv').value.trim();
+      const details = document.getElementById('helpDetails').value.trim();
+      const st = document.getElementById('helpFormStatus');
+      const btn = document.getElementById('btnHelpSubmit');
+
+      if (!/^\d{10}$/.test(mobile)) {
+        st.textContent = 'Please enter a valid 10-digit mobile number.';
+        st.className = 'help-form-status err';
+        return;
+      }
+
+      const refId = 'AJM-HELP-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
+      const payload = {
+        refId,
+        timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+        dashboard: document.body.classList.contains('sv-open') ? 'Sahastraveer' : (reportType === 'BO' ? 'SDBU (BOs)' : 'DBU (HOs/SOs)'),
+        name, empId, designation, officeName, divisionName, mobile, details
+      };
+
+      if (!HELP_SHEET_API_URL || !HELP_SHEET_API_URL.startsWith('http')) {
+        st.innerHTML = `<strong>Reference ID: ${esc(refId)}</strong> — Form validated! Please paste your separate Help Desk Google Apps Script Web App URL in <code>HELP_SHEET_API_URL</code> to save submissions directly to your Help Google Sheet.`;
+        st.className = 'help-form-status info';
+        return;
+      }
+
+      btn.disabled = true; btn.textContent = 'Submitting...';
+      st.textContent = 'Saving to Help Desk Google Sheet...';
+      st.className = 'help-form-status info';
+
+      fetch(HELP_SHEET_API_URL, {
+        method: 'POST',
+        credentials: 'omit',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'submitHelpEntry', payload })
+      })
+        .then(r => r.text().then(txt => { try { return JSON.parse(txt); } catch (_) { return { ok: r.ok }; } }))
+        .then(res => {
+          btn.disabled = false; btn.textContent = 'Submit to Help Desk →';
+          if (res && res.ok === false) throw new Error(res.error || 'Submission failed');
+          st.innerHTML = `✅ Submitted successfully! Reference ID: <strong>${esc(res.refId || refId)}</strong>`;
+          st.className = 'help-form-status ok';
+          document.getElementById('helpDeskForm').reset();
+          showStatus(`Help Desk entry submitted (${res.refId || refId}).`, 'success', 4000);
+        })
+        .catch(err => {
+          btn.disabled = false; btn.textContent = 'Submit to Help Desk →';
+          st.textContent = 'Submission failed: ' + (err.message || 'Network error. Please retry.');
+          st.className = 'help-form-status err';
+        });
+    }
+
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
     document.addEventListener('click', e => {
       if (e.target && e.target.classList && e.target.classList.contains('modal-backdrop') && e.target.classList.contains('open')) {
-        e.target.classList.remove('open');
+        if (e.target.id === 'fullScreenReportModal') closeFullScreenReport();
+        else e.target.classList.remove('open');
       }
     });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         const openModals = [...document.querySelectorAll('.modal-backdrop.open')];
-        if (openModals.length) openModals[openModals.length - 1].classList.remove('open');
+        if (openModals.length) {
+          const topM = openModals[openModals.length - 1];
+          if (topM.id === 'fullScreenReportModal') closeFullScreenReport();
+          else topM.classList.remove('open');
+        }
       }
     });
 
@@ -7952,11 +9040,9 @@
     /* TAB 5: Tall Full-Timeline Line Chart Comparing Actual Progress vs Target (Y-Axis) & End Date 23 Dec (X-Axis) */
     function renderSvTrendChart() {
       const box = document.getElementById('svTrendSvgBox');
-      const leg = document.getElementById('svChartLegend');
       const fullDates = getFullDriveTimeline();
       const lastActiveIdx = getSvActiveDateIdx();
       if (!svDates.length) {
-        if (leg) leg.innerHTML = '';
         box.innerHTML = '<div style="padding:36px;text-align:center;color:var(--muted);font-weight:700;">No date-wise entries in data_Sahastraveer yet.</div>';
         return;
       }
@@ -7969,15 +9055,11 @@
       document.getElementById('svTrendCum').textContent = isAmountMode ? 'Cumulative (₹)' : 'Cumulative BOs';
       document.getElementById('svTrendDaily').textContent = isAmountMode ? 'Daily Booking (₹)' : 'Daily New BOs';
 
-      const scopeTotalBOs = Math.max(1, svFiltered.length);
-      const targetVal = isAmountMode
-        ? (isCum ? (singleRec.target || 1000) : Math.ceil((singleRec.target || 1000) / fullDates.length))
-        : (isCum ? scopeTotalBOs : Math.ceil(scopeTotalBOs / fullDates.length));
-      const targetLbl = isAmountMode
-        ? (isCum ? `Target: ₹${fmt(targetVal)}` : `Avg. Daily Pace: ₹${fmt(targetVal)}/day`)
-        : (isCum ? `Target: ${fmt(targetVal)} BOs (100%)` : `Avg. Daily Pace: ${fmt(targetVal)} BOs/day`);
+      // Max BOs = 2,889 for Ajmer Region (or actual scope total BOs when filtered to Division/Sub-Division)
+      const isRegionScope = (svScopeText === 'Ajmer Region');
+      const totalBOsMax = isRegionScope ? Math.max(2889, svFiltered.length) : Math.max(1, svFiltered.length);
+      const targetVal = isAmountMode ? (singleRec.target || 1000) : totalBOsMax;
 
-      // Build actual data points up to lastActiveIdx, mapped onto fullDates X-axis
       const actualPts = [];
       let runVal = 0;
       for (let i = 0; i <= lastActiveIdx && i < svDates.length; i++) {
@@ -7988,97 +9070,171 @@
         if (isAmountMode) dv = singleRec.daily[i] || 0;
         else dv = svFiltered.filter(r => r.isSv && r.achievedIdx === i).length;
         runVal += dv;
-        actualPts.push({ slot: xSlot, label: formatShortDriveDate(dStr), val: isCum ? runVal : dv });
+        const val = isCum ? runVal : dv;
+        const achPct = targetVal > 0 ? (val / targetVal) * 100 : 0;
+        actualPts.push({ slot: xSlot, label: formatShortDriveDate(dStr), val, achPct });
       }
 
       document.getElementById('svTrendTitle').textContent = isAmountMode
-        ? `📈 ${singleRec.boName} — ${isCum ? 'Cumulative Booking (₹) vs Target & 23 Dec' : 'Daily Booking Amount (₹)'}`
-        : `📈 ${svScopeText} — ${isCum ? 'Cumulative Sahastraveer BOs vs Target & 23 Dec' : 'Daily New Sahastraveer BOs'}`;
-
-      if (leg) {
-        leg.innerHTML = `
-          <span class="sv-leg-item"><span class="sv-leg-swatch sw-actual"></span>Actual Progress (${actualPts.length} day${actualPts.length===1?'':'s'})</span>
-          <span class="sv-leg-item"><span class="sv-leg-swatch sw-tgt"></span>${esc(targetLbl)}</span>
-          ${isCum ? '<span class="sv-leg-item"><span class="sv-leg-swatch sw-pace"></span>Ideal Trajectory to 23 Dec</span>' : ''}
-          <span class="sv-leg-item"><span class="sv-leg-swatch sw-end"></span>Drive End Date: ${esc(formatShortDriveDate(fullDates[fullDates.length - 1]))}</span>`;
-      }
+        ? `📈 ${singleRec.boName} — ${isCum ? 'Cumulative Booking Progress' : 'Daily Booking Progress'}`
+        : `📈 ${svScopeText} — ${isCum ? 'Cumulative Sahastraveer BOs Progress' : 'Daily New Sahastraveer BOs'}`;
 
       const dark = isDarkMode();
       const nSlots = fullDates.length;
-      const W = Math.max(980, nSlots * 68 + 150);
-      const H = 445;
-      const padL = isAmountMode ? 88 : 76, padR = 52, padT = 46, padB = 64;
+      const W = Math.max(1140, nSlots * 74 + 140);
+      const H = 540;
+      const padL = isAmountMode ? 76 : 68, padR = 34, padT = 36, padB = 58;
       const pW = W - padL - padR, pH = H - padT - padB, fY = padT + pH;
 
-      const maxActual = actualPts.length ? Math.max(...actualPts.map(p => p.val)) : 0;
-      const maxV = Math.max(10, Math.ceil(Math.max(targetVal, maxActual) * 1.16));
-      const xOf = slot => nSlots === 1 ? (padL + pW / 2) : (padL + (pW / (nSlots - 1)) * slot);
-      const yOf = val => fY - (Math.max(0, val) / maxV) * pH;
+      // Distinct Royal Sahastraveer Ruby-Gold-Emerald Segment Palette
+      const SV_SEG_COLS = ['#9f1239', '#c2410c', '#b45309', '#a16207', '#0f766e', '#0369a1', '#4338ca', '#15803d', '#047857'];
 
-      // Background Plot Area + Horizontal Grid Lines
-      let grid = `<rect x="${padL}" y="${padT}" width="${pW}" height="${pH}" rx="10" fill="${dark?'rgba(15,23,42,0.56)':'rgba(255,251,235,0.62)'}" stroke="${dark?'#334155':'#e5dfd8'}"/>`;
-      for (let step = 0; step <= 5; step++) {
-        const v = Math.round((maxV / 5) * step), y = yOf(v);
-        const lbl = isAmountMode ? ('₹' + fmt(v)) : fmt(v);
-        grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="${dark?'#334155':'#e5dfd8'}" stroke-dasharray="3,4"/>
-          <text x="${padL-10}" y="${(y+4).toFixed(1)}" text-anchor="end" font-family="'Roboto',sans-serif" font-size="12" font-weight="600" fill="${dark?'#cbd5e1':'#4b5563'}">${lbl}</text>`;
+      const maxActual = actualPts.length ? Math.max(...actualPts.map(p => p.val)) : 0;
+
+      // Dynamic Y-Axis for Sahastraveer:
+      // Region Cumulative BOs: starts 0-1000 (step 200) + ... + 2889; adds +500 BOs (1500, 2000, 2500) as progress rises!
+      let yMode = 'full', yLinCap = targetVal, yTopVal = targetVal, yTicks = [];
+      if (!isAmountMode && isCum && totalBOsMax >= 1200) {
+        if (maxActual >= totalBOsMax - 250) {
+          yMode = 'full';
+          yLinCap = totalBOsMax;
+          yTopVal = totalBOsMax;
+          for (let v = 0; v < totalBOsMax; v += 500) yTicks.push(v);
+          yTicks.push(totalBOsMax);
+        } else {
+          yMode = 'broken';
+          yLinCap = maxActual <= 950 ? 1000 : Math.min(totalBOsMax, Math.ceil((maxActual + 100) / 500) * 500);
+          if (yLinCap >= totalBOsMax - 200) {
+            yMode = 'full';
+            yLinCap = totalBOsMax;
+            yTopVal = totalBOsMax;
+            for (let v = 0; v < totalBOsMax; v += 500) yTicks.push(v);
+            yTicks.push(totalBOsMax);
+          } else {
+            yTopVal = totalBOsMax;
+            const step = yLinCap <= 1000 ? 200 : 500;
+            for (let v = 0; v <= yLinCap; v += step) yTicks.push(v);
+          }
+        }
+      } else if (!isAmountMode && isCum) {
+        // Division / Sub-Division smaller scope: proportional broken axis if low, else full
+        if (totalBOsMax >= 40 && maxActual <= totalBOsMax * 0.42) {
+          yMode = 'broken';
+          yLinCap = Math.max(10, Math.ceil((Math.max(maxActual, totalBOsMax * 0.35)) / 10) * 10);
+          if (yLinCap >= totalBOsMax * 0.85) { yMode = 'full'; yLinCap = totalBOsMax; }
+          yTopVal = totalBOsMax;
+          const step = Math.max(5, Math.ceil(yLinCap / 5 / 5) * 5);
+          for (let v = 0; v < yLinCap; v += step) yTicks.push(v);
+          if (yTicks[yTicks.length - 1] !== yLinCap) yTicks.push(yLinCap);
+        } else {
+          yMode = 'full';
+          yLinCap = totalBOsMax;
+          yTopVal = totalBOsMax;
+          for (let s = 0; s <= 5; s++) yTicks.push(Math.round((totalBOsMax / 5) * s));
+        }
+      } else {
+        // Daily New BOs or Single-BO ₹ mode
+        yMode = 'full';
+        const top = Math.max(10, Math.ceil(Math.max(isAmountMode && isCum ? targetVal : 0, maxActual) * 1.18));
+        yLinCap = top; yTopVal = top;
+        for (let s = 0; s <= 5; s++) yTicks.push(Math.round((top / 5) * s));
       }
 
-      // Full X-Axis Date Ticks (09 Dec -> 23 Dec) + Subtle Vertical Guides
+      const lowerFrac = yMode === 'broken' ? 0.80 : 1.0;
+      const yTopLine = padT + 8;
+      const yLinTop = fY - pH * lowerFrac;
+
+      const xOf = slot => nSlots <= 1 ? (padL + pW / 2) : (padL + (pW / (nSlots - 1)) * slot);
+      const yOf = val => {
+        const v = Math.max(0, Number(val || 0));
+        if (yMode === 'full') return fY - (Math.min(yTopVal, v) / Math.max(1, yTopVal)) * pH;
+        if (v <= yLinCap) return fY - (v / Math.max(1, yLinCap)) * (pH * lowerFrac);
+        const frac = Math.min(1, (v - yLinCap) / Math.max(1, yTopVal - yLinCap));
+        return yLinTop - frac * (yLinTop - yTopLine);
+      };
+
+      // Sahastraveer Distinct Warm Rose-Ivory Canvas (Zero helping text above chart!)
+      const bgFill = dark ? 'rgba(38,16,22,0.56)' : '#fff8f3';
+      const gridStroke = dark ? '#4c2630' : '#f0ded6';
+      const lblCol = dark ? '#f1d4d8' : '#573b36';
+      let grid = `<rect x="${padL}" y="${padT}" width="${pW}" height="${pH}" rx="9" fill="${bgFill}" stroke="${gridStroke}"/>`;
+
+      yTicks.forEach(v => {
+        const y = yOf(v), isMaxT = (yMode === 'full' && v === yTopVal && isCum);
+        const lbl = isAmountMode ? ('₹' + fmt(v)) : fmt(v);
+        grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${isMaxT ? '#d97706' : gridStroke}" stroke-width="${isMaxT ? 2 : 1}" stroke-dasharray="${isMaxT ? '7,4' : '3,4'}"/>`;
+        grid += `<text x="${padL - 9}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="'Roboto',sans-serif" font-size="12.5" font-weight="${isMaxT ? '800' : '600'}" fill="${isMaxT ? '#d97706' : lblCol}">${lbl}</text>`;
+      });
+
+      if (yMode === 'broken') {
+        const midBreakY = (yLinTop + yTopLine) / 2;
+        grid += `<line x1="${padL}" y1="${yTopLine.toFixed(1)}" x2="${W - padR}" y2="${yTopLine.toFixed(1)}" stroke="#d97706" stroke-width="2" stroke-dasharray="7,4"/>`;
+        grid += `<text x="${padL - 9}" y="${(yTopLine + 4).toFixed(1)}" text-anchor="end" font-family="'Roboto',sans-serif" font-size="12.5" font-weight="800" fill="#d97706">${fmt(yTopVal)}</text>`;
+        [-10, 0, 10].forEach(dy => {
+          grid += `<circle cx="${padL - 22}" cy="${(midBreakY + dy).toFixed(1)}" r="2" fill="#d97706"/>`;
+        });
+      }
+
+      // Full X-Axis Date Ticks (09 Dec -> 23 Dec)
       const endX = xOf(nSlots - 1);
       fullDates.forEach((dStr, idx) => {
         const x = xOf(idx), isEnd = (idx === nSlots - 1);
         const lbl = formatShortDriveDate(dStr);
-        grid += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${fY}" stroke="${isEnd?'#dc2626':(dark?'rgba(148,163,184,0.12)':'rgba(180,83,9,0.10)')}" stroke-width="${isEnd?2.2:1}" stroke-dasharray="${isEnd?'6,4':'2,4'}"/>`;
-        grid += `<text x="${x.toFixed(1)}" y="${(fY + 22).toFixed(1)}" text-anchor="middle" font-family="'Inter',sans-serif" font-size="${isEnd?12.5:11.5}" font-weight="${isEnd?800:700}" fill="${isEnd?(dark?'#fca5a5':'#b91c1c'):(dark?'#e2e8f0':'#374151')}">${esc(lbl)}</text>`;
-        if (isEnd) {
-          grid += `<text x="${x.toFixed(1)}" y="${(fY + 39).toFixed(1)}" text-anchor="middle" font-family="'Inter',sans-serif" font-size="10.5" font-weight="800" fill="${dark?'#fde047':'#991b1b'}">END DATE</text>`;
-        }
+        grid += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${fY}" stroke="${isEnd ? '#dc2626' : (dark ? 'rgba(244,184,160,0.12)' : 'rgba(185,28,28,0.10)')}" stroke-width="${isEnd ? 2 : 1}" stroke-dasharray="${isEnd ? '6,4' : '2,4'}"/>`;
+        grid += `<text x="${x.toFixed(1)}" y="${(fY + 23).toFixed(1)}" text-anchor="middle" font-family="'Inter',sans-serif" font-size="${isEnd ? 12.5 : 11.5}" font-weight="${isEnd ? 800 : 700}" fill="${isEnd ? (dark ? '#fca5a5' : '#9f1239') : (dark ? '#f1f5f9' : '#374151')}">${esc(lbl)}</text>`;
       });
 
-      // Y-Axis Target Reference Line + Target Badge + End Date Flag
-      const yT = yOf(targetVal);
-      grid += `<line x1="${padL}" y1="${yT.toFixed(1)}" x2="${endX.toFixed(1)}" y2="${yT.toFixed(1)}" stroke="#d97706" stroke-width="2.2" stroke-dasharray="8,4"/>
-        <rect x="${padL + 8}" y="${(yT - 23).toFixed(1)}" width="${Math.max(145, targetLbl.length * 7.6)}" height="20" rx="4" fill="${dark?'#451a03':'#fef3c7'}" stroke="#d97706" stroke-width="1"/>
-        <text x="${padL + 15}" y="${(yT - 9).toFixed(1)}" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="800" fill="${dark?'#fde047':'#92400e'}">★ ${esc(targetLbl)}</text>`;
+      const co = actualPts.map(pt => ({ ...pt, x: xOf(pt.slot), y: yOf(pt.val) }));
+      const areaPoly = co.length > 1
+        ? `<polygon points="${co[0].x.toFixed(1)},${fY} ${co.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ')} ${co[co.length-1].x.toFixed(1)},${fY}" fill="url(#svAreaGrad)"/>`
+        : '';
 
-      // End Date Top Flag
-      grid += `<rect x="${(endX - 88).toFixed(1)}" y="${padT - 27}" width="92" height="20" rx="4" fill="#991b1b" stroke="#fde047" stroke-width="1.2"/>
-        <text x="${(endX - 42).toFixed(1)}" y="${padT - 13}" text-anchor="middle" font-family="'Inter',sans-serif" font-size="10.5" font-weight="800" fill="#fef9c3">🏁 23 Dec End</text>`;
+      // Sequential multi-color animated segments + Percentage Progress BELOW the line (NO box!)
+      let segsSvg = '', deltasSvg = '';
+      for (let i = 0; i < co.length - 1; i++) {
+        const a = co[i], b = co[i + 1];
+        const segCol = SV_SEG_COLS[i % SV_SEG_COLS.length];
+        const segLen = Math.max(10, Math.hypot(b.x - a.x, b.y - a.y));
+        const delay = (i * 0.16).toFixed(2);
+        segsSvg += `<line class="lc-seg-draw" x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${segCol}" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="${segLen.toFixed(1)}" stroke-dashoffset="${segLen.toFixed(1)}" style="animation-delay:${delay}s;"/>`;
 
-      // Ideal Trajectory Pace Line from (09 Dec, 0) to (23 Dec, Target) in Cumulative mode
-      let paceSvg = '';
-      if (isCum) {
-        const startX = xOf(0);
-        paceSvg = `<line x1="${startX.toFixed(1)}" y1="${fY.toFixed(1)}" x2="${endX.toFixed(1)}" y2="${yT.toFixed(1)}" stroke="#059669" stroke-width="2" stroke-dasharray="4,5" opacity="0.72"/>
-          <circle cx="${endX.toFixed(1)}" cy="${yT.toFixed(1)}" r="8" fill="#fef08a" stroke="#b91c1c" stroke-width="2.2"/>
-          <text x="${endX.toFixed(1)}" y="${(yT + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="900" fill="#7f1d1d">★</text>`;
+        const diffPct = b.achPct - a.achPct;
+        const diffTxt = (diffPct >= 0 ? '+' : '') + diffPct.toFixed(1) + '%';
+        const diffCol = diffPct >= 0 ? (dark ? '#4ade80' : '#15803d') : (dark ? '#f87171' : '#b91c1c');
+        const mx = (a.x + b.x) / 2;
+        const my = Math.min(fY - 10, (a.y + b.y) / 2 + 22);
+        deltasSvg += `<text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="12" font-weight="800" fill="${diffCol}" stroke="${dark ? '#1f0d12' : '#fff8f3'}" stroke-width="3.2" paint-order="stroke">${diffTxt}</text>`;
       }
 
-      // Actual Data Line, Area Fill & Nodes
-      const co = actualPts.map(pt => ({ ...pt, x: xOf(pt.slot), y: yOf(pt.val) }));
-      const areaPts = co.length ? (`${co[0].x.toFixed(1)},${fY} ` + co.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ') + ` ${co[co.length-1].x.toFixed(1)},${fY}`) : '';
-      const linePts = co.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
-
+      // Data Dots + Achievement % IN A BOX above each dot
       const nodes = co.map((c, idx) => {
         const isLast = (idx === co.length - 1);
-        const valTxt = isAmountMode ? ('₹' + fmt(c.val)) : fmt(c.val);
+        const dotCol = idx === 0 ? SV_SEG_COLS[0] : SV_SEG_COLS[(idx - 1) % SV_SEG_COLS.length];
+        const pctTxt = c.achPct.toFixed(1) + '%';
+        const rawTxt = isAmountMode ? ('₹' + fmt(c.val)) : (fmt(c.val) + ' BOs');
+        const boxW = Math.max(50, pctTxt.length * 8.2 + 12), boxH = 22;
+        const boxY = Math.max(padT + 3, c.y - 6.8 - boxH - 6);
+        const boxX = c.x - boxW / 2;
         return `<g>
-          <title>${esc(c.label)}: ${valTxt}</title>
-          ${isLast ? `<circle class="sv-radar-ring" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="9" fill="none" stroke="#f59e0b" stroke-width="2.6"/>` : ''}
-          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast?7.5:6}" fill="${isLast?'#f59e0b':'#b91c1c'}" stroke="#fff" stroke-width="2.4"/>
-          <text x="${c.x.toFixed(1)}" y="${(c.y - 13).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isLast?13.5:12.5}" font-weight="800" fill="${dark?'#fde68a':'#7f1d1d'}">${valTxt}</text>
+          <title>${esc(c.label)}: ${pctTxt} (${rawTxt})</title>
+          ${isLast ? `<circle class="sv-radar-ring" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="9" fill="none" stroke="${dotCol}" stroke-width="2.4"/>` : ''}
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 7 : 6}" fill="${dotCol}" stroke="#ffffff" stroke-width="2.3"/>
+          <rect x="${boxX.toFixed(1)}" y="${boxY.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" rx="5" fill="${dark ? '#2b1218' : '#ffffff'}" stroke="${dotCol}" stroke-width="1.5"/>
+          <text x="${c.x.toFixed(1)}" y="${(boxY + boxH - 6).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="12" font-weight="800" fill="${dark ? '#fde68a' : dotCol}">${pctTxt}</text>
         </g>`;
       }).join('');
 
       box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;min-width:860px;height:auto;display:block;margin:0 auto;">
         <defs>
-          <linearGradient id="svLineGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#991b1b"/><stop offset="55%" stop-color="#d97706"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient>
-          <linearGradient id="svAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.30"/><stop offset="100%" stop-color="#b91c1c" stop-opacity="0.03"/></linearGradient>
+          <linearGradient id="svAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#9f1239" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#d97706" stop-opacity="0.01"/>
+          </linearGradient>
         </defs>
         ${grid}
-        ${paceSvg}
-        ${co.length > 1 ? `<polygon points="${areaPts}" fill="url(#svAreaGrad)"/><polyline class="sv-comet-line" fill="none" stroke="url(#svLineGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" points="${linePts}"/>` : ''}
+        ${areaPoly}
+        ${segsSvg}
+        ${deltasSvg}
         ${nodes}
       </svg>`;
     }
@@ -8130,18 +9286,11 @@
       const el = document.getElementById(map[kind]); if (!el) return;
       const btn = btnId ? document.getElementById(btnId) : null, orig = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = '⏳ Capturing...'; }
-      const wraps = [...el.querySelectorAll('.table-wrap')];
-      const saved = wraps.map(w => ({ el:w, mh:w.style.maxHeight, ov:w.style.overflow }));
-      wraps.forEach(w => { w.style.maxHeight = 'none'; w.style.overflow = 'visible'; });
-      el.classList.add('capture-exporting');
       try {
-        const fullW = Math.max(el.scrollWidth, el.offsetWidth);
-        const canvas = await html2canvas(el, { scale:2, useCORS:true, windowWidth:fullW + 30, backgroundColor:isDarkMode()?'#0f172a':'#ffffff', ignoreElements:n => n.classList && n.classList.contains('no-print') });
+        const canvas = await captureElementFullCanvas(el, { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' });
         downloadCanvasPng(canvas, `Sahastraveer_${kind}_${svScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
         showStatus('Sahastraveer HD Screenshot saved!', 'success', 2800);
       } catch(e) { showStatus('Screenshot failed: ' + e.message, 'error'); }
-      el.classList.remove('capture-exporting');
-      saved.forEach(s => { s.el.style.maxHeight = s.mh; s.el.style.overflow = s.ov; });
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
 
@@ -8169,20 +9318,15 @@
 
     async function captureSvModalPNG() {
       if (typeof html2canvas === 'undefined') return alert('Screenshot library loading...');
-      const box = document.getElementById('svDetailModalBox'), wrap = document.getElementById('svModalTableWrap');
+      const box = document.getElementById('svDetailModalBox');
       const btn = document.getElementById('btnSvModalSnap'), orig = btn ? btn.textContent : '';
       if (btn) { btn.disabled = true; btn.textContent = '⏳ Capturing...'; }
-      const expand = svModalState.rows.length <= 50;
-      const sMh = wrap.style.maxHeight, sOv = wrap.style.overflow, bMh = box.style.maxHeight, bOv = box.style.overflow;
-      if (expand) { wrap.style.maxHeight = 'none'; wrap.style.overflow = 'visible'; box.style.maxHeight = 'none'; box.style.overflow = 'visible'; }
-      box.classList.add('capture-exporting');
+      const expand = svModalState.rows.length <= 120;
       try {
-        const canvas = await html2canvas(box, { scale:2, useCORS:true, backgroundColor:isDarkMode()?'#0f172a':'#ffffff', ignoreElements:n => n.classList && n.classList.contains('no-print') });
+        const canvas = await captureElementFullCanvas(box, { expandVertical: expand, backgroundColor:isDarkMode()?'#0f172a':'#ffffff' });
         downloadCanvasPng(canvas, `${svModalState.title.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
-        showStatus('BO List HD Screenshot saved!', 'success', 2800);
+        showStatus(expand ? 'BO List HD Screenshot saved!' : 'Visible BO rows saved (all columns included; use Excel for full list).', 'success', 3000);
       } catch(e) { showStatus('Screenshot failed: ' + e.message, 'error'); }
-      box.classList.remove('capture-exporting');
-      wrap.style.maxHeight = sMh; wrap.style.overflow = sOv; box.style.maxHeight = bMh; box.style.overflow = bOv;
       if (btn) { btn.disabled = false; btn.textContent = orig; }
     }
 
