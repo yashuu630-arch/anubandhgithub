@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v34-AdminPost120sTimeout-FastSplitSetup-ZeroDuplicacyBackfill -->
+  <!-- v35-RedRTLShinePendingBar-KPIUptoDates-Rolling7WorkingDays-Unified6PackAndDirectSync -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -418,21 +418,35 @@
       animation:royalGlowSlowFreq 3.8s linear infinite;
     }
     /* Disable shimmer pseudo-elements inside dense tables & leaderboards to guarantee 60fps scroll */
-    table .glow-green::after, .lb-list .glow-green::after, table .sv-spark-fill::after { display:none !important; }
-    /* Work Pending: Crisp 60fps GPU-only blinking progress bar (zero paint/filter thrashing during scroll) */
+    table .glow-green::after, .lb-list .glow-green::after, table .glow-red::after, .lb-list .glow-red::after, table .sv-spark-fill::after { display:none !important; }
+    /* Work Pending: Executive Red Bar — Dark Crimson on Right -> Light Faded Rose on Left, Slow GPU Blink + Right-to-Left Shine */
     .glow-red {
-      background:linear-gradient(90deg, #fb923c 0%, #f97316 24%, #ef4444 58%, #b91c1c 100%);
-      box-shadow:0 0 10px rgba(239,68,68,0.58), inset 0 0 4px rgba(255,237,213,0.45);
+      background:linear-gradient(90deg, #fecaca 0%, #fca5a5 22%, #ef4444 56%, #b91c1c 82%, #7f1d1d 100%);
+      box-shadow:0 0 10px rgba(185,28,28,0.48), inset 0 1px 2px rgba(255,255,255,0.34);
       will-change:opacity;
-      animation:royalPendingPulse 1.25s ease-in-out infinite;
+      animation:royalPendingSlowBlink 2.8s ease-in-out infinite;
+    }
+    .glow-red::after {
+      content:""; position:absolute; top:0; bottom:0; left:0; width:46%; border-radius:inherit; pointer-events:none;
+      background:linear-gradient(270deg, transparent 0%, rgba(255,255,255,0.16) 24%, rgba(255,241,242,0.72) 50%, rgba(255,255,255,0.16) 76%, transparent 100%);
+      will-change:transform;
+      animation:royalPendingShineRTL 3.6s linear infinite;
+    }
+    body.dark-mode .glow-red {
+      background:linear-gradient(90deg, rgba(254,202,202,0.72) 0%, #f87171 28%, #dc2626 62%, #991b1b 86%, #5c0f0f 100%);
+      box-shadow:0 0 12px rgba(239,68,68,0.52), inset 0 1px 2px rgba(255,255,255,0.22);
     }
     @keyframes royalGlowSlowFreq {
       0% { transform:translate3d(0,0,0); }
       100% { transform:translate3d(320%,0,0); }
     }
-    @keyframes royalPendingPulse {
+    @keyframes royalPendingSlowBlink {
       0%, 100% { opacity:1; }
-      50% { opacity:0.24; }
+      50% { opacity:0.56; }
+    }
+    @keyframes royalPendingShineRTL {
+      0% { transform:translate3d(260%,0,0); }
+      100% { transform:translate3d(-160%,0,0); }
     }
 
     /* Collapsible Section Headers — Executive Satin Ribbon Boxes with Architectural Side Accents */
@@ -4118,6 +4132,35 @@
       background: linear-gradient(135deg, #fffbeb, #fef3c7);
       box-shadow: 0 3px 10px rgba(217, 119, 6, 0.15);
     }
+
+    /* v35 Compact KPI "Up to Date" Micro-Badge (Zero Card Size Impact) & Calendar Chips */
+    .kpi-upto-tag {
+      display: inline-block;
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 9.2px;
+      font-weight: 700;
+      line-height: 1.1;
+      padding: 1px 4.5px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.08);
+      color: #475569;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    body.dark-mode .kpi-upto-tag {
+      background: rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+    }
+    .cal-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    }
+    .cal-chip button {
+      padding: 0 3px; border: none; background: transparent; box-shadow: none;
+      font-size: 13px; line-height: 1; color: inherit; cursor: pointer;
+    }
+    .cal-chip-hol { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .cal-chip-sun { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
   </style>
 </head>
 <body class="portal-open">
@@ -4244,7 +4287,7 @@
 
     <div id="adminBar" class="admin-bar hidden no-print">
       <div class="admin-bar-left"><span class="admin-badge">Admin Mode</span><span id="adminEditTarget">Editing: Live "data_PO" Sheet</span><span id="autoSyncStatus" style="font-weight:400;color:var(--muted);"></span></div>
-      <div class="admin-bar-right"><button class="btn-gold" onclick="openMasterUploadModal()" title="Upload revised Master CSV/Excel (Office Names, Divisions, Sub-Divisions & Targets)">📤 Upload Master</button><button class="btn-navy" onclick="openDailyUploadModal()" title="Upload or replace a single day's incremental figures (Day 1 Mon – Day 7 Sun)">📥 Upload Daily</button><button class="btn-primary" onclick="openWeekHolidayModal()" title="Mark weekday holidays, mark Sunday as Working Exception, or Compile & Close Week">📅 Week &amp; Holidays</button><button class="btn-gold" onclick="openSplitSetupModal()" title="Initialize master_*, baseline_* & daily_* with Zero-Duplicacy mid-week options">⚡ Setup Split Sheets</button><button class="btn-gold" onclick="openRecordModal()">+ Add Office</button><button class="btn-navy" onclick="openSnapshotModal()">Save Snapshot</button><button class="btn-primary" onclick="enableAutoSync()">Enable Auto-Sync</button><button class="btn-navy" onclick="runSyncRevisedPoTargets()" title="Apply revised targets to history_PO">Sync Revised Targets</button><button class="btn-gold" onclick="runSheetHistoryMigration()" title="Consolidate Nov 1 – Dec 6 rows in Google Sheet history tabs">Normalize History</button><button id="btnAdminSvToggle" class="btn-primary" onclick="toggleSahastraveerAdmin()" title="Show or hide Sahastraveer Drive & bottom strip for all users">Sahastraveer Drive: ON</button><button onclick="logoutAdmin()">Exit Admin</button></div>
+      <div class="admin-bar-right"><button class="btn-navy" onclick="openDataUpdateModal()" title="Upload daily or period-wise Excel/CSV or paste (all 6 streams + Pre-14.12 baseline)">📥 Update Data</button><button class="btn-excel" id="btnAdminSyncSheet" onclick="runSyncSheetNow()" title="Immediately sync direct Google Sheet pastes to live dashboard cache">🔄 Sync Sheet</button><button class="btn-primary" onclick="openCalendarHolidayModal()" title="Manage 7 working-day slots, Weekday Holidays, Working Sunday Exceptions, KPI Dates & Rollover">📅 Calendar &amp; Holidays</button><button class="btn-gold" onclick="openMasterUploadModal()" title="Upload revised Master CSV/Excel (Office Names, Divisions, Sub-Divisions & Targets)">📤 Upload Master</button><button class="btn-gold" onclick="runInitializeCleanSplit()" title="Initialize clean 22-col Rolling 7-Working-Days tabs (zero formulas)">⚡ Setup Split Sheets</button><button class="btn-gold" onclick="openRecordModal()">+ Add Office</button><button class="btn-navy" onclick="openSnapshotModal()">Save Snapshot</button><button class="btn-primary" onclick="enableAutoSync()">Enable Auto-Sync</button><button class="btn-navy" onclick="runSyncRevisedPoTargets()" title="Apply revised targets to history_PO">Sync Revised Targets</button><button class="btn-gold" onclick="runSheetHistoryMigration()" title="Consolidate Nov 1 – Dec 6 rows in Google Sheet history tabs">Normalize History</button><button id="btnAdminSvToggle" class="btn-primary" onclick="toggleSahastraveerAdmin()" title="Show or hide Sahastraveer Drive & bottom strip for all users">Sahastraveer Drive: ON</button><button onclick="logoutAdmin()">Exit Admin</button></div>
     </div>
 
     <div id="statusMsg" class="status-msg no-print"></div>
@@ -4842,143 +4885,172 @@
     </div>
   </div>
 
-  <!-- ADMIN MODAL 2: UPLOAD / REPLACE DAILY INCREMENTAL DATA (SINGLE DAY OR MULTI-DAY MON–SAT BACKFILL WITH ZERO DUPLICACY) -->
-  <div id="dailyUploadModal" class="modal-backdrop top-layer" role="dialog" aria-modal="true">
-    <div class="modal modal-analytics" style="max-width:820px;">
+  <!-- ADMIN MODAL 2: UNIFIED DATA UPDATE (ALL 6 DAILY / PERIOD-WISE PACKS + PRE-14.12 BASELINE, .XLSX / .CSV / PASTE) -->
+  <div id="dataUpdateModal" class="modal-backdrop top-layer" role="dialog" aria-modal="true">
+    <div class="modal modal-analytics" style="max-width:800px;">
       <div class="modal-head">
         <div>
-          <h2>📥 Upload / Replace Daily Incremental Figures</h2>
-          <div class="modal-sub">Upload a single day (2–3× daily) or backfill Mon → Sat together with automatic Zero-Duplicacy protection</div>
+          <h2>📥 Update Dashboard Data (Daily &amp; Period-Wise)</h2>
+          <div class="modal-sub">Upload .xlsx / .xls / .csv or paste from Excel — or paste directly in Google Sheets &amp; click <strong>🔄 Sync Sheet</strong></div>
         </div>
-        <button type="button" class="no-print" onclick="closeModal('dailyUploadModal')">✕ Close</button>
+        <button type="button" class="no-print" onclick="closeModal('dataUpdateModal')">✕ Close</button>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <div class="chart-pills">
-          <button type="button" id="duModeSingle" class="pill-chip active" onclick="setDailyUploadMode('single')">📅 Single Day</button>
-          <button type="button" id="duModeMulti" class="pill-chip" onclick="setDailyUploadMode('multi')">📆 Multi-Day Range (e.g. Mon → Sat)</button>
-        </div>
-        <button type="button" id="btnDailyTplCsv" class="btn-excel" onclick="downloadDailyTemplateCSV()">⬇️ Day Template CSV</button>
-      </div>
+
       <div class="form-grid" style="margin-bottom:10px;">
-        <div class="form-field">
-          <label for="duReportType">1. Target Sheet</label>
-          <select id="duReportType" onchange="updateDailyUploadHint()">
-            <option value="HOSO">daily_PO — HOs / SOs (4 incremental cols/day)</option>
-            <option value="BO">daily_BO — BOs (8 incremental cols/day)</option>
+        <div class="form-field" style="grid-column:1 / -1;">
+          <label for="upPack">1. Select Data Stream</label>
+          <select id="upPack" onchange="onUpdatePackChange()">
+            <optgroup label="🏛️ DBU (HOs / SOs)">
+              <option value="po_daily_mails">Daily Mails Revenue (Domestic + Parcel + Int. Mails) — Daily Date-wise</option>
+              <option value="po_period_posb">POSB Net Addition — Period-wise (with Rollover)</option>
+              <option value="po_baseline">Pre-14.12.2026 Compiled Baseline (All 4 DBU cols)</option>
+            </optgroup>
+            <optgroup label="🏘️ SDBU (BOs)">
+              <option value="bo_daily_core">Daily PO Booking + PLI + RPLI (Together) — Daily Date-wise</option>
+              <option value="bo_period_posb_td">POSB Net + TD Net Addition — Period-wise (with Rollover)</option>
+              <option value="bo_period_ippb">IPPB GI + IPPB Premium Account — Daily / Period-wise (with Rollover)</option>
+              <option value="bo_period_aadhar">Aadhar / POSA / CELC Tran. — Period-wise (with Rollover)</option>
+              <option value="bo_baseline">Pre-14.12.2026 Compiled Baseline (All 8 SDBU cols)</option>
+            </optgroup>
           </select>
         </div>
-        <div class="form-field" id="duSingleDayWrap">
-          <label for="duDaySelect">2. Select Day of Active Week</label>
-          <select id="duDaySelect" onchange="updateDailyUploadHint()"></select>
+
+        <!-- Optional Daily vs Period toggle shown ONLY for IPPB GI & Premium -->
+        <div class="form-field hidden" id="upIppbCadenceWrap" style="grid-column:1 / -1;">
+          <label>Date Selection Mode (IPPB GI &amp; Premium)</label>
+          <div class="chart-pills">
+            <button type="button" id="btnIppbSingle" class="pill-chip active" onclick="setIppbDateMode('single')">📅 Single Date (Daily)</button>
+            <button type="button" id="btnIppbRange" class="pill-chip" onclick="setIppbDateMode('range')">📆 From – To Period</button>
+          </div>
         </div>
-        <div class="form-field hidden" id="duMultiDayWrap">
-          <label>2. Select Day Range (From → To)</label>
-          <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;">
-            <select id="duStartDaySelect" onchange="updateDailyUploadHint()"></select>
-            <span style="font-weight:800;color:var(--muted);">→</span>
-            <select id="duEndDaySelect" onchange="updateDailyUploadHint()"></select>
+
+        <!-- Calendar Single Date -->
+        <div class="form-field" id="upSingleDateWrap" style="grid-column:1 / -1;">
+          <label id="upSingleDateLbl" for="upSingleDate">2. Select Date (Calendar)</label>
+          <input type="date" id="upSingleDate" onchange="updateDataPackHint()">
+        </div>
+
+        <!-- Calendar From–To Period -->
+        <div class="form-field hidden" id="upRangeDateWrap" style="grid-column:1 / -1;">
+          <label>2. Select Period (From Date → To Date)</label>
+          <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;">
+            <input type="date" id="upFromDate" onchange="updateDataPackHint()">
+            <strong style="color:var(--muted);">→</strong>
+            <input type="date" id="upToDate" onchange="updateDataPackHint()">
+          </div>
+        </div>
+
+        <!-- Rollover vs Replace (For Period-wise Packs) -->
+        <div class="form-field hidden" id="upWriteModeWrap" style="grid-column:1 / -1;">
+          <label>3. How to Apply to Existing Data</label>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;background:var(--surface-alt);">
+            <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:13px;">
+              <input type="radio" name="upWriteMode" value="rollover" checked onchange="updateDataPackHint()">
+              <span><strong>➕ Rollover (Add to Previous Data)</strong> — New period increment</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:13px;">
+              <input type="radio" name="upWriteMode" value="replace" onchange="updateDataPackHint()">
+              <span><strong>♻️ Replace Existing Total</strong> — Full cumulative / correction</span>
+            </label>
           </div>
         </div>
       </div>
 
-      <!-- ZERO-DUPLICACY MID-WEEK BACKFILL TOGGLE -->
-      <div id="duBackfillCard" class="du-backfill-box">
-        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
-          <input type="checkbox" id="duBackfillNoDup" onchange="updateDailyUploadHint()" style="width:18px;height:18px;margin-top:2px;flex-shrink:0;">
-          <span>
-            <strong style="font-size:14px;">🛡️ Backfill Mode — Already included in earlier live data (Zero Duplicacy)</strong>
-            <div id="duBackfillDesc" style="font-size:12px;margin-top:2px;line-height:1.4;"></div>
+      <!-- Optional Zero-Duplicacy Backfill Toggle (For Daily Packs during 14.12–19.12 transition) -->
+      <div id="upBackfillWrap" class="du-backfill-box">
+        <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;">
+          <input type="checkbox" id="upBackfillChk" onchange="updateDataPackHint()" style="width:17px;height:17px;margin-top:2px;flex-shrink:0;">
+          <span style="font-size:12.5px;line-height:1.4;">
+            <strong>🛡️ Backfill Mode (Zero Duplicacy)</strong> — Check ONLY when uploading earlier 14.12–19.12 days that are already inside your live totals (auto-deducts exact delta from baseline so Live totals stay unchanged). Leave <strong>unchecked</strong> for fresh daily updates.
           </span>
         </label>
       </div>
 
-      <div class="preview-box" id="dailyFormatHint" style="margin:0 0 10px;font-size:12.5px;"></div>
-      <div class="form-field" style="margin-bottom:10px;">
-        <label for="dailyCsvFile">Option 1: Choose CSV File</label>
-        <input type="file" id="dailyCsvFile" accept=".csv,.tsv,.txt" onchange="onDailyFileSelected(event)">
+      <div id="upOverlapWarn" class="help-form-status err hidden" style="margin:0 0 8px;"></div>
+      <div class="preview-box" id="upPackHint" style="margin:0 0 10px;font-size:12.5px;"></div>
+
+      <div class="form-field" style="margin-bottom:9px;">
+        <label for="upDataFile">Option 1: Choose Excel (.xlsx / .xls) or CSV File</label>
+        <input type="file" id="upDataFile" accept=".xlsx,.xls,.csv,.tsv,.txt" onchange="onDataPackFilePicked(event)">
       </div>
       <div class="form-field">
-        <label for="dailyPasteBox">Option 2: Or Paste Directly from Excel (With Office ID in Col 1 OR Pure Sequence Values)</label>
-        <textarea id="dailyPasteBox" rows="6" placeholder="Paste day-only incremental figures here..." oninput="previewDailyUpload()"></textarea>
+        <label for="upPasteBox">Option 2: Or Paste Directly from Excel / Google Sheets</label>
+        <textarea id="upPasteBox" rows="5" placeholder="Paste rows here (Office ID in Col 1 optional if in fixed top-to-bottom sequence)..." oninput="previewDataPackPaste()"></textarea>
       </div>
-      <div id="dailyUploadStatus" class="help-form-status hidden"></div>
-      <div class="modal-footer no-print">
-        <button type="button" onclick="closeModal('dailyUploadModal')">Cancel</button>
-        <button type="button" id="btnSaveDailyUpload" class="btn-primary" onclick="submitDailyUpload()">Save Day &amp; Refresh Live →</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADMIN MODAL 3: WEEK CALENDAR, HOLIDAYS, WORKING SUNDAY EXCEPTION & MONDAY 12 PM ROLLOVER -->
-  <div id="weekHolidayModal" class="modal-backdrop top-layer" role="dialog" aria-modal="true">
-    <div class="modal modal-analytics" style="max-width:740px;">
-      <div class="modal-head">
-        <div>
-          <h2>📅 Active Week Calendar, Holidays &amp; Rollover</h2>
-          <div class="modal-sub">Mark weekday holidays, mark Sunday as Working (Exception), or compile &amp; close the active week</div>
-        </div>
-        <button type="button" class="no-print" onclick="closeModal('weekHolidayModal')">✕ Close</button>
-      </div>
-      <div class="form-grid" style="margin-bottom:12px;">
-        <div class="form-field">
-          <label for="wkCfgMonday">Active Week Start Date (Monday)</label>
-          <input type="date" id="wkCfgMonday" onchange="renderWeekHolidayRows()">
-        </div>
-        <div class="form-field">
-          <label>Rollover Schedule</label>
-          <div class="preview-box" style="margin:0;padding:7px 10px;font-size:12.5px;">Auto-Rollover: <strong>Every Monday 12:00 PM IST</strong><br><span style="color:var(--muted);">Finalize Sat/Sun data before Mon 12 PM</span></div>
-        </div>
-      </div>
-      <div id="wkCfgDaysList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
-      <div id="wkCfgStatus" class="help-form-status hidden"></div>
+      <div id="upModalStatus" class="help-form-status hidden"></div>
       <div class="modal-footer no-print" style="justify-content:space-between;flex-wrap:wrap;">
-        <button type="button" id="btnRunRolloverNow" class="btn-gold" onclick="triggerManualRollover()" title="Compile Baseline + Active Working Days → Save to History → Update Baseline → Clear Daily Grid for New Week">🔄 Compile &amp; Close Week Now</button>
+        <button type="button" class="btn-excel" onclick="downloadDataPackTemplateCSV()">⬇️ Template CSV</button>
         <div style="display:flex;gap:8px;">
-          <button type="button" onclick="closeModal('weekHolidayModal')">Cancel</button>
-          <button type="button" id="btnSaveWkCfg" class="btn-primary" onclick="submitWeekConfig()">Save Week &amp; Holidays</button>
+          <button type="button" onclick="closeModal('dataUpdateModal')">Cancel</button>
+          <button type="button" id="btnSubmitDataPack" class="btn-primary" onclick="submitDataPackUpload()">Save &amp; Update Live →</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN MODAL 4: SPLIT SHEET INITIALIZATION (CHOOSE ZERO-DUPLICACY BASELINE STRATEGY) -->
-  <div id="splitSetupModal" class="modal-backdrop top-layer" role="dialog" aria-modal="true">
-    <div class="modal modal-analytics" style="max-width:700px;">
+  <!-- ADMIN MODAL 3: ROLLING 7-DAY CALENDAR, WEEKDAY HOLIDAYS, WORKING SUNDAY EXCEPTIONS & KPI DATES -->
+  <div id="calendarHolidayModal" class="modal-backdrop top-layer" role="dialog" aria-modal="true">
+    <div class="modal modal-analytics" style="max-width:780px;">
       <div class="modal-head">
         <div>
-          <h2>⚡ Setup Split Sheets (Zero-Duplicacy Mid-Week Migration)</h2>
-          <div class="modal-sub">Creates <code>master_*</code>, <code>baseline_*</code>, <code>daily_*</code> &amp; <code>week_config</code> (old <code>data_PO</code> &amp; <code>data_BO</code> remain untouched as backup)</div>
+          <h2>📅 Rolling 7 Working Days, Holidays &amp; KPI Dates</h2>
+          <div class="modal-sub">Auto-rollover runs every working day (skips Sundays &amp; Holidays); Weekly Line-Chart Snapshot runs every Monday 12 PM</div>
         </div>
-        <button type="button" class="no-print" onclick="closeModal('splitSetupModal')">✕ Close</button>
+        <button type="button" class="no-print" onclick="closeModal('calendarHolidayModal')">✕ Close</button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
-        <label class="split-opt-card" id="splitOptLiveCard">
-          <input type="radio" name="splitBaseMode" value="live" checked onchange="onSplitModeRadioChange()">
-          <div>
-            <strong>Option A (Recommended Today — Zero Dip &amp; Zero Duplicacy): Keep Current Live Totals + Use Backfill Mode</strong>
-            <div style="font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45;">
-              Copies current live <code>data_PO</code> / <code>data_BO</code> into <code>baseline_*</code> so your live dashboard never drops even for a second. Then, when you upload this week's already-entered Mon–Sat data in <strong>📥 Upload Daily</strong>, keep <strong>🛡️ Backfill Mode (Zero Duplicacy)</strong> checked — Apps Script automatically deducts those days from <code>baseline_*</code> so <code>Live = Baseline + Mon–Sat</code> stays 100% identical with zero double counting!
-            </div>
+
+      <!-- Active 7 Working-Day Slots Preview -->
+      <div class="preview-box" id="calActiveSlotsBox" style="margin:0 0 12px;font-size:12.5px;"></div>
+
+      <!-- Weekday Holidays & Working Sunday Exceptions -->
+      <div class="form-grid" style="margin-bottom:12px;">
+        <div class="form-field" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:9px;padding:10px;">
+          <label>🚫 Add Weekday Holiday (Skips Daily Rollover)</label>
+          <div style="display:flex;gap:6px;margin-bottom:6px;">
+            <input type="date" id="calAddHolDate" style="flex:1;">
+            <input type="text" id="calAddHolName" placeholder="Holiday name" style="flex:1;">
+            <button type="button" class="btn-primary" style="padding:4px 10px;" onclick="addCalendarHoliday()">+ Add</button>
           </div>
-        </label>
-        <label class="split-opt-card" id="splitOptHistCard">
-          <input type="radio" name="splitBaseMode" value="history" onchange="onSplitModeRadioChange()">
-          <div style="flex:1;">
-            <strong>Option B: Seed Baseline Directly from Last Completed Week Snapshot in History</strong>
-            <div style="font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45;">
-              Loads <code>baseline_PO</code> &amp; <code>baseline_BO</code> directly from a closed previous week in <code>history_PO</code> / <code>history_BO</code> (before this Monday). Then upload this week's Mon–Sat data in <strong>Normal Mode</strong> (Backfill OFF).
-            </div>
-            <div id="splitHistWeekWrap" class="hidden" style="margin-top:8px;">
-              <label for="splitHistWeekSelect" style="font-size:12px;font-weight:700;display:block;margin-bottom:3px;">Select Last Completed Week (Closing Baseline):</label>
-              <select id="splitHistWeekSelect" style="width:100%;padding:6px 8px;border:1.5px solid var(--border);border-radius:6px;background:var(--input-bg);color:var(--text);font-size:13.5px;"></select>
-            </div>
+          <div id="calHolidayChips" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+        </div>
+
+        <div class="form-field" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #f59e0b;border-radius:9px;padding:10px;">
+          <label>★ Mark Sunday as Working (Exception)</label>
+          <div style="display:flex;gap:6px;margin-bottom:6px;">
+            <input type="date" id="calAddSunDate" style="flex:1;">
+            <input type="text" id="calAddSunNote" placeholder="Reason (optional)" style="flex:1;">
+            <button type="button" class="btn-gold" style="padding:4px 10px;" onclick="addWorkingSunday()">+ Mark</button>
           </div>
-        </label>
+          <div id="calSunChips" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+        </div>
       </div>
-      <div id="splitSetupStatus" class="help-form-status hidden"></div>
+
+      <!-- Segment "Up to Date" Controls (For Direct Sheet Paste Updates) -->
+      <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:9px;padding:10px;margin-bottom:12px;">
+        <div style="font-family:Cambria,serif;font-weight:700;font-size:14px;color:var(--ip-red-dark);margin-bottom:8px;">🗓️ Data "Up to Date" Badges (Shown on Row 1 KPI Cards &amp; Compiled Baseline)</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;">
+          <div class="form-field"><label for="calCompUpto">Compiled Up To</label><input type="date" id="calCompUpto"></div>
+          <div class="form-field"><label for="calDatePoPosb">DBU POSB Net</label><input type="date" id="calDatePoPosb"></div>
+          <div class="form-field"><label for="calDateBoPosb">SDBU POSB / TD</label><input type="date" id="calDateBoPosb"></div>
+          <div class="form-field"><label for="calDateBoIppb">SDBU IPPB GI/Prem</label><input type="date" id="calDateBoIppb"></div>
+          <div class="form-field"><label for="calDateBoAadhar">SDBU Aadhar/CELC</label><input type="date" id="calDateBoAadhar"></div>
+        </div>
+      </div>
+
+      <!-- Manual Working-Day Rollover + One-Time Sheet Deduplication -->
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:9px 11px;border-radius:9px;border:1px dashed #d97706;background:var(--ip-gold-soft);margin-bottom:10px;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong style="font-size:12.5px;">Manual Roll to Date:</strong>
+          <input type="date" id="calManualRollDate" style="padding:4px 7px;border:1px solid var(--border);border-radius:5px;font-size:13px;">
+          <button type="button" id="btnManualDayRoll" class="btn-navy" style="padding:4px 10px;font-size:12.5px;" onclick="triggerManualDayRollover()">⏭️ Roll Slot 7 → Baseline &amp; Open New Day</button>
+        </div>
+        <button type="button" id="btnOneTimeDeduct" class="btn-gold" style="padding:4px 10px;font-size:12.5px;" onclick="triggerOneTimeBaselineDeduct()" title="If you pasted 14.12–19.12 directly into daily_PO/daily_BO in Google Sheets, click ONCE to deduct them from baseline_* with zero duplicacy">🛡️ Deduct Daily from Baseline (1-Time)</button>
+      </div>
+
+      <div id="calModalStatus" class="help-form-status hidden"></div>
       <div class="modal-footer no-print">
-        <button type="button" onclick="closeModal('splitSetupModal')">Cancel</button>
-        <button type="button" id="btnRunSplitSetup" class="btn-primary" onclick="submitSplitSetup()">⚡ Initialize Split Sheets Now →</button>
+        <button type="button" onclick="closeModal('calendarHolidayModal')">Close</button>
+        <button type="button" id="btnSaveCalCfg" class="btn-primary" onclick="submitCalendarConfig()">Save Calendar &amp; Dates</button>
       </div>
     </div>
   </div>
@@ -5096,7 +5168,7 @@
     let lastDataFingerprint='', isPolling=false, livePollTimer=null, cachedRenderCtx=null;
     let tabRenderState = { summary:false, daily:false, count:false, conn:false, bomonitor:false, segmonitor:false, detail:false, chartview:false };
     let activeWeekConfig = null, isSplitModeBackend = false, dailyPayloadData = null, dailyLoading = false, dailyMetricKey = 'm1';
-    const DAILY_CACHE_KEY = 'daily_payload_v24';
+    const DAILY_CACHE_KEY = 'daily_payload_v28';
     let activeSegMonitorKey = 'anubandh';
     let segCollapsedState = {};
     let slabCollapsedState = { anubandh:false, s0:false, s1:true, s2:true, s3:true, s4:true, s5:false };
@@ -6092,7 +6164,7 @@
           <div class="dbu-upper dbu-upper-row1" onclick="openSegmentInfoModal('m5','done')" title="Click for POSB Net Addition breakdown & 100% achievers">
             <div class="dbu-upper-main">
               <div class="dbu-head-left">
-                <span class="dbu-seg-heading">${sPosb.icon} ${esc(sPosb.label)}</span>
+                <span class="dbu-seg-heading">${sPosb.icon} ${esc(sPosb.label)}</span>${fmtKpiUptoTag('poPosb')}
               </div>
               <div class="dbu-hero-val">${isR?fmtSigned(m5D):fmt(m5D)} acc.${m5Met?'<span class="kpi-star-wrap"><span class="star-100">★</span></span>':''}</div>
               <div class="dbu-upper-meta">
@@ -6257,7 +6329,7 @@
             <div class="kpi-dual">
               <div class="kpi-dual-line"><span class="kpi-dual-lbl">Tgt:</span><strong>${fmtConn(pTC)} conn. (${fmtConn(tTC)} TD desirable)</strong></div>
               <div class="kpi-dual-line"><span class="kpi-dual-lbl">Ach:</span><span>${fmt(pDisp)} accounts (${fmt(tDisp)} TD)</span></div>
-              <div class="kpi-dual-line"><span class="kpi-dual-lbl">Tgt:</span><span>${fmt(pTgt)} accounts (${fmt(tTgt)} TD des.)</span></div>
+              <div class="kpi-dual-line"><span class="kpi-dual-lbl">Tgt:</span><span>${fmt(pTgt)} acc. (${fmt(tTgt)} TD) ${fmtKpiUptoTag('boPosb')}</span></div>
             </div>
           </div>
         </div>`;
@@ -6308,9 +6380,10 @@
         const tgt=s[seg.key+'Tgt'], ach=s[seg.key+'Ach'], gain=s[seg.key+'Gain'], achDisp=isR?gain:ach, p=pct(ach,tgt), is100=p>=100, pend=Math.max(0,tgt-ach), pendP=Math.max(0,100-p);
         const tC=isBO?toBoConn(tgt,seg):0, aC=isBO?toBoConn(achDisp,seg):0, pC=isBO?toBoConn(pend,seg):0;
 
+        const uptoKey = (seg.key==='m6'||seg.key==='m7') ? 'boIppb' : (seg.key==='m8' ? 'boAadhar' : '');
         kH += `<div class="kpi-card ${is100?'kpi-achieved':''}" onclick="openSegmentInfoModal('${seg.key}','done')" title="Click for Target/Achieved breakdown & conversion logic">
           <div class="kpi-top">
-            <div class="kpi-title-row"><span class="kpi-label">${esc(seg.short)}</span><span class="kpi-pct-sm">${p.toFixed(1)}%${is100?' <span class="kpi-star-inline">★</span>':''}</span></div>
+            <div class="kpi-title-row"><span class="kpi-label">${esc(seg.short)}</span><span class="kpi-pct-sm">${p.toFixed(1)}%${is100?' <span class="kpi-star-inline">★</span>':''}</span>${uptoKey ? fmtKpiUptoTag(uptoKey) : ''}</div>
             <span class="kpi-icon-mini">${seg.icon}</span>
           </div>
           <div class="kpi-value">${fmtConn(aC)} conn.${is100?'<span class="kpi-star-wrap"><span class="star-100">★</span></span>':''}</div>
@@ -8766,7 +8839,18 @@
     }
 
 
-    /* ==================== LAZY-LOADED DAY-WISE MONITOR (MON–SUN ACTIVE WEEK) ==================== */
+    /* ==================== COMPACT KPI "UP TO DATE" MICRO-BADGE HELPER ==================== */
+    function fmtKpiUptoTag(segDateKey) {
+      const iso = activeWeekConfig && activeWeekConfig.segmentDates && activeWeekConfig.segmentDates[segDateKey];
+      if (!iso) return '';
+      const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return '';
+      const dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0);
+      const lbl = dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+      return `<span class="kpi-upto-tag" title="Uploaded up to ${esc(iso)}">Up to ${esc(lbl)}</span>`;
+    }
+
+    /* ==================== LAZY-LOADED ROLLING 7 WORKING DAYS MONITOR ==================== */
     function saveDailyLocalCache(payload) {
       openDashDb().then(db => {
         const tx = db.transaction('kv', 'readwrite');
@@ -8799,7 +8883,7 @@
       if (typeof google === 'undefined' || !google.script || !google.script.run) { renderDailyMonitor(); return; }
       dailyLoading = true;
       if (!dailyPayloadData) {
-        document.getElementById('dailyWeekBanner').innerHTML = '<div style="padding:14px;text-align:center;color:var(--muted);font-weight:700;">Loading active week day-wise figures...</div>';
+        document.getElementById('dailyWeekBanner').innerHTML = '<div style="padding:14px;text-align:center;color:var(--muted);font-weight:700;">Loading rolling 7 working days data...</div>';
       }
       google.script.run
         .withSuccessHandler(res => {
@@ -8811,7 +8895,7 @@
             saveDailyLocalCache(res);
           }
           renderDailyMonitor();
-          if (forceFresh) showStatus('Day-wise active week data refreshed!', 'success', 2500);
+          if (forceFresh) showStatus('Rolling 7 working days refreshed!', 'success', 2500);
         })
         .withFailureHandler(e => {
           dailyLoading = false;
@@ -8827,42 +8911,50 @@
       renderDailyMonitor();
     }
 
-    function getDefaultWeekConfigFallback() {
-      const now = new Date(), day = now.getDay();
-      let diff = day === 0 ? -6 : (1 - day);
-      if (day === 1 && now.getHours() < 12) diff = -7;
-      const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff, 12, 0, 0);
-      const dayNames = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-      const fullNames = ['Day 1 (Mon)','Day 2 (Tue)','Day 3 (Wed)','Day 4 (Thu)','Day 5 (Fri)','Day 6 (Sat)','Day 7 (Sun)'];
-      const days = [];
-      for (let d = 0; d < 7; d++) {
-        const dt = new Date(mon.getTime() + d * 86400000);
-        const iso = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
-        const shortDate = dt.toLocaleDateString('en-IN', { day:'2-digit', month:'short' });
-        days.push({ dayIdx:d, dayName:dayNames[d], fullLabel:fullNames[d], dateISO:iso, shortDate, isSunday:d===6, isHoliday:d===6, isWorking:d<6, reason:d===6?'Sunday (Holiday)':'' });
+    function getDefaultRollingConfigFallback() {
+      const slots = [];
+      let cur = new Date();
+      for (let g = 0; g < 20 && slots.length < 7; g++) {
+        if (cur.getDay() !== 0) {
+          const iso = `${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`;
+          slots.push({ slotIdx: slots.length, dateISO: iso, dayName: cur.toLocaleDateString('en-IN',{weekday:'short'}), shortDate: cur.toLocaleDateString('en-IN',{day:'2-digit',month:'short'}), isWorkingSunday:false, isHoliday:false });
+        }
+        cur = new Date(cur.getTime() - 86400000);
       }
-      return { weekStartISO: days[0].dateISO, weekLabel: getCurrentLiveWeekLabel(), sundayWorking:false, sundayNote:'', holidays:{}, days };
+      while (slots.length < 7) slots.push({ slotIdx: slots.length, dateISO:'', dayName:'', shortDate:'Empty', isWorkingSunday:false, isHoliday:false });
+      return { slotDates: slots.map(s=>s.dateISO), slots, compiledUpToDate:'2026-12-13', holidays:{}, workingSundays:{}, segmentDates:{poPosb:'',boPosb:'',boIppb:'',boAadhar:''}, windowLabel:'Last 7 Working Days' };
     }
 
     function renderDailyMonitor() {
-      const sc = getSchema(), isBO = (reportType === 'BO');
-      const wkCfg = (dailyPayloadData && dailyPayloadData.weekConfig) || activeWeekConfig || getDefaultWeekConfigFallback();
-      const days = wkCfg.days || [];
+      const isBO = (reportType === 'BO');
+      const wkCfg = (dailyPayloadData && dailyPayloadData.weekConfig) || activeWeekConfig || getDefaultRollingConfigFallback();
+      const rawSlots = (wkCfg.slots && wkCfg.slots.length === 7) ? wkCfg.slots : getDefaultRollingConfigFallback().slots;
+      // Display chronologically Oldest -> Today (left to right) on the dashboard while Sheet stores Today in Slot 1!
+      const chronoSlots = rawSlots.filter(s => Boolean(s.dateISO)).slice().sort((a, b) => a.dateISO.localeCompare(b.dateISO));
 
-      // Available segment pills (for BO include Total Connections + 8 segments; for PO include all 6 segments)
+      // Daily streams: DBU = Total Rev, Domestic, Parcel+Int, Parcel, Int. Mails | SDBU = Combined Conn, PLI, RPLI, PO Booking
       const pillList = isBO
-        ? [{ key:'totConn', short:'🔢 Total Conn.', isConn:true }, ...sc.map(s => ({ key:s.key, short:s.short, seg:s }))]
-        : sc.map(s => ({ key:s.key, short:s.short, seg:s }));
+        ? [
+            { key:'boConn', short:'🔢 Daily Conn. (PLI+RPLI+Booking)', isConn:true, isRupee:false },
+            { key:'pli',    short:'🛡️ PLI',        idx:0, isRupee:true, perConn:500 },
+            { key:'rpli',   short:'🌾 RPLI',       idx:1, isRupee:true, perConn:500 },
+            { key:'book',   short:'📮 PO Booking', idx:2, isRupee:true, perConn:50 }
+          ]
+        : [
+            { key:'totRev', short:'📈 Total Revenue',   isRupee:true },
+            { key:'dom',    short:'✉️ Domestic Mails',  idx:0, isRupee:true },
+            { key:'comb',   short:'📦🌐 Parcel + Int.', isRupee:true },
+            { key:'par',    short:'📦 Parcel Revenue',  idx:1, isRupee:true },
+            { key:'intl',   short:'🌐 Int. Mails',      idx:2, isRupee:true }
+          ];
       if (!pillList.some(p => p.key === dailyMetricKey)) dailyMetricKey = pillList[0].key;
       const activePill = pillList.find(p => p.key === dailyMetricKey) || pillList[0];
 
       document.getElementById('dailySegPills').innerHTML = pillList.map(p =>
         `<button class="pill-chip ${p.key === dailyMetricKey ? 'active' : ''}" onclick="setDailyMetricKey('${p.key}')">${esc(p.short)}</button>`
       ).join('');
+      document.getElementById('dailyReportTitle').textContent = `📅 Last 7 Working Days (${activePill.short}) — ${currentScopeText}`;
 
-      document.getElementById('dailyReportTitle').textContent = `📅 Day-wise (${activePill.short}) — ${wkCfg.weekLabel || ''} (${currentScopeText})`;
-
-      // Unpack raw daily rows for current reportType
       const divs = (dailyPayloadData && dailyPayloadData.divs) || [];
       const subs = (dailyPayloadData && dailyPayloadData.subs) || [];
       const rawRows = dailyPayloadData ? (isBO ? (dailyPayloadData.boDailyRows || []) : (dailyPayloadData.poDailyRows || [])) : [];
@@ -8873,32 +8965,22 @@
       const allSubs = (!isDiv && reportGroupLevel === 'sub');
       const bySub = isDiv || allSubs, showDivCol = (!isOff && !isDiv && allSubs);
 
-      // Extract single daily value for a row & day index according to activePill
-      const getDayMetricVal = (rowArr, dayIdx) => {
-        const dMat = rowArr[6];
-        if (!dMat || !dMat[dayIdx]) return 0;
-        const dVec = dMat[dayIdx];
-        if (activePill.isConn) {
-          // BO total connections across 7 mandatory segments (skip index 1 TD which is inside index 0 POSB)
-          let cSum = 0;
-          for (let i = 0; i < BO_SCHEMA.length; i++) {
-            if (BO_SCHEMA[i].isSubSegment) continue;
-            cSum += toBoConn(dVec[i] || 0, BO_SCHEMA[i]);
-          }
-          return cSum;
+      const getSlotVal = (rowArr, slotIdx) => {
+        const mat = rowArr[6];
+        if (!mat || !mat[slotIdx]) return 0;
+        const v = mat[slotIdx]; // 3-element array: PO=[Dom,Par,Int] | BO=[PLI,RPLI,Booking]
+        const a0 = Number(v[0] || 0), a1 = Number(v[1] || 0), a2 = Number(v[2] || 0);
+        if (isBO) {
+          if (activePill.key === 'boConn') return Math.round(a0 / 500) + Math.round(a1 / 500) + Math.round(a2 / 50);
+          return Number(v[activePill.idx] || 0);
+        } else {
+          if (activePill.key === 'totRev') return a0 + a1 + a2;
+          if (activePill.key === 'comb') return a1 + a2;
+          return Number(v[activePill.idx] || 0);
         }
-        const mIdx = parseInt(activePill.key.slice(1), 10) - 1;
-        return Number(dVec[mIdx] || 0);
       };
-      const getRowTarget = (rowArr) => {
-        const tgts = rowArr[5] || [];
-        if (activePill.isConn) return BO_TOTAL_TARGET_CONNECTIONS;
-        const mIdx = parseInt(activePill.key.slice(1), 10) - 1;
-        return Number(tgts[mIdx] || 0);
-      };
-      const fmtMetric = v => activePill.isConn ? (fmtConn(v) + 'c') : (activePill.seg ? fmtVal(v, activePill.seg) : fmt(v));
+      const fmtMetric = val => activePill.isConn ? (fmtConn(val) + 'c') : (activePill.isRupee ? ('₹' + fmt(val)) : fmt(val));
 
-      // Filter rows to current scope
       const scoped = [];
       for (let i = 0; i < rawRows.length; i++) {
         const rr = rawRows[i];
@@ -8910,98 +8992,93 @@
         scoped.push({ raw: rr, officeId: rr[0], poName: rr[1], officeType: rr[2], division: div, subDivision: sub });
       }
 
-      // Compute Regional/Scope totals for each of the 7 days
-      const dayTotals = [0, 0, 0, 0, 0, 0, 0];
-      let scopeTarget = 0, workingDaysWithData = 0;
+      // Totals per chronological working slot
+      const slotTotals = {};
+      chronoSlots.forEach(sl => { slotTotals[sl.slotIdx] = 0; });
       scoped.forEach(it => {
-        scopeTarget += getRowTarget(it.raw);
-        for (let d = 0; d < 7; d++) dayTotals[d] += getDayMetricVal(it.raw, d);
+        chronoSlots.forEach(sl => {
+          if (!sl.isHoliday) slotTotals[sl.slotIdx] += getSlotVal(it.raw, sl.slotIdx);
+        });
       });
-      days.forEach((dm, d) => { if (dm.isWorking && dayTotals[d] > 0) workingDaysWithData++; });
-      const workingCount = Math.max(1, workingDaysWithData || days.filter(d => d.isWorking).length);
+      const activeDayCnt = Math.max(1, chronoSlots.filter(sl => !sl.isHoliday && slotTotals[sl.slotIdx] > 0).length || chronoSlots.filter(sl => !sl.isHoliday).length);
 
-      // 1. Render Active Week 7-Day Calendar Strip (Mon–Sun)
+      // 1. Render Rolling 7 Working-Day Cards + Compiled Up To Banner
       const splitNotice = (dailyPayloadData && dailyPayloadData.splitMode === false)
-        ? `<div class="preview-box" style="margin:0 0 8px;font-size:12.5px;">ℹ️ Split Daily sheets are not initialized yet. Log in as Admin (double-click header) and click <strong>⚡ Setup Split Sheets</strong> to activate Day 1 (Mon) – Day 7 (Sun) incremental tracking.</div>`
-        : '';
-      const stripCards = days.map((dm, d) => {
-        const val = dayTotals[d];
-        const statusCls = dm.isHoliday ? 'dc-holiday' : (dm.isSunday && dm.isWorking ? 'dc-sun-work' : (val > 0 ? 'dc-active' : 'dc-empty'));
-        const tagTxt = dm.isHoliday
-          ? (dm.isSunday ? 'SUNDAY HOLIDAY' : ('HOLIDAY' + (dm.reason ? ' • ' + dm.reason : '')))
-          : (dm.isSunday ? '★ WORKING SUNDAY' : (val > 0 ? 'WORKING' : 'PENDING'));
-        return `<div class="daily-day-card ${statusCls}">
-          <div class="ddc-top"><span>${esc(dm.dayName)} • ${esc(dm.shortDate)}</span><span class="ddc-tag">${esc(tagTxt.slice(0, 22))}</span></div>
-          <div class="ddc-val">${dm.isHoliday ? '—' : fmtMetric(val)}</div>
-          <div class="ddc-sub">${dm.isHoliday ? (dm.isSunday ? 'Weekly Off' : 'Marked Holiday') : (scopeTarget > 0 ? pct(val, scopeTarget).toFixed(2) + '% of Tgt' : 'Incremental')}</div>
+        ? `<div class="preview-box" style="margin:0 0 8px;font-size:12.5px;">ℹ️ Split sheets not initialized yet. Enter Admin Mode and click <strong>⚡ Setup Split Sheets</strong>.</div>`
+        : `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:7px;font-size:12px;color:var(--muted);font-weight:700;"><span>📦 Compiled Baseline Up To: <strong style="color:var(--text);">${esc(wkCfg.compiledUpToDate || '2026-12-13')}</strong> • Showing Last ${chronoSlots.length} Working Days (Oldest → Today)</span><span>${isBO ? 'Daily Streams: PLI, RPLI & PO Booking (POSB/TD/IPPB/Aadhar updated period-wise)' : 'Daily Streams: Domestic, Parcel & Int. Mails (POSB updated period-wise)'}</span></div>`;
+
+      const stripCards = chronoSlots.map(sl => {
+        const val = slotTotals[sl.slotIdx] || 0;
+        const isTodaySlot = (sl.slotIdx === 0);
+        const cls = sl.isHoliday ? 'dc-holiday' : (sl.isWorkingSunday ? 'dc-sun-work' : (val > 0 ? 'dc-active' : 'dc-empty'));
+        const tag = sl.isHoliday ? 'HOLIDAY' : (sl.isWorkingSunday ? '★ WORK SUN' : (isTodaySlot ? 'LATEST' : (val > 0 ? 'DONE' : 'AWAITING')));
+        return `<div class="daily-day-card ${cls}">
+          <div class="ddc-top"><span>${esc(sl.dayName)} • ${esc(sl.shortDate)}</span><span class="ddc-tag">${esc(tag)}</span></div>
+          <div class="ddc-val">${sl.isHoliday ? '—' : fmtMetric(val)}</div>
+          <div class="ddc-sub">${sl.isHoliday ? 'Marked Holiday' : (isTodaySlot ? 'Sheet Slot 1' : ('Sheet Slot ' + (sl.slotIdx + 1)))}</div>
         </div>`;
       }).join('');
-      document.getElementById('dailyWeekBanner').innerHTML = splitNotice + `<div class="daily-7-grid">${stripCards}</div>`;
+      document.getElementById('dailyWeekBanner').innerHTML = splitNotice + `<div class="daily-7-grid" style="grid-template-columns:repeat(${Math.max(1, Math.min(7, chronoSlots.length))},minmax(0,1fr));">${stripCards}</div>`;
 
-      // 2. Render Compact 60fps Day-wise Bar Trend SVG (Mon–Sun)
-      const maxD = Math.max(1, ...days.map((dm, d) => dm.isWorking ? dayTotals[d] : 0));
+      // 2. Compact Day-wise Bar Trend SVG (Oldest -> Today)
+      const nBars = Math.max(1, chronoSlots.length);
+      const maxD = Math.max(1, ...chronoSlots.map(sl => sl.isHoliday ? 0 : (slotTotals[sl.slotIdx] || 0)));
       const bw = 900, bh = 165, pL = 54, pR = 24, pT = 24, pB = 34, cW = bw - pL - pR, cH = bh - pT - pB, fY = pT + cH;
-      const slotW = cW / 7;
-      const barsSvg = days.map((dm, d) => {
-        const cx = pL + slotW * d + slotW / 2, v = dm.isWorking ? dayTotals[d] : 0;
-        const barH = dm.isWorking ? Math.max(v > 0 ? 4 : 0, (v / maxD) * cH) : 0;
+      const slotW = cW / nBars;
+      const barsSvg = chronoSlots.map((sl, i) => {
+        const cx = pL + slotW * i + slotW / 2, v = sl.isHoliday ? 0 : (slotTotals[sl.slotIdx] || 0);
+        const barH = sl.isHoliday ? 0 : Math.max(v > 0 ? 4 : 0, (v / maxD) * cH);
         const y = fY - barH;
-        const fill = dm.isHoliday ? '#94a3b8' : (dm.isSunday ? '#d97706' : (isBO ? '#2563eb' : '#b91c1c'));
+        const fill = sl.isHoliday ? '#94a3b8' : (sl.isWorkingSunday ? '#d97706' : (isBO ? '#2563eb' : '#b91c1c'));
         return `<g>
-          ${dm.isHoliday
-            ? `<rect x="${(cx - 26).toFixed(1)}" y="${(fY - 22).toFixed(1)}" width="52" height="22" rx="4" fill="rgba(148,163,184,0.22)" stroke="#94a3b8" stroke-dasharray="3,2"/><text x="${cx.toFixed(1)}" y="${(fY - 8).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#64748b">OFF</text>`
+          ${sl.isHoliday
+            ? `<rect x="${(cx - 26).toFixed(1)}" y="${(fY - 22).toFixed(1)}" width="52" height="22" rx="4" fill="rgba(148,163,184,0.22)" stroke="#94a3b8" stroke-dasharray="3,2"/><text x="${cx.toFixed(1)}" y="${(fY - 8).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#64748b">HOL</text>`
             : `<rect x="${(cx - 26).toFixed(1)}" y="${y.toFixed(1)}" width="52" height="${barH.toFixed(1)}" rx="5" fill="${fill}" opacity="0.90"/><text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="800" fill="${isDarkMode()?'#f8fafc':'#111827'}">${v > 0 ? fmtMetric(v) : '0'}</text>`}
-          <text x="${cx.toFixed(1)}" y="${(fY + 17).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="12" font-weight="700" fill="${dm.isHoliday ? '#94a3b8' : (isDarkMode()?'#e2e8f0':'#374151')}">${esc(dm.dayName)} (${esc(dm.shortDate)})</text>
+          <text x="${cx.toFixed(1)}" y="${(fY + 17).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="12" font-weight="700" fill="${sl.isHoliday ? '#94a3b8' : (isDarkMode()?'#e2e8f0':'#374151')}">${esc(sl.dayName)} (${esc(sl.shortDate)})</text>
         </g>`;
       }).join('');
-      document.getElementById('dailyMiniChart').innerHTML = `<svg width="${bw}" height="${bh}" viewBox="0 0 ${bw} ${bh}" style="width:100%;max-width:960px;min-width:640px;height:auto;display:block;margin:0 auto;"><rect x="${pL}" y="${pT}" width="${cW}" height="${cH}" rx="7" fill="${isDarkMode()?'rgba(15,23,42,0.45)':'rgba(255,251,235,0.55)'}" stroke="${isDarkMode()?'#334155':'#e5dfd8'}"/>${barsSvg}</svg>`;
+      document.getElementById('dailyMiniChart').innerHTML = `<svg width="${bw}" height="${bh}" viewBox="0 0 ${bw} ${bh}" style="width:100%;max-width:960px;min-width:600px;height:auto;display:block;margin:0 auto;"><rect x="${pL}" y="${pT}" width="${cW}" height="${cH}" rx="7" fill="${isDarkMode()?'rgba(15,23,42,0.45)':'rgba(255,251,235,0.55)'}" stroke="${isDarkMode()?'#334155':'#e5dfd8'}"/>${barsSvg}</svg>`;
 
-      // 3. Build Matrix Table (Division-wise / Sub-Division-wise / Office-wise)
-      const visDays = days.filter(dm => !dm.isSunday || dm.isWorking); // Hide Sunday column unless marked working!
-      const headDays = visDays.map(dm =>
-        `<th class="num ${dm.isHoliday ? 'daily-hol-head' : ''}">${esc(dm.dayName)}<div style="font-size:10.5px;font-weight:600;opacity:0.9;">${esc(dm.shortDate)}${dm.isHoliday ? ' (Hol.)' : (dm.isSunday ? ' ★' : '')}</div></th>`
+      // 3. Chronological Matrix Table (Oldest -> Today)
+      const headDays = chronoSlots.map(sl =>
+        `<th class="num ${sl.isHoliday ? 'daily-hol-head' : ''}">${esc(sl.shortDate)}<div style="font-size:10.5px;font-weight:600;opacity:0.9;">${esc(sl.dayName)}${sl.isHoliday ? ' (Hol.)' : (sl.isWorkingSunday ? ' ★' : '')}</div></th>`
       ).join('');
-      document.getElementById('dailyHead').innerHTML = `<tr class="single-head"><th>${isOff ? 'Office Name' : (bySub ? 'Sub-Division Name' : 'Division Name')}</th>${showDivCol ? '<th>Division</th>' : ''}<th class="num">${isOff ? 'Type' : (isBO ? 'BOs' : 'POs')}</th>${headDays}<th class="num anubandh-col-head">Week Total</th><th class="num">Daily Avg.</th></tr>`;
+      document.getElementById('dailyHead').innerHTML = `<tr class="single-head"><th>${isOff ? 'Office Name' : (bySub ? 'Sub-Division Name' : 'Division Name')}</th>${showDivCol ? '<th>Division</th>' : ''}<th class="num">${isOff ? 'Type' : (isBO ? 'BOs' : 'POs')}</th>${headDays}<th class="num anubandh-col-head">7-Day Total</th><th class="num">Daily Avg.</th></tr>`;
 
       let bodyHtml = '';
       if (isOff) {
         const sortedOff = scoped.map(it => {
-          const dArr = days.map((dm, d) => dm.isWorking ? getDayMetricVal(it.raw, d) : 0);
-          const wkTot = dArr.reduce((a, b) => a + b, 0);
-          return { ...it, dArr, wkTot };
-        }).sort((a, b) => b.wkTot - a.wkTot || a.poName.localeCompare(b.poName));
+          const valsBySlot = {}; let tot = 0;
+          chronoSlots.forEach(sl => { const v = sl.isHoliday ? 0 : getSlotVal(it.raw, sl.slotIdx); valsBySlot[sl.slotIdx] = v; tot += v; });
+          return { ...it, valsBySlot, tot };
+        }).sort((a, b) => b.tot - a.tot || a.poName.localeCompare(b.poName));
         const limKey = 'daily_off', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
         const shown = sortedOff.length > lim ? sortedOff.slice(0, lim) : sortedOff;
         const rem = sortedOff.length - shown.length;
-        bodyHtml = shown.map(it => {
-          const avg = it.wkTot / workingCount;
-          return `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(it.officeId)}')">${esc(it.poName)}</a></td><td class="center">${formatOfficeTypeBadge(it.officeType)}</td>${visDays.map(dm => dm.isHoliday ? `<td class="center daily-hol-cell">Hol.</td>` : `<td class="num">${it.dArr[dm.dayIdx] ? fmtMetric(it.dArr[dm.dayIdx]) : '<span style="color:var(--muted)">0</span>'}</td>`).join('')}<td class="num anubandh-col-cell"><strong>${fmtMetric(it.wkTot)}</strong></td><td class="num">${fmtMetric(avg)}</td></tr>`;
-        }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${visDays.length + 4}">Showing ${shown.length} of ${sortedOff.length} offices <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderDailyMonitor()">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${sortedOff.length};renderDailyMonitor()">Show All (${sortedOff.length})</button></td></tr>` : '');
+        bodyHtml = shown.map(it => `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(it.officeId)}')">${esc(it.poName)}</a></td><td class="center">${formatOfficeTypeBadge(it.officeType)}</td>${chronoSlots.map(sl => sl.isHoliday ? `<td class="center daily-hol-cell">Hol.</td>` : `<td class="num">${it.valsBySlot[sl.slotIdx] ? fmtMetric(it.valsBySlot[sl.slotIdx]) : '<span style="color:var(--muted)">0</span>'}</td>`).join('')}<td class="num anubandh-col-cell"><strong>${fmtMetric(it.tot)}</strong></td><td class="num">${fmtMetric(it.tot / activeDayCnt)}</td></tr>`).join('')
+          + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${chronoSlots.length + 4}">Showing ${shown.length} of ${sortedOff.length} offices <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderDailyMonitor()">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${sortedOff.length};renderDailyMonitor()">Show All (${sortedOff.length})</button></td></tr>` : '');
       } else {
         const grpMap = {};
         const initKeys = !bySub ? Object.keys(DIV_SUBDIV_MAP) : (isDiv ? (DIV_SUBDIV_MAP[selDiv] || []) : Object.keys(DIV_SUBDIV_MAP).flatMap(d => DIV_SUBDIV_MAP[d] || []));
-        initKeys.forEach(k => { grpMap[k] = { cnt: 0, div: '', days: [0,0,0,0,0,0,0] }; });
+        initKeys.forEach(k => { grpMap[k] = { cnt: 0, div: '', slots: [0,0,0,0,0,0,0] }; });
         scoped.forEach(it => {
           const gk = (bySub ? it.subDivision : it.division) || 'Unassigned';
-          if (!grpMap[gk]) grpMap[gk] = { cnt: 0, div: it.division, days: [0,0,0,0,0,0,0] };
+          if (!grpMap[gk]) grpMap[gk] = { cnt: 0, div: it.division, slots: [0,0,0,0,0,0,0] };
           grpMap[gk].cnt++;
           if (!grpMap[gk].div) grpMap[gk].div = it.division;
-          for (let d = 0; d < 7; d++) {
-            if (days[d] && days[d].isWorking) grpMap[gk].days[d] += getDayMetricVal(it.raw, d);
-          }
+          chronoSlots.forEach(sl => { if (!sl.isHoliday) grpMap[gk].slots[sl.slotIdx] += getSlotVal(it.raw, sl.slotIdx); });
         });
         bodyHtml = Object.keys(grpMap).map(gk => {
           const g = grpMap[gk];
-          const wkTot = g.days.reduce((a, b) => a + b, 0);
-          const avg = wkTot / workingCount;
+          const tot = chronoSlots.reduce((a, sl) => a + (sl.isHoliday ? 0 : g.slots[sl.slotIdx]), 0);
           const divNm = showDivCol ? (g.div || getParentDivForSub(gk)).replace(/\s*Division$/i, '') : '';
-          return `<tr><td><strong>${esc(gk)}</strong></td>${showDivCol ? `<td>${esc(divNm)}</td>` : ''}<td class="num">${g.cnt}</td>${visDays.map(dm => dm.isHoliday ? `<td class="center daily-hol-cell">Hol.</td>` : `<td class="num">${g.days[dm.dayIdx] ? fmtMetric(g.days[dm.dayIdx]) : '<span style="color:var(--muted)">0</span>'}</td>`).join('')}<td class="num anubandh-col-cell"><strong>${fmtMetric(wkTot)}</strong></td><td class="num">${fmtMetric(avg)}</td></tr>`;
+          return `<tr><td><strong>${esc(gk)}</strong></td>${showDivCol ? `<td>${esc(divNm)}</td>` : ''}<td class="num">${g.cnt}</td>${chronoSlots.map(sl => sl.isHoliday ? `<td class="center daily-hol-cell">Hol.</td>` : `<td class="num">${g.slots[sl.slotIdx] ? fmtMetric(g.slots[sl.slotIdx]) : '<span style="color:var(--muted)">0</span>'}</td>`).join('')}<td class="num anubandh-col-cell"><strong>${fmtMetric(tot)}</strong></td><td class="num">${fmtMetric(tot / activeDayCnt)}</td></tr>`;
         }).join('');
       }
-      document.getElementById('dailyBody').innerHTML = bodyHtml || `<tr><td colspan="${visDays.length + 5}" class="center" style="padding:16px;color:var(--muted);">No daily incremental figures uploaded yet for this week.</td></tr>`;
+      document.getElementById('dailyBody').innerHTML = bodyHtml || `<tr><td colspan="${chronoSlots.length + 5}" class="center" style="padding:16px;color:var(--muted);">No daily figures entered yet for the rolling 7 working days.</td></tr>`;
 
-      const grandWkTot = days.reduce((a, dm, d) => a + (dm.isWorking ? dayTotals[d] : 0), 0);
-      document.getElementById('dailyFoot').innerHTML = `<tr><td>Total</td>${showDivCol ? '<td>All 9 Div.</td>' : ''}<td class="${isOff ? 'center' : 'num'}">${scoped.length}</td>${visDays.map(dm => dm.isHoliday ? `<td class="center daily-hol-cell">Hol.</td>` : `<td class="num">${fmtMetric(dayTotals[dm.dayIdx])}</td>`).join('')}<td class="num anubandh-col-cell">${fmtMetric(grandWkTot)}</td><td class="num">${fmtMetric(grandWkTot / workingCount)}</td></tr>`;
+      const grandTot = chronoSlots.reduce((a, sl) => a + (sl.isHoliday ? 0 : (slotTotals[sl.slotIdx] || 0)), 0);
+      document.getElementById('dailyFoot').innerHTML = `<tr><td>Total</td>${showDivCol ? '<td>All 9 Div.</td>' : ''}<td class="${isOff ? 'center' : 'num'}">${scoped.length}</td>${chronoSlots.map(sl => sl.isHoliday ? `<td class="center daily-hol-cell">Hol.</td>` : `<td class="num">${fmtMetric(slotTotals[sl.slotIdx] || 0)}</td>`).join('')}<td class="num anubandh-col-cell">${fmtMetric(grandTot)}</td><td class="num">${fmtMetric(grandTot / activeDayCnt)}</td></tr>`;
       applyTableSortingTo('#tableDaily');
     }
 
@@ -9012,7 +9089,7 @@
       const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:${hdrBg};color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}</style></head><body><h2>${esc(title)}</h2>${tbl.outerHTML}</body></html>`;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['\ufeff' + htmlDoc], { type:'application/vnd.ms-excel;charset=utf-8;' }));
-      a.download = `Daywise_${reportType==='BO'?'SDBU':'DBU'}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.xls`;
+      a.download = `Last7WorkingDays_${reportType==='BO'?'SDBU':'DBU'}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.xls`;
       a.click();
     }
     function downloadDailyPDF() {
@@ -9023,7 +9100,7 @@
       w.document.close();
     }
 
-    /* ==================== ADMIN MODE: SPLIT SETUP, MASTER UPLOAD, DAILY UPLOAD, HOLIDAYS & ROLLOVER ==================== */
+    /* ==================== ADMIN MODE: DIRECT SYNC, LAZY EXCEL PARSER, UNIFIED 6-PACK UPLOAD & CALENDAR ==================== */
     function parseDelimitedTable(rawText) {
       const txt = String(rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
       if (!txt) return [];
@@ -9031,7 +9108,6 @@
       const delim = (lines[0].indexOf('\t') !== -1) ? '\t' : ',';
       return lines.map(line => {
         if (delim === '\t') return line.split('\t').map(c => c.trim());
-        // RFC-4180 CSV line parser
         const cols = []; let cur = '', inQ = false;
         for (let i = 0; i < line.length; i++) {
           const ch = line[i];
@@ -9044,54 +9120,51 @@
       });
     }
 
-    function openSplitSetupModal() {
-      const wks = poWeeks.length ? poWeeks : boWeeks;
-      const wkCfg = activeWeekConfig || getDefaultWeekConfigFallback();
-      const sel = document.getElementById('splitHistWeekSelect');
-      const priorWks = wks.filter(w => w.weekKey < wkCfg.weekStartISO);
-      const list = priorWks.length ? priorWks : wks;
-      sel.innerHTML = list.length
-        ? [...list].reverse().map(w => `<option value="${esc(w.weekKey)}">${esc(formatWeekDisplayLabel(w.weekKey, w.weekLabel))} (${esc(w.weekKey)})</option>`).join('')
-        : '<option value="">No previous weekly snapshots saved yet</option>';
-      document.querySelector('input[name="splitBaseMode"][value="live"]').checked = true;
-      document.getElementById('splitSetupStatus').className = 'help-form-status hidden';
-      onSplitModeRadioChange();
-      document.getElementById('splitSetupModal').classList.add('open');
-    }
-    function onSplitModeRadioChange() {
-      const mode = document.querySelector('input[name="splitBaseMode"]:checked')?.value || 'live';
-      document.getElementById('splitHistWeekWrap').classList.toggle('hidden', mode !== 'history');
-      document.getElementById('splitOptLiveCard').classList.toggle('active-opt', mode === 'live');
-      document.getElementById('splitOptHistCard').classList.toggle('active-opt', mode === 'history');
-    }
-    function submitSplitSetup() {
-      const mode = document.querySelector('input[name="splitBaseMode"]:checked')?.value || 'live';
-      const histKey = document.getElementById('splitHistWeekSelect')?.value || '';
-      const st = document.getElementById('splitSetupStatus'), btn = document.getElementById('btnRunSplitSetup');
-      if (mode === 'history' && !histKey) {
-        st.textContent = 'No closed weekly snapshot available in history. Please choose Option A (Keep Current Live Totals + Backfill Mode).';
-        st.className = 'help-form-status err';
-        return;
-      }
-      btn.disabled = true; btn.textContent = '⏳ Initializing...';
-      st.textContent = 'Creating master_*, baseline_*, daily_* & week_config in Google Sheets...';
-      st.className = 'help-form-status info';
-      google.script.run
-        .withSuccessHandler(r => {
-          btn.disabled = false; btn.textContent = '⚡ Initialize Split Sheets Now →';
-          st.textContent = '✅ ' + ((r && r.message) || 'Split sheets initialized!');
-          st.className = 'help-form-status ok';
-          dailyPayloadData = null;
-          fetchLatestFromSheet(true);
-        })
-        .withFailureHandler(e => {
-          btn.disabled = false; btn.textContent = '⚡ Initialize Split Sheets Now →';
-          st.textContent = 'Setup failed: ' + (e.message || e);
-          st.className = 'help-form-status err';
-        })
-        .initializeSplitSheets(adminPasscode, { baselineSource: mode, historyWeekKey: histKey });
+    // Lazy-load SheetJS ONLY when Admin picks an .xlsx / .xls file (0 KB overhead for normal users!)
+    function ensureSheetJsLoaded() {
+      return new Promise((resolve, reject) => {
+        if (typeof XLSX !== 'undefined') return resolve(XLSX);
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+        s.onload = () => resolve(window.XLSX);
+        s.onerror = () => reject(new Error('Could not load Excel parser. Please save file as CSV or paste directly from Excel.'));
+        document.head.appendChild(s);
+      });
     }
 
+    function runSyncSheetNow() {
+      const btn = document.getElementById('btnAdminSyncSheet');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Syncing...'; }
+      showStatus('Syncing latest Google Sheet edits into live dashboard Drive caches...', 'info');
+      google.script.run
+        .withSuccessHandler(r => {
+          if (btn) { btn.disabled = false; btn.textContent = '🔄 Sync Sheet'; }
+          dailyPayloadData = null;
+          showStatus((r && r.message) || 'Sheet synced!', 'success', 4000);
+          fetchLatestFromSheet(true);
+          if (activeTab === 'daily') refreshDailyMonitor(true);
+        })
+        .withFailureHandler(e => {
+          if (btn) { btn.disabled = false; btn.textContent = '🔄 Sync Sheet'; }
+          showStatus('Sync failed: ' + (e.message || e), 'error');
+        })
+        .syncSheetNow(adminPasscode);
+    }
+
+    function runInitializeCleanSplit() {
+      if (!confirm('Initialize / Refresh the clean 22-column Rolling 7-Working-Days tabs (master_*, baseline_*, daily_*, week_config)?\n\nExisting data_PO & data_BO tabs remain untouched as backup.')) return;
+      showStatus('Initializing clean 22-column Rolling 7-Working-Days split tabs...', 'info');
+      google.script.run
+        .withSuccessHandler(r => {
+          dailyPayloadData = null;
+          showStatus((r && r.message) || 'Split sheets initialized!', 'success', 6000);
+          fetchLatestFromSheet(true);
+        })
+        .withFailureHandler(e => showStatus('Setup failed: ' + (e.message || e), 'error'))
+        .initializeSplitSheets(adminPasscode, {});
+    }
+
+    /* Master Upload Modal (Preserved & Upgraded) */
     let masterUploadTargetType = 'HOSO';
     function openMasterUploadModal() {
       masterUploadTargetType = reportType;
@@ -9106,8 +9179,8 @@
       document.getElementById('muTypePO').classList.toggle('active', masterUploadTargetType === 'HOSO');
       document.getElementById('muTypeBO').classList.toggle('active', masterUploadTargetType === 'BO');
       document.getElementById('masterFormatHint').innerHTML = masterUploadTargetType === 'BO'
-        ? '<strong>master_BO Expected Columns (13 cols, zero % cols):</strong><br><code>Office ID, BO Name, Office Type, Division, Sub Division, POSB Net Tgt (100), TD Net Des. (50), PLI Tgt, RPLI Tgt, PO Booking Tgt, IPPB GI Tgt, IPPB Prem Tgt, Aadhar/CELC Tgt</code>'
-        : '<strong>master_PO Expected Columns (8 cols, zero % cols):</strong><br><code>Office ID, PO Name, Office Type, Division, Sub Division, Total Rev. Tgt, Parcel+Int. Tgt, POSB Net Tgt</code>';
+        ? '<strong>master_BO (13 cols, zero % cols):</strong> <code>Office ID, BO Name, Office Type, Division, Sub Division, POSB Net Tgt (100), TD Net Des. (50), PLI Tgt, RPLI Tgt, PO Booking Tgt, IPPB GI Tgt, IPPB Prem Tgt, Aadhar/CELC Tgt</code>'
+        : '<strong>master_PO (8 cols, zero % cols):</strong> <code>Office ID, PO Name, Office Type, Division, Sub Division, Total Rev. Tgt, Parcel+Int. Tgt, POSB Net Tgt</code>';
       previewMasterUpload();
     }
     function onMasterFileSelected(ev) {
@@ -9121,24 +9194,18 @@
       const st = document.getElementById('masterPreviewStatus');
       if (!rows.length) { st.className = 'help-form-status hidden'; return; }
       const hasHdr = String(rows[0][0] || '').toLowerCase().includes('office') || String(rows[0][0] || '').toLowerCase().includes('id');
-      const dataCnt = hasHdr ? (rows.length - 1) : rows.length;
-      st.textContent = `Ready to upload ${dataCnt} office row(s) (${rows[0].length} columns detected) into ${masterUploadTargetType==='BO'?'master_BO':'master_PO'}.`;
+      st.textContent = `Ready to upload ${hasHdr ? rows.length - 1 : rows.length} row(s) into ${masterUploadTargetType==='BO'?'master_BO':'master_PO'}.`;
       st.className = 'help-form-status info';
     }
     function downloadCurrentMasterCSV() {
-      const isBO = (masterUploadTargetType === 'BO');
-      const recs = isBO ? boLiveRecords : poLiveRecords;
+      const isBO = (masterUploadTargetType === 'BO'), recs = isBO ? boLiveRecords : poLiveRecords;
       const hdr = isBO
         ? ['Office ID','BO Name','Office Type','Division','Sub Division','POSB Net Tgt','TD Net Des.','PLI Tgt','RPLI Tgt','PO Booking Tgt','IPPB GI Tgt','IPPB Prem Tgt','Aadhar/CELC Tgt']
         : ['Office ID','PO Name','Office Type','Division','Sub Division','Total Rev. Tgt','Parcel+Int. Tgt','POSB Net Tgt'];
       const csvEsc = v => { const s = String(v === null || v === undefined ? '' : v); return /[",\n]/.test(s) ? ('"' + s.replace(/"/g,'""') + '"') : s; };
-      const lines = [hdr.join(',')];
-      recs.forEach(r => {
-        const row = isBO
-          ? [r.officeId, r.poName, r.officeType||'BPO', r.division, r.subDivision, r.m1Tgt||100, r.m2Tgt||50, r.m3Tgt||50000, r.m4Tgt||50000, r.m5Tgt||5000, r.m6Tgt||25, r.m7Tgt||25, r.m8Tgt||50]
-          : [r.officeId, r.poName, r.officeType||'SPO', r.division, r.subDivision, r.m1Tgt||0, r.m6Tgt||0, r.m5Tgt||0];
-        lines.push(row.map(csvEsc).join(','));
-      });
+      const lines = [hdr.join(','), ...recs.map(r => (isBO
+        ? [r.officeId, r.poName, r.officeType||'BPO', r.division, r.subDivision, r.m1Tgt||100, r.m2Tgt||50, r.m3Tgt||50000, r.m4Tgt||50000, r.m5Tgt||5000, r.m6Tgt||25, r.m7Tgt||25, r.m8Tgt||50]
+        : [r.officeId, r.poName, r.officeType||'SPO', r.division, r.subDivision, r.m1Tgt||0, r.m6Tgt||0, r.m5Tgt||0]).map(csvEsc).join(','))];
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type:'text/csv;charset=utf-8;' }));
       a.download = isBO ? 'master_BO_template.csv' : 'master_PO_template.csv';
@@ -9147,15 +9214,14 @@
     function submitMasterUpload() {
       const rows = parseDelimitedTable(document.getElementById('masterPasteBox').value);
       const st = document.getElementById('masterPreviewStatus'), btn = document.getElementById('btnSaveMasterUpload');
-      if (!rows.length) { st.textContent = 'Please upload a CSV file or paste rows first.'; st.className = 'help-form-status err'; return; }
-      btn.disabled = true; btn.textContent = 'Uploading Master...';
-      st.textContent = 'Saving revised master to Google Sheets & rebuilding Drive caches...'; st.className = 'help-form-status info';
+      if (!rows.length) { st.textContent = 'Please select a CSV file or paste rows first.'; st.className = 'help-form-status err'; return; }
+      btn.disabled = true; btn.textContent = 'Uploading...';
+      st.textContent = 'Saving revised master & rebuilding cache...'; st.className = 'help-form-status info';
       google.script.run
         .withSuccessHandler(res => {
           btn.disabled = false; btn.textContent = 'Upload & Rebuild Cache →';
           st.textContent = '✅ ' + ((res && res.message) || 'Master uploaded!'); st.className = 'help-form-status ok';
-          dailyPayloadData = null;
-          fetchLatestFromSheet(true);
+          dailyPayloadData = null; fetchLatestFromSheet(true);
         })
         .withFailureHandler(e => {
           btn.disabled = false; btn.textContent = 'Upload & Rebuild Cache →';
@@ -9164,274 +9230,306 @@
         .uploadMasterSheet(adminPasscode, masterUploadTargetType, rows);
     }
 
-    let dailyUploadMode = 'single';
-    function setDailyUploadMode(mode) {
-      dailyUploadMode = (mode === 'multi') ? 'multi' : 'single';
-      document.getElementById('duModeSingle').classList.toggle('active', dailyUploadMode === 'single');
-      document.getElementById('duModeMulti').classList.toggle('active', dailyUploadMode === 'multi');
-      document.getElementById('duSingleDayWrap').classList.toggle('hidden', dailyUploadMode !== 'single');
-      document.getElementById('duMultiDayWrap').classList.toggle('hidden', dailyUploadMode !== 'multi');
-      // When switching to Multi-Day Backfill, default Backfill No-Duplicacy ON for safety!
-      if (dailyUploadMode === 'multi') {
-        document.getElementById('duBackfillNoDup').checked = true;
-      }
-      updateDailyUploadHint();
-      previewDailyUpload();
-    }
-    function openDailyUploadModal() {
-      const wkCfg = activeWeekConfig || getDefaultWeekConfigFallback();
-      document.getElementById('duReportType').value = reportType;
-      const dSel = document.getElementById('duDaySelect');
-      const sSel = document.getElementById('duStartDaySelect');
-      const eSel = document.getElementById('duEndDaySelect');
-      const todayISO = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; })();
-      const optHtml = (wkCfg.days || []).map(dm => {
-        const tag = dm.isHoliday ? (dm.isSunday ? ' [Sunday Holiday]' : ` [Holiday${dm.reason?': '+dm.reason:''}]`) : (dm.isSunday ? ' [★ Working Sunday]' : '');
-        return `<option value="${dm.dayIdx}">${esc(dm.fullLabel)} — ${esc(dm.shortDate)}${esc(tag)}</option>`;
-      }).join('');
-      dSel.innerHTML = optHtml;
-      sSel.innerHTML = optHtml;
-      eSel.innerHTML = optHtml;
-      const todayMatch = (wkCfg.days || []).find(dm => dm.dateISO === todayISO);
-      if (todayMatch) {
-        dSel.value = String(todayMatch.dayIdx);
-        sSel.value = '0'; // Monday
-        eSel.value = String(Math.min(5, todayMatch.dayIdx)); // Up to today (Sat)
-      } else {
-        sSel.value = '0'; eSel.value = '5';
-      }
-      document.getElementById('duBackfillNoDup').checked = false;
-      document.getElementById('dailyCsvFile').value = '';
-      document.getElementById('dailyPasteBox').value = '';
-      document.getElementById('dailyUploadStatus').className = 'help-form-status hidden';
-      setDailyUploadMode('single');
-      document.getElementById('dailyUploadModal').classList.add('open');
-    }
-    function updateDailyUploadHint() {
-      const isBO = document.getElementById('duReportType').value === 'BO';
-      const wkCfg = activeWeekConfig || getDefaultWeekConfigFallback();
-      const isBackfill = Boolean(document.getElementById('duBackfillNoDup')?.checked);
-      const colsPerDay = isBO ? 8 : 4;
-      const segTxt = isBO
-        ? 'POSB Net, TD Net, PLI, RPLI, PO Booking, IPPB GI, IPPB Prem., Aadhar/CELC'
-        : 'Domestic Mails, Parcel Revenue, Int. Mails, POSB Net';
+    /* Unified 6-Pack + Pre-14.12 Baseline Data Update Modal */
+    const DATA_PACK_META = {
+      po_daily_mails:    { isBO:false, kind:'daily',    cols:['Domestic Mails','Parcel Revenue','Int. Mails'], note:'Total Revenue & Parcel+Int. Mails are auto-calculated. Replaces matching day slot.' },
+      po_period_posb:    { isBO:false, kind:'period',   cols:['POSB Net Addition'], dateKey:'poPosb', note:'Period-wise DBU POSB Net Addition. Updates "Up to" date badge on DBU POSB KPI card.' },
+      po_baseline:       { isBO:false, kind:'baseline', cols:['Domestic Mails','Parcel Revenue','Int. Mails','POSB Net'], note:'Replaces pre-14.12.2026 compiled cumulative figures in baseline_PO.' },
+      bo_daily_core:     { isBO:true,  kind:'daily',    cols:['PLI','RPLI','PO Booking'], note:'Uploaded together daily. Replaces matching day slot in daily_BO.' },
+      bo_period_posb_td: { isBO:true,  kind:'period',   cols:['POSB Net','TD Net'], dateKey:'boPosb', note:'Period-wise SDBU POSB Net & TD Net. Updates "Up to" date badge on SDBU POSB/TD KPI card.' },
+      bo_period_ippb:    { isBO:true,  kind:'ippb',     cols:['IPPB GI Policy','IPPB Premium Acc.'], dateKey:'boIppb', note:'Supports both Single-Date Daily & From–To Period upload with Rollover. Updates IPPB GI & Prem. KPI badges.' },
+      bo_period_aadhar:  { isBO:true,  kind:'period',   cols:['Aadhar/POSA/CELC Tran.'], dateKey:'boAadhar', note:'Period-wise SDBU Aadhar/POSA/CELC. Updates "Up to" date badge on Aadhar/CELC KPI card.' },
+      bo_baseline:       { isBO:true,  kind:'baseline', cols:['POSB Net','TD Net','PLI','RPLI','PO Booking','IPPB GI','IPPB Prem','Aadhar/CELC'], note:'Replaces pre-14.12.2026 compiled cumulative figures in baseline_BO.' }
+    };
+    let ippbDateMode = 'single';
+    let parsedUploadRows = null;
 
-      // Style Backfill card cleanly
-      const bfCard = document.getElementById('duBackfillCard');
-      const bfDesc = document.getElementById('duBackfillDesc');
-      if (bfCard) bfCard.classList.toggle('bf-on', isBackfill);
-      if (bfDesc) {
-        bfDesc.innerHTML = isBackfill
-          ? '<span style="color:#065f46;font-weight:700;">ACTIVE (Zero Duplicacy):</span> Uploaded day(s) will be placed into <code>daily_*</code> AND automatically deducted from <code>baseline_*</code> (via exact delta). <strong>Your live dashboard totals stay 100% unchanged</strong>—safe even if you re-upload a day to fix a typo!'
-          : '<span style="color:#92400e;font-weight:700;">OFF (Normal Live Mode):</span> Use for <strong>fresh new incremental work</strong> not yet in <code>data_PO</code>/<code>data_BO</code> (or if you seeded baseline from last closed week in History). Replaces the selected day and updates Live = Baseline + Daily.';
+    function todayISOString() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function openDataUpdateModal() {
+      const sel = document.getElementById('upPack');
+      sel.value = (reportType === 'BO') ? 'bo_daily_core' : 'po_daily_mails';
+      const tISO = todayISOString();
+      document.getElementById('upSingleDate').value = tISO;
+      document.getElementById('upFromDate').value = tISO;
+      document.getElementById('upToDate').value = tISO;
+      document.getElementById('upBackfillChk').checked = false;
+      document.getElementById('upDataFile').value = '';
+      document.getElementById('upPasteBox').value = '';
+      parsedUploadRows = null;
+      document.getElementById('upModalStatus').className = 'help-form-status hidden';
+      onUpdatePackChange();
+      document.getElementById('dataUpdateModal').classList.add('open');
+    }
+
+    function setIppbDateMode(m) {
+      ippbDateMode = (m === 'range') ? 'range' : 'single';
+      document.getElementById('btnIppbSingle').classList.toggle('active', ippbDateMode === 'single');
+      document.getElementById('btnIppbRange').classList.toggle('active', ippbDateMode === 'range');
+      onUpdatePackChange();
+    }
+
+    function onUpdatePackChange() {
+      const pack = document.getElementById('upPack').value;
+      const meta = DATA_PACK_META[pack] || DATA_PACK_META.po_daily_mails;
+      const isDaily = (meta.kind === 'daily');
+      const isPeriod = (meta.kind === 'period');
+      const isIppb = (meta.kind === 'ippb');
+      const isBase = (meta.kind === 'baseline');
+
+      document.getElementById('upIppbCadenceWrap').classList.toggle('hidden', !isIppb);
+      const showSingle = isDaily || isBase || (isIppb && ippbDateMode === 'single');
+      const showRange = isPeriod || (isIppb && ippbDateMode === 'range');
+      document.getElementById('upSingleDateWrap').classList.toggle('hidden', !showSingle);
+      document.getElementById('upRangeDateWrap').classList.toggle('hidden', !showRange);
+      document.getElementById('upWriteModeWrap').classList.toggle('hidden', !(isPeriod || isIppb));
+      document.getElementById('upBackfillWrap').classList.toggle('hidden', !isDaily);
+
+      document.getElementById('upSingleDateLbl').textContent = isBase ? '2. Compiled Baseline Up To Date (Calendar)' : '2. Select Date (Calendar)';
+      if (isBase && activeWeekConfig && activeWeekConfig.compiledUpToDate) {
+        document.getElementById('upSingleDate').value = activeWeekConfig.compiledUpToDate;
+      }
+      updateDataPackHint();
+    }
+
+    function updateDataPackHint() {
+      const pack = document.getElementById('upPack').value;
+      const meta = DATA_PACK_META[pack] || DATA_PACK_META.po_daily_mails;
+      const curUpto = (meta.dateKey && activeWeekConfig && activeWeekConfig.segmentDates) ? (activeWeekConfig.segmentDates[meta.dateKey] || '') : '';
+      const mode = document.querySelector('input[name="upWriteMode"]:checked')?.value || 'rollover';
+      const isRoll = (meta.kind === 'period' || meta.kind === 'ippb') && mode === 'rollover';
+
+      // Overlap guard for period rollover
+      const warnEl = document.getElementById('upOverlapWarn');
+      const fromISO = (meta.kind === 'ippb' && ippbDateMode === 'single') ? document.getElementById('upSingleDate').value : document.getElementById('upFromDate').value;
+      if (isRoll && curUpto && fromISO && fromISO <= curUpto) {
+        warnEl.textContent = `⚠️ Overlap Alert: Current data is already uploaded up to ${curUpto}, and your selected From Date is ${fromISO}. Adding again could double-count — switch to "Replace Existing Total" if uploading cumulative figures, or pick a From Date after ${curUpto}.`;
+        warnEl.classList.remove('hidden');
+      } else {
+        warnEl.classList.add('hidden');
       }
 
-      const tplBtn = document.getElementById('btnDailyTplCsv');
-      if (dailyUploadMode === 'multi') {
-        let sIdx = parseInt(document.getElementById('duStartDaySelect').value || '0', 10);
-        let eIdx = parseInt(document.getElementById('duEndDaySelect').value || '5', 10);
-        if (eIdx < sIdx) { eIdx = sIdx; document.getElementById('duEndDaySelect').value = String(eIdx); }
-        const nDays = eIdx - sIdx + 1, totCols = nDays * colsPerDay;
-        const sDm = (wkCfg.days || [])[sIdx], eDm = (wkCfg.days || [])[eIdx];
-        if (tplBtn) tplBtn.textContent = `⬇️ ${sDm ? sDm.dayName : 'Mon'}–${eDm ? eDm.dayName : 'Sat'} Template CSV`;
-        document.getElementById('dailyFormatHint').innerHTML = `<strong>Multi-Day Upload (${sDm ? esc(sDm.fullLabel) : ''} → ${eDm ? esc(eDm.fullLabel) : ''}, ${nDays} days × ${colsPerDay} cols = ${totCols} value cols):</strong><br>Col 1: <code>Office ID</code> (optional if exact top-to-bottom sequence), followed by each day's block: <code>${segTxt}</code>.`;
-      } else {
-        const dIdx = parseInt(document.getElementById('duDaySelect').value || '0', 10);
-        const dm = (wkCfg.days || [])[dIdx];
-        if (tplBtn) tplBtn.textContent = `⬇️ ${dm ? dm.dayName : 'Day'} Template CSV`;
-        const warn = (dm && dm.isHoliday) ? `<br><span style="color:#b91c1c;font-weight:800;">⚠️ Note: ${esc(dm.fullLabel)} is currently marked as a Holiday (excluded from totals until unmarked in Week &amp; Holidays).</span>` : '';
-        document.getElementById('dailyFormatHint').innerHTML = `<strong>${isBO ? 'daily_BO' : 'daily_PO'} — ${dm ? esc(dm.fullLabel + ' (' + dm.shortDate + ')') : ''}:</strong> Paste <code>[Office ID,] ${segTxt}</code> (${colsPerDay} cols; Office ID optional if exact top-to-bottom sequence).${warn}`;
-      }
-      const saveBtn = document.getElementById('btnSaveDailyUpload');
-      if (saveBtn && !saveBtn.disabled) {
-        saveBtn.textContent = isBackfill
-          ? (dailyUploadMode === 'multi' ? '🛡️ Backfill Days (Zero Duplicacy) →' : '🛡️ Backfill Day (Zero Duplicacy) →')
-          : (dailyUploadMode === 'multi' ? 'Save Multi-Day & Refresh Live →' : 'Save Day & Refresh Live →');
-      }
+      document.getElementById('upBackfillWrap').classList.toggle('bf-on', Boolean(document.getElementById('upBackfillChk')?.checked));
+      const uptoInfo = curUpto ? `<br><strong>Currently uploaded up to:</strong> ${esc(curUpto)}` : '';
+      document.getElementById('upPackHint').innerHTML = `<strong>Expected Columns (${meta.cols.length} value col${meta.cols.length>1?'s':''}, Office ID in Col 1 optional if fixed sequence):</strong><br><code>[Office ID,] ${meta.cols.join(', ')}</code><br><span style="color:var(--muted);">${esc(meta.note)}</span>${uptoInfo}`;
     }
-    function onDailyFileSelected(ev) {
+
+    async function onDataPackFilePicked(ev) {
       const f = ev.target && ev.target.files && ev.target.files[0]; if (!f) return;
-      const rd = new FileReader();
-      rd.onload = () => { document.getElementById('dailyPasteBox').value = String(rd.result || ''); previewDailyUpload(); };
-      rd.readAsText(f);
+      const st = document.getElementById('upModalStatus');
+      const ext = (f.name.split('.').pop() || '').toLowerCase();
+      if (ext === 'xlsx' || ext === 'xls') {
+        st.textContent = 'Reading Excel workbook (.xlsx/.xls)...'; st.className = 'help-form-status info';
+        try {
+          const XL = await ensureSheetJsLoaded();
+          const buf = await f.arrayBuffer();
+          const wb = XL.read(buf, { type: 'array' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const rows = XL.utils.sheet_to_json(ws, { header: 1, defval: '' });
+          parsedUploadRows = rows;
+          document.getElementById('upPasteBox').value = rows.slice(0, 8).map(r => r.join('\t')).join('\n') + (rows.length > 8 ? `\n... (${rows.length} total rows loaded from ${f.name})` : '');
+          st.textContent = `Loaded ${rows.length} rows (${rows[0] ? rows[0].length : 0} cols) from ${f.name}. Ready to save!`;
+          st.className = 'help-form-status ok';
+        } catch (err) {
+          parsedUploadRows = null;
+          st.textContent = 'Excel read error: ' + (err.message || err); st.className = 'help-form-status err';
+        }
+      } else {
+        const rd = new FileReader();
+        rd.onload = () => {
+          parsedUploadRows = null;
+          document.getElementById('upPasteBox').value = String(rd.result || '');
+          previewDataPackPaste();
+        };
+        rd.readAsText(f);
+      }
     }
-    function previewDailyUpload() {
-      const rows = parseDelimitedTable(document.getElementById('dailyPasteBox').value);
-      const st = document.getElementById('dailyUploadStatus');
+
+    function previewDataPackPaste() {
+      parsedUploadRows = null;
+      const rows = parseDelimitedTable(document.getElementById('upPasteBox').value);
+      const st = document.getElementById('upModalStatus');
       if (!rows.length) { st.className = 'help-form-status hidden'; return; }
-      const isBO = document.getElementById('duReportType').value === 'BO';
-      const colsPerDay = isBO ? 8 : 4;
-      const nDays = dailyUploadMode === 'multi'
-        ? Math.max(1, parseInt(document.getElementById('duEndDaySelect').value || '5', 10) - parseInt(document.getElementById('duStartDaySelect').value || '0', 10) + 1)
-        : 1;
-      const expVals = nDays * colsPerDay;
-      let hdrCnt = 0;
-      for (let r = 0; r < Math.min(2, rows.length); r++) {
-        const c0 = String((rows[r] && rows[r][0]) || '').toLowerCase();
-        const c1 = String((rows[r] && rows[r][1]) || '').toLowerCase();
-        if (c0.includes('office') || c0.includes('id') || c0.includes('day') || c0.includes('domestic') || c0.includes('posb') || c1.includes('day') || c1.includes('domestic') || c1.includes('parcel') || c1.includes('posb')) hdrCnt = r + 1;
-        else break;
-      }
-      const dataCnt = Math.max(0, rows.length - hdrCnt);
-      const detCols = rows[hdrCnt] ? rows[hdrCnt].length : rows[0].length;
-      const modeNote = document.getElementById('duBackfillNoDup').checked ? 'Backfill Zero-Duplicacy ON' : 'Normal Live Mode';
-      const colWarn = (detCols < expVals) ? ` ⚠️ Detected ${detCols} cols, expected ${expVals} (or ${expVals + 1} with Office ID).` : '';
-      st.textContent = `Ready: ${dataCnt} row(s), ${detCols} col(s) detected [${modeNote}].${colWarn}`;
-      st.className = 'help-form-status ' + (colWarn ? 'err' : 'info');
+      st.textContent = `Ready to process ${rows.length} pasted row(s) (${rows[0].length} columns detected).`;
+      st.className = 'help-form-status info';
     }
-    function downloadDailyTemplateCSV() {
-      const isBO = document.getElementById('duReportType').value === 'BO';
-      const recs = isBO ? boLiveRecords : poLiveRecords;
-      const segs = isBO
-        ? ['POSB Net','TD Net','PLI','RPLI','PO Booking','IPPB GI','IPPB Prem.','Aadhar/CELC']
-        : ['Domestic Mails','Parcel Revenue','Int. Mails','POSB Net'];
-      const wkCfg = activeWeekConfig || getDefaultWeekConfigFallback();
-      const sIdx = dailyUploadMode === 'multi' ? parseInt(document.getElementById('duStartDaySelect').value || '0', 10) : parseInt(document.getElementById('duDaySelect').value || '0', 10);
-      const eIdx = dailyUploadMode === 'multi' ? parseInt(document.getElementById('duEndDaySelect').value || '5', 10) : sIdx;
-      const hdr = ['Office ID'];
-      for (let d = sIdx; d <= eIdx; d++) {
-        const dm = (wkCfg.days || [])[d];
-        const pfx = (sIdx === eIdx) ? '' : ((dm ? dm.dayName : ('D' + (d + 1))) + ' ');
-        segs.forEach(s => hdr.push(pfx + s));
-      }
-      const zeroCols = ',' + new Array((eIdx - sIdx + 1) * segs.length).fill('0').join(',');
-      const lines = [hdr.join(','), ...recs.map(r => r.officeId + zeroCols)];
+
+    function downloadDataPackTemplateCSV() {
+      const pack = document.getElementById('upPack').value;
+      const meta = DATA_PACK_META[pack] || DATA_PACK_META.po_daily_mails;
+      const recs = meta.isBO ? boLiveRecords : poLiveRecords;
+      const hdr = ['Office ID', ...meta.cols];
+      const zeros = ',' + new Array(meta.cols.length).fill('0').join(',');
+      const lines = [hdr.join(','), ...recs.map(r => r.officeId + zeros)];
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type:'text/csv;charset=utf-8;' }));
-      a.download = isBO
-        ? (sIdx === eIdx ? `daily_BO_day${sIdx+1}_template.csv` : `daily_BO_day${sIdx+1}_to_day${eIdx+1}_template.csv`)
-        : (sIdx === eIdx ? `daily_PO_day${sIdx+1}_template.csv` : `daily_PO_day${sIdx+1}_to_day${eIdx+1}_template.csv`);
+      a.download = `${pack}_template.csv`;
       a.click();
     }
-    function submitDailyUpload() {
-      const rt = document.getElementById('duReportType').value;
-      const isBackfill = Boolean(document.getElementById('duBackfillNoDup').checked);
-      const rows = parseDelimitedTable(document.getElementById('dailyPasteBox').value);
-      const st = document.getElementById('dailyUploadStatus'), btn = document.getElementById('btnSaveDailyUpload');
-      if (!rows.length) { st.textContent = 'Please upload a CSV file or paste incremental rows first.'; st.className = 'help-form-status err'; return; }
-      btn.disabled = true; btn.textContent = isBackfill ? '⏳ Backfilling (No Duplicacy)...' : '⏳ Saving...';
-      st.textContent = isBackfill
-        ? 'Writing daily figures & auto-deducting exact delta from baseline (Zero Duplicacy)...'
-        : 'Saving incremental figures in Google Sheets & rebuilding live caches...';
-      st.className = 'help-form-status info';
 
-      const onOk = res => {
-        btn.disabled = false; updateDailyUploadHint();
-        st.textContent = '✅ ' + ((res && res.message) || 'Daily data saved!');
-        st.className = 'help-form-status ok';
-        dailyPayloadData = null;
-        fetchLatestFromSheet(true);
-        if (activeTab === 'daily') refreshDailyMonitor(true);
-      };
-      const onErr = e => {
-        btn.disabled = false; updateDailyUploadHint();
-        st.textContent = 'Upload failed: ' + (e.message || e);
-        st.className = 'help-form-status err';
-      };
+    function submitDataPackUpload() {
+      const pack = document.getElementById('upPack').value;
+      const meta = DATA_PACK_META[pack] || DATA_PACK_META.po_daily_mails;
+      const rows = parsedUploadRows || parseDelimitedTable(document.getElementById('upPasteBox').value);
+      const st = document.getElementById('upModalStatus'), btn = document.getElementById('btnSubmitDataPack');
+      if (!rows || !rows.length) { st.textContent = 'Please pick an Excel/CSV file or paste rows first.'; st.className = 'help-form-status err'; return; }
 
-      if (dailyUploadMode === 'multi') {
-        const sIdx = parseInt(document.getElementById('duStartDaySelect').value || '0', 10);
-        const eIdx = parseInt(document.getElementById('duEndDaySelect').value || '5', 10);
-        google.script.run.withSuccessHandler(onOk).withFailureHandler(onErr).uploadDailyMultiDay(adminPasscode, rt, sIdx, eIdx, rows, isBackfill);
-      } else {
-        const dIdx = parseInt(document.getElementById('duDaySelect').value || '0', 10);
-        google.script.run.withSuccessHandler(onOk).withFailureHandler(onErr).uploadDailySlice(adminPasscode, rt, dIdx, rows, isBackfill);
-      }
-    }
+      const showRange = (meta.kind === 'period') || (meta.kind === 'ippb' && ippbDateMode === 'range');
+      const dateISO = document.getElementById('upSingleDate').value;
+      const fromISO = showRange ? document.getElementById('upFromDate').value : dateISO;
+      const toISO = showRange ? document.getElementById('upToDate').value : dateISO;
+      const writeMode = document.querySelector('input[name="upWriteMode"]:checked')?.value || 'rollover';
+      const backfillNoDup = Boolean(meta.kind === 'daily' && document.getElementById('upBackfillChk')?.checked);
 
-    function openWeekHolidayModal() {
-      const wkCfg = activeWeekConfig || getDefaultWeekConfigFallback();
-      document.getElementById('wkCfgMonday').value = wkCfg.weekStartISO || getDefaultWeekConfigFallback().weekStartISO;
-      document.getElementById('wkCfgStatus').className = 'help-form-status hidden';
-      renderWeekHolidayRows(wkCfg);
-      document.getElementById('weekHolidayModal').classList.add('open');
-    }
-    function renderWeekHolidayRows(cfgOpt) {
-      const cfg = cfgOpt || activeWeekConfig || getDefaultWeekConfigFallback();
-      const monStr = document.getElementById('wkCfgMonday').value || cfg.weekStartISO;
-      const m = monStr.match(/^(\d{4})-(\d{2})-(\d{2})/);
-      const mon = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0) : new Date();
-      const fullNames = ['Day 1 (Monday)','Day 2 (Tuesday)','Day 3 (Wednesday)','Day 4 (Thursday)','Day 5 (Friday)','Day 6 (Saturday)','Day 7 (Sunday)'];
-      const holidays = cfg.holidays || {};
-      let html = '';
-      for (let d = 0; d < 7; d++) {
-        const dt = new Date(mon.getTime() + d * 86400000);
-        const iso = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
-        const shortD = dt.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
-        if (d < 6) {
-          const isHol = Boolean(holidays[String(d)] !== undefined || holidays[iso] !== undefined);
-          const reason = holidays[String(d)] || holidays[iso] || '';
-          html += `<div class="wk-day-cfg-row">
-            <label style="display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;min-width:210px;">
-              <input type="checkbox" id="wkHolChk_${d}" ${isHol ? 'checked' : ''} style="width:17px;height:17px;">
-              <span>${fullNames[d]} <small style="color:var(--muted);">(${shortD})</small></span>
-            </label>
-            <span style="font-size:12px;font-weight:700;color:${isHol?'#b91c1c':'#15803d'};min-width:95px;">${isHol?'Mark Holiday':'Working Day'}</span>
-            <input type="text" id="wkHolNote_${d}" value="${esc(reason)}" placeholder="Holiday name (optional, e.g., Gazetted Holiday)" style="flex:1;padding:5px 8px;border:1px solid var(--border);border-radius:6px;font-size:13px;">
-          </div>`;
-        } else {
-          const sunWork = Boolean(cfg.sundayWorking);
-          html += `<div class="wk-day-cfg-row wk-sun-row">
-            <label style="display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer;min-width:210px;">
-              <input type="checkbox" id="wkSunWorkingChk" ${sunWork ? 'checked' : ''} style="width:17px;height:17px;">
-              <span>${fullNames[d]} <small style="color:var(--muted);">(${shortD})</small></span>
-            </label>
-            <span style="font-size:12px;font-weight:800;color:${sunWork?'#b45309':'#64748b'};min-width:95px;">${sunWork?'★ Working Exc.':'Default Holiday'}</span>
-            <input type="text" id="wkSunNote" value="${esc(cfg.sundayNote || '')}" placeholder="Exception note (optional, e.g., Special Drive Working Sunday)" style="flex:1;padding:5px 8px;border:1px solid var(--border);border-radius:6px;font-size:13px;">
-          </div>`;
-        }
-      }
-      document.getElementById('wkCfgDaysList').innerHTML = html;
-    }
-    function submitWeekConfig() {
-      const weekStartISO = document.getElementById('wkCfgMonday').value;
-      const holidays = {};
-      for (let d = 0; d < 6; d++) {
-        const chk = document.getElementById('wkHolChk_' + d);
-        if (chk && chk.checked) {
-          holidays[String(d)] = (document.getElementById('wkHolNote_' + d)?.value || '').trim() || 'Holiday';
-        }
-      }
-      const sundayWorking = Boolean(document.getElementById('wkSunWorkingChk')?.checked);
-      const sundayNote = (document.getElementById('wkSunNote')?.value || '').trim();
-      const st = document.getElementById('wkCfgStatus'), btn = document.getElementById('btnSaveWkCfg');
-      btn.disabled = true; btn.textContent = 'Saving...';
-      st.textContent = 'Updating week_config & rebuilding Drive caches...'; st.className = 'help-form-status info';
+      btn.disabled = true; btn.textContent = '⏳ Saving & Syncing...';
+      st.textContent = 'Writing to Google Sheets & rebuilding live Drive caches...'; st.className = 'help-form-status info';
+
       google.script.run
         .withSuccessHandler(res => {
-          btn.disabled = false; btn.textContent = 'Save Week & Holidays';
-          if (res && res.weekConfig) activeWeekConfig = res.weekConfig;
-          st.textContent = '✅ ' + ((res && res.message) || 'Week calendar saved!'); st.className = 'help-form-status ok';
+          btn.disabled = false; btn.textContent = 'Save & Update Live →';
+          st.textContent = '✅ ' + ((res && res.message) || 'Data saved!'); st.className = 'help-form-status ok';
+          parsedUploadRows = null;
           dailyPayloadData = null;
           fetchLatestFromSheet(true);
           if (activeTab === 'daily') refreshDailyMonitor(true);
         })
         .withFailureHandler(e => {
-          btn.disabled = false; btn.textContent = 'Save Week & Holidays';
+          btn.disabled = false; btn.textContent = 'Save & Update Live →';
+          st.textContent = 'Upload failed: ' + (e.message || e); st.className = 'help-form-status err';
+        })
+        .uploadDataPack(adminPasscode, { packId: pack, dateISO, fromISO, toISO, writeMode, backfillNoDup, rows2D: rows });
+    }
+
+    /* Calendar, Weekday Holidays, Working Sunday Exceptions & Manual Day Rollover Modal */
+    let draftCalHolidays = {}, draftCalWorkingSundays = {};
+
+    function openCalendarHolidayModal() {
+      const cfg = activeWeekConfig || getDefaultRollingConfigFallback();
+      draftCalHolidays = Object.assign({}, cfg.holidays || {});
+      draftCalWorkingSundays = Object.assign({}, cfg.workingSundays || {});
+      const sd = cfg.segmentDates || {};
+      document.getElementById('calCompUpto').value = cfg.compiledUpToDate || '2026-12-13';
+      document.getElementById('calDatePoPosb').value = sd.poPosb || '';
+      document.getElementById('calDateBoPosb').value = sd.boPosb || '';
+      document.getElementById('calDateBoIppb').value = sd.boIppb || '';
+      document.getElementById('calDateBoAadhar').value = sd.boAadhar || '';
+      document.getElementById('calManualRollDate').value = todayISOString();
+      document.getElementById('calModalStatus').className = 'help-form-status hidden';
+
+      const slotPills = (cfg.slots || []).map(s =>
+        `<span style="display:inline-block;padding:2px 7px;margin:2px;border-radius:6px;background:${s.dateISO?'rgba(255,255,255,0.85)':'rgba(148,163,184,0.2)'};border:1px solid var(--border);font-size:11.5px;"><strong>Slot ${s.slotIdx+1}:</strong> ${s.dateISO ? esc(s.shortDate + ' (' + s.dayName + ')') : 'Empty'}</span>`
+      ).join('');
+      document.getElementById('calActiveSlotsBox').innerHTML = `<strong>Active Rolling 7 Working-Day Slots in Google Sheets (Slot 1 = Leftmost):</strong><div style="margin-top:4px;">${slotPills}</div>`;
+      renderCalChips();
+      document.getElementById('calendarHolidayModal').classList.add('open');
+    }
+
+    function renderCalChips() {
+      const hKeys = Object.keys(draftCalHolidays).sort();
+      document.getElementById('calHolidayChips').innerHTML = hKeys.length
+        ? hKeys.map(k => `<span class="cal-chip cal-chip-hol">${esc(k)} (${esc(draftCalHolidays[k])}) <button type="button" onclick="delete draftCalHolidays['${esc(k)}'];renderCalChips()">×</button></span>`).join('')
+        : '<span style="font-size:11.5px;color:var(--muted);">No weekday holidays marked.</span>';
+
+      const sKeys = Object.keys(draftCalWorkingSundays).sort();
+      document.getElementById('calSunChips').innerHTML = sKeys.length
+        ? sKeys.map(k => `<span class="cal-chip cal-chip-sun">★ ${esc(k)} (${esc(draftCalWorkingSundays[k])}) <button type="button" onclick="delete draftCalWorkingSundays['${esc(k)}'];renderCalChips()">×</button></span>`).join('')
+        : '<span style="font-size:11.5px;color:var(--muted);">All Sundays default to Holiday.</span>';
+    }
+
+    function addCalendarHoliday() {
+      const dt = document.getElementById('calAddHolDate').value;
+      if (!dt) return;
+      draftCalHolidays[dt] = (document.getElementById('calAddHolName').value || '').trim() || 'Holiday';
+      document.getElementById('calAddHolDate').value = '';
+      document.getElementById('calAddHolName').value = '';
+      renderCalChips();
+    }
+
+    function addWorkingSunday() {
+      const dt = document.getElementById('calAddSunDate').value;
+      if (!dt) return;
+      const dObj = new Date(dt + 'T12:00:00');
+      if (dObj.getDay() !== 0) {
+        alert('Selected date is not a Sunday! Please pick a Sunday date for Working Sunday Exception.');
+        return;
+      }
+      draftCalWorkingSundays[dt] = (document.getElementById('calAddSunNote').value || '').trim() || 'Working Sunday';
+      document.getElementById('calAddSunDate').value = '';
+      document.getElementById('calAddSunNote').value = '';
+      renderCalChips();
+    }
+
+    function submitCalendarConfig() {
+      const st = document.getElementById('calModalStatus'), btn = document.getElementById('btnSaveCalCfg');
+      btn.disabled = true; btn.textContent = 'Saving...';
+      st.textContent = 'Saving holidays, working Sundays & KPI dates...'; st.className = 'help-form-status info';
+      const payload = {
+        compiledUpToDate: document.getElementById('calCompUpto').value,
+        holidays: draftCalHolidays,
+        workingSundays: draftCalWorkingSundays,
+        segmentDates: {
+          poPosb: document.getElementById('calDatePoPosb').value,
+          boPosb: document.getElementById('calDateBoPosb').value,
+          boIppb: document.getElementById('calDateBoIppb').value,
+          boAadhar: document.getElementById('calDateBoAadhar').value
+        }
+      };
+      google.script.run
+        .withSuccessHandler(res => {
+          btn.disabled = false; btn.textContent = 'Save Calendar & Dates';
+          if (res && res.weekConfig) activeWeekConfig = res.weekConfig;
+          st.textContent = '✅ ' + ((res && res.message) || 'Saved!'); st.className = 'help-form-status ok';
+          dailyPayloadData = null; fetchLatestFromSheet(true);
+          if (activeTab === 'daily') refreshDailyMonitor(true);
+        })
+        .withFailureHandler(e => {
+          btn.disabled = false; btn.textContent = 'Save Calendar & Dates';
           st.textContent = 'Save failed: ' + (e.message || e); st.className = 'help-form-status err';
         })
-        .saveWeekConfig(adminPasscode, { weekStartISO, holidays, sundayWorking, sundayNote });
+        .saveCalendarConfig(adminPasscode, payload);
     }
-    function triggerManualRollover() {
-      const wkCfg = activeWeekConfig || getDefaultWeekConfigFallback();
-      if (!confirm(`Compile & Close Active Week (${wkCfg.weekLabel})?\n\nThis will:\n1. Add all active working days to baseline_PO & baseline_BO\n2. Save the official weekly snapshot to history_PO & history_BO\n3. Clear daily_PO & daily_BO for the next 7 days\n4. Advance active week to next Monday and reset holidays.`)) return;
-      const st = document.getElementById('wkCfgStatus'), btn = document.getElementById('btnRunRolloverNow');
-      btn.disabled = true; btn.textContent = '⏳ Compiling Week...';
-      st.textContent = 'Compiling week totals, archiving history & resetting daily grids...'; st.className = 'help-form-status info';
+
+    function triggerManualDayRollover() {
+      const dt = document.getElementById('calManualRollDate').value;
+      if (!dt) return alert('Select the new working date first.');
+      if (!confirm(`Roll daily slots forward to ${dt}?\n\nSlot 7 (oldest) will be added to Compiled Baseline (baseline_PO & baseline_BO), Slots 1–6 will shift right to Slots 2–7, and Slot 1 will open blank for ${dt}.`)) return;
+      const st = document.getElementById('calModalStatus'), btn = document.getElementById('btnManualDayRoll');
+      btn.disabled = true; btn.textContent = '⏳ Rolling...';
+      st.textContent = 'Rolling Slot 7 to Compiled Baseline & shifting daily window...'; st.className = 'help-form-status info';
       google.script.run
         .withSuccessHandler(res => {
-          btn.disabled = false; btn.textContent = '🔄 Compile & Close Week Now';
-          st.textContent = '✅ ' + ((res && res.message) || 'Weekly rollover complete!'); st.className = 'help-form-status ok';
-          dailyPayloadData = null;
-          histSummaryLoaded.HOSO = false; histSummaryLoaded.BO = false;
-          fetchLatestFromSheet(true);
+          btn.disabled = false; btn.textContent = '⏭️ Roll Slot 7 → Baseline & Open New Day';
+          if (res && res.weekConfig) activeWeekConfig = res.weekConfig;
+          st.textContent = '✅ ' + ((res && res.message) || 'Rolled!'); st.className = 'help-form-status ok';
+          dailyPayloadData = null; fetchLatestFromSheet(true);
           if (activeTab === 'daily') refreshDailyMonitor(true);
         })
         .withFailureHandler(e => {
-          btn.disabled = false; btn.textContent = '🔄 Compile & Close Week Now';
+          btn.disabled = false; btn.textContent = '⏭️ Roll Slot 7 → Baseline & Open New Day';
           st.textContent = 'Rollover failed: ' + (e.message || e); st.className = 'help-form-status err';
         })
-        .compileAndRolloverWeek(adminPasscode, '');
+        .rollToNextWorkingDay(adminPasscode, dt);
+    }
+
+    function triggerOneTimeBaselineDeduct() {
+      if (!confirm('ONE-TIME DEDUPLICATION:\n\nUse this ONLY once after pasting 14.12–19.12 directly into daily_PO & daily_BO in Google Sheets while baseline_* still contains those totals.\n\nApps Script will subtract active daily slots from baseline_* so Live Totals remain 100% unchanged with ZERO duplicacy. Proceed?')) return;
+      const st = document.getElementById('calModalStatus'), btn = document.getElementById('btnOneTimeDeduct');
+      btn.disabled = true; btn.textContent = '⏳ Deducting...';
+      st.textContent = 'Deducting active daily slots from baseline_* (Zero Duplicacy)...'; st.className = 'help-form-status info';
+      google.script.run
+        .withSuccessHandler(res => {
+          btn.disabled = false; btn.textContent = '🛡️ Deduct Daily from Baseline (1-Time)';
+          st.textContent = '✅ ' + ((res && res.message) || 'Deduplication complete!'); st.className = 'help-form-status ok';
+          dailyPayloadData = null; fetchLatestFromSheet(true);
+        })
+        .withFailureHandler(e => {
+          btn.disabled = false; btn.textContent = '🛡️ Deduct Daily from Baseline (1-Time)';
+          st.textContent = 'Failed: ' + (e.message || e); st.className = 'help-form-status err';
+        })
+        .deductActiveDailyFromBaseline(adminPasscode);
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
