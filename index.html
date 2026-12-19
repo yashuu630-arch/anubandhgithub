@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v36-CleanAdminControlPanel-NoDashInAdmin-UniversalDateOrPeriodUpload -->
+  <!-- v37-FixLoaderSyntax-MonthlyUpload-StockPulseSparklines-WeekMonthAnd7DayCharts -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4318,6 +4318,58 @@
       border-color: #1e3a8a;
       box-shadow: 0 3px 10px rgba(30, 58, 138, 0.28);
     }
+
+    /* v37 Stock-Market-Style Wide-Row Daily Pulse Table & Inline 7-Day Sparkline Charts */
+    #tablePulse { border-collapse: separate; border-spacing: 0; width: 100%; }
+    #tablePulse tbody tr { transition: background-color 0.14s ease; }
+    #tablePulse tbody td {
+      height: 68px;
+      padding: 10px 12px;
+      vertical-align: middle;
+    }
+    #tablePulse thead tr.single-head th:first-child { position: sticky; left: 0; z-index: 5; box-shadow: 3px 0 6px -2px rgba(0,0,0,0.28); }
+    #tablePulse tbody td:first-child { position: sticky; left: 0; z-index: 2; background: #ffffff; box-shadow: 3px 0 6px -2px rgba(0,0,0,0.14); }
+    #tablePulse tbody tr:nth-child(even) td:first-child { background: #faf8f5; }
+    #tablePulse tbody tr:hover td:first-child { background: #fffbeb; }
+    #tablePulse tfoot td:first-child { position: sticky; left: 0; z-index: 4; background: #fef2f2; box-shadow: 3px 0 6px -2px rgba(0,0,0,0.18); }
+    .pulse-name-main { font-family: Cambria, Georgia, serif; font-size: 15.5px; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .pulse-name-sub { font-family: 'Roboto', sans-serif !important; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    .pulse-price-now { font-family: 'Roboto', sans-serif !important; font-size: 17px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
+    .pulse-price-prev { font-family: 'Roboto', sans-serif !important; font-size: 14px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .pulse-chg-wrap { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+    .pulse-chg-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: 'Roboto', sans-serif !important; font-size: 13px; font-weight: 800;
+      padding: 3px 9px; border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .pulse-chg-up { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .pulse-chg-dn { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .pulse-chg-flat { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .pulse-chg-delta { font-family: 'Roboto', sans-serif !important; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .pulse-chg-delta.up { color: #15803d; }
+    .pulse-chg-delta.dn { color: #b91c1c; }
+    .pulse-chg-delta.flat { color: var(--muted); }
+    .pulse-spark-cell { padding: 6px 10px !important; text-align: center !important; width: 176px; min-width: 164px; }
+    .pulse-spark-svg { display: block; margin: 0 auto; overflow: visible; }
+    .pulse-kpi-banner {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 10px;
+    }
+    @media (max-width: 820px) { .pulse-kpi-banner { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    body.mobile-view .pulse-kpi-banner { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .pulse-stat-box {
+      border-radius: 10px; padding: 9px 12px;
+      background: var(--surface-alt); border: 1.5px solid var(--border); border-left: 4px solid #1e3a8a;
+    }
+    .pulse-stat-box.ps-up { border-left-color: #16a34a; background: linear-gradient(155deg, #f0fdf4, #dcfce7); }
+    .pulse-stat-box.ps-dn { border-left-color: #dc2626; background: linear-gradient(155deg, #fff5f5, #fee2e2); }
+    .pulse-stat-lbl { font-family: Cambria, serif; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .pulse-stat-val { font-family: 'Roboto', sans-serif !important; font-size: 18px; font-weight: 900; color: var(--text); margin-top: 2px; }
+    .pulse-stat-sub { font-family: 'Roboto', sans-serif !important; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 1px; }
+    .up-week-preview {
+      margin-top: 6px; padding: 6px 10px; border-radius: 7px;
+      background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a;
+      font-size: 12px; font-weight: 700;
+    }
   </style>
 </head>
 <body class="portal-open">
@@ -4456,6 +4508,12 @@
         <span id="adminWindowInfo">📅 Active 7 Working Days: —</span>
       </div>
       <div class="admin-cards-grid">
+        <button type="button" class="admin-action-card" onclick="openMonthlyCompleteModal()">
+          <div class="ac-top"><span class="ac-icon">🗓️</span><span class="ac-title">Upload Month Complete</span></div>
+          <div class="ac-desc">One-time complete monthly upload (e.g. Nov 2026 all segments) for Monthly Trend &amp; Baseline.</div>
+          <span class="ac-pill">Nov 2026 / Full Month →</span>
+        </button>
+
         <button type="button" class="admin-action-card ac-navy" onclick="openDataUpdateModal()">
           <div class="ac-top"><span class="ac-icon">📥</span><span class="ac-title">Update Data</span></div>
           <div class="ac-desc">Upload Excel (.xlsx/.xls) or CSV file by Date or Period for any DBU or SDBU segment.</div>
@@ -4555,6 +4613,7 @@
         <div id="floatingPillDock" class="floating-pill-dock no-print">
           <div class="floating-pill-bar view-tabs" role="tablist">
             <button id="tabSummary" class="pill-tab-btn tab-btn active" onclick="switchTab('summary')">📋 Summary</button>
+            <button id="tabPulse" class="pill-tab-btn tab-btn" onclick="switchTab('pulse')">📊 Daily Pulse</button>
             <button id="tabDaily" class="pill-tab-btn tab-btn" onclick="switchTab('daily')">📅 Day-wise</button>
             <button id="tabCount" class="pill-tab-btn tab-btn" onclick="switchTab('count')">★ Offices Achieved</button>
             <button id="tabConn" class="pill-tab-btn tab-btn hidden" onclick="switchTab('conn')">🔢 Connections Slab</button>
@@ -4588,6 +4647,35 @@
                 <div class="leaderboard-card" id="lbCaptureDiv"><div class="chart-title" style="margin-bottom:9px;"><span>🏛️ Division-wise Leaderboard</span><span style="display:inline-flex;align-items:center;gap:6px;"><span style="font-size:12px;color:var(--muted);" id="divLbCount">9 Divisions</span><button class="btn-gold no-print" id="btnLbDivSnap" style="padding:2px 8px;font-size:11.5px;" onclick="captureLeaderboardPNG('div','btnLbDivSnap')">📸 Snapshot</button></span></div><div class="lb-scroll-box"><div id="divLeaderboardList" class="lb-list"></div></div></div>
                 <div class="leaderboard-card sub-lb" id="lbCaptureSub"><div class="chart-title" style="margin-bottom:9px;"><span>📍 Sub-Division-wise Leaderboard</span><span style="display:inline-flex;align-items:center;gap:6px;"><span style="font-size:12px;color:var(--muted);" id="subLbCount">Scroll ↕</span><button class="btn-gold no-print" id="btnLbSubSnap" style="padding:2px 8px;font-size:11.5px;" onclick="captureLeaderboardPNG('sub','btnLbSubSnap')">📸 Snapshot</button></span></div><div class="lb-scroll-box"><div id="subLeaderboardList" class="lb-list"></div></div></div>
               </div>
+            </div>
+          </div>
+
+          <!-- TAB 1A: Stock-Market-Style Daily Pulse (Present Date + % Improvement vs Previous Day + Wide-Row 7-Day Mini Sparklines) -->
+          <div id="viewPulse" class="hidden">
+            <div class="table-card" id="pulseCaptureArea">
+              <div class="report-bar">
+                <span class="report-bar-title" id="pulseReportTitle">📊 Daily Pulse — Day-on-Day Improvement &amp; 7-Day Trend</span>
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;" class="no-print">
+                  <div id="pulseSegPills" class="chart-pills"></div>
+                  <div class="chart-pills rep-lvl-toggle" data-rep-lvl>
+                    <button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button>
+                    <button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button>
+                  </div>
+                  <div class="report-bar-actions">
+                    <button class="btn-act-neutral" onclick="refreshDailyMonitor(true)">↻ Sync</button>
+                    <button class="btn-act-neutral" onclick="openFullScreenReport('pulse')">⛶ Full Screen</button>
+                    <button class="btn-gold" id="btnPulseSnap" onclick="captureReportPNG('pulse','btnPulseSnap')">📸 Screenshot</button>
+                    <button class="btn-excel" onclick="downloadPulseExcel()">📊 Excel</button>
+                    <button class="btn-pdf" onclick="downloadPulsePDF()">📄 PDF</button>
+                  </div>
+                </div>
+              </div>
+              <div style="padding:11px 14px 4px;">
+                <div id="pulseKpiBanner" class="pulse-kpi-banner"></div>
+                <div id="pulseTopChart" class="chart-3d-scroll"></div>
+              </div>
+              <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view sparkline &amp; totals</div>
+              <div class="table-wrap"><table id="tablePulse"><thead id="pulseHead"></thead><tbody id="pulseBody"></tbody><tfoot id="pulseFoot"></tfoot></table></div>
             </div>
           </div>
 
@@ -4687,16 +4775,32 @@
               <div id="barChartList" class="chart-3d-scroll"></div>
             </div>
 
-            <!-- Collapsible Line Chart -->
+            <!-- Collapsible Week-wise & Month-wise Line Chart -->
             <div class="line-chart-card">
               <div class="chart-title">
                 <span id="lineChartHeading" style="cursor:pointer;" onclick="toggleSection('lineChartContainer','chevLine')">Week-wise Performance Line Chart (%)</span>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" class="no-print">
+                  <div class="chart-pills" id="lineModeTogglePills">
+                    <button id="btnLineModeWeekly" class="pill-chip active" onclick="setMainLineMode('weekly')">📅 Week-wise</button>
+                    <button id="btnLineModeMonthly" class="pill-chip" onclick="setMainLineMode('monthly')">🗓️ Month-wise</button>
+                  </div>
                   <div id="lineChartMetricPills" class="chart-pills"></div>
                   <button class="btn-act-neutral" style="padding:3px 9px;font-size:12px;" onclick="openFullScreenReport('linechart')">⛶ Full Screen</button><button class="btn-gold" id="btnLineChartSnap" style="padding:3px 9px;font-size:12px;" onclick="captureReportPNG('linechart','btnLineChartSnap')">📸 Screenshot</button><span class="sec-toggle-btn" id="chevLine" style="cursor:pointer;" onclick="toggleSection('lineChartContainer','chevLine')">▾ Collapse</span>
                 </div>
               </div>
               <div id="lineChartContainer" class="chart-3d-scroll"></div>
+            </div>
+
+            <!-- Last 7 Working Days Progress Chart -->
+            <div class="line-chart-card" id="chartView7DayCard">
+              <div class="chart-title">
+                <span id="chart7DayHeading" style="cursor:pointer;" onclick="toggleSection('chartView7DayBox','chev7Day')">📈 Last 7 Working Days Daily Progress Chart</span>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" class="no-print">
+                  <div id="chart7DaySegPills" class="chart-pills"></div>
+                  <button class="btn-act-neutral" style="padding:3px 9px;font-size:12px;" onclick="openFullScreenReport('daily7chart')">⛶ Full Screen</button><button class="btn-gold" id="btn7DayChartSnap" style="padding:3px 9px;font-size:12px;" onclick="captureReportPNG('daily7chart','btn7DayChartSnap')">📸 Screenshot</button><span class="sec-toggle-btn" id="chev7Day" style="cursor:pointer;" onclick="toggleSection('chartView7DayBox','chev7Day')">▾ Collapse</span>
+                </div>
+              </div>
+              <div id="chartView7DayBox" class="chart-3d-scroll"></div>
             </div>
           </div>
         </div>
@@ -5089,6 +5193,50 @@
     </div>
   </div>
 
+  <!-- ADMIN MODAL 1B: ONE-TIME COMPLETE MONTH UPLOAD (e.g., NOVEMBER 2026 COMPLETE ALL SEGMENTS) -->
+  <div id="monthlyCompleteModal" class="modal-backdrop top-layer" role="dialog" aria-modal="true">
+    <div class="modal modal-analytics" style="max-width:620px;">
+      <div class="modal-head">
+        <div>
+          <h2>🗓️ Upload Complete Month Data (All Segments)</h2>
+          <div class="modal-sub">Saves full 1st-to-last-date month file for Monthly Trend &amp; updates Compiled Baseline</div>
+        </div>
+        <button type="button" class="no-print" onclick="closeModal('monthlyCompleteModal')">✕ Close</button>
+      </div>
+      <div class="form-grid" style="margin-bottom:12px;">
+        <div class="form-field">
+          <label for="mcMonthSelect">1. Select Month</label>
+          <select id="mcMonthSelect">
+            <option value="2026-11" selected>November 2026 (01 Nov – 30 Nov)</option>
+            <option value="2026-12">December 2026 (01 Dec – 31 Dec)</option>
+            <option value="2027-01">January 2027 (01 Jan – 31 Jan)</option>
+            <option value="2027-02">February 2027 (01 Feb – 28 Feb)</option>
+            <option value="2027-03">March 2027 (01 Mar – 31 Mar)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="mcReportType">2. Select Dashboard</label>
+          <select id="mcReportType">
+            <option value="HOSO">🏛️ DBU — HOs / SOs (All 4 Segments)</option>
+            <option value="BO">🏘️ SDBU — BOs (All 8 Segments)</option>
+          </select>
+        </div>
+        <div class="form-field" style="grid-column:1 / -1;">
+          <label for="mcFileInput">3. Upload Excel (.xlsx / .xls) or CSV File</label>
+          <input type="file" id="mcFileInput" accept=".xlsx,.xls,.csv,.tsv,.txt" onchange="onMonthlyCompleteFilePicked(event)">
+        </div>
+      </div>
+      <div id="mcStatus" class="help-form-status hidden"></div>
+      <div class="modal-footer no-print" style="justify-content:space-between;flex-wrap:wrap;">
+        <button type="button" class="btn-excel" onclick="downloadMonthlyCompleteTemplateCSV()">⬇️ Template CSV</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" onclick="closeModal('monthlyCompleteModal')">Cancel</button>
+          <button type="button" id="btnSubmitMonthlyComplete" class="btn-primary" onclick="submitMonthlyCompleteUpload()">Upload Month &amp; Save →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ADMIN MODAL 2: CLEAN DATA UPDATE MODAL (DATE UPLOAD DEFAULT / PERIOD UPLOAD, FILE ONLY) -->
   <div id="dataUpdateModal" class="modal-backdrop top-layer" role="dialog" aria-modal="true">
     <div class="modal modal-analytics" style="max-width:640px;">
@@ -5143,6 +5291,7 @@
             <strong style="color:var(--muted);">→</strong>
             <input type="date" id="upToDate" onchange="checkUploadOverlap()">
           </div>
+          <div id="upPeriodWeekBadge" class="up-week-preview hidden"></div>
         </div>
 
         <!-- 4. Rollover vs Replace (Shown for Period Upload & Period-wise Streams) -->
@@ -5257,7 +5406,7 @@
 
     (function setupApiBridge() {
       if (typeof google !== 'undefined' && google.script && google.script.run) return;
-      const GET_ACTIONS = new Set(['getInitialData','getDailyData','getAllHistory','getHistorySummary','getWeekSnapshot','getRangeSnapshots','getOfficeHistory','getSahastraveerData']);
+      const GET_ACTIONS = new Set(['getInitialData','getDailyData','getAllHistory','getHistorySummary','getMonthlySummary','getWeekSnapshot','getRangeSnapshots','getOfficeHistory','getSahastraveerData']);
       function fetchWithRetry(fnName, args, attempt) {
         const isGet = GET_ACTIONS.has(fnName);
         const maxRetries = isGet ? 3 : 0; // Up to 4 attempts total with progressive jittered backoff (~10–12s burst absorption)
@@ -5348,7 +5497,7 @@
     ];
 
     let poLiveRecords=[], boLiveRecords=[], poWeeks=[], boWeeks=[], poFirst100Map={}, boFirst100Map={}, poWeeklyHistory=[], boWeeklyHistory=[];
-    let poHistSummary=[], boHistSummary=[], histSummaryLoaded={ HOSO:false, BO:false }, singleOfficeTrendCache={};
+    let poHistSummary=[], boHistSummary=[], poMonthSummary=[], boMonthSummary=[], histSummaryLoaded={ HOSO:false, BO:false }, singleOfficeTrendCache={}, monthChartCumulative=true;
     let activeRecords=[], currentFilteredData=[], currentScopeText='Ajmer Region', currentPeriodText='Live Data';
     let allWeeklyHistory=[], rangeWeeksData=[], isAdmin=false, adminPasscode='', activeTab='summary', reportType='HOSO';
     const TABLE_PAGE_SIZE = 100;
@@ -5358,9 +5507,9 @@
     let barChartMetric='anubandh', barChartLevel='div', lineChartMetric='anubandh', mainLineMode='weekly', lbMetric='overall', activeBoMonitorSlab='anubandh', reportGroupLevel='div';
     let officeChartMode='weekly', officeChartMetric='anubandh', currentOfficeRec=null, currentOfficeHistory={ weekly:[], monthly:[] };
     let lastDataFingerprint='', isPolling=false, livePollTimer=null, cachedRenderCtx=null;
-    let tabRenderState = { summary:false, daily:false, count:false, conn:false, bomonitor:false, segmonitor:false, detail:false, chartview:false };
+    let tabRenderState = { summary:false, pulse:false, daily:false, count:false, conn:false, bomonitor:false, segmonitor:false, detail:false, chartview:false };
     let activeWeekConfig = null, isSplitModeBackend = false, dailyPayloadData = null, dailyLoading = false, dailyMetricKey = 'm1';
-    const DAILY_CACHE_KEY = 'daily_payload_v28';
+    const DAILY_CACHE_KEY = 'daily_payload_v30';
     let activeSegMonitorKey = 'anubandh';
     let segCollapsedState = {};
     let slabCollapsedState = { anubandh:false, s0:false, s1:true, s2:true, s3:true, s4:true, s5:false };
@@ -5900,6 +6049,7 @@
       barChartMetric = lineChartMetric = officeChartMetric = 'anubandh';
       lbMetric = 'overall';
       mainLineMode = 'weekly';
+      if (document.getElementById('btnLineModeWeekly')) { document.getElementById('btnLineModeWeekly').classList.add('active'); document.getElementById('btnLineModeMonthly').classList.remove('active'); }
 
       const pcDiv = document.getElementById('pcDivision');
       if (pcDiv && pcDiv.options.length) {
@@ -5915,7 +6065,7 @@
       activeTab = 'summary';
       document.getElementById('standardReportsWrap').classList.remove('hidden');
       document.getElementById('viewPerfCard').classList.add('hidden');
-      ['Summary','Daily','Count','Conn','BoMonitor','SegMonitor','Detail'].forEach(n => {
+      ['Summary','Pulse','Daily','Count','Conn','BoMonitor','SegMonitor','Detail'].forEach(n => {
         const k = n.toLowerCase();
         document.getElementById('view'+n).classList.toggle('hidden', k !== 'summary');
         document.getElementById('tab'+n).classList.toggle('active', k === 'summary');
@@ -6209,10 +6359,19 @@
         if (activeTab === 'chartview' && reportType === rt) renderMainLineChart();
       };
       const safetyTimer = setTimeout(finish, 12000);
+      // Fetch true 1st-to-last-date monthly summary in parallel for Month-wise Line Chart
+      try {
+        google.script.run.withSuccessHandler(mRes => {
+          if (Array.isArray(mRes)) {
+            if (rt === 'BO') boMonthSummary = mRes; else poMonthSummary = mRes;
+            if (activeTab === 'chartview' && reportType === rt && mainLineMode === 'monthly') renderMainLineChart();
+          }
+        }).withFailureHandler(() => {}).getMonthlySummary(rt);
+      } catch (e) {}
       google.script.run.withSuccessHandler(res => {
         clearTimeout(safetyTimer);
         try {
-          const list = Array.isArray(res) ? consolidateBaselineWeeks(res) : [];
+          const list = Array.isArray(res) ? res : [];
           if (rt === 'BO') boHistSummary = list; else poHistSummary = list;
           histSummaryLoaded[rt] = true;
         } catch(e) {}
@@ -7075,13 +7234,14 @@
       if (tabRenderState[activeTab]) return;
       const allSubs = (!c.isDiv && reportGroupLevel === 'sub');
       if (activeTab === 'summary') { renderSummary(c.isOff ? c.data : c.grp, c.s, c.isDiv, c.isR, c.isOff, allSubs); renderLeaderboard(c.data); }
+      else if (activeTab === 'pulse') { ensureDailyLoadedAndRender(); }
       else if (activeTab === 'daily') { ensureDailyLoadedAndRender(); }
       else if (activeTab === 'count') { renderCountReport(c.data, c.s, c.isDiv, c.div, c.sub, allSubs); }
       else if (activeTab === 'conn' && reportType === 'BO') { renderConnSlabReport(c.data, c.isDiv, c.div, c.sub, allSubs); }
       else if (activeTab === 'bomonitor' && reportType === 'BO') { renderBoMonitorReport(c.data); }
       else if (activeTab === 'segmonitor') { renderSegMonitorReport(c.data); }
       else if (activeTab === 'detail') { renderDetail(c.data, c.isR); }
-      else if (activeTab === 'chartview') { renderMain3DCylinderChart(c.isOff ? c.data : c.grp, c.isDiv, c.isOff); ensureChartHistoryLoaded(); }
+      else if (activeTab === 'chartview') { renderMain3DCylinderChart(c.isOff ? c.data : c.grp, c.isDiv, c.isOff); ensureChartHistoryLoaded(); ensureDailyLoadedAndRender(); }
       tabRenderState[activeTab] = true;
     }
 
@@ -7297,7 +7457,9 @@
       if (typeof html2canvas==='undefined') return alert('Screenshot library loading...');
       const targetMap = {
         summary: { el: document.getElementById('viewSummary') && document.getElementById('viewSummary').querySelector('.table-card'), prefix:'Summary_Report', label:'Summary Report' },
+        pulse: { el: document.getElementById('pulseCaptureArea'), prefix:'Daily_Pulse_Report', label:'Daily Pulse Report' },
         daily: { el: document.getElementById('dailyMonitorCaptureArea'), prefix:'Daywise_Performance', label:'Day-wise Performance Report' },
+        daily7chart: { el: document.getElementById('chartView7DayCard'), prefix:'Last7Days_Progress_Chart', label:'Last 7 Working Days Chart' },
         count: { el: document.getElementById('viewCount'), prefix:'Offices_Achieved', label:'Offices Achieved Report' },
         conn: { el: document.getElementById('viewConn'), prefix:'Connections_Slab', label:'Connections Slab Report' },
         detail: { el: document.getElementById('viewDetail'), prefix:'Detailed_Report', label:'Detailed Report' },
@@ -7910,6 +8072,14 @@
       return a;
     }
 
+    function setMainLineMode(m) {
+      mainLineMode = (m === 'monthly') ? 'monthly' : 'weekly';
+      const bW = document.getElementById('btnLineModeWeekly'), bM = document.getElementById('btnLineModeMonthly');
+      if (bW) bW.classList.toggle('active', mainLineMode === 'weekly');
+      if (bM) bM.classList.toggle('active', mainLineMode === 'monthly');
+      renderMainLineChart();
+    }
+
     function renderMainLineChart() {
       const sc=getSchema(), isBO=reportType==='BO', isAnu=lineChartMetric==='anubandh', m=isAnu?null:(sc.find(x=>x.key===lineChartMetric)||sc[0]), mN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
       const selOid = document.getElementById('fOfficeName').value;
@@ -7944,9 +8114,12 @@
       } else {
         const div = getSelectedDiv(), sub = document.getElementById('fSubDivision').value;
         const sumHist = isBO ? boHistSummary : poHistSummary;
-        if (sumHist.length) {
+        const monHist = isBO ? boMonthSummary : poMonthSummary;
+        if (mainLineMode === 'monthly' && monHist.length) {
+          pts = monHist.map(mo => makeBucketPt(mo.monthLabel, aggregateSummaryBuckets(mo.buckets, div, sub, sc)));
+        } else if (sumHist.length) {
           if (mainLineMode === 'weekly') {
-            pts = sumHist.map(w => makeBucketPt(formatWeekDisplayLabel(w.weekKey, w.weekLabel), aggregateSummaryBuckets(w.buckets, div, sub, sc)));
+            pts = sumHist.map(w => makeBucketPt(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel), aggregateSummaryBuckets(w.buckets, div, sub, sc)));
           } else {
             const mm = {};
             sumHist.forEach(w => {
@@ -8666,8 +8839,8 @@
       const dock = document.querySelector('#floatingPillDock .floating-pill-bar');
       if (!dock) return;
       const orderIds = isBO
-        ? ['tabSummary', 'tabDaily', 'tabConn', 'tabBoMonitor', 'tabSegMonitor', 'tabCount', 'tabChartView', 'tabPerfCard']
-        : ['tabSummary', 'tabDaily', 'tabCount', 'tabSegMonitor', 'tabChartView', 'tabDetail', 'tabPerfCard'];
+        ? ['tabSummary', 'tabPulse', 'tabDaily', 'tabConn', 'tabBoMonitor', 'tabSegMonitor', 'tabCount', 'tabChartView', 'tabPerfCard']
+        : ['tabSummary', 'tabPulse', 'tabDaily', 'tabCount', 'tabSegMonitor', 'tabChartView', 'tabDetail', 'tabPerfCard'];
       orderIds.forEach(id => {
         const el = document.getElementById(id);
         if (el) dock.appendChild(el);
@@ -8678,7 +8851,7 @@
       activeTab = tab; const isC = tab==='perfcard', isCv = tab==='chartview';
       document.getElementById('standardReportsWrap').classList.toggle('hidden', isC);
       document.getElementById('viewPerfCard').classList.toggle('hidden', !isC);
-      ['Summary','Daily','Count','Conn','BoMonitor','SegMonitor','Detail'].forEach(n => { const k = n.toLowerCase(); document.getElementById('view'+n).classList.toggle('hidden', isCv || tab!==k); document.getElementById('tab'+n).classList.toggle('active', tab===k); });
+      ['Summary','Pulse','Daily','Count','Conn','BoMonitor','SegMonitor','Detail'].forEach(n => { const k = n.toLowerCase(); document.getElementById('view'+n).classList.toggle('hidden', isCv || tab!==k); document.getElementById('tab'+n).classList.toggle('active', tab===k); });
       const cvEl = document.getElementById('viewChartView');
       if (cvEl) cvEl.classList.toggle('hidden', !isCv);
       document.getElementById('tabChartView').classList.toggle('active', isCv);
@@ -8774,7 +8947,9 @@
     function openFullScreenReport(kind) {
       const cfgMap = {
         summary:    { el: document.querySelector('#viewSummary .table-card'), titleEl: 'summaryReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
-        daily:      { el: document.getElementById('dailyMonitorCaptureArea'), titleEl: 'dailyReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Active Week` },
+        pulse:      { el: document.getElementById('pulseCaptureArea'), titleEl: 'pulseReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Day-on-Day Pulse` },
+        daily:      { el: document.getElementById('dailyMonitorCaptureArea'), titleEl: 'dailyReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Rolling 7 Working Days` },
+        daily7chart:{ el: document.getElementById('chartView7DayCard'), titleEl: 'chart7DayHeading', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Last 7 Working Days` },
         lb:         { el: document.getElementById('lbCaptureBoth'), titleEl: 'leaderboardHeading', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
         count:      { el: document.getElementById('viewCount'), titleEl: 'countReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
         conn:       { el: document.getElementById('viewConn'), titleEl: 'connReportTitle', sub: () => `SDBU (BOs) • ${currentScopeText} • ${currentPeriodText}` },
@@ -9087,13 +9262,19 @@
       })).catch(() => null);
     }
 
+    function renderAllDailyConsumers() {
+      if (activeTab === 'daily') renderDailyMonitor();
+      if (activeTab === 'pulse') renderDailyPulseReport();
+      if (activeTab === 'chartview') render7DayProgressChartCard();
+    }
+
     function ensureDailyLoadedAndRender() {
-      if (dailyPayloadData) { renderDailyMonitor(); return; }
+      if (dailyPayloadData) { renderAllDailyConsumers(); return; }
       readDailyLocalCache().then(cached => {
         if (cached && cached.weekConfig && !dailyPayloadData) {
           dailyPayloadData = cached;
-          if (cached.weekConfig) activeWeekConfig = cached.weekConfig;
-          renderDailyMonitor();
+          if (cached.weekConfig) { activeWeekConfig = cached.weekConfig; refreshAdminPanelSummary(); }
+          renderAllDailyConsumers();
         }
         refreshDailyMonitor(false);
       });
@@ -9115,7 +9296,7 @@
             if (typeof res.splitMode === 'boolean') isSplitModeBackend = res.splitMode;
             saveDailyLocalCache(res);
           }
-          renderDailyMonitor();
+          renderAllDailyConsumers();
           if (forceFresh) showStatus('Rolling 7 working days refreshed!', 'success', 2500);
         })
         .withFailureHandler(e => {
@@ -9129,7 +9310,7 @@
 
     function setDailyMetricKey(k) {
       dailyMetricKey = k;
-      renderDailyMonitor();
+      renderAllDailyConsumers();
     }
 
     function getDefaultRollingConfigFallback() {
@@ -9321,6 +9502,409 @@
       w.document.close();
     }
 
+    /* ==================== STOCK-MARKET-STYLE DAILY PULSE REPORT & LAST 7 DAYS PROGRESS CHART ==================== */
+    function getDailyPillList(isBO) {
+      return isBO
+        ? [
+            { key:'boConn', short:'🔢 Daily Conn. (PLI+RPLI+Booking)', isConn:true, isRupee:false },
+            { key:'pli',    short:'🛡️ PLI',        idx:0, isRupee:true },
+            { key:'rpli',   short:'🌾 RPLI',       idx:1, isRupee:true },
+            { key:'book',   short:'📮 PO Booking', idx:2, isRupee:true }
+          ]
+        : [
+            { key:'totRev', short:'📈 Total Revenue',   isRupee:true },
+            { key:'dom',    short:'✉️ Domestic Mails',  idx:0, isRupee:true },
+            { key:'comb',   short:'📦🌐 Parcel + Int.', isRupee:true },
+            { key:'par',    short:'📦 Parcel Revenue',  idx:1, isRupee:true },
+            { key:'intl',   short:'🌐 Int. Mails',      idx:2, isRupee:true }
+          ];
+    }
+
+    function computeDailySeriesContext() {
+      const isBO = (reportType === 'BO');
+      const wkCfg = (dailyPayloadData && dailyPayloadData.weekConfig) || activeWeekConfig || getDefaultRollingConfigFallback();
+      const rawSlots = (wkCfg.slots && wkCfg.slots.length === 7) ? wkCfg.slots : getDefaultRollingConfigFallback().slots;
+      const chronoSlots = rawSlots.filter(s => Boolean(s.dateISO) && !s.isHoliday).slice().sort((a, b) => a.dateISO.localeCompare(b.dateISO));
+      const pillList = getDailyPillList(isBO);
+      if (!pillList.some(p => p.key === dailyMetricKey)) dailyMetricKey = pillList[0].key;
+      const activePill = pillList.find(p => p.key === dailyMetricKey) || pillList[0];
+
+      const divs = (dailyPayloadData && dailyPayloadData.divs) || [];
+      const subs = (dailyPayloadData && dailyPayloadData.subs) || [];
+      const rawRows = dailyPayloadData ? (isBO ? (dailyPayloadData.boDailyRows || []) : (dailyPayloadData.poDailyRows || [])) : [];
+      const selDiv = getSelectedDiv(), dN = selDiv ? normDiv(selDiv) : '';
+      const selSub = document.getElementById('fSubDivision').value, sN = selSub ? normSub(selSub) : '';
+      const selOid = document.getElementById('fOfficeName').value;
+      const isDiv = Boolean(selDiv), isOff = (isDiv && Boolean(selSub)) || Boolean(selOid);
+      const allSubs = (!isDiv && reportGroupLevel === 'sub');
+      const bySub = isDiv || allSubs, showDivCol = (!isOff && !isDiv && allSubs);
+
+      const getSlotVal = (rowArr, slotIdx) => {
+        const mat = rowArr[6];
+        if (!mat || !mat[slotIdx]) return 0;
+        const v = mat[slotIdx];
+        const a0 = Number(v[0] || 0), a1 = Number(v[1] || 0), a2 = Number(v[2] || 0);
+        if (isBO) {
+          if (activePill.key === 'boConn') return Math.round(a0 / 500) + Math.round(a1 / 500) + Math.round(a2 / 50);
+          return Number(v[activePill.idx] || 0);
+        }
+        if (activePill.key === 'totRev') return a0 + a1 + a2;
+        if (activePill.key === 'comb') return a1 + a2;
+        return Number(v[activePill.idx] || 0);
+      };
+      const fmtMetric = val => activePill.isConn ? (fmtConn(val) + 'c') : (activePill.isRupee ? ('₹' + fmt(val)) : fmt(val));
+
+      const scoped = [];
+      for (let i = 0; i < rawRows.length; i++) {
+        const rr = rawRows[i];
+        const div = canonicalDiv(divs[rr[3]] || '');
+        const sub = canonicalSub(div, subs[rr[4]] || '');
+        if (dN && normDiv(div) !== dN) continue;
+        if (dN && sN && normSub(sub) !== sN) continue;
+        if (selOid && rr[0] !== selOid) continue;
+        scoped.push({ raw: rr, officeId: rr[0], poName: rr[1], officeType: rr[2], division: div, subDivision: sub });
+      }
+
+      const dayTotals = chronoSlots.map(sl => {
+        let sum = 0;
+        for (let i = 0; i < scoped.length; i++) sum += getSlotVal(scoped[i].raw, sl.slotIdx);
+        return { slot: sl, val: sum };
+      });
+      // Determine Present Day (latest date with data, or rightmost chronological day) and Previous Day
+      let curIdx = dayTotals.length - 1;
+      for (let i = dayTotals.length - 1; i >= 0; i--) {
+        if (dayTotals[i].val > 0) { curIdx = i; break; }
+      }
+      const prevIdx = curIdx > 0 ? (curIdx - 1) : -1;
+
+      return { isBO, wkCfg, chronoSlots, pillList, activePill, scoped, isDiv, isOff, bySub, showDivCol, getSlotVal, fmtMetric, dayTotals, curIdx, prevIdx, selDiv };
+    }
+
+    function build7DayAreaLineSVG(dayTotals, fmtMetric, isBO, svgId) {
+      if (!dayTotals || !dayTotals.length) {
+        return '<div style="padding:20px;text-align:center;color:var(--muted);font-weight:700;">No working-day data uploaded yet for the last 7 working days.</div>';
+      }
+      const n = dayTotals.length, W = 940, H = 225, pL = 56, pR = 36, pT = 32, pB = 42;
+      const cW = W - pL - pR, cH = H - pT - pB, baseY = pT + cH;
+      const maxV = Math.max(1, ...dayTotals.map(d => d.val));
+      const pts = dayTotals.map((d, i) => {
+        const x = n === 1 ? (pL + cW / 2) : (pL + (i / (n - 1)) * cW);
+        const y = baseY - (d.val / maxV) * cH;
+        return { x, y, val: d.val, slot: d.slot };
+      });
+      const lastV = pts[pts.length - 1].val, prevV = pts.length > 1 ? pts[pts.length - 2].val : lastV;
+      const up = lastV >= prevV;
+      const strokeCol = up ? '#15803d' : '#b91c1c';
+      const fillTop = up ? 'rgba(22,163,74,0.28)' : 'rgba(220,38,38,0.24)';
+      const fillBot = up ? 'rgba(22,163,74,0.02)' : 'rgba(220,38,38,0.02)';
+      const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const areaD = `${pathD} L ${pts[pts.length - 1].x.toFixed(1)} ${baseY} L ${pts[0].x.toFixed(1)} ${baseY} Z`;
+      const gridLines = [0.25, 0.5, 0.75, 1].map(fr => {
+        const gy = baseY - fr * cH;
+        return `<line x1="${pL}" y1="${gy.toFixed(1)}" x2="${W - pR}" y2="${gy.toFixed(1)}" stroke="${isDarkMode() ? '#334155' : '#e5dfd8'}" stroke-dasharray="4,4"/>`;
+      }).join('');
+      const dots = pts.map((p, i) => {
+        const isLast = (i === pts.length - 1);
+        return `<g>
+          ${isLast ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9" fill="${strokeCol}" opacity="0.22"/>` : ''}
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? 5.5 : 4.2}" fill="#ffffff" stroke="${strokeCol}" stroke-width="2.6"/>
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isLast ? 12.5 : 11.5}" font-weight="800" fill="${isDarkMode() ? '#f8fafc' : '#111827'}">${esc(fmtMetric(p.val))}</text>
+          <text x="${p.x.toFixed(1)}" y="${(baseY + 18).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="12" font-weight="700" fill="${isDarkMode() ? '#cbd5e1' : '#374151'}">${esc(p.slot.shortDate)}</text>
+          <text x="${p.x.toFixed(1)}" y="${(baseY + 32).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10" font-weight="700" fill="#64748b">${esc(p.slot.dayName)}</text>
+        </g>`;
+      }).join('');
+      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:1040px;min-width:600px;height:auto;display:block;margin:0 auto;">
+        <defs><linearGradient id="${svgId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${fillTop}"/><stop offset="100%" stop-color="${fillBot}"/></linearGradient></defs>
+        ${gridLines}
+        <line x1="${pL}" y1="${baseY}" x2="${W - pR}" y2="${baseY}" stroke="${isDarkMode() ? '#475569' : '#cbd5e1'}" stroke-width="1.5"/>
+        <path d="${areaD}" fill="url(#${svgId})"/>
+        <path d="${pathD}" fill="none" stroke="${strokeCol}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        ${dots}
+      </svg>`;
+    }
+
+    function buildInlineSparklineSVG(vals, dates, isUp, uid) {
+      const W = 152, H = 40, padX = 8, padY = 6;
+      const n = Math.max(1, vals.length);
+      const minV = Math.min(...vals, 0), maxV = Math.max(...vals, 1);
+      const span = Math.max(1, maxV - minV);
+      const stroke = isUp === null ? '#64748b' : (isUp ? '#15803d' : '#dc2626');
+      const fillC = isUp === null ? 'rgba(100,116,139,0.14)' : (isUp ? 'rgba(22,163,74,0.20)' : 'rgba(220,38,38,0.18)');
+      const pts = vals.map((v, i) => {
+        const x = n === 1 ? W / 2 : (padX + (i / (n - 1)) * (W - padX * 2));
+        const y = (H - padY) - ((v - minV) / span) * (H - padY * 2);
+        return [x, y];
+      });
+      const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      const areaD = `${lineD} L${pts[pts.length - 1][0].toFixed(1)},${H - padY} L${pts[0][0].toFixed(1)},${H - padY} Z`;
+      const last = pts[pts.length - 1];
+      const tip = vals.map((v, i) => `${dates[i] || ('D' + (i + 1))}: ${fmt(v)}`).join(' | ');
+      return `<svg class="pulse-spark-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-label="${esc(tip)}"><title>${esc(tip)}</title>
+        <defs><linearGradient id="sp_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${fillC}"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></linearGradient></defs>
+        <path d="${areaD}" fill="url(#sp_${uid})"/>
+        <path d="${lineD}" fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.4" fill="${stroke}" stroke="#ffffff" stroke-width="1.3"/>
+      </svg>`;
+    }
+
+    function formatStockChangeCell(curVal, prevVal, fmtMetric) {
+      const diff = curVal - prevVal;
+      if (prevVal === 0 && curVal === 0) {
+        return `<div class="pulse-chg-wrap"><span class="pulse-chg-pill pulse-chg-flat">— 0.0%</span><span class="pulse-chg-delta flat">0</span></div>`;
+      }
+      if (prevVal <= 0 && curVal > 0) {
+        return `<div class="pulse-chg-wrap"><span class="pulse-chg-pill pulse-chg-up">▲ NEW</span><span class="pulse-chg-delta up">+${esc(fmtMetric(curVal))}</span></div>`;
+      }
+      const chgPct = ((curVal - prevVal) / Math.abs(prevVal)) * 100;
+      const isUp = diff > 0, isDn = diff < 0;
+      const cls = isUp ? 'pulse-chg-up' : (isDn ? 'pulse-chg-dn' : 'pulse-chg-flat');
+      const dCls = isUp ? 'up' : (isDn ? 'dn' : 'flat');
+      const arrow = isUp ? '▲ +' : (isDn ? '▼ ' : '— ');
+      const signVal = (diff >= 0 ? '+' : '-') + fmtMetric(Math.abs(diff));
+      return `<div class="pulse-chg-wrap"><span class="pulse-chg-pill ${cls}">${arrow}${chgPct.toFixed(1)}%</span><span class="pulse-chg-delta ${dCls}">${esc(signVal)}</span></div>`;
+    }
+
+    function renderDailyPulseReport() {
+      const ctx = computeDailySeriesContext();
+      const { isBO, chronoSlots, pillList, activePill, scoped, isDiv, isOff, bySub, showDivCol, getSlotVal, fmtMetric, dayTotals, curIdx, prevIdx, selDiv } = ctx;
+
+      document.getElementById('pulseSegPills').innerHTML = pillList.map(p =>
+        `<button class="pill-chip ${p.key === dailyMetricKey ? 'active' : ''}" onclick="setDailyMetricKey('${p.key}')">${esc(p.short)}</button>`
+      ).join('');
+
+      const curDay = curIdx >= 0 ? dayTotals[curIdx] : null;
+      const prevDay = prevIdx >= 0 ? dayTotals[prevIdx] : null;
+      const curLbl = curDay ? `${curDay.slot.shortDate} (${curDay.slot.dayName})` : 'Present Day';
+      const prevLbl = prevDay ? `${prevDay.slot.shortDate} (${prevDay.slot.dayName})` : 'Prev Day';
+      const curTot = curDay ? curDay.val : 0, prevTot = prevDay ? prevDay.val : 0;
+      const totDiff = curTot - prevTot;
+      const totChgPct = prevTot > 0 ? ((totDiff / prevTot) * 100) : (curTot > 0 ? 100 : 0);
+      const grand7 = dayTotals.reduce((a, d) => a + d.val, 0);
+
+      document.getElementById('pulseReportTitle').textContent = `📊 Daily Pulse (${activePill.short}) — ${currentScopeText}`;
+
+      // Top 4 stock-ticker style KPI boxes + 7-day progress chart
+      document.getElementById('pulseKpiBanner').innerHTML = `
+        <div class="pulse-stat-box"><div class="pulse-stat-lbl">Present Day (${esc(curLbl)})</div><div class="pulse-stat-val">${esc(fmtMetric(curTot))}</div><div class="pulse-stat-sub">${scoped.length} ${isBO ? 'BOs' : 'Offices'}</div></div>
+        <div class="pulse-stat-box"><div class="pulse-stat-lbl">Previous Day (${esc(prevLbl)})</div><div class="pulse-stat-val">${esc(fmtMetric(prevTot))}</div><div class="pulse-stat-sub">Prior working day</div></div>
+        <div class="pulse-stat-box ${totDiff > 0 ? 'ps-up' : (totDiff < 0 ? 'ps-dn' : '')}"><div class="pulse-stat-lbl">Day-on-Day Change</div><div class="pulse-stat-val" style="color:${totDiff > 0 ? '#15803d' : (totDiff < 0 ? '#b91c1c' : 'var(--text)')};">${totDiff > 0 ? '▲ +' : (totDiff < 0 ? '▼ ' : '— ')}${totChgPct.toFixed(1)}%</div><div class="pulse-stat-sub">${totDiff >= 0 ? '+' : '-'}${esc(fmtMetric(Math.abs(totDiff)))} vs prev day</div></div>
+        <div class="pulse-stat-box"><div class="pulse-stat-lbl">Last ${dayTotals.length} Working Days Total</div><div class="pulse-stat-val">${esc(fmtMetric(grand7))}</div><div class="pulse-stat-sub">Avg/Day: ${esc(fmtMetric(grand7 / Math.max(1, dayTotals.length)))}</div></div>`;
+
+      document.getElementById('pulseTopChart').innerHTML = build7DayAreaLineSVG(dayTotals, fmtMetric, isBO, 'pulseGradTop');
+
+      document.getElementById('pulseHead').innerHTML = `<tr class="single-head">
+        <th>${isOff ? 'Office Name' : (bySub ? 'Sub-Division Name' : 'Division Name')}</th>
+        ${showDivCol ? '<th>Division</th>' : ''}
+        <th class="num">Present Day<div style="font-size:10.5px;font-weight:600;opacity:0.9;">${esc(curLbl)}</div></th>
+        <th class="num">Previous Day<div style="font-size:10.5px;font-weight:600;opacity:0.9;">${esc(prevLbl)}</div></th>
+        <th class="num">Day-on-Day %</th>
+        <th class="center">Last 7 Days Graph</th>
+        <th class="num anubandh-col-head">7-Day Total</th>
+      </tr>`;
+
+      const dateLabels = chronoSlots.map(sl => sl.shortDate);
+      let rowsModel = [];
+      if (isOff) {
+        rowsModel = scoped.map(it => {
+          const series = chronoSlots.map(sl => getSlotVal(it.raw, sl.slotIdx));
+          const curV = curIdx >= 0 ? (series[curIdx] || 0) : 0;
+          const prevV = prevIdx >= 0 ? (series[prevIdx] || 0) : 0;
+          const tot = series.reduce((a, b) => a + b, 0);
+          return { name: it.poName, sub: getOfficeCategory(it.officeType) + ' • ' + it.officeId, officeId: it.officeId, div: it.division, curV, prevV, series, tot };
+        });
+      } else {
+        const grpMap = {};
+        const initKeys = !bySub ? Object.keys(DIV_SUBDIV_MAP) : (isDiv ? (DIV_SUBDIV_MAP[selDiv] || []) : Object.keys(DIV_SUBDIV_MAP).flatMap(d => DIV_SUBDIV_MAP[d] || []));
+        initKeys.forEach(k => { grpMap[k] = { cnt: 0, div: '', series: chronoSlots.map(() => 0) }; });
+        scoped.forEach(it => {
+          const gk = (bySub ? it.subDivision : it.division) || 'Unassigned';
+          if (!grpMap[gk]) grpMap[gk] = { cnt: 0, div: it.division, series: chronoSlots.map(() => 0) };
+          grpMap[gk].cnt++;
+          if (!grpMap[gk].div) grpMap[gk].div = it.division;
+          chronoSlots.forEach((sl, idx) => { grpMap[gk].series[idx] += getSlotVal(it.raw, sl.slotIdx); });
+        });
+        rowsModel = Object.keys(grpMap).map(gk => {
+          const g = grpMap[gk];
+          const curV = curIdx >= 0 ? (g.series[curIdx] || 0) : 0;
+          const prevV = prevIdx >= 0 ? (g.series[prevIdx] || 0) : 0;
+          const tot = g.series.reduce((a, b) => a + b, 0);
+          return { name: gk, sub: `${g.cnt} ${isBO ? 'BOs' : 'Offices'}`, div: (g.div || getParentDivForSub(gk)).replace(/\s*Division$/i, ''), curV, prevV, series: g.series, tot };
+        });
+      }
+      rowsModel.sort((a, b) => b.curV - a.curV || b.tot - a.tot || a.name.localeCompare(b.name));
+
+      const limKey = 'pulse_rows', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
+      const shown = rowsModel.length > lim ? rowsModel.slice(0, lim) : rowsModel;
+      const rem = rowsModel.length - shown.length;
+
+      document.getElementById('pulseBody').innerHTML = shown.map((rm, idx) => {
+        const upFlag = rm.curV > rm.prevV ? true : (rm.curV < rm.prevV ? false : null);
+        const nameCell = rm.officeId
+          ? `<a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(rm.officeId)}')">${esc(rm.name)}</a><div class="pulse-name-sub">${esc(rm.sub)}</div>`
+          : `<div class="pulse-name-main">${esc(rm.name)}</div><div class="pulse-name-sub">${esc(rm.sub)}</div>`;
+        return `<tr>
+          <td>${nameCell}</td>
+          ${showDivCol ? `<td>${esc(rm.div)}</td>` : ''}
+          <td class="num"><span class="pulse-price-now">${esc(fmtMetric(rm.curV))}</span></td>
+          <td class="num"><span class="pulse-price-prev">${esc(fmtMetric(rm.prevV))}</span></td>
+          <td class="num">${formatStockChangeCell(rm.curV, rm.prevV, fmtMetric)}</td>
+          <td class="pulse-spark-cell">${buildInlineSparklineSVG(rm.series, dateLabels, upFlag, 'r' + idx)}</td>
+          <td class="num anubandh-col-cell"><strong>${esc(fmtMetric(rm.tot))}</strong></td>
+        </tr>`;
+      }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${showDivCol ? 7 : 6}">Showing ${shown.length} of ${rowsModel.length} rows <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderDailyPulseReport()">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${rowsModel.length};renderDailyPulseReport()">Show All (${rowsModel.length})</button></td></tr>` : '');
+
+      const totUpFlag = curTot > prevTot ? true : (curTot < prevTot ? false : null);
+      document.getElementById('pulseFoot').innerHTML = `<tr>
+        <td>Total (${scoped.length} ${isBO ? 'BOs' : 'Offices'})</td>
+        ${showDivCol ? '<td>All 9 Div.</td>' : ''}
+        <td class="num">${esc(fmtMetric(curTot))}</td>
+        <td class="num">${esc(fmtMetric(prevTot))}</td>
+        <td class="num">${formatStockChangeCell(curTot, prevTot, fmtMetric)}</td>
+        <td class="pulse-spark-cell">${buildInlineSparklineSVG(dayTotals.map(d => d.val), dateLabels, totUpFlag, 'ft')}</td>
+        <td class="num anubandh-col-cell">${esc(fmtMetric(grand7))}</td>
+      </tr>`;
+      applyTableSortingTo('#tablePulse');
+    }
+
+    function render7DayProgressChartCard() {
+      const ctx = computeDailySeriesContext();
+      const pillsEl = document.getElementById('chart7DaySegPills');
+      const boxEl = document.getElementById('chartView7DayBox');
+      const headEl = document.getElementById('chart7DayHeading');
+      if (!boxEl) return;
+      if (pillsEl) {
+        pillsEl.innerHTML = ctx.pillList.map(p =>
+          `<button class="pill-chip ${p.key === dailyMetricKey ? 'active' : ''}" onclick="setDailyMetricKey('${p.key}')">${esc(p.short)}</button>`
+        ).join('');
+      }
+      if (headEl) headEl.textContent = `📈 Last 7 Working Days Progress — ${ctx.activePill.short} (${currentScopeText})`;
+      boxEl.innerHTML = build7DayAreaLineSVG(ctx.dayTotals, ctx.fmtMetric, ctx.isBO, 'cv7DayGrad');
+    }
+
+    function downloadPulseExcel() {
+      const tbl = document.getElementById('tablePulse'); if (!tbl) return;
+      const title = document.getElementById('pulseReportTitle').textContent || 'Daily Pulse Report';
+      const clone = tbl.cloneNode(true);
+      clone.querySelectorAll('.pulse-spark-cell, th:nth-last-child(2)').forEach(el => el.remove());
+      const hdrBg = reportType === 'BO' ? '#1e3a8a' : '#7f1d1d';
+      const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:${hdrBg};color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}</style></head><body><h2>${esc(title)}</h2>${clone.outerHTML}</body></html>`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + htmlDoc], { type:'application/vnd.ms-excel;charset=utf-8;' }));
+      a.download = `Daily_Pulse_${reportType === 'BO' ? 'SDBU' : 'DBU'}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.xls`;
+      a.click();
+    }
+
+    function downloadPulsePDF() {
+      const title = document.getElementById('pulseReportTitle').textContent || 'Daily Pulse Report';
+      const chartHtml = document.getElementById('pulseTopChart').innerHTML;
+      const tblHtml = document.getElementById('tablePulse').outerHTML;
+      const w = window.open('', '_blank'); if (!w) return alert('Please allow pop-ups.');
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Georgia,serif;font-size:11px;margin:0;}h2{font-family:Cambria,serif;font-size:15px;color:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};margin:0 0 8px;}table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:middle;}thead th{background:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};color:#fff;-webkit-print-color-adjust:exact;}td.num,th.num{text-align:right;font-family:'Roboto',sans-serif;}.pulse-chg-up{color:#15803d;font-weight:bold;}.pulse-chg-dn{color:#b91c1c;font-weight:bold;}tfoot td{font-weight:bold;background:#fef2f2;}</style></head><body><h2>${esc(title)}</h2>${chartHtml}${tblHtml}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
+      w.document.close();
+    }
+
+    /* ==================== ONE-TIME COMPLETE MONTH UPLOAD (NOV 2026 / FULL MONTH) ==================== */
+    let parsedMonthlyCompleteRows = null;
+
+    function openMonthlyCompleteModal() {
+      document.getElementById('mcMonthSelect').value = '2026-11';
+      document.getElementById('mcReportType').value = reportType;
+      document.getElementById('mcFileInput').value = '';
+      parsedMonthlyCompleteRows = null;
+      document.getElementById('mcStatus').className = 'help-form-status hidden';
+      document.getElementById('monthlyCompleteModal').classList.add('open');
+    }
+
+    async function onMonthlyCompleteFilePicked(ev) {
+      const f = ev.target && ev.target.files && ev.target.files[0];
+      const st = document.getElementById('mcStatus');
+      parsedMonthlyCompleteRows = null;
+      if (!f) { st.className = 'help-form-status hidden'; return; }
+      const ext = (f.name.split('.').pop() || '').toLowerCase();
+      if (ext === 'xlsx' || ext === 'xls') {
+        st.textContent = 'Reading Excel workbook...'; st.className = 'help-form-status info';
+        try {
+          const XL = await ensureSheetJsLoaded();
+          const wb = XL.read(await f.arrayBuffer(), { type: 'array' });
+          parsedMonthlyCompleteRows = XL.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+          st.textContent = `✅ Ready: ${parsedMonthlyCompleteRows.length} rows loaded from ${f.name}`;
+          st.className = 'help-form-status ok';
+        } catch (err) {
+          st.textContent = 'Excel read error: ' + (err.message || err); st.className = 'help-form-status err';
+        }
+      } else {
+        const rd = new FileReader();
+        rd.onload = () => {
+          parsedMonthlyCompleteRows = parseDelimitedTable(String(rd.result || ''));
+          st.textContent = `✅ Ready: ${parsedMonthlyCompleteRows.length} rows loaded from ${f.name}`;
+          st.className = 'help-form-status ok';
+        };
+        rd.readAsText(f);
+      }
+    }
+
+    function downloadMonthlyCompleteTemplateCSV() {
+      const isBO = (document.getElementById('mcReportType').value === 'BO');
+      const monthKey = document.getElementById('mcMonthSelect').value || '2026-11';
+      const recs = isBO ? boLiveRecords : poLiveRecords;
+      const hdr = isBO
+        ? ['Office ID', 'POSB Net', 'TD Net', 'PLI', 'RPLI', 'PO Booking', 'IPPB GI', 'IPPB Prem', 'Aadhar/CELC']
+        : ['Office ID', 'Domestic Mails', 'Parcel Revenue', 'Int. Mails', 'POSB Net'];
+      const zeros = ',' + new Array(hdr.length - 1).fill('0').join(',');
+      const lines = [hdr.join(','), ...recs.map(r => r.officeId + zeros)];
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type:'text/csv;charset=utf-8;' }));
+      a.download = `Month_${monthKey}_${isBO ? 'SDBU_BO' : 'DBU_PO'}_Complete_Template.csv`;
+      a.click();
+    }
+
+    function submitMonthlyCompleteUpload() {
+      const monthKey = document.getElementById('mcMonthSelect').value;
+      const rt = document.getElementById('mcReportType').value;
+      const st = document.getElementById('mcStatus'), btn = document.getElementById('btnSubmitMonthlyComplete');
+      if (!parsedMonthlyCompleteRows || !parsedMonthlyCompleteRows.length) {
+        st.textContent = 'Please select an Excel (.xlsx/.xls) or CSV file first.';
+        st.className = 'help-form-status err';
+        return;
+      }
+      btn.disabled = true; btn.textContent = '⏳ Uploading...';
+      st.textContent = 'Saving complete month into Monthly History & Baseline...'; st.className = 'help-form-status info';
+      google.script.run
+        .withSuccessHandler(res => {
+          btn.disabled = false; btn.textContent = 'Upload Month & Save →';
+          st.textContent = '✅ ' + ((res && res.message) || 'Monthly data saved!'); st.className = 'help-form-status ok';
+          parsedMonthlyCompleteRows = null;
+          document.getElementById('mcFileInput').value = '';
+          dailyPayloadData = null;
+          histSummaryLoaded.HOSO = false; histSummaryLoaded.BO = false;
+          fetchLatestFromSheet(true);
+        })
+        .withFailureHandler(e => {
+          btn.disabled = false; btn.textContent = 'Upload Month & Save →';
+          st.textContent = 'Upload failed: ' + (e.message || e); st.className = 'help-form-status err';
+        })
+        .uploadMonthlyComplete(adminPasscode, rt, monthKey, parsedMonthlyCompleteRows);
+    }
+
+    function previewCampaignWeekLabelClient(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+      if (iso < '2026-12-01') return 'Nov 2026 (Complete)';
+      if (iso <= '2026-12-06') return 'Dec Wk 1 (01–06 Dec)';
+      const mNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const dt = new Date(iso + 'T12:00:00');
+      const dow = dt.getDay() === 0 ? 7 : dt.getDay();
+      const mon = new Date(dt.getTime() - (dow - 1) * 86400000);
+      const sun = new Date(mon.getTime() + 6 * 86400000);
+      const campEnd = new Date('2027-03-31T12:00:00');
+      const endDt = sun > campEnd ? campEnd : sun;
+      const monY = mon.getFullYear(), monM = mon.getMonth() + 1, monD = mon.getDate();
+      const wkNum = (monY === 2026 && monM === 12) ? (2 + Math.floor((monD - 7) / 7)) : (1 + Math.floor((monD - 1) / 7));
+      const fD = d => String(d.getDate()).padStart(2, '0');
+      const sLbl = mon.getMonth() !== endDt.getMonth() ? `${fD(mon)} ${mNames[mon.getMonth()]}` : fD(mon);
+      const eLbl = `${fD(endDt)} ${mNames[endDt.getMonth()]}`;
+      return `${mNames[monM - 1]} Wk ${wkNum} (${sLbl}–${eLbl})`;
+    }
+
     /* ==================== ADMIN MODE: DIRECT SYNC, LAZY EXCEL PARSER, UNIFIED 6-PACK UPLOAD & CALENDAR ==================== */
     function parseDelimitedTable(rawText) {
       const txt = String(rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').trim();
@@ -9415,8 +9999,7 @@
           const XL = await ensureSheetJsLoaded();
           const wb = XL.read(await f.arrayBuffer(), { type: 'array' });
           const rows = XL.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
-          document.getElementById('masterPasteBox').value = rows.map(r => r.join('	')).join('
-');
+          document.getElementById('masterPasteBox').value = rows.map(r => r.join('\t')).join('\n');
           previewMasterUpload();
         } catch (err) {
           const st = document.getElementById('masterPreviewStatus');
@@ -9531,6 +10114,16 @@
     }
 
     function checkUploadOverlap() {
+      const wkBadge = document.getElementById('upPeriodWeekBadge');
+      if (wkBadge) {
+        const toV = document.getElementById('upToDate').value;
+        if (dataUploadType === 'period' && toV) {
+          wkBadge.textContent = '📅 Auto-linked Campaign Week: ' + previewCampaignWeekLabelClient(toV);
+          wkBadge.classList.remove('hidden');
+        } else {
+          wkBadge.classList.add('hidden');
+        }
+      }
       const pack = document.getElementById('upPack').value;
       const meta = DATA_PACK_META[pack] || DATA_PACK_META.po_daily_mails;
       const warnEl = document.getElementById('upOverlapWarn');
@@ -9743,24 +10336,6 @@
           st.textContent = 'Rollover failed: ' + (e.message || e); st.className = 'help-form-status err';
         })
         .rollToNextWorkingDay(adminPasscode, dt);
-    }
-
-    function triggerOneTimeBaselineDeduct() {
-      if (!confirm('ONE-TIME DEDUPLICATION:\n\nUse this ONLY once after pasting 14.12–19.12 directly into daily_PO & daily_BO in Google Sheets while baseline_* still contains those totals.\n\nApps Script will subtract active daily slots from baseline_* so Live Totals remain 100% unchanged with ZERO duplicacy. Proceed?')) return;
-      const st = document.getElementById('calModalStatus'), btn = document.getElementById('btnOneTimeDeduct');
-      btn.disabled = true; btn.textContent = '⏳ Deducting...';
-      st.textContent = 'Deducting active daily slots from baseline_* (Zero Duplicacy)...'; st.className = 'help-form-status info';
-      google.script.run
-        .withSuccessHandler(res => {
-          btn.disabled = false; btn.textContent = '🛡️ Deduct Daily from Baseline (1-Time)';
-          st.textContent = '✅ ' + ((res && res.message) || 'Deduplication complete!'); st.className = 'help-form-status ok';
-          dailyPayloadData = null; fetchLatestFromSheet(true);
-        })
-        .withFailureHandler(e => {
-          btn.disabled = false; btn.textContent = '🛡️ Deduct Daily from Baseline (1-Time)';
-          st.textContent = 'Failed: ' + (e.message || e); st.className = 'help-form-status err';
-        })
-        .deductActiveDailyFromBaseline(adminPasscode);
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
