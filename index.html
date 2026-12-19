@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v35-RedRTLShinePendingBar-KPIUptoDates-Rolling7WorkingDays-Unified6PackAndDirectSync -->
+  <!-- v36-CleanAdminControlPanel-NoDashInAdmin-UniversalDateOrPeriodUpload -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4161,6 +4161,163 @@
     }
     .cal-chip-hol { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .cal-chip-sun { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+
+    /* v36 Dedicated Clean Admin Control Panel (Hides Public Dashboard View Completely) */
+    body.admin-mode-open #standardDashboardSection,
+    body.admin-mode-open #sahastraveerSection,
+    body.admin-mode-open #svMarqueeStrip,
+    body.admin-mode-open #svFloatingBackDock,
+    body.admin-mode-open #helpFabBtn,
+    body.admin-mode-open #backToTopBtn,
+    body.admin-mode-open #footerAnubandhPart {
+      display: none !important;
+    }
+    .admin-workspace {
+      background: var(--surface);
+      border: 2px solid #f59e0b;
+      border-top: 5px solid var(--ip-red);
+      border-radius: 14px;
+      padding: 18px 20px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+    }
+    .admin-ws-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .admin-ws-title {
+      font-family: Cambria, Georgia, serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ip-red-dark);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .admin-ws-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--ip-gold-soft);
+      border: 1px solid #f59e0b;
+      font-size: 13px;
+      font-weight: 700;
+      color: #78350f;
+    }
+    .admin-ws-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(217, 119, 6, 0.30);
+    }
+    .admin-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+    }
+    @media (max-width: 900px) { .admin-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 580px) { .admin-cards-grid { grid-template-columns: 1fr; } }
+    body.mobile-view .admin-cards-grid { grid-template-columns: 1fr !important; }
+    .admin-action-card {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid #b91c1c;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.16s ease;
+    }
+    .admin-action-card:hover {
+      transform: translateY(-3px);
+      border-color: #f59e0b;
+      box-shadow: 0 10px 22px rgba(185, 28, 28, 0.15), 0 0 0 1.5px rgba(245, 158, 11, 0.35);
+    }
+    .admin-action-card.ac-navy { border-top-color: #1e3a8a; }
+    .admin-action-card.ac-green { border-top-color: #059669; }
+    .admin-action-card.ac-gold { border-top-color: #d97706; }
+    .admin-action-card.ac-slate { border-top-color: #475569; }
+    .ac-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .ac-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 21px;
+      background: var(--ip-gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.40);
+      flex-shrink: 0;
+    }
+    .ac-title {
+      font-family: Cambria, Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .ac-desc {
+      font-family: 'Inter', 'Bookman Old Style', sans-serif;
+      font-size: 12.8px;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .ac-pill {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(185, 28, 28, 0.10);
+      color: #991b1b;
+    }
+    .ac-pill.on { background: #dcfce7; color: #166534; }
+    .ac-pill.off { background: #e2e8f0; color: #475569; }
+    .up-type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .up-type-btn {
+      justify-content: center;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13.5px;
+      box-shadow: none;
+    }
+    .up-type-btn.active {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 3px 10px rgba(30, 58, 138, 0.28);
+    }
   </style>
 </head>
 <body class="portal-open">
@@ -4285,9 +4442,56 @@
     </div>
     </div>
 
-    <div id="adminBar" class="admin-bar hidden no-print">
-      <div class="admin-bar-left"><span class="admin-badge">Admin Mode</span><span id="adminEditTarget">Editing: Live "data_PO" Sheet</span><span id="autoSyncStatus" style="font-weight:400;color:var(--muted);"></span></div>
-      <div class="admin-bar-right"><button class="btn-navy" onclick="openDataUpdateModal()" title="Upload daily or period-wise Excel/CSV or paste (all 6 streams + Pre-14.12 baseline)">📥 Update Data</button><button class="btn-excel" id="btnAdminSyncSheet" onclick="runSyncSheetNow()" title="Immediately sync direct Google Sheet pastes to live dashboard cache">🔄 Sync Sheet</button><button class="btn-primary" onclick="openCalendarHolidayModal()" title="Manage 7 working-day slots, Weekday Holidays, Working Sunday Exceptions, KPI Dates & Rollover">📅 Calendar &amp; Holidays</button><button class="btn-gold" onclick="openMasterUploadModal()" title="Upload revised Master CSV/Excel (Office Names, Divisions, Sub-Divisions & Targets)">📤 Upload Master</button><button class="btn-gold" onclick="runInitializeCleanSplit()" title="Initialize clean 22-col Rolling 7-Working-Days tabs (zero formulas)">⚡ Setup Split Sheets</button><button class="btn-gold" onclick="openRecordModal()">+ Add Office</button><button class="btn-navy" onclick="openSnapshotModal()">Save Snapshot</button><button class="btn-primary" onclick="enableAutoSync()">Enable Auto-Sync</button><button class="btn-navy" onclick="runSyncRevisedPoTargets()" title="Apply revised targets to history_PO">Sync Revised Targets</button><button class="btn-gold" onclick="runSheetHistoryMigration()" title="Consolidate Nov 1 – Dec 6 rows in Google Sheet history tabs">Normalize History</button><button id="btnAdminSvToggle" class="btn-primary" onclick="toggleSahastraveerAdmin()" title="Show or hide Sahastraveer Drive & bottom strip for all users">Sahastraveer Drive: ON</button><button onclick="logoutAdmin()">Exit Admin</button></div>
+    <div id="adminBar" class="admin-workspace hidden no-print">
+      <div class="admin-ws-head">
+        <div class="admin-ws-title">
+          <span class="admin-badge">ADMIN MODE</span>
+          <span>Admin Control Panel</span>
+        </div>
+        <button type="button" class="btn-primary" onclick="logoutAdmin()">← Exit Admin &amp; View Dashboard</button>
+      </div>
+      <div class="admin-ws-meta">
+        <span id="autoSyncStatus">○ Auto-Sync Off</span>
+        <span id="adminCompiledInfo">📦 Compiled Up To: —</span>
+        <span id="adminWindowInfo">📅 Active 7 Working Days: —</span>
+      </div>
+      <div class="admin-cards-grid">
+        <button type="button" class="admin-action-card ac-navy" onclick="openDataUpdateModal()">
+          <div class="ac-top"><span class="ac-icon">📥</span><span class="ac-title">Update Data</span></div>
+          <div class="ac-desc">Upload Excel (.xlsx/.xls) or CSV file by Date or Period for any DBU or SDBU segment.</div>
+          <span class="ac-pill">Date / Period Upload →</span>
+        </button>
+
+        <button type="button" class="admin-action-card ac-green" id="btnAdminSyncSheet" onclick="runSyncSheetNow()">
+          <div class="ac-top"><span class="ac-icon">🔄</span><span class="ac-title">Sync Sheet Now</span></div>
+          <div class="ac-desc">Sync values pasted directly in Google Sheets to live dashboard immediately.</div>
+          <span class="ac-pill on">Rebuild Live Cache →</span>
+        </button>
+
+        <button type="button" class="admin-action-card ac-gold" onclick="openCalendarHolidayModal()">
+          <div class="ac-top"><span class="ac-icon">📅</span><span class="ac-title">Calendar &amp; Holidays</span></div>
+          <div class="ac-desc">Mark weekday holidays, working Sunday exceptions, KPI dates &amp; manual day rollover.</div>
+          <span class="ac-pill">Manage Schedule →</span>
+        </button>
+
+        <button type="button" class="admin-action-card ac-gold" onclick="openMasterUploadModal()">
+          <div class="ac-top"><span class="ac-icon">📤</span><span class="ac-title">Upload Master</span></div>
+          <div class="ac-desc">Update office names, divisions, sub-divisions or revised targets (master_PO / master_BO).</div>
+          <span class="ac-pill">Targets &amp; Offices →</span>
+        </button>
+
+        <button type="button" class="admin-action-card ac-slate" onclick="enableAutoSync()">
+          <div class="ac-top"><span class="ac-icon">⚙️</span><span class="ac-title">Enable Auto-Sync</span></div>
+          <div class="ac-desc">Activates Hourly Cache Sync, Midnight Working-Day Rollover &amp; Monday 12 PM Line-Chart Snapshot.</div>
+          <span class="ac-pill">Configure Triggers →</span>
+        </button>
+
+        <button type="button" class="admin-action-card" id="btnAdminSvToggle" onclick="toggleSahastraveerAdmin()">
+          <div class="ac-top"><span class="ac-icon">🏆</span><span class="ac-title">Sahastraveer Drive</span></div>
+          <div class="ac-desc">Show or hide the Sahastraveer Drive mini-dashboard &amp; bottom strip for all users.</div>
+          <span class="ac-pill on" id="adminSvPill">Status: ON</span>
+        </button>
+      </div>
     </div>
 
     <div id="statusMsg" class="status-msg no-print"></div>
@@ -4871,7 +5075,7 @@
       <div class="preview-box" id="masterFormatHint" style="margin:0 0 10px;font-size:12.5px;"></div>
       <div class="form-field" style="margin-bottom:10px;">
         <label for="masterCsvFile">Option 1: Choose CSV File</label>
-        <input type="file" id="masterCsvFile" accept=".csv,.tsv,.txt" onchange="onMasterFileSelected(event)">
+        <input type="file" id="masterCsvFile" accept=".xlsx,.xls,.csv,.tsv,.txt" onchange="onMasterFileSelected(event)">
       </div>
       <div class="form-field">
         <label for="masterPasteBox">Option 2: Or Paste Directly from Excel / Google Sheets (Tab or Comma Separated)</label>
@@ -4885,104 +5089,92 @@
     </div>
   </div>
 
-  <!-- ADMIN MODAL 2: UNIFIED DATA UPDATE (ALL 6 DAILY / PERIOD-WISE PACKS + PRE-14.12 BASELINE, .XLSX / .CSV / PASTE) -->
+  <!-- ADMIN MODAL 2: CLEAN DATA UPDATE MODAL (DATE UPLOAD DEFAULT / PERIOD UPLOAD, FILE ONLY) -->
   <div id="dataUpdateModal" class="modal-backdrop top-layer" role="dialog" aria-modal="true">
-    <div class="modal modal-analytics" style="max-width:800px;">
+    <div class="modal modal-analytics" style="max-width:640px;">
       <div class="modal-head">
         <div>
-          <h2>📥 Update Dashboard Data (Daily &amp; Period-Wise)</h2>
-          <div class="modal-sub">Upload .xlsx / .xls / .csv or paste from Excel — or paste directly in Google Sheets &amp; click <strong>🔄 Sync Sheet</strong></div>
+          <h2>📥 Update Data</h2>
+          <div class="modal-sub">Select stream, choose Date or Period upload, and upload Excel (.xlsx/.xls) or CSV</div>
         </div>
         <button type="button" class="no-print" onclick="closeModal('dataUpdateModal')">✕ Close</button>
       </div>
 
-      <div class="form-grid" style="margin-bottom:10px;">
+      <div class="form-grid" style="margin-bottom:12px;">
+        <!-- 1. Select Data Stream -->
         <div class="form-field" style="grid-column:1 / -1;">
           <label for="upPack">1. Select Data Stream</label>
           <select id="upPack" onchange="onUpdatePackChange()">
             <optgroup label="🏛️ DBU (HOs / SOs)">
-              <option value="po_daily_mails">Daily Mails Revenue (Domestic + Parcel + Int. Mails) — Daily Date-wise</option>
-              <option value="po_period_posb">POSB Net Addition — Period-wise (with Rollover)</option>
-              <option value="po_baseline">Pre-14.12.2026 Compiled Baseline (All 4 DBU cols)</option>
+              <option value="po_daily_mails">DBU — Mails Revenue (Domestic + Parcel + Int. Mails)</option>
+              <option value="po_period_posb">DBU — POSB Net Addition</option>
+              <option value="po_baseline">DBU — Pre-14.12 Compiled Baseline (All 4 Cols)</option>
             </optgroup>
             <optgroup label="🏘️ SDBU (BOs)">
-              <option value="bo_daily_core">Daily PO Booking + PLI + RPLI (Together) — Daily Date-wise</option>
-              <option value="bo_period_posb_td">POSB Net + TD Net Addition — Period-wise (with Rollover)</option>
-              <option value="bo_period_ippb">IPPB GI + IPPB Premium Account — Daily / Period-wise (with Rollover)</option>
-              <option value="bo_period_aadhar">Aadhar / POSA / CELC Tran. — Period-wise (with Rollover)</option>
-              <option value="bo_baseline">Pre-14.12.2026 Compiled Baseline (All 8 SDBU cols)</option>
+              <option value="bo_daily_core">SDBU — PO Booking + PLI + RPLI (Together)</option>
+              <option value="bo_period_posb_td">SDBU — POSB Net + TD Net Addition</option>
+              <option value="bo_period_ippb">SDBU — IPPB GI + IPPB Premium Account</option>
+              <option value="bo_period_aadhar">SDBU — Aadhar / POSA / CELC Tran.</option>
+              <option value="bo_baseline">SDBU — Pre-14.12 Compiled Baseline (All 8 Cols)</option>
             </optgroup>
           </select>
         </div>
 
-        <!-- Optional Daily vs Period toggle shown ONLY for IPPB GI & Premium -->
-        <div class="form-field hidden" id="upIppbCadenceWrap" style="grid-column:1 / -1;">
-          <label>Date Selection Mode (IPPB GI &amp; Premium)</label>
-          <div class="chart-pills">
-            <button type="button" id="btnIppbSingle" class="pill-chip active" onclick="setIppbDateMode('single')">📅 Single Date (Daily)</button>
-            <button type="button" id="btnIppbRange" class="pill-chip" onclick="setIppbDateMode('range')">📆 From – To Period</button>
+        <!-- 2. Upload Type: Date Upload (Default) vs Period Upload -->
+        <div class="form-field" style="grid-column:1 / -1;">
+          <label>2. Upload Type</label>
+          <div class="up-type-toggle">
+            <button type="button" id="btnUpModeDate" class="up-type-btn active" onclick="setDataUploadType('date')">📅 Date Upload</button>
+            <button type="button" id="btnUpModePeriod" class="up-type-btn" onclick="setDataUploadType('period')">📆 Period Upload</button>
           </div>
         </div>
 
-        <!-- Calendar Single Date -->
+        <!-- 3A. Single Date Calendar Picker (Shown when Date Upload is selected — DEFAULT) -->
         <div class="form-field" id="upSingleDateWrap" style="grid-column:1 / -1;">
-          <label id="upSingleDateLbl" for="upSingleDate">2. Select Date (Calendar)</label>
-          <input type="date" id="upSingleDate" onchange="updateDataPackHint()">
+          <label for="upSingleDate">3. Select Date</label>
+          <input type="date" id="upSingleDate" onchange="checkUploadOverlap()">
         </div>
 
-        <!-- Calendar From–To Period -->
+        <!-- 3B. From–To Date Calendar Picker (Shown when Period Upload is selected) -->
         <div class="form-field hidden" id="upRangeDateWrap" style="grid-column:1 / -1;">
-          <label>2. Select Period (From Date → To Date)</label>
+          <label>3. Select Period (From Date → To Date)</label>
           <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;">
-            <input type="date" id="upFromDate" onchange="updateDataPackHint()">
+            <input type="date" id="upFromDate" onchange="checkUploadOverlap()">
             <strong style="color:var(--muted);">→</strong>
-            <input type="date" id="upToDate" onchange="updateDataPackHint()">
+            <input type="date" id="upToDate" onchange="checkUploadOverlap()">
           </div>
         </div>
 
-        <!-- Rollover vs Replace (For Period-wise Packs) -->
+        <!-- 4. Rollover vs Replace (Shown for Period Upload & Period-wise Streams) -->
         <div class="form-field hidden" id="upWriteModeWrap" style="grid-column:1 / -1;">
-          <label>3. How to Apply to Existing Data</label>
+          <label>4. How to Apply to Existing Data</label>
           <div style="display:flex;gap:14px;flex-wrap:wrap;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;background:var(--surface-alt);">
             <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:13px;">
-              <input type="radio" name="upWriteMode" value="rollover" checked onchange="updateDataPackHint()">
-              <span><strong>➕ Rollover (Add to Previous Data)</strong> — New period increment</span>
+              <input type="radio" name="upWriteMode" value="rollover" checked onchange="checkUploadOverlap()">
+              <span><strong>➕ Rollover (Add to Previous)</strong></span>
             </label>
             <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:13px;">
-              <input type="radio" name="upWriteMode" value="replace" onchange="updateDataPackHint()">
-              <span><strong>♻️ Replace Existing Total</strong> — Full cumulative / correction</span>
+              <input type="radio" name="upWriteMode" value="replace" onchange="checkUploadOverlap()">
+              <span><strong>♻️ Replace Existing Total</strong></span>
             </label>
           </div>
         </div>
-      </div>
 
-      <!-- Optional Zero-Duplicacy Backfill Toggle (For Daily Packs during 14.12–19.12 transition) -->
-      <div id="upBackfillWrap" class="du-backfill-box">
-        <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;">
-          <input type="checkbox" id="upBackfillChk" onchange="updateDataPackHint()" style="width:17px;height:17px;margin-top:2px;flex-shrink:0;">
-          <span style="font-size:12.5px;line-height:1.4;">
-            <strong>🛡️ Backfill Mode (Zero Duplicacy)</strong> — Check ONLY when uploading earlier 14.12–19.12 days that are already inside your live totals (auto-deducts exact delta from baseline so Live totals stay unchanged). Leave <strong>unchecked</strong> for fresh daily updates.
-          </span>
-        </label>
+        <!-- 5. Clean File Upload Only -->
+        <div class="form-field" style="grid-column:1 / -1;">
+          <label for="upDataFile">Upload Excel (.xlsx / .xls) or CSV File</label>
+          <input type="file" id="upDataFile" accept=".xlsx,.xls,.csv,.tsv,.txt" onchange="onDataPackFilePicked(event)">
+        </div>
       </div>
 
       <div id="upOverlapWarn" class="help-form-status err hidden" style="margin:0 0 8px;"></div>
-      <div class="preview-box" id="upPackHint" style="margin:0 0 10px;font-size:12.5px;"></div>
-
-      <div class="form-field" style="margin-bottom:9px;">
-        <label for="upDataFile">Option 1: Choose Excel (.xlsx / .xls) or CSV File</label>
-        <input type="file" id="upDataFile" accept=".xlsx,.xls,.csv,.tsv,.txt" onchange="onDataPackFilePicked(event)">
-      </div>
-      <div class="form-field">
-        <label for="upPasteBox">Option 2: Or Paste Directly from Excel / Google Sheets</label>
-        <textarea id="upPasteBox" rows="5" placeholder="Paste rows here (Office ID in Col 1 optional if in fixed top-to-bottom sequence)..." oninput="previewDataPackPaste()"></textarea>
-      </div>
       <div id="upModalStatus" class="help-form-status hidden"></div>
+
       <div class="modal-footer no-print" style="justify-content:space-between;flex-wrap:wrap;">
         <button type="button" class="btn-excel" onclick="downloadDataPackTemplateCSV()">⬇️ Template CSV</button>
         <div style="display:flex;gap:8px;">
           <button type="button" onclick="closeModal('dataUpdateModal')">Cancel</button>
-          <button type="button" id="btnSubmitDataPack" class="btn-primary" onclick="submitDataPackUpload()">Save &amp; Update Live →</button>
+          <button type="button" id="btnSubmitDataPack" class="btn-primary" onclick="submitDataPackUpload()">Upload &amp; Save →</button>
         </div>
       </div>
     </div>
@@ -5044,7 +5236,7 @@
           <input type="date" id="calManualRollDate" style="padding:4px 7px;border:1px solid var(--border);border-radius:5px;font-size:13px;">
           <button type="button" id="btnManualDayRoll" class="btn-navy" style="padding:4px 10px;font-size:12.5px;" onclick="triggerManualDayRollover()">⏭️ Roll Slot 7 → Baseline &amp; Open New Day</button>
         </div>
-        <button type="button" id="btnOneTimeDeduct" class="btn-gold" style="padding:4px 10px;font-size:12.5px;" onclick="triggerOneTimeBaselineDeduct()" title="If you pasted 14.12–19.12 directly into daily_PO/daily_BO in Google Sheets, click ONCE to deduct them from baseline_* with zero duplicacy">🛡️ Deduct Daily from Baseline (1-Time)</button>
+
       </div>
 
       <div id="calModalStatus" class="help-form-status hidden"></div>
@@ -5854,7 +6046,7 @@
         document.getElementById('poCountBadge').textContent = poLiveRecords.length;
         document.getElementById('boCountBadge').textContent = boLiveRecords.length;
         document.getElementById('autoSyncStatus').textContent = res.autoSyncEnabled ? '● Auto-Sync Active (1-Hr Cache)' : '○ Auto-Sync Off';
-        if (res.weekConfig) activeWeekConfig = res.weekConfig;
+        if (res.weekConfig) { activeWeekConfig = res.weekConfig; refreshAdminPanelSummary(); }
         if (typeof res.splitMode === 'boolean') isSplitModeBackend = res.splitMode;
         if (typeof res.sahastraveerEnabled === 'boolean') applySahastraveerEnabledState(res.sahastraveerEnabled);
         populateWeekDropdowns(); updateAdminTargetLabel(); if (activeTab === 'perfcard') populatePcOfficeDropdown();
@@ -8524,10 +8716,39 @@
 
     document.addEventListener('keydown', e => { if (e.ctrlKey && e.shiftKey && e.key.toLowerCase()==='a' && !isAdmin) openLoginModal(); });
     function openLoginModal() { if (isAdmin) return; document.getElementById('passcodeInput').value=''; document.getElementById('loginModal').classList.add('open'); }
-    function submitLogin() { const c=document.getElementById('passcodeInput').value; if (!c) return; google.script.run.withSuccessHandler(ok => { if (ok) { isAdmin=true; adminPasscode=c; closeModal('loginModal'); document.getElementById('adminBar').classList.remove('hidden'); updateAdminTargetLabel(); switchTab('detail'); renderAll(); } else showStatus('Incorrect passcode.','error'); }).verifyAdmin(c); }
-    function logoutAdmin() { isAdmin=false; adminPasscode=''; document.getElementById('adminBar').classList.add('hidden'); renderAll(); }
+    function refreshAdminPanelSummary() {
+      const cfg = activeWeekConfig || getDefaultRollingConfigFallback();
+      const cEl = document.getElementById('adminCompiledInfo');
+      const wEl = document.getElementById('adminWindowInfo');
+      if (cEl) cEl.textContent = '📦 Compiled Baseline Up To: ' + (cfg.compiledUpToDate || '2026-12-13');
+      if (wEl) wEl.textContent = '📅 Active 7 Working Days: ' + (cfg.windowLabel || '—');
+    }
+    function submitLogin() {
+      const c = document.getElementById('passcodeInput').value;
+      if (!c) return;
+      google.script.run.withSuccessHandler(ok => {
+        if (ok) {
+          isAdmin = true;
+          adminPasscode = c;
+          closeModal('loginModal');
+          document.body.classList.add('admin-mode-open');
+          document.getElementById('adminBar').classList.remove('hidden');
+          refreshAdminPanelSummary();
+          window.scrollTo(0, 0);
+        } else {
+          showStatus('Incorrect passcode.', 'error');
+        }
+      }).verifyAdmin(c);
+    }
+    function logoutAdmin() {
+      isAdmin = false;
+      adminPasscode = '';
+      document.body.classList.remove('admin-mode-open');
+      document.getElementById('adminBar').classList.add('hidden');
+      renderAll();
+    }
     function getActiveEditWeekKey() { return document.getElementById('fPeriodMode').value==='single' ? (document.getElementById('fSingleWeek').value||'LIVE') : 'LIVE'; }
-    function updateAdminTargetLabel() { document.getElementById('adminEditTarget').textContent = `Editing: ${getActiveSheetName()} (${getActiveEditWeekKey()})`; }
+    function updateAdminTargetLabel() { refreshAdminPanelSummary(); }
     function enableAutoSync() { if (!confirm('Enable daily auto-sync?')) return; google.script.run.withSuccessHandler(r => { showStatus(r.message,'success',4000); loadBothHistories(); }).setupAutoTriggers(adminPasscode); }
     function openSnapshotModal() { const d=new Date(); document.getElementById('snapDateInput').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; updateSnapshotPreview(); document.getElementById('snapshotModal').classList.add('open'); }
     function updateSnapshotPreview() {
@@ -8890,7 +9111,7 @@
           dailyLoading = false;
           if (res) {
             dailyPayloadData = res;
-            if (res.weekConfig) activeWeekConfig = res.weekConfig;
+            if (res.weekConfig) { activeWeekConfig = res.weekConfig; refreshAdminPanelSummary(); }
             if (typeof res.splitMode === 'boolean') isSplitModeBackend = res.splitMode;
             saveDailyLocalCache(res);
           }
@@ -9134,18 +9355,21 @@
 
     function runSyncSheetNow() {
       const btn = document.getElementById('btnAdminSyncSheet');
-      if (btn) { btn.disabled = true; btn.textContent = '⏳ Syncing...'; }
+      const pill = btn ? btn.querySelector('.ac-pill') : null;
+      if (btn) btn.disabled = true;
+      if (pill) pill.textContent = '⏳ Syncing...';
       showStatus('Syncing latest Google Sheet edits into live dashboard Drive caches...', 'info');
       google.script.run
         .withSuccessHandler(r => {
-          if (btn) { btn.disabled = false; btn.textContent = '🔄 Sync Sheet'; }
+          if (btn) btn.disabled = false;
+          if (pill) pill.textContent = 'Rebuild Live Cache →';
           dailyPayloadData = null;
           showStatus((r && r.message) || 'Sheet synced!', 'success', 4000);
           fetchLatestFromSheet(true);
-          if (activeTab === 'daily') refreshDailyMonitor(true);
         })
         .withFailureHandler(e => {
-          if (btn) { btn.disabled = false; btn.textContent = '🔄 Sync Sheet'; }
+          if (btn) btn.disabled = false;
+          if (pill) pill.textContent = 'Rebuild Live Cache →';
           showStatus('Sync failed: ' + (e.message || e), 'error');
         })
         .syncSheetNow(adminPasscode);
@@ -9183,11 +9407,26 @@
         : '<strong>master_PO (8 cols, zero % cols):</strong> <code>Office ID, PO Name, Office Type, Division, Sub Division, Total Rev. Tgt, Parcel+Int. Tgt, POSB Net Tgt</code>';
       previewMasterUpload();
     }
-    function onMasterFileSelected(ev) {
+    async function onMasterFileSelected(ev) {
       const f = ev.target && ev.target.files && ev.target.files[0]; if (!f) return;
-      const rd = new FileReader();
-      rd.onload = () => { document.getElementById('masterPasteBox').value = String(rd.result || ''); previewMasterUpload(); };
-      rd.readAsText(f);
+      const ext = (f.name.split('.').pop() || '').toLowerCase();
+      if (ext === 'xlsx' || ext === 'xls') {
+        try {
+          const XL = await ensureSheetJsLoaded();
+          const wb = XL.read(await f.arrayBuffer(), { type: 'array' });
+          const rows = XL.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+          document.getElementById('masterPasteBox').value = rows.map(r => r.join('	')).join('
+');
+          previewMasterUpload();
+        } catch (err) {
+          const st = document.getElementById('masterPreviewStatus');
+          st.textContent = 'Excel read error: ' + (err.message || err); st.className = 'help-form-status err';
+        }
+      } else {
+        const rd = new FileReader();
+        rd.onload = () => { document.getElementById('masterPasteBox').value = String(rd.result || ''); previewMasterUpload(); };
+        rd.readAsText(f);
+      }
     }
     function previewMasterUpload() {
       const rows = parseDelimitedTable(document.getElementById('masterPasteBox').value);
@@ -9230,18 +9469,18 @@
         .uploadMasterSheet(adminPasscode, masterUploadTargetType, rows);
     }
 
-    /* Unified 6-Pack + Pre-14.12 Baseline Data Update Modal */
+    /* Clean Universal Data Update Modal (Date Upload Default / Period Upload for ALL Streams — File Upload Only) */
     const DATA_PACK_META = {
-      po_daily_mails:    { isBO:false, kind:'daily',    cols:['Domestic Mails','Parcel Revenue','Int. Mails'], note:'Total Revenue & Parcel+Int. Mails are auto-calculated. Replaces matching day slot.' },
-      po_period_posb:    { isBO:false, kind:'period',   cols:['POSB Net Addition'], dateKey:'poPosb', note:'Period-wise DBU POSB Net Addition. Updates "Up to" date badge on DBU POSB KPI card.' },
-      po_baseline:       { isBO:false, kind:'baseline', cols:['Domestic Mails','Parcel Revenue','Int. Mails','POSB Net'], note:'Replaces pre-14.12.2026 compiled cumulative figures in baseline_PO.' },
-      bo_daily_core:     { isBO:true,  kind:'daily',    cols:['PLI','RPLI','PO Booking'], note:'Uploaded together daily. Replaces matching day slot in daily_BO.' },
-      bo_period_posb_td: { isBO:true,  kind:'period',   cols:['POSB Net','TD Net'], dateKey:'boPosb', note:'Period-wise SDBU POSB Net & TD Net. Updates "Up to" date badge on SDBU POSB/TD KPI card.' },
-      bo_period_ippb:    { isBO:true,  kind:'ippb',     cols:['IPPB GI Policy','IPPB Premium Acc.'], dateKey:'boIppb', note:'Supports both Single-Date Daily & From–To Period upload with Rollover. Updates IPPB GI & Prem. KPI badges.' },
-      bo_period_aadhar:  { isBO:true,  kind:'period',   cols:['Aadhar/POSA/CELC Tran.'], dateKey:'boAadhar', note:'Period-wise SDBU Aadhar/POSA/CELC. Updates "Up to" date badge on Aadhar/CELC KPI card.' },
-      bo_baseline:       { isBO:true,  kind:'baseline', cols:['POSB Net','TD Net','PLI','RPLI','PO Booking','IPPB GI','IPPB Prem','Aadhar/CELC'], note:'Replaces pre-14.12.2026 compiled cumulative figures in baseline_BO.' }
+      po_daily_mails:    { isBO:false, kind:'daily',    cols:['Domestic Mails','Parcel Revenue','Int. Mails'] },
+      po_period_posb:    { isBO:false, kind:'period',   cols:['POSB Net Addition'], dateKey:'poPosb' },
+      po_baseline:       { isBO:false, kind:'baseline', cols:['Domestic Mails','Parcel Revenue','Int. Mails','POSB Net'] },
+      bo_daily_core:     { isBO:true,  kind:'daily',    cols:['PLI','RPLI','PO Booking'] },
+      bo_period_posb_td: { isBO:true,  kind:'period',   cols:['POSB Net','TD Net'], dateKey:'boPosb' },
+      bo_period_ippb:    { isBO:true,  kind:'period',   cols:['IPPB GI Policy','IPPB Premium Acc.'], dateKey:'boIppb' },
+      bo_period_aadhar:  { isBO:true,  kind:'period',   cols:['Aadhar/POSA/CELC Tran.'], dateKey:'boAadhar' },
+      bo_baseline:       { isBO:true,  kind:'baseline', cols:['POSB Net','TD Net','PLI','RPLI','PO Booking','IPPB GI','IPPB Prem','Aadhar/CELC'] }
     };
-    let ippbDateMode = 'single';
+    let dataUploadType = 'date'; // Always defaults to 'date' (Date Upload)
     let parsedUploadRows = null;
 
     function todayISOString() {
@@ -9256,82 +9495,72 @@
       document.getElementById('upSingleDate').value = tISO;
       document.getElementById('upFromDate').value = tISO;
       document.getElementById('upToDate').value = tISO;
-      document.getElementById('upBackfillChk').checked = false;
       document.getElementById('upDataFile').value = '';
-      document.getElementById('upPasteBox').value = '';
       parsedUploadRows = null;
       document.getElementById('upModalStatus').className = 'help-form-status hidden';
-      onUpdatePackChange();
+      document.getElementById('upOverlapWarn').classList.add('hidden');
+      setDataUploadType('date');
       document.getElementById('dataUpdateModal').classList.add('open');
     }
 
-    function setIppbDateMode(m) {
-      ippbDateMode = (m === 'range') ? 'range' : 'single';
-      document.getElementById('btnIppbSingle').classList.toggle('active', ippbDateMode === 'single');
-      document.getElementById('btnIppbRange').classList.toggle('active', ippbDateMode === 'range');
-      onUpdatePackChange();
+    function setDataUploadType(mode) {
+      dataUploadType = (mode === 'period') ? 'period' : 'date';
+      document.getElementById('btnUpModeDate').classList.toggle('active', dataUploadType === 'date');
+      document.getElementById('btnUpModePeriod').classList.toggle('active', dataUploadType === 'period');
+      document.getElementById('upSingleDateWrap').classList.toggle('hidden', dataUploadType !== 'date');
+      document.getElementById('upRangeDateWrap').classList.toggle('hidden', dataUploadType !== 'period');
+      updateWriteModeVisibility();
+      checkUploadOverlap();
     }
 
     function onUpdatePackChange() {
       const pack = document.getElementById('upPack').value;
       const meta = DATA_PACK_META[pack] || DATA_PACK_META.po_daily_mails;
-      const isDaily = (meta.kind === 'daily');
-      const isPeriod = (meta.kind === 'period');
-      const isIppb = (meta.kind === 'ippb');
-      const isBase = (meta.kind === 'baseline');
-
-      document.getElementById('upIppbCadenceWrap').classList.toggle('hidden', !isIppb);
-      const showSingle = isDaily || isBase || (isIppb && ippbDateMode === 'single');
-      const showRange = isPeriod || (isIppb && ippbDateMode === 'range');
-      document.getElementById('upSingleDateWrap').classList.toggle('hidden', !showSingle);
-      document.getElementById('upRangeDateWrap').classList.toggle('hidden', !showRange);
-      document.getElementById('upWriteModeWrap').classList.toggle('hidden', !(isPeriod || isIppb));
-      document.getElementById('upBackfillWrap').classList.toggle('hidden', !isDaily);
-
-      document.getElementById('upSingleDateLbl').textContent = isBase ? '2. Compiled Baseline Up To Date (Calendar)' : '2. Select Date (Calendar)';
-      if (isBase && activeWeekConfig && activeWeekConfig.compiledUpToDate) {
-        document.getElementById('upSingleDate').value = activeWeekConfig.compiledUpToDate;
-      }
-      updateDataPackHint();
+      const rReplace = document.querySelector('input[name="upWriteMode"][value="replace"]');
+      const rRoll = document.querySelector('input[name="upWriteMode"][value="rollover"]');
+      if (meta.kind === 'baseline' && rReplace) rReplace.checked = true;
+      else if (rRoll) rRoll.checked = true;
+      setDataUploadType('date');
     }
 
-    function updateDataPackHint() {
+    function updateWriteModeVisibility() {
       const pack = document.getElementById('upPack').value;
       const meta = DATA_PACK_META[pack] || DATA_PACK_META.po_daily_mails;
-      const curUpto = (meta.dateKey && activeWeekConfig && activeWeekConfig.segmentDates) ? (activeWeekConfig.segmentDates[meta.dateKey] || '') : '';
-      const mode = document.querySelector('input[name="upWriteMode"]:checked')?.value || 'rollover';
-      const isRoll = (meta.kind === 'period' || meta.kind === 'ippb') && mode === 'rollover';
+      const showApplyMode = (dataUploadType === 'period') || (meta.kind !== 'daily');
+      document.getElementById('upWriteModeWrap').classList.toggle('hidden', !showApplyMode);
+    }
 
-      // Overlap guard for period rollover
+    function checkUploadOverlap() {
+      const pack = document.getElementById('upPack').value;
+      const meta = DATA_PACK_META[pack] || DATA_PACK_META.po_daily_mails;
       const warnEl = document.getElementById('upOverlapWarn');
-      const fromISO = (meta.kind === 'ippb' && ippbDateMode === 'single') ? document.getElementById('upSingleDate').value : document.getElementById('upFromDate').value;
-      if (isRoll && curUpto && fromISO && fromISO <= curUpto) {
-        warnEl.textContent = `⚠️ Overlap Alert: Current data is already uploaded up to ${curUpto}, and your selected From Date is ${fromISO}. Adding again could double-count — switch to "Replace Existing Total" if uploading cumulative figures, or pick a From Date after ${curUpto}.`;
+      const mode = document.querySelector('input[name="upWriteMode"]:checked')?.value || 'rollover';
+      const curUpto = (meta.dateKey && activeWeekConfig && activeWeekConfig.segmentDates) ? (activeWeekConfig.segmentDates[meta.dateKey] || '') : '';
+      const checkStart = (dataUploadType === 'period') ? document.getElementById('upFromDate').value : document.getElementById('upSingleDate').value;
+      if (meta.dateKey && mode === 'rollover' && curUpto && checkStart && checkStart <= curUpto) {
+        warnEl.textContent = `⚠️ Overlap Alert: Existing data is already uploaded up to ${curUpto}. Adding from ${checkStart} may double-count — choose "Replace Existing Total" or pick a later date.`;
         warnEl.classList.remove('hidden');
       } else {
         warnEl.classList.add('hidden');
       }
-
-      document.getElementById('upBackfillWrap').classList.toggle('bf-on', Boolean(document.getElementById('upBackfillChk')?.checked));
-      const uptoInfo = curUpto ? `<br><strong>Currently uploaded up to:</strong> ${esc(curUpto)}` : '';
-      document.getElementById('upPackHint').innerHTML = `<strong>Expected Columns (${meta.cols.length} value col${meta.cols.length>1?'s':''}, Office ID in Col 1 optional if fixed sequence):</strong><br><code>[Office ID,] ${meta.cols.join(', ')}</code><br><span style="color:var(--muted);">${esc(meta.note)}</span>${uptoInfo}`;
     }
 
     async function onDataPackFilePicked(ev) {
-      const f = ev.target && ev.target.files && ev.target.files[0]; if (!f) return;
+      const f = ev.target && ev.target.files && ev.target.files[0];
       const st = document.getElementById('upModalStatus');
+      parsedUploadRows = null;
+      if (!f) { st.className = 'help-form-status hidden'; return; }
+
       const ext = (f.name.split('.').pop() || '').toLowerCase();
       if (ext === 'xlsx' || ext === 'xls') {
-        st.textContent = 'Reading Excel workbook (.xlsx/.xls)...'; st.className = 'help-form-status info';
+        st.textContent = 'Reading Excel workbook...'; st.className = 'help-form-status info';
         try {
           const XL = await ensureSheetJsLoaded();
           const buf = await f.arrayBuffer();
           const wb = XL.read(buf, { type: 'array' });
           const ws = wb.Sheets[wb.SheetNames[0]];
-          const rows = XL.utils.sheet_to_json(ws, { header: 1, defval: '' });
-          parsedUploadRows = rows;
-          document.getElementById('upPasteBox').value = rows.slice(0, 8).map(r => r.join('\t')).join('\n') + (rows.length > 8 ? `\n... (${rows.length} total rows loaded from ${f.name})` : '');
-          st.textContent = `Loaded ${rows.length} rows (${rows[0] ? rows[0].length : 0} cols) from ${f.name}. Ready to save!`;
+          parsedUploadRows = XL.utils.sheet_to_json(ws, { header: 1, defval: '' });
+          st.textContent = `✅ Ready: ${parsedUploadRows.length} rows loaded from ${f.name}`;
           st.className = 'help-form-status ok';
         } catch (err) {
           parsedUploadRows = null;
@@ -9340,21 +9569,12 @@
       } else {
         const rd = new FileReader();
         rd.onload = () => {
-          parsedUploadRows = null;
-          document.getElementById('upPasteBox').value = String(rd.result || '');
-          previewDataPackPaste();
+          parsedUploadRows = parseDelimitedTable(String(rd.result || ''));
+          st.textContent = `✅ Ready: ${parsedUploadRows.length} rows loaded from ${f.name}`;
+          st.className = 'help-form-status ok';
         };
         rd.readAsText(f);
       }
-    }
-
-    function previewDataPackPaste() {
-      parsedUploadRows = null;
-      const rows = parseDelimitedTable(document.getElementById('upPasteBox').value);
-      const st = document.getElementById('upModalStatus');
-      if (!rows.length) { st.className = 'help-form-status hidden'; return; }
-      st.textContent = `Ready to process ${rows.length} pasted row(s) (${rows[0].length} columns detected).`;
-      st.className = 'help-form-status info';
     }
 
     function downloadDataPackTemplateCSV() {
@@ -9372,35 +9592,46 @@
 
     function submitDataPackUpload() {
       const pack = document.getElementById('upPack').value;
-      const meta = DATA_PACK_META[pack] || DATA_PACK_META.po_daily_mails;
-      const rows = parsedUploadRows || parseDelimitedTable(document.getElementById('upPasteBox').value);
       const st = document.getElementById('upModalStatus'), btn = document.getElementById('btnSubmitDataPack');
-      if (!rows || !rows.length) { st.textContent = 'Please pick an Excel/CSV file or paste rows first.'; st.className = 'help-form-status err'; return; }
+      if (!parsedUploadRows || !parsedUploadRows.length) {
+        st.textContent = 'Please select an Excel (.xlsx/.xls) or CSV file first.';
+        st.className = 'help-form-status err';
+        return;
+      }
 
-      const showRange = (meta.kind === 'period') || (meta.kind === 'ippb' && ippbDateMode === 'range');
+      const isPeriod = (dataUploadType === 'period');
       const dateISO = document.getElementById('upSingleDate').value;
-      const fromISO = showRange ? document.getElementById('upFromDate').value : dateISO;
-      const toISO = showRange ? document.getElementById('upToDate').value : dateISO;
-      const writeMode = document.querySelector('input[name="upWriteMode"]:checked')?.value || 'rollover';
-      const backfillNoDup = Boolean(meta.kind === 'daily' && document.getElementById('upBackfillChk')?.checked);
+      const fromISO = isPeriod ? document.getElementById('upFromDate').value : dateISO;
+      const toISO = isPeriod ? document.getElementById('upToDate').value : dateISO;
+      if (isPeriod && (!fromISO || !toISO || fromISO > toISO)) {
+        st.textContent = 'Please select a valid From Date and To Date.';
+        st.className = 'help-form-status err';
+        return;
+      }
+      if (!isPeriod && !dateISO) {
+        st.textContent = 'Please select a date from the calendar.';
+        st.className = 'help-form-status err';
+        return;
+      }
 
-      btn.disabled = true; btn.textContent = '⏳ Saving & Syncing...';
-      st.textContent = 'Writing to Google Sheets & rebuilding live Drive caches...'; st.className = 'help-form-status info';
+      const writeMode = document.querySelector('input[name="upWriteMode"]:checked')?.value || 'rollover';
+      btn.disabled = true; btn.textContent = '⏳ Uploading...';
+      st.textContent = 'Saving to Google Sheets & updating live dashboard cache...'; st.className = 'help-form-status info';
 
       google.script.run
         .withSuccessHandler(res => {
-          btn.disabled = false; btn.textContent = 'Save & Update Live →';
+          btn.disabled = false; btn.textContent = 'Upload & Save →';
           st.textContent = '✅ ' + ((res && res.message) || 'Data saved!'); st.className = 'help-form-status ok';
           parsedUploadRows = null;
+          document.getElementById('upDataFile').value = '';
           dailyPayloadData = null;
           fetchLatestFromSheet(true);
-          if (activeTab === 'daily') refreshDailyMonitor(true);
         })
         .withFailureHandler(e => {
-          btn.disabled = false; btn.textContent = 'Save & Update Live →';
+          btn.disabled = false; btn.textContent = 'Upload & Save →';
           st.textContent = 'Upload failed: ' + (e.message || e); st.className = 'help-form-status err';
         })
-        .uploadDataPack(adminPasscode, { packId: pack, dateISO, fromISO, toISO, writeMode, backfillNoDup, rows2D: rows });
+        .uploadDataPack(adminPasscode, { packId: pack, uploadMode: dataUploadType, dateISO, fromISO, toISO, writeMode, rows2D: parsedUploadRows });
     }
 
     /* Calendar, Weekday Holidays, Working Sunday Exceptions & Manual Day Rollover Modal */
@@ -9629,10 +9860,10 @@
       const strip = document.getElementById('svMarqueeStrip');
       if (strip) strip.classList.toggle('sv-hidden', !svEnabled);
       document.body.classList.toggle('sv-strip-visible', svEnabled && !document.body.classList.contains('sv-open'));
-      const btn = document.getElementById('btnAdminSvToggle');
-      if (btn) {
-        btn.textContent = svEnabled ? 'Sahastraveer Drive: ON' : 'Sahastraveer Drive: OFF';
-        btn.className = svEnabled ? 'btn-primary' : 'btn-act-neutral';
+      const pill = document.getElementById('adminSvPill');
+      if (pill) {
+        pill.textContent = svEnabled ? 'Status: ON' : 'Status: OFF';
+        pill.className = 'ac-pill ' + (svEnabled ? 'on' : 'off');
       }
       if (!svEnabled && document.body.classList.contains('sv-open')) closeSahastraveerDashboard();
     }
