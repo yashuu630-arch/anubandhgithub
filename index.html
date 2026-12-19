@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v32-SplitMasterBaseline-Rolling7DayDaily-HolidaysSundayExc-Monday12PMRollover -->
+  <!-- v33-ZeroDuplicacyMidWeekBackfill-MultiDayDailyUpload-HistoryBaselineSetup -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4091,6 +4091,33 @@
     #tableDaily tbody td:first-child { position: sticky; left: 0; z-index: 2; background: #ffffff; box-shadow: 3px 0 6px -2px rgba(0,0,0,0.14); }
     #tableDaily tbody tr:nth-child(even) td:first-child { background: #faf8f5; }
     #tableDaily tfoot td:first-child { position: sticky; left: 0; z-index: 4; background: #fef2f2; box-shadow: 3px 0 6px -2px rgba(0,0,0,0.18); }
+
+    /* v33 Zero-Duplicacy Backfill Box & Split Setup Cards */
+    .du-backfill-box {
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 9px;
+      border: 1.5px solid #f59e0b;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .du-backfill-box.bf-on {
+      border-color: #16a34a;
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.14);
+    }
+    .split-opt-card {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 11px 13px; border-radius: 10px; cursor: pointer;
+      border: 1.5px solid var(--border); background: var(--surface-alt);
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .split-opt-card input[type="radio"] { margin-top: 3px; width: 17px; height: 17px; flex-shrink: 0; }
+    .split-opt-card.active-opt {
+      border-color: #d97706;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.15);
+    }
   </style>
 </head>
 <body class="portal-open">
@@ -4217,7 +4244,7 @@
 
     <div id="adminBar" class="admin-bar hidden no-print">
       <div class="admin-bar-left"><span class="admin-badge">Admin Mode</span><span id="adminEditTarget">Editing: Live "data_PO" Sheet</span><span id="autoSyncStatus" style="font-weight:400;color:var(--muted);"></span></div>
-      <div class="admin-bar-right"><button class="btn-gold" onclick="openMasterUploadModal()" title="Upload revised Master CSV/Excel (Office Names, Divisions, Sub-Divisions & Targets)">📤 Upload Master</button><button class="btn-navy" onclick="openDailyUploadModal()" title="Upload or replace a single day's incremental figures (Day 1 Mon – Day 7 Sun)">📥 Upload Daily</button><button class="btn-primary" onclick="openWeekHolidayModal()" title="Mark weekday holidays, mark Sunday as Working Exception, or Compile & Close Week">📅 Week &amp; Holidays</button><button class="btn-gold" onclick="runInitializeSplitSheets()" title="One-click migration: split data_PO & data_BO into master_*, baseline_* & daily_* (zero formulas)">⚡ Setup Split Sheets</button><button class="btn-gold" onclick="openRecordModal()">+ Add Office</button><button class="btn-navy" onclick="openSnapshotModal()">Save Snapshot</button><button class="btn-primary" onclick="enableAutoSync()">Enable Auto-Sync</button><button class="btn-navy" onclick="runSyncRevisedPoTargets()" title="Apply revised targets to history_PO">Sync Revised Targets</button><button class="btn-gold" onclick="runSheetHistoryMigration()" title="Consolidate Nov 1 – Dec 6 rows in Google Sheet history tabs">Normalize History</button><button id="btnAdminSvToggle" class="btn-primary" onclick="toggleSahastraveerAdmin()" title="Show or hide Sahastraveer Drive & bottom strip for all users">Sahastraveer Drive: ON</button><button onclick="logoutAdmin()">Exit Admin</button></div>
+      <div class="admin-bar-right"><button class="btn-gold" onclick="openMasterUploadModal()" title="Upload revised Master CSV/Excel (Office Names, Divisions, Sub-Divisions & Targets)">📤 Upload Master</button><button class="btn-navy" onclick="openDailyUploadModal()" title="Upload or replace a single day's incremental figures (Day 1 Mon – Day 7 Sun)">📥 Upload Daily</button><button class="btn-primary" onclick="openWeekHolidayModal()" title="Mark weekday holidays, mark Sunday as Working Exception, or Compile & Close Week">📅 Week &amp; Holidays</button><button class="btn-gold" onclick="openSplitSetupModal()" title="Initialize master_*, baseline_* & daily_* with Zero-Duplicacy mid-week options">⚡ Setup Split Sheets</button><button class="btn-gold" onclick="openRecordModal()">+ Add Office</button><button class="btn-navy" onclick="openSnapshotModal()">Save Snapshot</button><button class="btn-primary" onclick="enableAutoSync()">Enable Auto-Sync</button><button class="btn-navy" onclick="runSyncRevisedPoTargets()" title="Apply revised targets to history_PO">Sync Revised Targets</button><button class="btn-gold" onclick="runSheetHistoryMigration()" title="Consolidate Nov 1 – Dec 6 rows in Google Sheet history tabs">Normalize History</button><button id="btnAdminSvToggle" class="btn-primary" onclick="toggleSahastraveerAdmin()" title="Show or hide Sahastraveer Drive & bottom strip for all users">Sahastraveer Drive: ON</button><button onclick="logoutAdmin()">Exit Admin</button></div>
     </div>
 
     <div id="statusMsg" class="status-msg no-print"></div>
@@ -4815,15 +4842,22 @@
     </div>
   </div>
 
-  <!-- ADMIN MODAL 2: UPLOAD / REPLACE DAILY INCREMENTAL DATA (DAY 1 MON – DAY 7 SUN) -->
+  <!-- ADMIN MODAL 2: UPLOAD / REPLACE DAILY INCREMENTAL DATA (SINGLE DAY OR MULTI-DAY MON–SAT BACKFILL WITH ZERO DUPLICACY) -->
   <div id="dailyUploadModal" class="modal-backdrop top-layer" role="dialog" aria-modal="true">
-    <div class="modal modal-analytics" style="max-width:780px;">
+    <div class="modal modal-analytics" style="max-width:820px;">
       <div class="modal-head">
         <div>
           <h2>📥 Upload / Replace Daily Incremental Figures</h2>
-          <div class="modal-sub">Replaces ONLY the selected day's column block (safe to update 2–3 times daily; exact top-to-bottom sequence)</div>
+          <div class="modal-sub">Upload a single day (2–3× daily) or backfill Mon → Sat together with automatic Zero-Duplicacy protection</div>
         </div>
         <button type="button" class="no-print" onclick="closeModal('dailyUploadModal')">✕ Close</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <div class="chart-pills">
+          <button type="button" id="duModeSingle" class="pill-chip active" onclick="setDailyUploadMode('single')">📅 Single Day</button>
+          <button type="button" id="duModeMulti" class="pill-chip" onclick="setDailyUploadMode('multi')">📆 Multi-Day Range (e.g. Mon → Sat)</button>
+        </div>
+        <button type="button" id="btnDailyTplCsv" class="btn-excel" onclick="downloadDailyTemplateCSV()">⬇️ Day Template CSV</button>
       </div>
       <div class="form-grid" style="margin-bottom:10px;">
         <div class="form-field">
@@ -4833,15 +4867,32 @@
             <option value="BO">daily_BO — BOs (8 incremental cols/day)</option>
           </select>
         </div>
-        <div class="form-field">
+        <div class="form-field" id="duSingleDayWrap">
           <label for="duDaySelect">2. Select Day of Active Week</label>
           <select id="duDaySelect" onchange="updateDailyUploadHint()"></select>
         </div>
+        <div class="form-field hidden" id="duMultiDayWrap">
+          <label>2. Select Day Range (From → To)</label>
+          <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;">
+            <select id="duStartDaySelect" onchange="updateDailyUploadHint()"></select>
+            <span style="font-weight:800;color:var(--muted);">→</span>
+            <select id="duEndDaySelect" onchange="updateDailyUploadHint()"></select>
+          </div>
+        </div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-        <div class="preview-box" id="dailyFormatHint" style="margin:0;flex:1;font-size:12.5px;"></div>
-        <button type="button" class="btn-excel" onclick="downloadDailyTemplateCSV()">⬇️ Day Template CSV</button>
+
+      <!-- ZERO-DUPLICACY MID-WEEK BACKFILL TOGGLE -->
+      <div id="duBackfillCard" class="du-backfill-box">
+        <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer;">
+          <input type="checkbox" id="duBackfillNoDup" onchange="updateDailyUploadHint()" style="width:18px;height:18px;margin-top:2px;flex-shrink:0;">
+          <span>
+            <strong style="font-size:14px;">🛡️ Backfill Mode — Already included in earlier live data (Zero Duplicacy)</strong>
+            <div id="duBackfillDesc" style="font-size:12px;margin-top:2px;line-height:1.4;"></div>
+          </span>
+        </label>
       </div>
+
+      <div class="preview-box" id="dailyFormatHint" style="margin:0 0 10px;font-size:12.5px;"></div>
       <div class="form-field" style="margin-bottom:10px;">
         <label for="dailyCsvFile">Option 1: Choose CSV File</label>
         <input type="file" id="dailyCsvFile" accept=".csv,.tsv,.txt" onchange="onDailyFileSelected(event)">
@@ -4886,6 +4937,48 @@
           <button type="button" onclick="closeModal('weekHolidayModal')">Cancel</button>
           <button type="button" id="btnSaveWkCfg" class="btn-primary" onclick="submitWeekConfig()">Save Week &amp; Holidays</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN MODAL 4: SPLIT SHEET INITIALIZATION (CHOOSE ZERO-DUPLICACY BASELINE STRATEGY) -->
+  <div id="splitSetupModal" class="modal-backdrop top-layer" role="dialog" aria-modal="true">
+    <div class="modal modal-analytics" style="max-width:700px;">
+      <div class="modal-head">
+        <div>
+          <h2>⚡ Setup Split Sheets (Zero-Duplicacy Mid-Week Migration)</h2>
+          <div class="modal-sub">Creates <code>master_*</code>, <code>baseline_*</code>, <code>daily_*</code> &amp; <code>week_config</code> (old <code>data_PO</code> &amp; <code>data_BO</code> remain untouched as backup)</div>
+        </div>
+        <button type="button" class="no-print" onclick="closeModal('splitSetupModal')">✕ Close</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;">
+        <label class="split-opt-card" id="splitOptLiveCard">
+          <input type="radio" name="splitBaseMode" value="live" checked onchange="onSplitModeRadioChange()">
+          <div>
+            <strong>Option A (Recommended Today — Zero Dip &amp; Zero Duplicacy): Keep Current Live Totals + Use Backfill Mode</strong>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45;">
+              Copies current live <code>data_PO</code> / <code>data_BO</code> into <code>baseline_*</code> so your live dashboard never drops even for a second. Then, when you upload this week's already-entered Mon–Sat data in <strong>📥 Upload Daily</strong>, keep <strong>🛡️ Backfill Mode (Zero Duplicacy)</strong> checked — Apps Script automatically deducts those days from <code>baseline_*</code> so <code>Live = Baseline + Mon–Sat</code> stays 100% identical with zero double counting!
+            </div>
+          </div>
+        </label>
+        <label class="split-opt-card" id="splitOptHistCard">
+          <input type="radio" name="splitBaseMode" value="history" onchange="onSplitModeRadioChange()">
+          <div style="flex:1;">
+            <strong>Option B: Seed Baseline Directly from Last Completed Week Snapshot in History</strong>
+            <div style="font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45;">
+              Loads <code>baseline_PO</code> &amp; <code>baseline_BO</code> directly from a closed previous week in <code>history_PO</code> / <code>history_BO</code> (before this Monday). Then upload this week's Mon–Sat data in <strong>Normal Mode</strong> (Backfill OFF).
+            </div>
+            <div id="splitHistWeekWrap" class="hidden" style="margin-top:8px;">
+              <label for="splitHistWeekSelect" style="font-size:12px;font-weight:700;display:block;margin-bottom:3px;">Select Last Completed Week (Closing Baseline):</label>
+              <select id="splitHistWeekSelect" style="width:100%;padding:6px 8px;border:1.5px solid var(--border);border-radius:6px;background:var(--input-bg);color:var(--text);font-size:13.5px;"></select>
+            </div>
+          </div>
+        </label>
+      </div>
+      <div id="splitSetupStatus" class="help-form-status hidden"></div>
+      <div class="modal-footer no-print">
+        <button type="button" onclick="closeModal('splitSetupModal')">Cancel</button>
+        <button type="button" id="btnRunSplitSetup" class="btn-primary" onclick="submitSplitSetup()">⚡ Initialize Split Sheets Now →</button>
       </div>
     </div>
   </div>
@@ -8950,17 +9043,52 @@
       });
     }
 
-    function runInitializeSplitSheets() {
-      if (!confirm('Initialize zero-formula Split Sheet Architecture?\n\nThis safely creates master_PO, master_BO, baseline_PO, baseline_BO, daily_PO, daily_BO & week_config from your current live data (your existing data_PO & data_BO tabs remain untouched as backup).')) return;
-      showStatus('Initializing Master, Baseline & Rolling 7-Day Daily sheets in Google Sheets...', 'info');
+    function openSplitSetupModal() {
+      const wks = poWeeks.length ? poWeeks : boWeeks;
+      const wkCfg = activeWeekConfig || getDefaultWeekConfigFallback();
+      const sel = document.getElementById('splitHistWeekSelect');
+      const priorWks = wks.filter(w => w.weekKey < wkCfg.weekStartISO);
+      const list = priorWks.length ? priorWks : wks;
+      sel.innerHTML = list.length
+        ? [...list].reverse().map(w => `<option value="${esc(w.weekKey)}">${esc(formatWeekDisplayLabel(w.weekKey, w.weekLabel))} (${esc(w.weekKey)})</option>`).join('')
+        : '<option value="">No previous weekly snapshots saved yet</option>';
+      document.querySelector('input[name="splitBaseMode"][value="live"]').checked = true;
+      document.getElementById('splitSetupStatus').className = 'help-form-status hidden';
+      onSplitModeRadioChange();
+      document.getElementById('splitSetupModal').classList.add('open');
+    }
+    function onSplitModeRadioChange() {
+      const mode = document.querySelector('input[name="splitBaseMode"]:checked')?.value || 'live';
+      document.getElementById('splitHistWeekWrap').classList.toggle('hidden', mode !== 'history');
+      document.getElementById('splitOptLiveCard').classList.toggle('active-opt', mode === 'live');
+      document.getElementById('splitOptHistCard').classList.toggle('active-opt', mode === 'history');
+    }
+    function submitSplitSetup() {
+      const mode = document.querySelector('input[name="splitBaseMode"]:checked')?.value || 'live';
+      const histKey = document.getElementById('splitHistWeekSelect')?.value || '';
+      const st = document.getElementById('splitSetupStatus'), btn = document.getElementById('btnRunSplitSetup');
+      if (mode === 'history' && !histKey) {
+        st.textContent = 'No closed weekly snapshot available in history. Please choose Option A (Keep Current Live Totals + Backfill Mode).';
+        st.className = 'help-form-status err';
+        return;
+      }
+      btn.disabled = true; btn.textContent = '⏳ Initializing...';
+      st.textContent = 'Creating master_*, baseline_*, daily_* & week_config in Google Sheets...';
+      st.className = 'help-form-status info';
       google.script.run
         .withSuccessHandler(r => {
-          showStatus((r && r.message) || 'Split sheets initialized!', 'success', 7000);
+          btn.disabled = false; btn.textContent = '⚡ Initialize Split Sheets Now →';
+          st.textContent = '✅ ' + ((r && r.message) || 'Split sheets initialized!');
+          st.className = 'help-form-status ok';
           dailyPayloadData = null;
           fetchLatestFromSheet(true);
         })
-        .withFailureHandler(e => showStatus('Setup failed: ' + (e.message || e), 'error'))
-        .initializeSplitSheets(adminPasscode);
+        .withFailureHandler(e => {
+          btn.disabled = false; btn.textContent = '⚡ Initialize Split Sheets Now →';
+          st.textContent = 'Setup failed: ' + (e.message || e);
+          st.className = 'help-form-status err';
+        })
+        .initializeSplitSheets(adminPasscode, { baselineSource: mode, historyWeekKey: histKey });
     }
 
     let masterUploadTargetType = 'HOSO';
@@ -9035,32 +9163,90 @@
         .uploadMasterSheet(adminPasscode, masterUploadTargetType, rows);
     }
 
+    let dailyUploadMode = 'single';
+    function setDailyUploadMode(mode) {
+      dailyUploadMode = (mode === 'multi') ? 'multi' : 'single';
+      document.getElementById('duModeSingle').classList.toggle('active', dailyUploadMode === 'single');
+      document.getElementById('duModeMulti').classList.toggle('active', dailyUploadMode === 'multi');
+      document.getElementById('duSingleDayWrap').classList.toggle('hidden', dailyUploadMode !== 'single');
+      document.getElementById('duMultiDayWrap').classList.toggle('hidden', dailyUploadMode !== 'multi');
+      // When switching to Multi-Day Backfill, default Backfill No-Duplicacy ON for safety!
+      if (dailyUploadMode === 'multi') {
+        document.getElementById('duBackfillNoDup').checked = true;
+      }
+      updateDailyUploadHint();
+      previewDailyUpload();
+    }
     function openDailyUploadModal() {
       const wkCfg = activeWeekConfig || getDefaultWeekConfigFallback();
       document.getElementById('duReportType').value = reportType;
       const dSel = document.getElementById('duDaySelect');
+      const sSel = document.getElementById('duStartDaySelect');
+      const eSel = document.getElementById('duEndDaySelect');
       const todayISO = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; })();
-      dSel.innerHTML = (wkCfg.days || []).map(dm => {
+      const optHtml = (wkCfg.days || []).map(dm => {
         const tag = dm.isHoliday ? (dm.isSunday ? ' [Sunday Holiday]' : ` [Holiday${dm.reason?': '+dm.reason:''}]`) : (dm.isSunday ? ' [★ Working Sunday]' : '');
         return `<option value="${dm.dayIdx}">${esc(dm.fullLabel)} — ${esc(dm.shortDate)}${esc(tag)}</option>`;
       }).join('');
+      dSel.innerHTML = optHtml;
+      sSel.innerHTML = optHtml;
+      eSel.innerHTML = optHtml;
       const todayMatch = (wkCfg.days || []).find(dm => dm.dateISO === todayISO);
-      if (todayMatch) dSel.value = String(todayMatch.dayIdx);
+      if (todayMatch) {
+        dSel.value = String(todayMatch.dayIdx);
+        sSel.value = '0'; // Monday
+        eSel.value = String(Math.min(5, todayMatch.dayIdx)); // Up to today (Sat)
+      } else {
+        sSel.value = '0'; eSel.value = '5';
+      }
+      document.getElementById('duBackfillNoDup').checked = false;
       document.getElementById('dailyCsvFile').value = '';
       document.getElementById('dailyPasteBox').value = '';
       document.getElementById('dailyUploadStatus').className = 'help-form-status hidden';
-      updateDailyUploadHint();
+      setDailyUploadMode('single');
       document.getElementById('dailyUploadModal').classList.add('open');
     }
     function updateDailyUploadHint() {
       const isBO = document.getElementById('duReportType').value === 'BO';
-      const dIdx = parseInt(document.getElementById('duDaySelect').value || '0', 10);
       const wkCfg = activeWeekConfig || getDefaultWeekConfigFallback();
-      const dm = (wkCfg.days || [])[dIdx];
-      const warn = (dm && dm.isHoliday) ? `<br><span style="color:#b91c1c;font-weight:800;">⚠️ Note: ${esc(dm.fullLabel)} is currently marked as a Holiday (excluded from totals until unmarked in Week &amp; Holidays).</span>` : '';
-      document.getElementById('dailyFormatHint').innerHTML = isBO
-        ? `<strong>daily_BO — ${dm ? esc(dm.fullLabel + ' (' + dm.shortDate + ')') : ''}:</strong> Paste <code>[Office ID,] POSB Net, TD Net, PLI, RPLI, PO Booking, IPPB GI, IPPB Prem., Aadhar/CELC</code> (day-only incremental; Office ID optional if exact top-to-bottom sequence).${warn}`
-        : `<strong>daily_PO — ${dm ? esc(dm.fullLabel + ' (' + dm.shortDate + ')') : ''}:</strong> Paste <code>[Office ID,] Domestic Mails, Parcel Revenue, Int. Mails, POSB Net</code> (Total Rev. &amp; Parcel+Int. auto-calculated!).${warn}`;
+      const isBackfill = Boolean(document.getElementById('duBackfillNoDup')?.checked);
+      const colsPerDay = isBO ? 8 : 4;
+      const segTxt = isBO
+        ? 'POSB Net, TD Net, PLI, RPLI, PO Booking, IPPB GI, IPPB Prem., Aadhar/CELC'
+        : 'Domestic Mails, Parcel Revenue, Int. Mails, POSB Net';
+
+      // Style Backfill card cleanly
+      const bfCard = document.getElementById('duBackfillCard');
+      const bfDesc = document.getElementById('duBackfillDesc');
+      if (bfCard) bfCard.classList.toggle('bf-on', isBackfill);
+      if (bfDesc) {
+        bfDesc.innerHTML = isBackfill
+          ? '<span style="color:#065f46;font-weight:700;">ACTIVE (Zero Duplicacy):</span> Uploaded day(s) will be placed into <code>daily_*</code> AND automatically deducted from <code>baseline_*</code> (via exact delta). <strong>Your live dashboard totals stay 100% unchanged</strong>—safe even if you re-upload a day to fix a typo!'
+          : '<span style="color:#92400e;font-weight:700;">OFF (Normal Live Mode):</span> Use for <strong>fresh new incremental work</strong> not yet in <code>data_PO</code>/<code>data_BO</code> (or if you seeded baseline from last closed week in History). Replaces the selected day and updates Live = Baseline + Daily.';
+      }
+
+      const tplBtn = document.getElementById('btnDailyTplCsv');
+      if (dailyUploadMode === 'multi') {
+        let sIdx = parseInt(document.getElementById('duStartDaySelect').value || '0', 10);
+        let eIdx = parseInt(document.getElementById('duEndDaySelect').value || '5', 10);
+        if (eIdx < sIdx) { eIdx = sIdx; document.getElementById('duEndDaySelect').value = String(eIdx); }
+        const nDays = eIdx - sIdx + 1, totCols = nDays * colsPerDay;
+        const sDm = (wkCfg.days || [])[sIdx], eDm = (wkCfg.days || [])[eIdx];
+        if (tplBtn) tplBtn.textContent = `⬇️ ${sDm ? sDm.dayName : 'Mon'}–${eDm ? eDm.dayName : 'Sat'} Template CSV`;
+        document.getElementById('dailyFormatHint').innerHTML = `<strong>Multi-Day Upload (${sDm ? esc(sDm.fullLabel) : ''} → ${eDm ? esc(eDm.fullLabel) : ''}, ${nDays} days × ${colsPerDay} cols = ${totCols} value cols):</strong><br>Col 1: <code>Office ID</code> (optional if exact top-to-bottom sequence), followed by each day's block: <code>${segTxt}</code>.`;
+      } else {
+        const dIdx = parseInt(document.getElementById('duDaySelect').value || '0', 10);
+        const dm = (wkCfg.days || [])[dIdx];
+        if (tplBtn) tplBtn.textContent = `⬇️ ${dm ? dm.dayName : 'Day'} Template CSV`;
+        const warn = (dm && dm.isHoliday) ? `<br><span style="color:#b91c1c;font-weight:800;">⚠️ Note: ${esc(dm.fullLabel)} is currently marked as a Holiday (excluded from totals until unmarked in Week &amp; Holidays).</span>` : '';
+        document.getElementById('dailyFormatHint').innerHTML = `<strong>${isBO ? 'daily_BO' : 'daily_PO'} — ${dm ? esc(dm.fullLabel + ' (' + dm.shortDate + ')') : ''}:</strong> Paste <code>[Office ID,] ${segTxt}</code> (${colsPerDay} cols; Office ID optional if exact top-to-bottom sequence).${warn}`;
+      }
+      const saveBtn = document.getElementById('btnSaveDailyUpload');
+      if (saveBtn && !saveBtn.disabled) {
+        saveBtn.textContent = isBackfill
+          ? (dailyUploadMode === 'multi' ? '🛡️ Backfill Days (Zero Duplicacy) →' : '🛡️ Backfill Day (Zero Duplicacy) →')
+          : (dailyUploadMode === 'multi' ? 'Save Multi-Day & Refresh Live →' : 'Save Day & Refresh Live →');
+      }
     }
     function onDailyFileSelected(ev) {
       const f = ev.target && ev.target.files && ev.target.files[0]; if (!f) return;
@@ -9072,46 +9258,84 @@
       const rows = parseDelimitedTable(document.getElementById('dailyPasteBox').value);
       const st = document.getElementById('dailyUploadStatus');
       if (!rows.length) { st.className = 'help-form-status hidden'; return; }
-      const f0 = String(rows[0][0] || '').toLowerCase();
-      const hasHdr = f0.includes('office') || f0.includes('id') || f0.includes('domestic') || f0.includes('posb');
-      const cnt = hasHdr ? (rows.length - 1) : rows.length;
-      st.textContent = `Ready to replace selected day with ${cnt} incremental row(s) (${rows[0].length} columns detected).`;
-      st.className = 'help-form-status info';
+      const isBO = document.getElementById('duReportType').value === 'BO';
+      const colsPerDay = isBO ? 8 : 4;
+      const nDays = dailyUploadMode === 'multi'
+        ? Math.max(1, parseInt(document.getElementById('duEndDaySelect').value || '5', 10) - parseInt(document.getElementById('duStartDaySelect').value || '0', 10) + 1)
+        : 1;
+      const expVals = nDays * colsPerDay;
+      let hdrCnt = 0;
+      for (let r = 0; r < Math.min(2, rows.length); r++) {
+        const c0 = String((rows[r] && rows[r][0]) || '').toLowerCase();
+        const c1 = String((rows[r] && rows[r][1]) || '').toLowerCase();
+        if (c0.includes('office') || c0.includes('id') || c0.includes('day') || c0.includes('domestic') || c0.includes('posb') || c1.includes('day') || c1.includes('domestic') || c1.includes('parcel') || c1.includes('posb')) hdrCnt = r + 1;
+        else break;
+      }
+      const dataCnt = Math.max(0, rows.length - hdrCnt);
+      const detCols = rows[hdrCnt] ? rows[hdrCnt].length : rows[0].length;
+      const modeNote = document.getElementById('duBackfillNoDup').checked ? 'Backfill Zero-Duplicacy ON' : 'Normal Live Mode';
+      const colWarn = (detCols < expVals) ? ` ⚠️ Detected ${detCols} cols, expected ${expVals} (or ${expVals + 1} with Office ID).` : '';
+      st.textContent = `Ready: ${dataCnt} row(s), ${detCols} col(s) detected [${modeNote}].${colWarn}`;
+      st.className = 'help-form-status ' + (colWarn ? 'err' : 'info');
     }
     function downloadDailyTemplateCSV() {
       const isBO = document.getElementById('duReportType').value === 'BO';
       const recs = isBO ? boLiveRecords : poLiveRecords;
-      const hdr = isBO
-        ? ['Office ID','POSB Net','TD Net','PLI','RPLI','PO Booking','IPPB GI','IPPB Prem.','Aadhar/CELC']
-        : ['Office ID','Domestic Mails','Parcel Revenue','Int. Mails','POSB Net'];
-      const zeros = isBO ? ',0,0,0,0,0,0,0,0' : ',0,0,0,0';
-      const lines = [hdr.join(','), ...recs.map(r => r.officeId + zeros)];
+      const segs = isBO
+        ? ['POSB Net','TD Net','PLI','RPLI','PO Booking','IPPB GI','IPPB Prem.','Aadhar/CELC']
+        : ['Domestic Mails','Parcel Revenue','Int. Mails','POSB Net'];
+      const wkCfg = activeWeekConfig || getDefaultWeekConfigFallback();
+      const sIdx = dailyUploadMode === 'multi' ? parseInt(document.getElementById('duStartDaySelect').value || '0', 10) : parseInt(document.getElementById('duDaySelect').value || '0', 10);
+      const eIdx = dailyUploadMode === 'multi' ? parseInt(document.getElementById('duEndDaySelect').value || '5', 10) : sIdx;
+      const hdr = ['Office ID'];
+      for (let d = sIdx; d <= eIdx; d++) {
+        const dm = (wkCfg.days || [])[d];
+        const pfx = (sIdx === eIdx) ? '' : ((dm ? dm.dayName : ('D' + (d + 1))) + ' ');
+        segs.forEach(s => hdr.push(pfx + s));
+      }
+      const zeroCols = ',' + new Array((eIdx - sIdx + 1) * segs.length).fill('0').join(',');
+      const lines = [hdr.join(','), ...recs.map(r => r.officeId + zeroCols)];
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type:'text/csv;charset=utf-8;' }));
-      a.download = isBO ? 'daily_BO_day_template.csv' : 'daily_PO_day_template.csv';
+      a.download = isBO
+        ? (sIdx === eIdx ? `daily_BO_day${sIdx+1}_template.csv` : `daily_BO_day${sIdx+1}_to_day${eIdx+1}_template.csv`)
+        : (sIdx === eIdx ? `daily_PO_day${sIdx+1}_template.csv` : `daily_PO_day${sIdx+1}_to_day${eIdx+1}_template.csv`);
       a.click();
     }
     function submitDailyUpload() {
       const rt = document.getElementById('duReportType').value;
-      const dIdx = parseInt(document.getElementById('duDaySelect').value || '0', 10);
+      const isBackfill = Boolean(document.getElementById('duBackfillNoDup').checked);
       const rows = parseDelimitedTable(document.getElementById('dailyPasteBox').value);
       const st = document.getElementById('dailyUploadStatus'), btn = document.getElementById('btnSaveDailyUpload');
       if (!rows.length) { st.textContent = 'Please upload a CSV file or paste incremental rows first.'; st.className = 'help-form-status err'; return; }
-      btn.disabled = true; btn.textContent = 'Saving Day...';
-      st.textContent = 'Replacing selected day in Google Sheets & rebuilding live caches...'; st.className = 'help-form-status info';
-      google.script.run
-        .withSuccessHandler(res => {
-          btn.disabled = false; btn.textContent = 'Save Day & Refresh Live →';
-          st.textContent = '✅ ' + ((res && res.message) || 'Daily slice saved!'); st.className = 'help-form-status ok';
-          dailyPayloadData = null;
-          fetchLatestFromSheet(true);
-          if (activeTab === 'daily') refreshDailyMonitor(true);
-        })
-        .withFailureHandler(e => {
-          btn.disabled = false; btn.textContent = 'Save Day & Refresh Live →';
-          st.textContent = 'Upload failed: ' + (e.message || e); st.className = 'help-form-status err';
-        })
-        .uploadDailySlice(adminPasscode, rt, dIdx, rows);
+      btn.disabled = true; btn.textContent = isBackfill ? '⏳ Backfilling (No Duplicacy)...' : '⏳ Saving...';
+      st.textContent = isBackfill
+        ? 'Writing daily figures & auto-deducting exact delta from baseline (Zero Duplicacy)...'
+        : 'Saving incremental figures in Google Sheets & rebuilding live caches...';
+      st.className = 'help-form-status info';
+
+      const onOk = res => {
+        btn.disabled = false; updateDailyUploadHint();
+        st.textContent = '✅ ' + ((res && res.message) || 'Daily data saved!');
+        st.className = 'help-form-status ok';
+        dailyPayloadData = null;
+        fetchLatestFromSheet(true);
+        if (activeTab === 'daily') refreshDailyMonitor(true);
+      };
+      const onErr = e => {
+        btn.disabled = false; updateDailyUploadHint();
+        st.textContent = 'Upload failed: ' + (e.message || e);
+        st.className = 'help-form-status err';
+      };
+
+      if (dailyUploadMode === 'multi') {
+        const sIdx = parseInt(document.getElementById('duStartDaySelect').value || '0', 10);
+        const eIdx = parseInt(document.getElementById('duEndDaySelect').value || '5', 10);
+        google.script.run.withSuccessHandler(onOk).withFailureHandler(onErr).uploadDailyMultiDay(adminPasscode, rt, sIdx, eIdx, rows, isBackfill);
+      } else {
+        const dIdx = parseInt(document.getElementById('duDaySelect').value || '0', 10);
+        google.script.run.withSuccessHandler(onOk).withFailureHandler(onErr).uploadDailySlice(adminPasscode, rt, dIdx, rows, isBackfill);
+      }
     }
 
     function openWeekHolidayModal() {
