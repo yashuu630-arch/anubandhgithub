@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v33-ZeroDuplicacyMidWeekBackfill-MultiDayDailyUpload-HistoryBaselineSetup -->
+  <!-- v34-AdminPost120sTimeout-FastSplitSetup-ZeroDuplicacyBackfill -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4998,7 +4998,8 @@
         const isGet = GET_ACTIONS.has(fnName);
         const maxRetries = isGet ? 3 : 0; // Up to 4 attempts total with progressive jittered backoff (~10–12s burst absorption)
         const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 25000) : null;
+        const timeoutMs = isGet ? 25000 : 120000; // 25s for public GET reads; 120s for bulk Admin POST writes (setup/upload/rollover)
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
         const opts = isGet
           ? { method:'GET', credentials:'omit', redirect:'follow', cache:'no-store', signal: ctrl ? ctrl.signal : undefined }
           : { method:'POST', credentials:'omit', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({ action:fnName, args }), signal: ctrl ? ctrl.signal : undefined };
@@ -5017,7 +5018,7 @@
           .then(j => { if (j && j.ok === false) throw new Error(j.error || 'Server error'); return j.data; })
           .catch(err => {
             if (timer) clearTimeout(timer);
-            const normErr = (err && err.name === 'AbortError') ? new Error('Request Timeout (25s)') : err;
+            const normErr = (err && err.name === 'AbortError') ? new Error('Request Timeout (' + Math.round(timeoutMs / 1000) + 's)') : err;
             if (attempt < maxRetries) {
               const baseDelays = [1100, 2600, 4800];
               const jitter = Math.floor(Math.random() * (attempt === 0 ? 650 : (attempt === 1 ? 1100 : 1700)));
