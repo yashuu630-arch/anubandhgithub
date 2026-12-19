@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v37-FixLoaderSyntax-MonthlyUpload-StockPulseSparklines-WeekMonthAnd7DayCharts -->
+  <!-- v38-InstantCachedLineCharts-FixNovDecWk1Separation-OverallTrendPill-LiveFallbackPoint -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5658,10 +5658,10 @@
     }
     const getBucketAvgPct = (b, sc) => { let s=0,c=0; getMandatorySchema(sc).forEach(x => { const t=b[x.key+'Tgt']||0; if (t>0) { s+=Math.min(200,((b[x.key+'Ach']||0)/t)*100); c++; } }); return c?s/c:0; };
 
-    /* Consolidated Baseline Period: 01 Nov 2026 – 06 Dec 2026 => "Nov-I Week of December" */
+    /* Nov 2026 Complete Month Baseline: 01 Nov 2026 – 30 Nov 2026 (Dec Wk 1 starts separately on 01 Dec 2026!) */
     const BASELINE_START_KEY = '2026-11-01';
-    const BASELINE_END_KEY = '2026-12-06';
-    const BASELINE_WEEK_LABEL = 'Nov-I Week of December';
+    const BASELINE_END_KEY = '2026-11-30';
+    const BASELINE_WEEK_LABEL = 'Nov 2026 (Complete)';
     function isBaselineWeek(weekKey, weekLabel) {
       const k = String(weekKey || '').trim().slice(0, 10);
       if (k >= BASELINE_START_KEY && k <= BASELINE_END_KEY) return true;
@@ -5798,10 +5798,10 @@
     function renderChartFilterPills() {
       const sc = getTargetSchema();
       if (barChartMetric!=='anubandh' && !sc.some(s => s.key===barChartMetric)) barChartMetric = 'anubandh';
-      if (lineChartMetric!=='anubandh' && !sc.some(s => s.key===lineChartMetric)) lineChartMetric = 'anubandh';
+      if (lineChartMetric!=='anubandh' && lineChartMetric!=='overall' && !sc.some(s => s.key===lineChartMetric)) lineChartMetric = 'anubandh';
       if (lbMetric!=='overall' && lbMetric!=='anubandh' && !sc.some(s => s.key===lbMetric)) lbMetric = 'overall';
       document.getElementById('barChartPills').innerHTML = `<button class="pill-chip ${barChartMetric==='anubandh'?'active':''}" onclick="setBarMetric('anubandh')">★ Anubandh</button>` + sc.map(m => `<button class="pill-chip ${barChartMetric===m.key?'active':''}" onclick="setBarMetric('${m.key}')">${esc(m.short)}</button>`).join('');
-      document.getElementById('lineChartMetricPills').innerHTML = `<button class="pill-chip ${lineChartMetric==='anubandh'?'active':''}" onclick="setLineMetric('anubandh')">★ Anubandh</button>` + sc.map(m => `<button class="pill-chip ${lineChartMetric===m.key?'active':''}" onclick="setLineMetric('${m.key}')">${esc(m.short)}</button>`).join('');
+      document.getElementById('lineChartMetricPills').innerHTML = `<button class="pill-chip ${lineChartMetric==='anubandh'?'active':''}" onclick="setLineMetric('anubandh')">★ Anubandh</button><button class="pill-chip ${lineChartMetric==='overall'?'active':''}" onclick="setLineMetric('overall')">📊 Overall %</button>` + sc.map(m => `<button class="pill-chip ${lineChartMetric===m.key?'active':''}" onclick="setLineMetric('${m.key}')">${esc(m.short)}</button>`).join('');
       document.getElementById('leaderboardPills').innerHTML = `<button class="pill-chip ${lbMetric==='overall'?'active':''}" onclick="setLbMetric('overall')">Overall %</button><button class="pill-chip ${lbMetric==='anubandh'?'active':''}" onclick="setLbMetric('anubandh')">★ Anubandh %</button>` + sc.map(m => `<button class="pill-chip ${lbMetric===m.key?'active':''}" onclick="setLbMetric('${m.key}')">${esc(m.short)}</button>`).join('');
     }
     function setBarMetric(k) { barChartMetric=k; renderChartFilterPills(); if (cachedRenderCtx) renderMain3DCylinderChart(cachedRenderCtx.isOff?cachedRenderCtx.data:cachedRenderCtx.grp, cachedRenderCtx.isDiv, cachedRenderCtx.isOff); }
@@ -6175,7 +6175,9 @@
       const poSum = poRaw.reduce((a, r) => a + (r.m1Tgt || 0) + (r.m1Ach || 0) + (r.m2Ach || 0) + (r.m3Ach || 0) + (r.m4Ach || 0) + (r.m5Tgt || 0) + (r.m5Ach || 0) + (r.m6Tgt || 0) + (r.m6Ach || 0), 0);
       const boSum = boRaw.reduce((a, r) => a + (r.m1Tgt || 0) + (r.m1Ach || 0) + (r.m2Tgt || 0) + (r.m2Ach || 0) + (r.m3Tgt || 0) + (r.m3Ach || 0) + (r.m4Tgt || 0) + (r.m4Ach || 0) + (r.m5Tgt || 0) + (r.m5Ach || 0) + (r.m6Tgt || 0) + (r.m6Ach || 0) + (r.m7Tgt || 0) + (r.m7Ach || 0) + (r.m8Tgt || 0) + (r.m8Ach || 0), 0);
       const poTypeSig = poRaw.reduce((a, r) => a + String(r.officeType || '').length, 0);
-      const fp = `${poRaw.length}|${poSum}|${poTypeSig}|${boRaw.length}|${boSum}|${poWksRaw.length}|${boWksRaw.length}`;
+      const poMsLen = Array.isArray(res.poMonthSummary) ? res.poMonthSummary.length : 0;
+      const boMsLen = Array.isArray(res.boMonthSummary) ? res.boMonthSummary.length : 0;
+      const fp = `${poRaw.length}|${poSum}|${poTypeSig}|${boRaw.length}|${boSum}|${poWksRaw.length}|${boWksRaw.length}|${poMsLen}|${boMsLen}`;
 
       if (fp !== lastDataFingerprint || isManual || !lastDataFingerprint) {
         lastDataFingerprint = fp;
@@ -6186,12 +6188,16 @@
         poFirst100Map = res.packed ? unpackFirst100Map(res.poFirst100Packed, poWksRaw) : (res.poFirst100Map || {});
         boFirst100Map = res.packed ? unpackFirst100Map(res.boFirst100Packed, boWksRaw) : (res.boFirst100Map || {});
 
-        // Invalidate lazy chart history cache when fresh server data arrives
-        if (!fromCache) {
-          histSummaryLoaded.HOSO = false;
-          histSummaryLoaded.BO = false;
-          singleOfficeTrendCache = {};
-        }
+        // Hydrate embedded Weekly & Monthly Line-Chart summaries directly from Main Cache (zero extra round-trip!)
+        if (Array.isArray(res.poHistSummary)) { poHistSummary = res.poHistSummary; histSummaryLoaded.HOSO = true; }
+        else if (!fromCache) { poHistSummary = []; histSummaryLoaded.HOSO = false; }
+        if (Array.isArray(res.boHistSummary)) { boHistSummary = res.boHistSummary; histSummaryLoaded.BO = true; }
+        else if (!fromCache) { boHistSummary = []; histSummaryLoaded.BO = false; }
+        if (Array.isArray(res.poMonthSummary)) poMonthSummary = res.poMonthSummary;
+        else if (!fromCache) poMonthSummary = [];
+        if (Array.isArray(res.boMonthSummary)) boMonthSummary = res.boMonthSummary;
+        else if (!fromCache) boMonthSummary = [];
+        if (!fromCache) singleOfficeTrendCache = {};
 
         document.getElementById('poCountBadge').textContent = poLiveRecords.length;
         document.getElementById('boCountBadge').textContent = boLiveRecords.length;
@@ -7895,7 +7901,7 @@
       };
 
       // Dynamic X-Axis Slots (Weekly: Nov-I Wk Dec -> Wk 2 Jan '27 ... 31.03.2027, auto-expanding if more weeks exist)
-      const BASE_WEEK_SLOTS = ['Nov-I Wk Dec', 'Wk 2 Dec', 'Wk 3 Dec', 'Wk 4 Dec', 'Wk 5 Dec', 'Wk 1 Jan \'27', 'Wk 2 Jan \'27'];
+      const BASE_WEEK_SLOTS = ["Nov '26", "Dec Wk 1", "Dec Wk 2", "Dec Wk 3", "Dec Wk 4", "Dec Wk 5", "Jan Wk 1"];
       const shortLbl = l => String(l || '')
         .replace(/Nov-I Week of December/i, 'Nov-I Wk Dec')
         .replace(/Week\s*(\d+)\s*\(([^)]+)\)/i, 'Wk $1 $2')
@@ -8050,7 +8056,6 @@
       </svg>`;
     }
 
-    function setMainLineMode(m) { mainLineMode='weekly'; renderMainLineChart(); }
     function aggregateSummaryBuckets(buckets, divFilter, subFilter, sc) {
       const a = emptyBucket(sc);
       const dN = divFilter ? normDiv(divFilter) : '', sN = subFilter ? normSub(subFilter) : '';
@@ -8081,11 +8086,15 @@
     }
 
     function renderMainLineChart() {
-      const sc=getSchema(), isBO=reportType==='BO', isAnu=lineChartMetric==='anubandh', m=isAnu?null:(sc.find(x=>x.key===lineChartMetric)||sc[0]), mN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const sc=getSchema(), isBO=reportType==='BO', isAnu=(lineChartMetric==='anubandh'), isOverall=(lineChartMetric==='overall');
+      const m=(isAnu || isOverall) ? null : (sc.find(x=>x.key===lineChartMetric)||sc[0]);
+      const mN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
       const selOid = document.getElementById('fOfficeName').value;
       const isSingleOffice = Boolean(selOid) || currentFilteredData.length === 1;
       const singleOid = selOid || (currentFilteredData.length === 1 ? currentFilteredData[0].officeId : '');
-      const metricTitle = isAnu ? (isSingleOffice ? '★ Anubandh Progress (Avg. of Mandatory Seg., max 100%/seg)' : '★ Anubandh Achievement') : m.label;
+      const metricTitle = isAnu
+        ? (isSingleOffice ? '★ Anubandh Progress (Avg. of Mandatory Seg., max 100%/seg)' : '★ Anubandh Achievement')
+        : (isOverall ? '📊 Overall Mandatory Segments Avg. (%)' : m.label);
       document.getElementById('lineChartHeading').textContent = `${mainLineMode==='weekly'?'Week-wise':'Month-wise'} Line Chart — ${metricTitle} (${currentScopeText})`;
 
       const makeSinglePt = (label, rec) => {
@@ -8095,20 +8104,42 @@
           const prog = getOfficeAnubandhProgress(rec, sc);
           return { label, val:prog.val, ach:prog.met, note:`${prog.met}/${prog.total} seg. 100%` };
         }
+        if (isOverall) {
+          const avg = getOfficeCappedAvgPct(rec, sc);
+          return { label, val:avg, ach:avg, note:`Avg. of ${mandCnt} mandatory seg.` };
+        }
         const tUse = (isBO && m.key === 'm1') ? 100 : ((isBO && m.key === 'm2') ? 50 : (rec[m.key+'Tgt'] || 0));
         return { label, val:pct(rec[m.key+'Ach']||0, tUse), ach:rec[m.key+'Ach']||0 };
       };
 
-      const makeBucketPt = (label, s) => isAnu
-        ? { label, val:pct(s.anubandh, s.pos), ach:s.anubandh, note:`${s.anubandh}/${s.pos} Anubandh` }
-        : { label, val:pct(s[m.key+'Ach'], s[m.key+'Tgt']), ach:s[m.key+'Ach'] };
+      const calcBucketOverallPct = (s) => {
+        const mand = getMandatorySchema(sc);
+        let sumP = 0, cnt = 0;
+        mand.forEach(seg => {
+          const t = s[seg.key + 'Tgt'] || 0;
+          if (t > 0) { sumP += pct(s[seg.key + 'Ach'] || 0, t); cnt++; }
+        });
+        return cnt ? (sumP / cnt) : 0;
+      };
+
+      const makeBucketPt = (label, s) => {
+        if (isAnu) return { label, val:pct(s.anubandh, s.pos), ach:s.anubandh, note:`${s.anubandh}/${s.pos} Anubandh`, _sumAch: getMandatorySchema(sc).reduce((a,seg)=>a+(s[seg.key+'Ach']||0),0) };
+        if (isOverall) {
+          const ov = calcBucketOverallPct(s);
+          return { label, val:ov, ach:ov, note:`Overall Avg.`, _sumAch: getMandatorySchema(sc).reduce((a,seg)=>a+(s[seg.key+'Ach']||0),0) };
+        }
+        return { label, val:pct(s[m.key+'Ach'], s[m.key+'Tgt']), ach:s[m.key+'Ach'], _sumAch: getMandatorySchema(sc).reduce((a,seg)=>a+(s[seg.key+'Ach']||0),0) };
+      };
 
       let pts = [];
+      const liveScopeStats = sumStats(currentFilteredData, false);
+      const liveSumAch = getMandatorySchema(sc).reduce((a,seg)=>a+(liveScopeStats[seg.key+'Ach']||0),0);
+
       if (isSingleOffice && singleOid) {
         const cached = singleOfficeTrendCache[reportType + '::' + singleOid];
         if (cached) {
           const ser = mainLineMode === 'weekly' ? (cached.weekly || []) : (cached.monthly || []);
-          pts = ser.map(it => makeSinglePt(mainLineMode === 'weekly' ? formatWeekDisplayLabel(it.weekKey, it.weekLabel) : it.monthLabel, it));
+          pts = ser.map(it => makeSinglePt(mainLineMode === 'weekly' ? (it.weekLabel || formatWeekDisplayLabel(it.weekKey, it.weekLabel)) : it.monthLabel, it));
         }
         if (!pts.length && currentFilteredData.length) pts = [makeSinglePt('Current Live', currentFilteredData[0])];
       } else {
@@ -8117,9 +8148,24 @@
         const monHist = isBO ? boMonthSummary : poMonthSummary;
         if (mainLineMode === 'monthly' && monHist.length) {
           pts = monHist.map(mo => makeBucketPt(mo.monthLabel, aggregateSummaryBuckets(mo.buckets, div, sub, sc)));
+          // If live cumulative total moved ahead of last saved month row, append current month live point!
+          const lastMonPt = pts[pts.length - 1];
+          if (lastMonPt && Math.abs(liveSumAch - (lastMonPt._sumAch || 0)) > 0.5) {
+            const curYm = new Date().toISOString().slice(0, 7);
+            const lastMk = monHist[monHist.length - 1].monthKey || '';
+            if (curYm > lastMk) {
+              const p = curYm.split('-').map(Number);
+              pts.push(makeBucketPt((mN[(p[1] || 1) - 1] || '') + ' ' + p[0] + ' (Live)', liveScopeStats));
+            }
+          }
         } else if (sumHist.length) {
           if (mainLineMode === 'weekly') {
             pts = sumHist.map(w => makeBucketPt(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel), aggregateSummaryBuckets(w.buckets, div, sub, sc)));
+            // If live data moved ahead of the last saved weekly snapshot (e.g., direct sheet edit or mid-week upload), append Current Live point!
+            const lastWkPt = pts[pts.length - 1];
+            if (lastWkPt && Math.abs(liveSumAch - (lastWkPt._sumAch || 0)) > 0.5) {
+              pts.push(makeBucketPt('Current Live', liveScopeStats));
+            }
           } else {
             const mm = {};
             sumHist.forEach(w => {
@@ -8129,7 +8175,7 @@
             pts = Object.keys(mm).sort().map(k => mm[k]);
           }
         } else if (allWeeklyHistory.length) {
-          if (mainLineMode === 'weekly') pts = allWeeklyHistory.map(w => makeBucketPt(formatWeekDisplayLabel(w.weekKey, w.weekLabel), sumStats(filterByScope(w.records, true), false)));
+          if (mainLineMode === 'weekly') pts = allWeeklyHistory.map(w => makeBucketPt(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel), sumStats(filterByScope(w.records, true), false)));
           else {
             const mm = {};
             allWeeklyHistory.forEach(w => {
@@ -8139,9 +8185,17 @@
             pts = Object.keys(mm).sort().map(k => mm[k]);
           }
         }
-        if (!pts.length) pts = [makeBucketPt('Current Live', sumStats(currentFilteredData, false))];
+        if (!pts.length) pts = [makeBucketPt('Current Live', liveScopeStats)];
       }
-      document.getElementById('lineChartContainer').innerHTML = buildMultiColorLineChartSVG(pts, 'mainLine');
+
+      let zeroHintHtml = '';
+      if (isAnu && pts.length > 0 && pts.every(p => (p.val || 0) === 0) && liveSumAch > 0) {
+        zeroHintHtml = `<div class="no-print" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;padding:7px 12px;border-radius:8px;background:#fffbeb;border:1px solid #f59e0b;color:#78350f;font-size:12.5px;font-weight:700;">
+          <span>ℹ️ 0 offices have reached 100% in ALL mandatory segments yet (so ★ Anubandh is at 0%). Switch to <strong>Overall %</strong> or any individual segment to view upward movement!</span>
+          <button type="button" class="btn-navy" style="padding:3px 10px;font-size:12px;" onclick="setLineMetric('overall')">📊 View Overall % Trend →</button>
+        </div>`;
+      }
+      document.getElementById('lineChartContainer').innerHTML = zeroHintHtml + buildMultiColorLineChartSVG(pts, 'mainLine');
     }
 
     function getParentDivForSub(subName) {
@@ -9948,6 +10002,8 @@
           if (btn) btn.disabled = false;
           if (pill) pill.textContent = 'Rebuild Live Cache →';
           dailyPayloadData = null;
+          poHistSummary = []; boHistSummary = []; poMonthSummary = []; boMonthSummary = [];
+          histSummaryLoaded.HOSO = false; histSummaryLoaded.BO = false; singleOfficeTrendCache = {};
           showStatus((r && r.message) || 'Sheet synced!', 'success', 4000);
           fetchLatestFromSheet(true);
         })
@@ -10218,6 +10274,8 @@
           parsedUploadRows = null;
           document.getElementById('upDataFile').value = '';
           dailyPayloadData = null;
+          poHistSummary = []; boHistSummary = []; poMonthSummary = []; boMonthSummary = [];
+          histSummaryLoaded.HOSO = false; histSummaryLoaded.BO = false; singleOfficeTrendCache = {};
           fetchLatestFromSheet(true);
         })
         .withFailureHandler(e => {
