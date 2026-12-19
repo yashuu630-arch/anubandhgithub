@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v38-InstantCachedLineCharts-FixNovDecWk1Separation-OverallTrendPill-LiveFallbackPoint -->
+  <!-- v39-ExplicitCampaignWeekPicker-MidpointMatch-PastWeekHistoryBackfill-AdminWeeksStatus -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4506,6 +4506,7 @@
         <span id="autoSyncStatus">○ Auto-Sync Off</span>
         <span id="adminCompiledInfo">📦 Compiled Up To: —</span>
         <span id="adminWindowInfo">📅 Active 7 Working Days: —</span>
+        <span id="adminSavedWeeksInfo">📈 Saved Chart Weeks: —</span>
       </div>
       <div class="admin-cards-grid">
         <button type="button" class="admin-action-card" onclick="openMonthlyCompleteModal()">
@@ -5283,15 +5284,38 @@
           <input type="date" id="upSingleDate" onchange="checkUploadOverlap()">
         </div>
 
-        <!-- 3B. From–To Date Calendar Picker (Shown when Period Upload is selected) -->
+        <!-- 3B. From–To Date Calendar Picker + Editable Campaign Week Selector (Shown when Period Upload is selected) -->
         <div class="form-field hidden" id="upRangeDateWrap" style="grid-column:1 / -1;">
           <label>3. Select Period (From Date → To Date)</label>
           <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;">
-            <input type="date" id="upFromDate" onchange="checkUploadOverlap()">
+            <input type="date" id="upFromDate" onchange="syncPeriodWeekFromDates(); checkUploadOverlap();">
             <strong style="color:var(--muted);">→</strong>
-            <input type="date" id="upToDate" onchange="checkUploadOverlap()">
+            <input type="date" id="upToDate" onchange="syncPeriodWeekFromDates(); checkUploadOverlap();">
           </div>
-          <div id="upPeriodWeekBadge" class="up-week-preview hidden"></div>
+          <div style="margin-top:8px;">
+            <label for="upWeekOverride" style="font-size:12px;color:#1e3a8a;">Campaign Week for Line Chart (Auto-selected — verify before upload)</label>
+            <select id="upWeekOverride" onchange="checkUploadOverlap()">
+              <option value="2026-11-30">Nov 2026 (Complete: 01–30 Nov)</option>
+              <option value="2026-12-01">Dec Wk 1 (01–06 Dec)</option>
+              <option value="2026-12-07">Dec Wk 2 (07–13 Dec)</option>
+              <option value="2026-12-14">Dec Wk 3 (14–20 Dec)</option>
+              <option value="2026-12-21">Dec Wk 4 (21–27 Dec)</option>
+              <option value="2026-12-28">Dec Wk 5 (28 Dec–03 Jan)</option>
+              <option value="2027-01-04">Jan Wk 1 (04–10 Jan)</option>
+              <option value="2027-01-11">Jan Wk 2 (11–17 Jan)</option>
+              <option value="2027-01-18">Jan Wk 3 (18–24 Jan)</option>
+              <option value="2027-01-25">Jan Wk 4 (25–31 Jan)</option>
+              <option value="2027-02-01">Feb Wk 1 (01–07 Feb)</option>
+              <option value="2027-02-08">Feb Wk 2 (08–14 Feb)</option>
+              <option value="2027-02-15">Feb Wk 3 (15–21 Feb)</option>
+              <option value="2027-02-22">Feb Wk 4 (22–28 Feb)</option>
+              <option value="2027-03-01">Mar Wk 1 (01–07 Mar)</option>
+              <option value="2027-03-08">Mar Wk 2 (08–14 Mar)</option>
+              <option value="2027-03-15">Mar Wk 3 (15–21 Mar)</option>
+              <option value="2027-03-22">Mar Wk 4 (22–28 Mar)</option>
+              <option value="2027-03-29">Mar Wk 5 (29–31 Mar)</option>
+            </select>
+          </div>
         </div>
 
         <!-- 4. Rollover vs Replace (Shown for Period Upload & Period-wise Streams) -->
@@ -5305,6 +5329,10 @@
             <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:13px;">
               <input type="radio" name="upWriteMode" value="replace" onchange="checkUploadOverlap()">
               <span><strong>♻️ Replace Existing Total</strong></span>
+            </label>
+            <label id="upHistoryOnlyOpt" class="hidden" style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;font-size:13px;color:#1e3a8a;">
+              <input type="radio" name="upWriteMode" value="historyOnly" onchange="checkUploadOverlap()">
+              <span><strong>📈 Backfill Past Week (Line Chart Only — Keep Live Totals)</strong></span>
             </label>
           </div>
         </div>
@@ -6205,7 +6233,7 @@
         if (res.weekConfig) { activeWeekConfig = res.weekConfig; refreshAdminPanelSummary(); }
         if (typeof res.splitMode === 'boolean') isSplitModeBackend = res.splitMode;
         if (typeof res.sahastraveerEnabled === 'boolean') applySahastraveerEnabledState(res.sahastraveerEnabled);
-        populateWeekDropdowns(); updateAdminTargetLabel(); if (activeTab === 'perfcard') populatePcOfficeDropdown();
+        populateWeekDropdowns(); refreshAdminPanelSummary(); if (activeTab === 'perfcard') populatePcOfficeDropdown();
         const m = document.getElementById('fPeriodMode').value;
         if (m === 'live') { activeRecords = getCurrentLiveRecords(); renderAll(); }
         else if (m === 'single' && !fromCache) onSingleWeekChange(!isManual);
@@ -7903,7 +7931,9 @@
       // Dynamic X-Axis Slots (Weekly: Nov-I Wk Dec -> Wk 2 Jan '27 ... 31.03.2027, auto-expanding if more weeks exist)
       const BASE_WEEK_SLOTS = ["Nov '26", "Dec Wk 1", "Dec Wk 2", "Dec Wk 3", "Dec Wk 4", "Dec Wk 5", "Jan Wk 1"];
       const shortLbl = l => String(l || '')
+        .replace(/Nov 2026 \(Complete\)/i, "Nov '26")
         .replace(/Nov-I Week of December/i, 'Nov-I Wk Dec')
+        .replace(/^([A-Za-z]{3})\s+Wk\s+(\d+)\s*\((\d{2})–(\d{2})\s+[A-Za-z]{3}\)$/i, '$1 Wk $2 ($3–$4)')
         .replace(/Week\s*(\d+)\s*\(([^)]+)\)/i, 'Wk $1 $2')
         .replace(/December/i, 'Dec').replace(/January/i, 'Jan').replace(/February/i, 'Feb').replace(/March/i, 'Mar')
         .replace(/2026/g, "'26").replace(/2027/g, "'27");
@@ -8947,8 +8977,14 @@
       const cfg = activeWeekConfig || getDefaultRollingConfigFallback();
       const cEl = document.getElementById('adminCompiledInfo');
       const wEl = document.getElementById('adminWindowInfo');
-      if (cEl) cEl.textContent = '📦 Compiled Baseline Up To: ' + (cfg.compiledUpToDate || '2026-12-13');
+      const swEl = document.getElementById('adminSavedWeeksInfo');
+      if (cEl) cEl.textContent = '📦 Compiled Baseline Up To: ' + (cfg.compiledUpToDate || '2026-11-30');
       if (wEl) wEl.textContent = '📅 Active 7 Working Days: ' + (cfg.windowLabel || '—');
+      if (swEl) {
+        const poList = (poHistSummary && poHistSummary.length ? poHistSummary : poWeeks || []).map(w => (w.weekLabel || w.weekKey).replace(/\s*\(Complete\)/i, '').replace(/\s*\([^)]+\)/, ''));
+        const boList = (boHistSummary && boHistSummary.length ? boHistSummary : boWeeks || []).map(w => (w.weekLabel || w.weekKey).replace(/\s*\(Complete\)/i, '').replace(/\s*\([^)]+\)/, ''));
+        swEl.textContent = `📈 Chart Weeks — DBU: ${poList.length ? poList.join(' → ') : 'None'} | SDBU: ${boList.length ? boList.join(' → ') : 'None'}`;
+      }
     }
     function submitLogin() {
       const c = document.getElementById('passcodeInput').value;
@@ -10142,12 +10178,49 @@
       document.getElementById('dataUpdateModal').classList.add('open');
     }
 
+    function computeCampaignWeekKeyClient(fromISO, toISO) {
+      let iso = toISO || fromISO || '';
+      if (fromISO && toISO && /^\d{4}-\d{2}-\d{2}$/.test(fromISO) && /^\d{4}-\d{2}-\d{2}$/.test(toISO) && fromISO <= toISO) {
+        const fMs = new Date(fromISO + 'T12:00:00').getTime();
+        const tMs = new Date(toISO + 'T12:00:00').getTime();
+        const mDt = new Date(Math.floor((fMs + tMs) / 2));
+        iso = `${mDt.getFullYear()}-${String(mDt.getMonth()+1).padStart(2,'0')}-${String(mDt.getDate()).padStart(2,'0')}`;
+      }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '2026-12-01';
+      if (iso < '2026-12-01') return '2026-11-30';
+      if (iso <= '2026-12-06') return '2026-12-01';
+      const dt = new Date(iso + 'T12:00:00');
+      const dow = dt.getDay() === 0 ? 7 : dt.getDay();
+      const mon = new Date(dt.getTime() - (dow - 1) * 86400000);
+      return `${mon.getFullYear()}-${String(mon.getMonth()+1).padStart(2,'0')}-${String(mon.getDate()).padStart(2,'0')}`;
+    }
+
+    function syncPeriodWeekFromDates() {
+      const sel = document.getElementById('upWeekOverride');
+      if (!sel) return;
+      const f = document.getElementById('upFromDate').value;
+      const t = document.getElementById('upToDate').value;
+      const wkKey = computeCampaignWeekKeyClient(f, t);
+      if ([...sel.options].some(o => o.value === wkKey)) sel.value = wkKey;
+    }
+
     function setDataUploadType(mode) {
       dataUploadType = (mode === 'period') ? 'period' : 'date';
       document.getElementById('btnUpModeDate').classList.toggle('active', dataUploadType === 'date');
       document.getElementById('btnUpModePeriod').classList.toggle('active', dataUploadType === 'period');
       document.getElementById('upSingleDateWrap').classList.toggle('hidden', dataUploadType !== 'date');
       document.getElementById('upRangeDateWrap').classList.toggle('hidden', dataUploadType !== 'period');
+      const hOpt = document.getElementById('upHistoryOnlyOpt');
+      if (hOpt) hOpt.classList.toggle('hidden', dataUploadType !== 'period');
+      if (dataUploadType === 'date') {
+        const curRadio = document.querySelector('input[name="upWriteMode"]:checked');
+        if (curRadio && curRadio.value === 'historyOnly') {
+          const rRoll = document.querySelector('input[name="upWriteMode"][value="rollover"]');
+          if (rRoll) rRoll.checked = true;
+        }
+      } else {
+        syncPeriodWeekFromDates();
+      }
       updateWriteModeVisibility();
       checkUploadOverlap();
     }
@@ -10170,16 +10243,6 @@
     }
 
     function checkUploadOverlap() {
-      const wkBadge = document.getElementById('upPeriodWeekBadge');
-      if (wkBadge) {
-        const toV = document.getElementById('upToDate').value;
-        if (dataUploadType === 'period' && toV) {
-          wkBadge.textContent = '📅 Auto-linked Campaign Week: ' + previewCampaignWeekLabelClient(toV);
-          wkBadge.classList.remove('hidden');
-        } else {
-          wkBadge.classList.add('hidden');
-        }
-      }
       const pack = document.getElementById('upPack').value;
       const meta = DATA_PACK_META[pack] || DATA_PACK_META.po_daily_mails;
       const warnEl = document.getElementById('upOverlapWarn');
@@ -10282,7 +10345,7 @@
           btn.disabled = false; btn.textContent = 'Upload & Save →';
           st.textContent = 'Upload failed: ' + (e.message || e); st.className = 'help-form-status err';
         })
-        .uploadDataPack(adminPasscode, { packId: pack, uploadMode: dataUploadType, dateISO, fromISO, toISO, writeMode, rows2D: parsedUploadRows });
+        .uploadDataPack(adminPasscode, { packId: pack, uploadMode: dataUploadType, dateISO, fromISO, toISO, writeMode, weekKeyOverride: isPeriod ? (document.getElementById('upWeekOverride')?.value || '') : '', rows2D: parsedUploadRows });
     }
 
     /* Calendar, Weekday Holidays, Working Sunday Exceptions & Manual Day Rollover Modal */
