@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v51-SdbuDailyConnPct-CleanDbuChartsInPerfCard -->
+  <!-- v53-ChartAutoCollapseFilters-LiveInteractiveFullScreenAllControls -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6236,6 +6236,347 @@
     }
     .rfd-btn-done:hover { background: #24477A; transform: none; }
     .capture-exporting .rfd-drawer { display: none !important; }
+
+    /* ============================================================================
+       v52: ENHANCED DAILY PULSE TABLE — 3-DAY PROGRESSION (D-2 | D-1 +% | LIVE D-0 +%)
+       + LAST 3 WEEKS ARROW GROWTH (x% -> y% -> z%) + 7-DAY VERTICAL BAR MINI-CHARTS
+       ============================================================================ */
+    #tablePulse tbody td {
+      height: 74px;
+      padding: 8px 11px !important;
+      vertical-align: middle;
+    }
+    .pulse-day-cell {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .pulse-val-main {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .pulse-val-d2 {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .pulse-pct-hi {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 7.5px;
+      border-radius: 6px;
+      white-space: nowrap;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .pulse-pct-hi.up {
+      background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+      color: #14532d;
+      border: 1px solid #4ade80;
+      box-shadow: 0 1px 4px rgba(22, 163, 74, 0.18);
+    }
+    .pulse-pct-hi.dn {
+      background: linear-gradient(135deg, #fee2e2, #fecaca);
+      color: #991b1b;
+      border: 1px solid #f87171;
+      box-shadow: 0 1px 4px rgba(220, 38, 38, 0.16);
+    }
+    .pulse-pct-hi.flat {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .pulse-pct-hi.updating {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      animation: pulseLiveBlink 1.4s ease-in-out infinite;
+    }
+    body.dark-mode .pulse-pct-hi.up { background: rgba(22, 163, 74, 0.25); color: #86efac; border-color: #22c55e; }
+    body.dark-mode .pulse-pct-hi.dn { background: rgba(220, 38, 38, 0.25); color: #fca5a5; border-color: #ef4444; }
+    body.dark-mode .pulse-pct-hi.flat { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border-color: #475569; }
+
+    /* Highlighted Present-Date Live Updating Column (Distinct Eye-Catching Golden Spotlight) */
+    #tablePulse thead tr.single-head th.pulse-live-col-head {
+      background: linear-gradient(180deg, #b45309 0%, #92400e 100%) !important;
+      color: #fffbeb !important;
+      border-bottom: 3px solid #fde047 !important;
+      border-left: 2.5px solid #fbbf24 !important;
+      border-right: 2.5px solid #fbbf24 !important;
+      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.45);
+    }
+    .pulse-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid #fde047;
+      color: #fef08a;
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      animation: pulseLiveBlink 1.35s ease-in-out infinite;
+    }
+    .pulse-live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #4ade80;
+      vertical-align: middle;
+      flex-shrink: 0;
+      animation: pulseLiveBlink 1.2s ease-in-out infinite;
+    }
+    .pulse-live-dot.amber {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #fbbf24;
+    }
+    @keyframes pulseLiveBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.34; }
+    }
+    #tablePulse tbody td.pulse-live-col-cell {
+      background: linear-gradient(180deg, #fffdf2 0%, #fef3c7 100%) !important;
+      border-left: 2.5px solid #f59e0b !important;
+      border-right: 2.5px solid #f59e0b !important;
+    }
+    #tablePulse tbody tr:nth-child(even) td.pulse-live-col-cell {
+      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%) !important;
+    }
+    #tablePulse tbody tr:hover td.pulse-live-col-cell {
+      background: linear-gradient(180deg, #fef9c3 0%, #fcd34d 100%) !important;
+    }
+    #tablePulse tfoot td.pulse-live-col-cell {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%) !important;
+      color: #78350f !important;
+      border-left: 2.5px solid #d97706 !important;
+      border-right: 2.5px solid #d97706 !important;
+    }
+    body.dark-mode #tablePulse tbody td.pulse-live-col-cell {
+      background: linear-gradient(180deg, rgba(180, 83, 9, 0.24), rgba(146, 64, 14, 0.34)) !important;
+      border-left-color: #fbbf24 !important;
+      border-right-color: #fbbf24 !important;
+    }
+    body.dark-mode #tablePulse tfoot td.pulse-live-col-cell {
+      background: rgba(180, 83, 9, 0.42) !important;
+      color: #fef08a !important;
+    }
+    .pulse-live-val-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pulse-live-val {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 18px !important;
+      font-weight: 900 !important;
+      color: #78350f;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    body.dark-mode .pulse-live-val { color: #fef08a; }
+
+    /* Top KPI Box Highlight for Present Day Live Card */
+    .pulse-stat-box.ps-live {
+      border-left: 4px solid #d97706 !important;
+      border-color: #f59e0b !important;
+      background: linear-gradient(155deg, #fffbeb 0%, #fef3c7 100%) !important;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.16);
+    }
+    body.dark-mode .pulse-stat-box.ps-live {
+      background: linear-gradient(155deg, rgba(146, 64, 14, 0.35), rgba(120, 53, 15, 0.48)) !important;
+    }
+
+    /* Last 3 Weeks % Growth Arrow Progression Cell (x% -> y% -> z%) */
+    .pulse-w3-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+    }
+    .pulse-w3-chain {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f8fafc, #eff6ff);
+      border: 1px solid #cbd5e1;
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1e293b;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    body.dark-mode .pulse-w3-chain {
+      background: rgba(30, 41, 59, 0.85);
+      border-color: #475569;
+      color: #f1f5f9;
+    }
+    .pulse-w3-arr {
+      color: #d97706;
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .pulse-w3-last.up { color: #15803d; }
+    .pulse-w3-last.dn { color: #b91c1c; }
+    body.dark-mode .pulse-w3-last.up { color: #4ade80; }
+    body.dark-mode .pulse-w3-last.dn { color: #f87171; }
+    .pulse-w3-sub {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 10.8px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .pulse-spark-cell {
+      padding: 5px 8px !important;
+      text-align: center !important;
+      width: 192px;
+      min-width: 180px;
+    }
+
+    /* ============================================================================
+       v53: AUTO-COLLAPSING CHART FILTERS + 100% LIVE INTERACTIVE FULL-SCREEN MODE
+       (All Filters, Metric Pills, DBU/SDBU Switch, Exports & Sorting Live in FS!)
+       ============================================================================ */
+    .rfd-drawer-grid.rfd-3col {
+      grid-template-columns: 1fr 1fr 1.25fr auto;
+    }
+    @media (max-width: 960px) {
+      .rfd-drawer-grid.rfd-3col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .rfd-drawer-grid.rfd-3col { grid-template-columns: 1fr; }
+    }
+    button.tbl-filter-trigger.tf-sm {
+      height: 28px;
+      padding: 0 9px;
+      font-size: 11.8px;
+      border-radius: 7px;
+      gap: 4px;
+    }
+    button.tbl-filter-trigger.tf-sm .tf-ic-svg { width: 12.5px; height: 12.5px; }
+    button.tbl-filter-trigger.tf-sm .tf-active-pill { font-size: 10px; max-width: 96px; }
+    .rfd-drawer.in-chart-card {
+      border-radius: 9px;
+      margin: 0 0 8px 0;
+      border: 0 solid transparent;
+    }
+    .rfd-drawer.in-chart-card.open {
+      border: 1.5px solid #e2b857;
+    }
+    body.bo-theme .rfd-drawer.in-chart-card.open {
+      border-color: #93c5fd;
+    }
+
+    /* Full-Screen Header Stream Toggle (DBU <-> SDBU) */
+    .fs-stream-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2.5px;
+      border-radius: 9px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+    }
+    .fs-stream-btn {
+      padding: 4px 10px !important;
+      border-radius: 7px !important;
+      border: none !important;
+      box-shadow: none !important;
+      font-family: Cambria, Georgia, serif !important;
+      font-size: 12.5px !important;
+      font-weight: 800 !important;
+      background: transparent !important;
+      color: var(--muted) !important;
+      cursor: pointer;
+    }
+    .fs-stream-btn:hover { transform: none !important; color: var(--text) !important; }
+    .fs-stream-btn.active-dbu {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d) !important;
+      color: #ffffff !important;
+    }
+    .fs-stream-btn.active-sdbu {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a) !important;
+      color: #ffffff !important;
+    }
+
+    /* Live Portaled Element Inside Full-Screen Modal (All Controls Remain 100% Live!) */
+    #fsReportBody .fs-live-active {
+      margin: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      background: transparent !important;
+    }
+    #fsReportBody .fs-live-active button[onclick*="openFullScreenReport"],
+    #fsReportBody .fs-live-active .sec-toggle-btn {
+      display: none !important;
+    }
+    #fsReportBody .fs-live-active .report-bar,
+    #fsReportBody .fs-live-active .chart-title,
+    #fsReportBody .fs-live-active .lb-toolbar,
+    #fsReportBody .fs-live-active .pc-chart-box-head {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+    }
+    #fsReportBody .fs-live-active .table-wrap {
+      max-height: calc(95vh - 185px) !important;
+      overflow-y: auto !important;
+      overflow-x: auto !important;
+    }
+    #fsReportBody .fs-live-active .lb-scroll-box {
+      max-height: calc(95vh - 230px) !important;
+    }
+    #fsReportBody.fs-chart-mode {
+      display: block !important;
+      padding: 10px 14px 16px !important;
+    }
+    #fsReportBody.fs-chart-mode .chart-3d-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+    }
+    #fsReportBody .fs-pc-sub-bar {
+      margin-bottom: 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    #fsReportBody .rfd-off-list {
+      z-index: 1220 !important;
+    }
   </style>
 </head>
 <body class="portal-open">
@@ -6506,6 +6847,7 @@
                 <span class="lb-toolbar-title" id="leaderboardHeading" style="cursor:pointer;" onclick="toggleSection('lbDualWrap','chevLb')">🏆 Performance Leaderboards</span>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" class="no-print">
                   <div id="leaderboardPills" class="chart-pills"></div>
+                  <button type="button" class="tbl-filter-trigger no-print" id="tfBtn_lb" data-tf-key="lb" onclick="toggleReportFilterDrawer('lb', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_lb"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
                   <button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('lb')" title="Full Screen Leaderboards" aria-label="Full Screen Leaderboards"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnLbBothSnap" onclick="captureLeaderboardPNG('both','btnLbBothSnap')" title="Screenshot Both Leaderboards" aria-label="Screenshot Both Leaderboards"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
                   <span class="sec-toggle-btn" id="chevLb" style="cursor:pointer;" onclick="toggleSection('lbDualWrap','chevLb')">▾ Collapse</span>
                 </div>
@@ -6536,7 +6878,7 @@
                 <div id="pulseKpiBanner" class="pulse-kpi-banner"></div>
                 <div id="pulseTopChart" class="chart-3d-scroll"></div>
               </div>
-              <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view sparkline &amp; totals</div>
+              <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view 3-week growth &amp; 7-day vertical bars</div>
               <div class="table-wrap"><table id="tablePulse"><thead id="pulseHead"></thead><tbody id="pulseBody"></tbody><tfoot id="pulseFoot"></tfoot></table></div>
             </div>
           </div>
@@ -6610,6 +6952,7 @@
                   <div id="barChartLvlPills" class="chart-pills"><button class="pill-chip active" data-blvl="div" onclick="setBarChartLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-blvl="sub" onclick="setBarChartLevel('sub')">📍 Sub-Division-wise</button></div>
                   <div id="barChartPills" class="chart-pills"></div>
                   <div id="barScrollControls" class="hidden" style="display:inline-flex;gap:4px;"><button class="chart-nav-btn" onclick="scrollBarChart(-360)">◀</button><button class="chart-nav-btn" onclick="scrollBarChart(360)">▶</button></div>
+                  <button type="button" class="tbl-filter-trigger tf-sm no-print" id="tfBtn_barchart" data-tf-key="barchart" onclick="toggleReportFilterDrawer('barchart', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_barchart"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
                   <button type="button" class="btn-act-neutral act-icon-btn act-sm" onclick="openFullScreenReport('barchart')" title="Full Screen 3D Bar Chart" aria-label="Full Screen 3D Bar Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn act-sm" id="btnBarChartSnap" onclick="captureReportPNG('barchart','btnBarChartSnap')" title="Screenshot 3D Bar Chart" aria-label="Screenshot 3D Bar Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><span class="sec-toggle-btn" id="chevBar" style="cursor:pointer;" onclick="toggleSection('barChartList','chevBar')">▾ Collapse</span>
                 </div>
               </div>
@@ -6626,6 +6969,7 @@
                     <button id="btnLineModeMonthly" class="pill-chip" onclick="setMainLineMode('monthly')">🗓️ Month-wise</button>
                   </div>
                   <div id="lineChartMetricPills" class="chart-pills"></div>
+                  <button type="button" class="tbl-filter-trigger tf-sm no-print" id="tfBtn_linechart" data-tf-key="linechart" onclick="toggleReportFilterDrawer('linechart', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_linechart"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
                   <button type="button" class="btn-act-neutral act-icon-btn act-sm" onclick="openFullScreenReport('linechart')" title="Full Screen Line Chart" aria-label="Full Screen Line Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn act-sm" id="btnLineChartSnap" onclick="captureReportPNG('linechart','btnLineChartSnap')" title="Screenshot Line Chart" aria-label="Screenshot Line Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><span class="sec-toggle-btn" id="chevLine" style="cursor:pointer;" onclick="toggleSection('lineChartContainer','chevLine')">▾ Collapse</span>
                 </div>
               </div>
@@ -6638,6 +6982,7 @@
                 <span id="chart7DayHeading" style="cursor:pointer;" onclick="toggleSection('chartView7DayBox','chev7Day')">📈 Last 7 Working Days Daily Progress Chart</span>
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" class="no-print">
                   <div id="chart7DaySegPills" class="chart-pills"></div>
+                  <button type="button" class="tbl-filter-trigger tf-sm no-print" id="tfBtn_daily7chart" data-tf-key="daily7chart" onclick="toggleReportFilterDrawer('daily7chart', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_daily7chart"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
                   <button type="button" class="btn-act-neutral act-icon-btn act-sm" onclick="openFullScreenReport('daily7chart')" title="Full Screen 7-Day Chart" aria-label="Full Screen 7-Day Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn act-sm" id="btn7DayChartSnap" onclick="captureReportPNG('daily7chart','btn7DayChartSnap')" title="Screenshot 7-Day Chart" aria-label="Screenshot 7-Day Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><span class="sec-toggle-btn" id="chev7Day" style="cursor:pointer;" onclick="toggleSection('chartView7DayBox','chev7Day')">▾ Collapse</span>
                 </div>
               </div>
@@ -6805,6 +7150,7 @@
               <button id="svTrendCum" class="pill-chip active" onclick="setSvTrendMode('cum')">Cumulative BOs</button>
               <button id="svTrendDaily" class="pill-chip" onclick="setSvTrendMode('daily')">Daily New BOs</button>
             </div>
+            <button type="button" class="tbl-filter-trigger no-print" id="tfBtn_sv_trend" data-tf-key="sv_trend" onclick="toggleReportFilterDrawer('sv_trend', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_sv_trend"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
             <div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('sv_trend')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSvTrendSnap" onclick="captureSvReportPNG('trend','btnSvTrendSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadSvReportPDF('trend')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
           </div>
         </div>
@@ -6818,7 +7164,7 @@
   <!-- SINGLE SHARED SMOOTH COLLAPSIBLE DETAILED FILTER DRAWER (Docks under any Report Table on Click) -->
   <div id="reportFilterDrawer" class="rfd-drawer no-print" role="region" aria-label="Detailed Table Filter">
     <div class="rfd-drawer-inner">
-      <div class="rfd-drawer-grid">
+      <div class="rfd-drawer-grid" id="rfdDrawerGrid">
         <div class="rfd-field">
           <label for="rfdDivSelect">1. Division</label>
           <select id="rfdDivSelect" onchange="onRfdDivisionChange(this.value)"></select>
@@ -6836,7 +7182,7 @@
             <div id="rfdOffList" class="rfd-off-list hidden" role="listbox"></div>
           </div>
         </div>
-        <div class="rfd-field">
+        <div class="rfd-field" id="rfdRowSearchWrap">
           <label for="rfdRowSearch">4. Quick Row Search</label>
           <input type="text" id="rfdRowSearch" placeholder="Type name / keyword..." autocomplete="off" spellcheck="false" oninput="onRfdRowSearchInput()" onkeydown="if(event.key==='Enter'||event.key==='Escape'){closeReportFilterDrawer();}">
         </div>
@@ -6865,8 +7211,11 @@
           <div class="modal-sub" id="fsModalSub">Ajmer Region</div>
         </div>
         <div class="fs-toolbar no-print">
-          <input type="text" id="fsSearchInput" class="fs-search-input hidden" placeholder="Quick filter rows..." oninput="filterFullScreenRows()">
-          <div class="fs-zoom-group" title="Adjust Font Size">
+          <div id="fsStreamSwitch" class="fs-stream-switch hidden" title="Switch DBU (HOs/SOs) / SDBU (BOs) directly in Full Screen">
+            <button type="button" id="fsStreamDBU" class="fs-stream-btn" onclick="switchStreamInFullScreen(false)">🏛️ DBU</button>
+            <button type="button" id="fsStreamSDBU" class="fs-stream-btn" onclick="switchStreamInFullScreen(true)">🏘️ SDBU</button>
+          </div>
+          <div class="fs-zoom-group" title="Adjust Zoom / Font Size">
             <button type="button" class="btn-act-neutral" onclick="adjustFsZoom(-1)">A-</button>
             <span id="fsZoomVal">100%</span>
             <button type="button" class="btn-act-neutral" onclick="adjustFsZoom(1)">A+</button>
@@ -7336,7 +7685,7 @@
     // PASTE YOUR PERMANENT APPS SCRIPT /exec URL BELOW
     const API_URL = 'https://script.google.com/macros/s/AKfycbwer76SBx9ZtOBIrvS2LU7DP4qt4_SkBmdD9djL_oYXCF4YwCDa68Ra0AbyROdPJ27N/exec';
     // PASTE YOUR SEPARATE HELP DESK GOOGLE SHEET APPS SCRIPT /exec URL BELOW
-    const HELP_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzPWHpONkqlaDw8851a0j4O2Egj9Ni3K4tegXg7Eu8cl8p5aIXZZcF4ASxQ-yUQQpbl/exec';
+    const HELP_SHEET_API_URL = '';
 
     (function setupApiBridge() {
       if (typeof google !== 'undefined' && google.script && google.script.run) return;
@@ -7738,7 +8087,7 @@
 
 
 
-    /* ==================== SMOOTH COLLAPSIBLE REPORT TABLE FILTER DRAWER (ALL 12 TABLES) ==================== */
+    /* ==================== SMOOTH COLLAPSIBLE FILTER DRAWER (ALL REPORT TABLES & CHARTS) ==================== */
     const reportTableFilterQueries = {};
     const DIRECT_TABLE_ID_MAP = {
       summary: 'tableSummary',
@@ -7750,22 +8099,30 @@
       sv_sub: 'svSubTable',
       sv_datemat: 'svDateMatTable'
     };
+    const CHART_ONLY_FILTER_KEYS = new Set(['barchart', 'linechart', 'daily7chart', 'sv_trend', 'lb', 'pc_7day', 'pc_weekly', 'pc_monthly']);
     let activeFilterDrawerKey = '';
     let _rfdOffOpts = [];
     let _rfdOffHlIdx = -1;
     let _rfdOffRaf = 0;
     let _rfdOpenTimer = 0;
 
-    function isSvFilterKey(key) {
-      return String(key || '').startsWith('sv_');
+    function isSvFilterKey(key) { return String(key || '').startsWith('sv_'); }
+    function isPcFilterKey(key) { return String(key || '').startsWith('pc_'); }
+
+    function parkReportFilterDrawerSafely() {
+      const drawer = document.getElementById('reportFilterDrawer');
+      if (drawer && drawer.parentNode !== document.body) {
+        drawer.classList.remove('open', 'allow-overflow', 'in-chart-card');
+        document.body.appendChild(drawer);
+      }
     }
 
     function populateCompactTableDivSelects() {
       syncCompactTableDivSelects();
     }
 
-    function getCompactScopeLabel(isSv) {
-      if (isSv) {
+    function getCompactScopeLabel(mode) {
+      if (mode === 'sv') {
         const oid = (document.getElementById('svOfficeId') && document.getElementById('svOfficeId').value) || '';
         const sub = (document.getElementById('svSubDiv') && document.getElementById('svSubDiv').value) || '';
         const div = (document.getElementById('svScope') && document.getElementById('svScope').value) || 'region';
@@ -7775,6 +8132,18 @@
         }
         if (sub) return sub.replace(/\s*Sub Division$/i, '');
         if (div && div !== 'region') return div.replace(/\s*Division$/i, '');
+        return '';
+      }
+      if (mode === 'pc') {
+        const pcOff = document.getElementById('pcOffice');
+        const pcSub = document.getElementById('pcSubDivision');
+        const pcDiv = document.getElementById('pcDivision');
+        if (pcOff && pcOff.value) {
+          const opt = pcOff.options[pcOff.selectedIndex];
+          return (opt ? opt.textContent : 'Office').replace(/\s*\([^)]*\)$/, '').replace(/^[🏛️🏘️📍\s]+/, '').trim();
+        }
+        if (pcSub && pcSub.value) return pcSub.value.replace(/\s*Sub Division$/i, '');
+        if (pcDiv && pcDiv.value && pcDiv.value !== 'region') return pcDiv.value.replace(/\s*Division$/i, '');
         return '';
       }
       const oid = (document.getElementById('fOfficeName') && document.getElementById('fOfficeName').value) || '';
@@ -7787,13 +8156,13 @@
     }
 
     function syncCompactTableDivSelects() {
-      const mainLbl = getCompactScopeLabel(false);
-      const svLbl = getCompactScopeLabel(true);
+      const mainLbl = getCompactScopeLabel('main');
+      const svLbl = getCompactScopeLabel('sv');
+      const pcLbl = getCompactScopeLabel('pc');
       document.querySelectorAll('.tbl-filter-trigger').forEach(btn => {
         const key = btn.getAttribute('data-tf-key') || '';
-        const isSv = isSvFilterKey(key);
-        const scopeLbl = isSv ? svLbl : mainLbl;
-        const q = (reportTableFilterQueries[key] || '').trim();
+        const scopeLbl = isSvFilterKey(key) ? svLbl : (isPcFilterKey(key) ? pcLbl : mainLbl);
+        const q = CHART_ONLY_FILTER_KEYS.has(key) ? '' : (reportTableFilterQueries[key] || '').trim();
         const pill = document.getElementById('tfPill_' + key);
         const txt = scopeLbl && q ? `${scopeLbl} • "${q}"` : (scopeLbl || (q ? `"${q}"` : ''));
         btn.classList.toggle('has-active', Boolean(txt));
@@ -7806,31 +8175,55 @@
       });
     }
 
+    function getPcOfficeSearchTuples() {
+      const sel = document.getElementById('pcOffice');
+      if (!sel) return [];
+      const arr = [];
+      for (let i = 0; i < sel.options.length; i++) {
+        const o = sel.options[i];
+        if (!o.value) continue;
+        const lbl = (o.textContent || '').trim();
+        arr.push([o.value, lbl, lbl.toLowerCase(), o.value.toLowerCase()]);
+      }
+      return arr;
+    }
+
     function syncRfdDrawerFields(key) {
-      const isSv = isSvFilterKey(key);
+      const isSv = isSvFilterKey(key), isPc = isPcFilterKey(key);
+      const isChartOnly = CHART_ONLY_FILTER_KEYS.has(key);
       const divSel = document.getElementById('rfdDivSelect');
       const subSel = document.getElementById('rfdSubSelect');
       const offInp = document.getElementById('rfdOffSearch');
       const offClr = document.getElementById('rfdOffClear');
       const rowInp = document.getElementById('rfdRowSearch');
+      const rowWrap = document.getElementById('rfdRowSearchWrap');
+      const gridEl = document.getElementById('rfdDrawerGrid');
       if (!divSel || !subSel || !offInp) return;
+
+      if (rowWrap) rowWrap.classList.toggle('hidden', isChartOnly);
+      if (gridEl) gridEl.classList.toggle('rfd-3col', isChartOnly);
 
       const divs = Object.keys(DIV_SUBDIV_MAP);
       const curDiv = isSv
         ? ((document.getElementById('svScope') && document.getElementById('svScope').value) || 'region')
-        : ((document.getElementById('fScope') && document.getElementById('fScope').value) || 'region');
+        : (isPc
+            ? ((document.getElementById('pcDivision') && document.getElementById('pcDivision').value) || 'region')
+            : ((document.getElementById('fScope') && document.getElementById('fScope').value) || 'region'));
       const curSub = isSv
         ? ((document.getElementById('svSubDiv') && document.getElementById('svSubDiv').value) || '')
-        : ((document.getElementById('fSubDivision') && document.getElementById('fSubDivision').value) || '');
+        : (isPc
+            ? ((document.getElementById('pcSubDivision') && document.getElementById('pcSubDivision').value) || '')
+            : ((document.getElementById('fSubDivision') && document.getElementById('fSubDivision').value) || ''));
       const curOid = isSv
         ? ((document.getElementById('svOfficeId') && document.getElementById('svOfficeId').value) || '')
-        : ((document.getElementById('fOfficeName') && document.getElementById('fOfficeName').value) || '');
+        : (isPc
+            ? ((document.getElementById('pcOffice') && document.getElementById('pcOffice').value) || '')
+            : ((document.getElementById('fOfficeName') && document.getElementById('fOfficeName').value) || ''));
 
       divSel.innerHTML = '<option value="region">Ajmer Region (All Divisions)</option>' +
         divs.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
       divSel.value = curDiv;
 
-      // Cascading Sub-Division dropdown (shows division's sub-divisions, or ALL sub-divisions grouped by division when Region is selected!)
       if (curDiv && curDiv !== 'region') {
         subSel.innerHTML = '<option value="">All Sub-Divisions</option>' +
           (DIV_SUBDIV_MAP[curDiv] || []).map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
@@ -7840,11 +8233,11 @@
       }
       subSel.value = curSub;
 
-      // Sync pre-indexed Office Name options (instant zero-lag lookup!)
-      _rfdOffOpts = isSv ? svOfficeOpts : officeFilterOptions;
+      _rfdOffOpts = isSv ? svOfficeOpts : (isPc ? getPcOfficeSearchTuples() : officeFilterOptions);
       let curLbl = '';
       if (curOid) {
         if (isSv) { const m = svOfficeOpts.find(x => x[0] === curOid); curLbl = m ? m[1] : ''; }
+        else if (isPc) { const m = _rfdOffOpts.find(x => x[0] === curOid); curLbl = m ? m[1] : ''; }
         else curLbl = officeFilterMap.get(curOid) || '';
       }
       offInp.placeholder = `All ${isSv ? 'BOs' : 'Offices'} (${_rfdOffOpts.length}) — Type to search...`;
@@ -7852,7 +8245,7 @@
       if (offClr) offClr.classList.toggle('hidden', !curOid);
       const offList = document.getElementById('rfdOffList');
       if (offList) offList.classList.add('hidden');
-      if (rowInp) rowInp.value = reportTableFilterQueries[key] || '';
+      if (rowInp) rowInp.value = isChartOnly ? '' : (reportTableFilterQueries[key] || '');
     }
 
     function toggleReportFilterDrawer(key, ev) {
@@ -7864,12 +8257,13 @@
         return;
       }
       const btn = document.getElementById('tfBtn_' + key);
-      const reportBar = btn ? btn.closest('.report-bar') : null;
-      if (!reportBar || !reportBar.parentNode) return;
+      const headerBar = btn ? btn.closest('.report-bar, .chart-title, .pc-chart-box-head, .lb-toolbar') : null;
+      if (!headerBar || !headerBar.parentNode) return;
 
       clearTimeout(_rfdOpenTimer);
       drawer.classList.remove('open', 'allow-overflow');
-      reportBar.parentNode.insertBefore(drawer, reportBar.nextSibling);
+      drawer.classList.toggle('in-chart-card', !headerBar.classList.contains('report-bar'));
+      headerBar.parentNode.insertBefore(drawer, headerBar.nextSibling);
       activeFilterDrawerKey = key;
       syncRfdDrawerFields(key);
       syncCompactTableDivSelects();
@@ -7881,7 +8275,7 @@
       });
     }
 
-    function closeReportFilterDrawer() {
+    function closeReportFilterDrawer(parkNow) {
       const drawer = document.getElementById('reportFilterDrawer');
       clearTimeout(_rfdOpenTimer);
       if (drawer) drawer.classList.remove('open', 'allow-overflow');
@@ -7889,11 +8283,18 @@
       if (offList) offList.classList.add('hidden');
       activeFilterDrawerKey = '';
       syncCompactTableDivSelects();
+      if (parkNow) parkReportFilterDrawerSafely();
     }
 
     function onRfdDivisionChange(val) {
       const key = activeFilterDrawerKey;
-      const isSv = isSvFilterKey(key);
+      const isSv = isSvFilterKey(key), isPc = isPcFilterKey(key);
+      if (isPc) {
+        closeReportFilterDrawer(true);
+        const pcDiv = document.getElementById('pcDivision');
+        if (pcDiv) { pcDiv.value = val || 'region'; onPcDivisionChange(); }
+        return;
+      }
       if (isSv) {
         const svSc = document.getElementById('svScope');
         if (svSc) { svSc.value = val || 'region'; onSvScopeChange(); }
@@ -7906,7 +8307,17 @@
 
     function onRfdSubDivisionChange(subVal) {
       const key = activeFilterDrawerKey;
-      const isSv = isSvFilterKey(key);
+      const isSv = isSvFilterKey(key), isPc = isPcFilterKey(key);
+      if (isPc) {
+        closeReportFilterDrawer(true);
+        const pcDiv = document.getElementById('pcDivision'), pcSub = document.getElementById('pcSubDivision');
+        if (subVal) {
+          const parentDiv = getParentDivForSub(subVal);
+          if (parentDiv && pcDiv && pcDiv.value !== parentDiv) { pcDiv.value = parentDiv; populatePcSubDivisions(); }
+        }
+        if (pcSub) { pcSub.value = subVal || ''; onPcSubDivisionChange(); }
+        return;
+      }
       if (isSv) {
         const svSc = document.getElementById('svScope'), svSub = document.getElementById('svSubDiv');
         if (subVal) {
@@ -7928,10 +8339,12 @@
     function renderRfdOfficeList(query) {
       const box = document.getElementById('rfdOffList');
       if (!box) return;
-      const isSv = isSvFilterKey(activeFilterDrawerKey);
+      const isSv = isSvFilterKey(activeFilterDrawerKey), isPc = isPcFilterKey(activeFilterDrawerKey);
       const curId = isSv
         ? ((document.getElementById('svOfficeId') && document.getElementById('svOfficeId').value) || '')
-        : ((document.getElementById('fOfficeName') && document.getElementById('fOfficeName').value) || '');
+        : (isPc
+            ? ((document.getElementById('pcOffice') && document.getElementById('pcOffice').value) || '')
+            : ((document.getElementById('fOfficeName') && document.getElementById('fOfficeName').value) || ''));
       const q = (query || '').trim().toLowerCase();
       const CAP = 60, pref = [], subs = [];
       let total = 0;
@@ -7976,9 +8389,9 @@
       const drawer = document.getElementById('reportFilterDrawer');
       if (drawer) drawer.classList.add('allow-overflow');
       _rfdOffHlIdx = -1;
-      const isSv = isSvFilterKey(activeFilterDrawerKey);
-      const curId = isSv ? (document.getElementById('svOfficeId')?.value || '') : (document.getElementById('fOfficeName')?.value || '');
-      const curLbl = curId ? (isSv ? ((svOfficeOpts.find(x => x[0] === curId) || [])[1] || '') : (officeFilterMap.get(curId) || '')) : '';
+      const isSv = isSvFilterKey(activeFilterDrawerKey), isPc = isPcFilterKey(activeFilterDrawerKey);
+      const curId = isSv ? (document.getElementById('svOfficeId')?.value || '') : (isPc ? (document.getElementById('pcOffice')?.value || '') : (document.getElementById('fOfficeName')?.value || ''));
+      const curLbl = curId ? (isSv ? ((svOfficeOpts.find(x => x[0] === curId) || [])[1] || '') : (isPc ? ((_rfdOffOpts.find(x => x[0] === curId) || [])[1] || '') : (officeFilterMap.get(curId) || ''))) : '';
       const q = (curLbl && inp.value === curLbl) ? '' : inp.value;
       if (curLbl && inp.value === curLbl) { try { inp.select(); } catch(e){} }
       renderRfdOfficeList(q);
@@ -8029,7 +8442,14 @@
     }
 
     function selectRfdOffice(oid) {
-      const isSv = isSvFilterKey(activeFilterDrawerKey);
+      const key = activeFilterDrawerKey;
+      const isSv = isSvFilterKey(key), isPc = isPcFilterKey(key);
+      if (isPc) {
+        closeReportFilterDrawer(true);
+        const pcOff = document.getElementById('pcOffice');
+        if (pcOff) { pcOff.value = oid || ''; onPcOfficeChange(); }
+        return;
+      }
       if (isSv) selectSvOffice(oid || '');
       else selectOfficeOption(oid || '');
       setTimeout(() => closeReportFilterDrawer(), 110);
@@ -8055,8 +8475,17 @@
 
     function resetRfdFilters() {
       const key = activeFilterDrawerKey;
-      const isSv = isSvFilterKey(key);
+      const isSv = isSvFilterKey(key), isPc = isPcFilterKey(key);
       if (key) reportTableFilterQueries[key] = '';
+      if (isPc) {
+        closeReportFilterDrawer(true);
+        const pcDiv = document.getElementById('pcDivision'), pcType = document.getElementById('pcOfficeType');
+        if (pcDiv) pcDiv.value = 'region';
+        if (pcType) pcType.value = '';
+        populatePcSubDivisions();
+        ensurePerfCardAssetsAndRender();
+        return;
+      }
       if (isSv) {
         resetSvFilters();
       } else {
@@ -11405,6 +11834,7 @@
               <span>📅 Last 7 Working Days Progress — ${esc(actDailyPill.short)}</span>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print">
                 ${dailyPillsHtml}
+                <button type="button" class="tbl-filter-trigger tf-sm no-print" id="tfBtn_pc_7day" data-tf-key="pc_7day" onclick="toggleReportFilterDrawer('pc_7day', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_pc_7day"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
                 <button type="button" class="btn-act-neutral no-print act-icon-btn act-sm" onclick="openFullScreenReport('pc_7day')" title="Full Screen 7-Day Chart" aria-label="Full Screen 7-Day Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
               </div>
             </div>
@@ -11415,14 +11845,20 @@
             <div class="pc-chart-box" id="pcChartWeeklyBox">
               <div class="pc-chart-box-head">
                 <span>📈 Week-wise Trend — ${esc(metricTitle)}</span>
-                <button type="button" class="btn-act-neutral no-print act-icon-btn act-sm" onclick="openFullScreenReport('pc_weekly')" title="Full Screen Weekly Trend" aria-label="Full Screen Weekly Trend"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print">
+                  <button type="button" class="tbl-filter-trigger tf-sm no-print" id="tfBtn_pc_weekly" data-tf-key="pc_weekly" onclick="toggleReportFilterDrawer('pc_weekly', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_pc_weekly"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
+                  <button type="button" class="btn-act-neutral no-print act-icon-btn act-sm" onclick="openFullScreenReport('pc_weekly')" title="Full Screen Weekly Trend" aria-label="Full Screen Weekly Trend"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+                </div>
               </div>
               <div class="chart-3d-scroll">${buildPcCompactLineSVG(weekPts, false, 'wk_' + rt, '#1E40AF')}</div>
             </div>
             <div class="pc-chart-box" id="pcChartMonthlyBox">
               <div class="pc-chart-box-head">
                 <span>🗓️ Month-wise Trend — ${esc(metricTitle)}</span>
-                <button type="button" class="btn-act-neutral no-print act-icon-btn act-sm" onclick="openFullScreenReport('pc_monthly')" title="Full Screen Monthly Trend" aria-label="Full Screen Monthly Trend"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print">
+                  <button type="button" class="tbl-filter-trigger tf-sm no-print" id="tfBtn_pc_monthly" data-tf-key="pc_monthly" onclick="toggleReportFilterDrawer('pc_monthly', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_pc_monthly"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
+                  <button type="button" class="btn-act-neutral no-print act-icon-btn act-sm" onclick="openFullScreenReport('pc_monthly')" title="Full Screen Monthly Trend" aria-label="Full Screen Monthly Trend"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+                </div>
               </div>
               <div class="chart-3d-scroll">${buildPcCompactLineSVG(monthPts, true, 'mo_' + rt, '#0F766E')}</div>
             </div>
@@ -11535,6 +11971,9 @@
     }
 
     function renderPerfCard() {
+      const _pcCvCheck = document.getElementById('perfCardCanvas');
+      const _rfdEl = document.getElementById('reportFilterDrawer');
+      if (_pcCvCheck && _rfdEl && _pcCvCheck.contains(_rfdEl)) closeReportFilterDrawer(true);
       const div = document.getElementById('pcDivision').value, isRegion = (div === 'region');
       const sub = isRegion ? '' : document.getElementById('pcSubDivision').value;
       const oTypeEl = document.getElementById('pcOfficeType'), oType = oTypeEl ? oTypeEl.value : '';
@@ -11797,6 +12236,8 @@
         </div>
       </div></div><div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer • Campaign: 01.11.2026 – 31.03.2027</span><span>Generated: ${dateStr}</span></div>`;
       applyPerfCardZoom();
+      syncCompactTableDivSelects();
+      if (typeof syncPcSubChartFullScreen === 'function') syncPcSubChartFullScreen();
     }
 
     function printPerfCardPDF() {
@@ -12263,7 +12704,8 @@
     });
 
     function switchTab(tab) {
-      if (typeof closeReportFilterDrawer === 'function') closeReportFilterDrawer();
+      if (fsLivePortal) closeFullScreenReport();
+      if (typeof closeReportFilterDrawer === 'function') closeReportFilterDrawer(true);
       activeTab = tab; const isC = tab==='perfcard', isCv = tab==='chartview';
       document.getElementById('standardReportsWrap').classList.toggle('hidden', isC);
       document.getElementById('viewPerfCard').classList.toggle('hidden', !isC);
@@ -12364,115 +12806,244 @@
     function openRecordModal(oid) { const r=oid?activeRecords.find(x=>x.officeId===oid):null, sc=getSchema(); document.getElementById('origOfficeId').value=r?r.officeId:''; document.getElementById('recOfficeId').value=r?r.officeId:''; document.getElementById('recPoName').value=r?r.poName:''; document.getElementById('recOfficeType').value=r?(getOfficeCategory(r.officeType)==='HO'?'HPO':(getOfficeCategory(r.officeType)==='BO'?'BPO':'SPO')):(reportType==='BO'?'BPO':'SPO'); document.getElementById('recDivision').value=(r&&DIV_SUBDIV_MAP[r.division])?r.division:Object.keys(DIV_SUBDIV_MAP)[0]; populateModalSubDivisions(r?r.subDivision:''); document.getElementById('dynamicSegmentInputs').innerHTML=sc.map(s=>{const defTgt=(reportType==='BO'&&(s.key==='m1'||s.key==='m2'))?(s.key==='m1'?100:50):(r?(r[s.key+'Tgt']||0):0);if(s.achOnly){return `<div class="form-section-title">${esc(s.label)} (Achievement Only)</div><input type="hidden" id="rec_${s.key}_tgt" value="0"><div class="form-field" style="grid-column:1/-1;"><label>Achieved</label><input type="number" step="0.01" id="rec_${s.key}_ach" value="${r?(r[s.key+'Ach']||0):0}"></div>`;}return `<div class="form-section-title">${esc(s.label)}${s.mandBadge?' ('+esc(s.mandBadge)+')':''}</div><div class="form-field"><label>Target</label><input type="number" step="0.01" id="rec_${s.key}_tgt" value="${defTgt}"></div><div class="form-field"><label>Achieved</label><input type="number" step="0.01" id="rec_${s.key}_ach" value="${r?(r[s.key+'Ach']||0):0}"></div>`;}).join(''); document.getElementById('recordModal').classList.add('open'); }
     function saveRecord() { const wk=getActiveEditWeekKey(), sc=getSchema(), p={ originalOfficeId:document.getElementById('origOfficeId').value, officeId:document.getElementById('recOfficeId').value.trim(), poName:document.getElementById('recPoName').value.trim(), officeType:document.getElementById('recOfficeType').value, division:document.getElementById('recDivision').value, subDivision:document.getElementById('recSubDivision').value }; sc.forEach(s => { const tEl=document.getElementById(`rec_${s.key}_tgt`); p[s.key+'Tgt']=tEl?(parseFloat(tEl.value)||0):0; p[s.key+'Ach']=parseFloat(document.getElementById(`rec_${s.key}_ach`).value)||0; }); if (reportType!=='BO') { if (!(p.m6Ach>0) && ((p.m3Ach||0)+(p.m4Ach||0)>0)) p.m6Ach=(p.m3Ach||0)+(p.m4Ach||0); if (!(p.m1Ach>0) && ((p.m2Ach||0)+(p.m6Ach||0)>0)) p.m1Ach=(p.m2Ach||0)+(p.m6Ach||0); } google.script.run.withSuccessHandler(res => { closeModal('recordModal'); activeRecords=normalizeRecords(res.records); if (wk==='LIVE') { if (reportType==='BO') boLiveRecords=activeRecords; else poLiveRecords=activeRecords; } renderAll(); showStatus('Saved.','success',2500); }).saveRecord(adminPasscode, p, wk, reportType); }
     function deleteRec(id, nm) { if (!confirm(`Delete ${nm}?`)) return; google.script.run.withSuccessHandler(res => { activeRecords=normalizeRecords(res.records); if (getActiveEditWeekKey()==='LIVE') { if (reportType==='BO') boLiveRecords=activeRecords; else poLiveRecords=activeRecords; } renderAll(); showStatus('Deleted.','success',2500); }).deleteRecord(adminPasscode, id, getActiveEditWeekKey(), reportType); }
-    /* ==================== FULL-SCREEN REPORT POP-UP ENGINE (ANUBANDH + SAHASTRAVEER) ==================== */
+    /* ==================== FULL-SCREEN LIVE INTERACTIVE REPORT & CHART ENGINE (ANUBANDH + SAHASTRAVEER) ==================== */
     let fsCurrentZoom = 100, fsCurrentTitle = 'Report', fsCurrentSourceKey = '';
+    let fsLivePortal = null; // { kind, isChartFs, isPcSub, el, anchor, extraEl, extraAnchor, unhidEls: [] }
+    let _fsMutObs = null, _fsSyncRaf = 0;
 
-    function openFullScreenReport(kind) {
-      const cfgMap = {
-        summary:    { el: document.querySelector('#viewSummary .table-card'), titleEl: 'summaryReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
-        pulse:      { el: document.getElementById('pulseCaptureArea'), titleEl: 'pulseReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Day-on-Day Pulse` },
-        daily:      { el: document.getElementById('dailyMonitorCaptureArea'), titleEl: 'dailyReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Rolling 7 Working Days` },
-        daily7chart:{ el: document.getElementById('chartView7DayCard'), titleEl: 'chart7DayHeading', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Last 7 Working Days` },
-        lb:         { el: document.getElementById('lbCaptureBoth'), titleEl: 'leaderboardHeading', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
-        count:      { el: document.getElementById('viewCount'), titleEl: 'countReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
-        conn:       { el: document.getElementById('viewConn'), titleEl: 'connReportTitle', sub: () => `SDBU (BOs) • ${currentScopeText} • ${currentPeriodText}` },
-        bomonitor:  { el: document.getElementById('boMonitorCaptureArea'), titleEl: 'boMonitorTitle', sub: () => `SDBU (BOs) • ${currentScopeText} • ${currentPeriodText}` },
-        segmonitor: { el: document.getElementById('segMonitorCaptureArea'), titleEl: 'segMonitorTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
-        detail:     { el: document.getElementById('viewDetail'), titleEl: 'detailReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
-        barchart:   { el: document.querySelector('#viewChartView .bar-chart-section'), titleEl: 'barChartHeading', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
-        linechart:  { el: document.querySelector('#viewChartView .line-chart-card'), titleEl: 'lineChartHeading', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
-        perfcard:   { el: document.getElementById('perfCardCanvas'), titleEl: null, titleText: 'Executive Performance Report Card', sub: () => `${document.getElementById('pcDivision')?.value === 'region' ? 'Ajmer Region' : (document.getElementById('pcSubDivision')?.value || document.getElementById('pcDivision')?.value || currentScopeText)} • ${currentPeriodText}` },
-        pc_7day:    { el: document.getElementById('pcChart7DayBox'), titleEl: null, titleText: 'Last 7 Working Days Progress Chart', sub: () => `Performance Report Card • ${currentPeriodText}` },
-        pc_weekly:  { el: document.getElementById('pcChartWeeklyBox'), titleEl: null, titleText: 'Week-wise Performance Trend Chart', sub: () => `Performance Report Card • ${currentPeriodText}` },
-        pc_monthly: { el: document.getElementById('pcChartMonthlyBox'), titleEl: null, titleText: 'Month-wise Performance Trend Chart', sub: () => `Performance Report Card • ${currentPeriodText}` },
-        sv_div:     { el: document.getElementById('svViewDiv'), titleEl: 'svDivTitle', sub: () => `Sahastraveer Drive • ${svScopeText}` },
-        sv_sub:     { el: document.getElementById('svViewSub'), titleEl: 'svSubTitle', sub: () => `Sahastraveer Drive • ${svScopeText}` },
-        sv_datemat: { el: document.getElementById('svViewDateMat'), titleEl: 'svDateMatTitle', sub: () => `Sahastraveer Drive • ${svScopeText}` },
-        sv_bo:      { el: document.getElementById('svViewBo'), titleEl: 'svBoTitle', sub: () => `Sahastraveer Drive • ${svScopeText}` },
-        sv_trend:   { el: document.getElementById('svViewTrend'), titleEl: 'svTrendTitle', sub: () => `Sahastraveer Drive • ${svScopeText}` }
+    function getFullScreenConfigMap() {
+      return {
+        summary:    { el: document.querySelector('#viewSummary .table-card'), titleEl: 'summaryReportTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
+        pulse:      { el: document.getElementById('pulseCaptureArea'), titleEl: 'pulseReportTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Day-on-Day Pulse` },
+        daily:      { el: document.getElementById('dailyMonitorCaptureArea'), titleEl: 'dailyReportTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Rolling 7 Working Days` },
+        daily7chart:{ el: document.getElementById('chartView7DayCard'), titleEl: 'chart7DayHeading', allowStream: true, isChart: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Last 7 Working Days` },
+        lb:         { el: document.getElementById('lbCaptureBoth'), titleEl: 'leaderboardHeading', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
+        count:      { el: document.getElementById('viewCount'), titleEl: 'countReportTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
+        conn:       { el: document.getElementById('viewConn'), titleEl: 'connReportTitle', allowStream: false, sub: () => `SDBU (BOs) • ${currentScopeText} • ${currentPeriodText}` },
+        bomonitor:  { el: document.getElementById('boMonitorCaptureArea'), titleEl: 'boMonitorTitle', allowStream: false, sub: () => `SDBU (BOs) • ${currentScopeText} • ${currentPeriodText}` },
+        segmonitor: { el: document.getElementById('segMonitorCaptureArea'), titleEl: 'segMonitorTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
+        detail:     { el: document.getElementById('viewDetail'), titleEl: 'detailReportTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
+        barchart:   { el: document.querySelector('#viewChartView .bar-chart-section'), titleEl: 'barChartHeading', allowStream: true, isChart: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
+        linechart:  { el: document.querySelector('#viewChartView .line-chart-card'), titleEl: 'lineChartHeading', allowStream: true, isChart: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
+        perfcard:   { el: document.getElementById('viewPerfCard'), titleEl: null, titleText: 'Executive Performance Report Card', allowStream: false, sub: () => `${document.getElementById('pcDivision')?.value === 'region' ? 'Ajmer Region' : (document.getElementById('pcSubDivision')?.value || document.getElementById('pcDivision')?.value || currentScopeText)} • ${currentPeriodText}` },
+        pc_7day:    { el: document.getElementById('pcChart7DayBox'), titleEl: null, titleText: 'Last 7 Working Days Progress Chart', allowStream: false, isChart: true, isPcSub: true, pcBoxId: 'pcChart7DayBox', sub: () => `Performance Report Card • ${getCompactScopeLabel('pc') || 'Ajmer Region'} • ${currentPeriodText}` },
+        pc_weekly:  { el: document.getElementById('pcChartWeeklyBox'), titleEl: null, titleText: 'Week-wise Performance Trend Chart', allowStream: false, isChart: true, isPcSub: true, pcBoxId: 'pcChartWeeklyBox', sub: () => `Performance Report Card • ${getCompactScopeLabel('pc') || 'Ajmer Region'} • ${currentPeriodText}` },
+        pc_monthly: { el: document.getElementById('pcChartMonthlyBox'), titleEl: null, titleText: 'Month-wise Performance Trend Chart', allowStream: false, isChart: true, isPcSub: true, pcBoxId: 'pcChartMonthlyBox', sub: () => `Performance Report Card • ${getCompactScopeLabel('pc') || 'Ajmer Region'} • ${currentPeriodText}` },
+        sv_div:     { el: document.getElementById('svViewDiv'), titleEl: 'svDivTitle', allowStream: false, sub: () => `Sahastraveer Drive • ${svScopeText}` },
+        sv_sub:     { el: document.getElementById('svViewSub'), titleEl: 'svSubTitle', allowStream: false, sub: () => `Sahastraveer Drive • ${svScopeText}` },
+        sv_datemat: { el: document.getElementById('svViewDateMat'), titleEl: 'svDateMatTitle', allowStream: false, sub: () => `Sahastraveer Drive • ${svScopeText}` },
+        sv_bo:      { el: document.getElementById('svViewBo'), titleEl: 'svBoTitle', allowStream: false, sub: () => `Sahastraveer Drive • ${svScopeText}` },
+        sv_trend:   { el: document.getElementById('svViewTrend'), titleEl: 'svTrendTitle', allowStream: false, isChart: true, sub: () => `Sahastraveer Drive • ${svScopeText}` }
       };
-      const cfg = cfgMap[kind];
-      if (!cfg || !cfg.el) return;
-      fsCurrentSourceKey = kind;
-      fsCurrentZoom = 100;
+    }
+
+    function restoreFsPortalNodes() {
+      if (!fsLivePortal) return;
+      closeReportFilterDrawer(true);
+      const body = document.getElementById('fsReportBody');
+      if (_fsMutObs) { _fsMutObs.disconnect(); _fsMutObs = null; }
+      if (body) {
+        body.querySelectorAll('table').forEach(t => { t.style.fontSize = ''; });
+        body.querySelectorAll('svg[data-fs-sized="1"]').forEach(s => {
+          s.style.width = s.dataset.origW || '';
+          s.style.minWidth = s.dataset.origMinW || '';
+          s.style.maxWidth = s.dataset.origMaxW || '';
+          s.style.height = s.dataset.origH || '';
+          delete s.dataset.fsSized;
+        });
+      }
+      const p = fsLivePortal;
+      if (p.unhidEls && p.unhidEls.length) {
+        p.unhidEls.forEach(item => {
+          if (item.el && item.wasHidden) item.el.classList.add('hidden');
+        });
+      }
+      if (p.extraEl && p.extraAnchor && p.extraAnchor.parentNode) {
+        p.extraEl.classList.remove('fs-pc-sub-bar');
+        p.extraAnchor.parentNode.insertBefore(p.extraEl, p.extraAnchor);
+        p.extraAnchor.remove();
+      }
+      if (p.el && p.anchor && p.anchor.parentNode) {
+        p.el.classList.remove('fs-live-active');
+        p.el.style.zoom = '';
+        p.el.style.transform = '';
+        p.el.style.width = '';
+        p.anchor.parentNode.insertBefore(p.el, p.anchor);
+        p.anchor.remove();
+      }
+      fsLivePortal = null;
+    }
+
+    function applyFsLiveScaling() {
+      const body = document.getElementById('fsReportBody');
+      if (!body || !fsLivePortal) return;
+      const isChartFs = Boolean(fsLivePortal.isChartFs);
+      const z = fsCurrentZoom / 100;
+
+      if (fsCurrentSourceKey === 'perfcard') {
+        const cv = document.getElementById('perfCardCanvas');
+        if (cv) {
+          if (fsCurrentZoom === 100) { cv.style.zoom = ''; cv.style.transform = ''; cv.style.width = ''; }
+          else if ('zoom' in cv.style && !/firefox/i.test(navigator.userAgent)) { cv.style.transform = ''; cv.style.width = ''; cv.style.zoom = z.toFixed(2); }
+          else { cv.style.zoom = ''; cv.style.transformOrigin = 'top left'; cv.style.transform = `scale(${z.toFixed(2)})`; cv.style.width = `${(100 / z).toFixed(1)}%`; }
+        }
+        return;
+      }
+
+      if (!isChartFs) {
+        body.querySelectorAll('table').forEach(t => {
+          t.style.fontSize = fsCurrentZoom === 100 ? '' : (16.5 * z).toFixed(1) + 'px';
+        });
+      }
+      if (isChartFs) {
+        body.querySelectorAll('.chart-3d-scroll svg').forEach(svg => {
+          if (!svg.dataset.fsSized) {
+            svg.dataset.origW = svg.style.width || '';
+            svg.dataset.origMinW = svg.style.minWidth || '';
+            svg.dataset.origMaxW = svg.style.maxWidth || '';
+            svg.dataset.origH = svg.style.height || '';
+            svg.dataset.fsSized = '1';
+          }
+          const vb = svg.viewBox && svg.viewBox.baseVal;
+          const vbW = (vb && vb.width) ? vb.width : (parseFloat(svg.getAttribute('width')) || 1180);
+          const vbH = (vb && vb.height) ? vb.height : (parseFloat(svg.getAttribute('height')) || 540);
+          const ratio = vbW / Math.max(1, vbH);
+          const baseW = window.innerWidth <= 768 ? Math.max(920, Math.round(vbW * 0.92)) : Math.max(980, Math.round(window.innerWidth * 0.91));
+          const targetW = Math.round(baseW * z);
+          svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+          svg.style.maxWidth = 'none';
+          svg.style.margin = '0 auto';
+          svg.style.display = 'block';
+          svg.style.width = targetW + 'px';
+          svg.style.minWidth = targetW + 'px';
+          svg.style.height = Math.round(targetW / ratio) + 'px';
+          svg.querySelectorAll('.lc-seg-draw, .sv-comet-line').forEach(el => { el.style.strokeDashoffset = '0'; });
+        });
+      }
+    }
+
+    function syncFullScreenHeaderAndScaling() {
+      if (!fsLivePortal) return;
+      const cfg = getFullScreenConfigMap()[fsLivePortal.kind];
+      if (!cfg) return;
       const tEl = cfg.titleEl ? document.getElementById(cfg.titleEl) : null;
       fsCurrentTitle = (tEl ? tEl.textContent : (cfg.titleText || 'Full-Screen Report')).trim();
-      document.getElementById('fsModalTitle').textContent = fsCurrentTitle;
-      document.getElementById('fsModalSub').textContent = cfg.sub ? cfg.sub() : '';
+      const titleNode = document.getElementById('fsModalTitle');
+      const subNode = document.getElementById('fsModalSub');
+      if (titleNode) titleNode.textContent = fsCurrentTitle;
+      if (subNode) subNode.textContent = cfg.sub ? cfg.sub() : '';
+      const swBox = document.getElementById('fsStreamSwitch');
+      if (swBox) {
+        swBox.classList.toggle('hidden', !cfg.allowStream);
+        if (cfg.allowStream) {
+          document.getElementById('fsStreamDBU')?.classList.toggle('active-dbu', reportType !== 'BO');
+          document.getElementById('fsStreamSDBU')?.classList.toggle('active-sdbu', reportType === 'BO');
+        }
+      }
+      applyFsLiveScaling();
+    }
+
+    function syncPcSubChartFullScreen() {
+      if (!fsLivePortal || !fsLivePortal.isPcSub) return;
+      const kind = fsLivePortal.kind;
+      const cfg = getFullScreenConfigMap()[kind];
+      const freshBox = cfg ? cfg.el : null;
+      const body = document.getElementById('fsReportBody');
+      if (!freshBox || !body) return;
+      if (body.contains(freshBox)) {
+        syncFullScreenHeaderAndScaling();
+        return;
+      }
+      const freshCtrl = document.querySelector('#perfCardCanvas .pc-chart-ctrl-bar');
+      body.innerHTML = '';
+      if (freshCtrl && freshCtrl.parentNode) {
+        const cAnc = document.createElement('div'); cAnc.style.display = 'none';
+        freshCtrl.parentNode.insertBefore(cAnc, freshCtrl);
+        freshCtrl.classList.add('fs-pc-sub-bar');
+        body.appendChild(freshCtrl);
+        fsLivePortal.extraEl = freshCtrl;
+        fsLivePortal.extraAnchor = cAnc;
+      } else {
+        fsLivePortal.extraEl = null; fsLivePortal.extraAnchor = null;
+      }
+      const bAnc = document.createElement('div'); bAnc.style.display = 'none';
+      freshBox.parentNode.insertBefore(bAnc, freshBox);
+      freshBox.classList.add('fs-live-active');
+      body.appendChild(freshBox);
+      fsLivePortal.el = freshBox;
+      fsLivePortal.anchor = bAnc;
+      syncFullScreenHeaderAndScaling();
+    }
+
+    function switchStreamInFullScreen(toBO) {
+      if ((reportType === 'BO') === Boolean(toBO)) return;
+      setToggle(Boolean(toBO));
+      setTimeout(() => syncFullScreenHeaderAndScaling(), 60);
+    }
+
+    function openFullScreenReport(kind) {
+      if (fsLivePortal) restoreFsPortalNodes();
+      const cfg = getFullScreenConfigMap()[kind];
+      if (!cfg || !cfg.el || !cfg.el.parentNode) return;
+      closeReportFilterDrawer(true);
+
+      fsCurrentSourceKey = kind;
+      fsCurrentZoom = 100;
       document.getElementById('fsZoomVal').textContent = '100%';
 
-      const isChartFs = (kind === 'linechart' || kind === 'barchart' || kind === 'sv_trend' || kind === 'daily7chart' || kind === 'pc_7day' || kind === 'pc_weekly' || kind === 'pc_monthly');
+      const isChartFs = Boolean(cfg.isChart);
       const body = document.getElementById('fsReportBody');
       body.innerHTML = '';
       body.classList.toggle('fs-sv-theme', kind.startsWith('sv_'));
       body.classList.toggle('fs-chart-mode', isChartFs);
 
-      const clone = cfg.el.cloneNode(true);
-      clone.classList.remove('hidden');
-      clone.removeAttribute('id');
-      clone.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
-      // Remove inner report-bar / chart-title / toolbar / no-print controls (already shown in FS modal header)
-      clone.querySelectorAll('.no-print, .report-bar, .chart-title, .lb-toolbar, .mobile-scroll-hint').forEach(n => n.remove());
-      clone.querySelectorAll('.table-wrap, .lb-scroll-box, .chart-3d-scroll').forEach(w => {
-        w.style.maxHeight = 'none';
-        w.style.overflowY = 'visible';
-        if (isChartFs) {
-          w.style.width = '100%';
-          w.style.minHeight = '0';
-          w.style.padding = '4px 2px';
+      const unhidEls = [];
+      const ensureVisible = el => {
+        if (el && el.classList.contains('hidden')) {
+          el.classList.remove('hidden');
+          unhidEls.push({ el, wasHidden: true });
         }
+      };
+
+      let extraEl = null, extraAnchor = null;
+      if (cfg.isPcSub) {
+        const ctrlBar = document.querySelector('#perfCardCanvas .pc-chart-ctrl-bar');
+        if (ctrlBar && ctrlBar.parentNode) {
+          extraAnchor = document.createElement('div');
+          extraAnchor.style.display = 'none';
+          ctrlBar.parentNode.insertBefore(extraAnchor, ctrlBar);
+          ctrlBar.classList.add('fs-pc-sub-bar');
+          body.appendChild(ctrlBar);
+          extraEl = ctrlBar;
+        }
+      }
+
+      const anchor = document.createElement('div');
+      anchor.style.display = 'none';
+      cfg.el.parentNode.insertBefore(anchor, cfg.el);
+      ensureVisible(cfg.el);
+      ['barChartList', 'lineChartContainer', 'chartView7DayBox', 'lbDualWrap'].forEach(cid => {
+        const inner = cfg.el.querySelector('#' + cid);
+        if (inner) ensureVisible(inner);
       });
-      clone.style.margin = '0';
-      clone.style.boxShadow = 'none';
-      clone.style.border = 'none';
-      clone.style.zoom = '';
-      clone.style.transform = '';
-      clone.style.width = '';
-      if (isChartFs) {
-        clone.style.width = '100%';
-        clone.style.height = '100%';
-        clone.style.padding = '4px';
-        clone.style.background = 'transparent';
-        clone.querySelectorAll('svg').forEach(svg => {
-          const vb = svg.viewBox && svg.viewBox.baseVal;
-          const vbW = (vb && vb.width) ? vb.width : (parseFloat(svg.getAttribute('width')) || 1180);
-          const vbH = (vb && vb.height) ? vb.height : (parseFloat(svg.getAttribute('height')) || 540);
-          svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-          svg.dataset.vbW = String(vbW);
-          svg.dataset.vbH = String(vbH);
-          svg.style.maxWidth = 'none';
-          svg.style.margin = '0 auto';
-          svg.style.display = 'block';
-          if (window.innerWidth <= 768) {
-            // Mobile: enlarged readable horizontal scroll canvas
-            const mobW = Math.max(960, Math.round(vbW * 0.92));
-            svg.style.width = mobW + 'px';
-            svg.style.minWidth = mobW + 'px';
-            svg.style.height = 'auto';
-          } else {
-            // Desktop: enlarge SVG to fill full-screen modal width cleanly!
-            const availW = Math.max(980, window.innerWidth * 0.94);
-            const ratio = vbW / Math.max(1, vbH);
-            const targetW = Math.round(availW * 0.98);
-            svg.style.width = targetW + 'px';
-            svg.style.minWidth = targetW + 'px';
-            svg.style.height = Math.round(targetW / ratio) + 'px';
-          }
-          // Ensure animated segments are fully visible in enlarged view
-          svg.querySelectorAll('.lc-seg-draw, .sv-comet-line').forEach(el => {
-            el.style.strokeDashoffset = '0';
+
+      cfg.el.classList.add('fs-live-active');
+      body.appendChild(cfg.el);
+
+      fsLivePortal = { kind, isChartFs, isPcSub: Boolean(cfg.isPcSub), el: cfg.el, anchor, extraEl, extraAnchor, unhidEls };
+      syncFullScreenHeaderAndScaling();
+
+      if ('MutationObserver' in window) {
+        _fsMutObs = new MutationObserver(() => {
+          if (_fsSyncRaf) cancelAnimationFrame(_fsSyncRaf);
+          _fsSyncRaf = requestAnimationFrame(() => {
+            _fsSyncRaf = 0;
+            syncFullScreenHeaderAndScaling();
           });
         });
+        _fsMutObs.observe(body, { childList: true, subtree: true });
       }
-      body.appendChild(clone);
-      body.style.fontSize = '';
 
-      const hasTbl = Boolean(body.querySelector('table tbody tr'));
-      const searchInp = document.getElementById('fsSearchInput');
-      searchInp.value = '';
-      searchInp.classList.toggle('hidden', !hasTbl);
-
-      if (hasTbl) applyTableSortingTo('#fsReportBody table');
       document.getElementById('fullScreenReportModal').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -12480,46 +13051,14 @@
     function closeFullScreenReport() {
       const m = document.getElementById('fullScreenReportModal');
       if (m) m.classList.remove('open');
+      restoreFsPortalNodes();
       document.body.style.overflow = '';
     }
 
     function adjustFsZoom(step) {
       fsCurrentZoom = Math.max(70, Math.min(160, fsCurrentZoom + step * 10));
       document.getElementById('fsZoomVal').textContent = fsCurrentZoom + '%';
-      const body = document.getElementById('fsReportBody');
-      if (!body) return;
-      if (fsCurrentSourceKey === 'perfcard') {
-        const inner = body.firstElementChild;
-        if (inner) {
-          if ('zoom' in inner.style && !/firefox/i.test(navigator.userAgent)) {
-            inner.style.zoom = (fsCurrentZoom / 100).toFixed(2);
-          } else {
-            inner.style.transformOrigin = 'top left';
-            inner.style.transform = `scale(${(fsCurrentZoom / 100).toFixed(2)})`;
-          }
-        }
-        return;
-      }
-      body.querySelectorAll('table').forEach(t => { t.style.fontSize = (15 * fsCurrentZoom / 100).toFixed(1) + 'px'; });
-      body.querySelectorAll('svg').forEach(s => {
-        const vbW = parseFloat(s.dataset.vbW) || 1180;
-        const vbH = parseFloat(s.dataset.vbH) || 540;
-        const ratio = vbW / Math.max(1, vbH);
-        const baseW = window.innerWidth <= 768 ? Math.max(960, Math.round(vbW * 0.92)) : Math.max(980, Math.round(window.innerWidth * 0.92));
-        const newW = Math.round(baseW * (fsCurrentZoom / 100));
-        s.style.transform = '';
-        s.style.width = newW + 'px';
-        s.style.minWidth = newW + 'px';
-        s.style.height = Math.round(newW / ratio) + 'px';
-      });
-    }
-
-    function filterFullScreenRows() {
-      const q = (document.getElementById('fsSearchInput').value || '').trim().toLowerCase();
-      document.querySelectorAll('#fsReportBody table tbody tr').forEach(tr => {
-        if (tr.classList.contains('load-more-row')) return;
-        tr.style.display = (!q || (tr.textContent || '').toLowerCase().includes(q)) ? '' : 'none';
-      });
+      applyFsLiveScaling();
     }
 
     async function captureFullScreenPNG() {
@@ -12527,6 +13066,7 @@
       const btn = document.getElementById('btnFsSnap'), orig = btn ? btn.innerHTML : '';
       const box = document.getElementById('fsModalBox');
       if (!box) return;
+      closeReportFilterDrawer(true);
       if (btn) { btn.disabled = true; btn.innerHTML = IC_SPIN_SVG; }
       try {
         const canvas = await captureElementFullCanvas(box, { backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff' });
@@ -13252,45 +13792,174 @@
       </svg>`;
     }
 
-    function buildInlineSparklineSVG(vals, dates, isUp, uid) {
-      const W = 152, H = 40, padX = 8, padY = 6;
+    function buildInline7DayBarSVG(vals, dates, isBO, fmtMetric, uid) {
+      const W = 176, H = 50, padX = 7, padT = 8, padB = 14;
+      const plotW = W - padX * 2, plotH = H - padT - padB, baseY = padT + plotH;
       const n = Math.max(1, vals.length);
-      const minV = Math.min(...vals, 0), maxV = Math.max(...vals, 1);
-      const span = Math.max(1, maxV - minV);
-      const stroke = isUp === null ? '#64748b' : (isUp ? '#15803d' : '#dc2626');
-      const fillC = isUp === null ? 'rgba(100,116,139,0.14)' : (isUp ? 'rgba(22,163,74,0.20)' : 'rgba(220,38,38,0.18)');
-      const pts = vals.map((v, i) => {
-        const x = n === 1 ? W / 2 : (padX + (i / (n - 1)) * (W - padX * 2));
-        const y = (H - padY) - ((v - minV) / span) * (H - padY * 2);
-        return [x, y];
-      });
-      const lineD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
-      const areaD = `${lineD} L${pts[pts.length - 1][0].toFixed(1)},${H - padY} L${pts[0][0].toFixed(1)},${H - padY} Z`;
-      const last = pts[pts.length - 1];
-      const tip = vals.map((v, i) => `${dates[i] || ('D' + (i + 1))}: ${fmt(v)}`).join(' | ');
+      const maxV = Math.max(1, ...vals.map(v => Math.max(0, Number(v || 0))));
+      const slotW = plotW / n;
+      const barW = Math.max(10, Math.min(18, slotW * 0.64));
+      const dark = isDarkMode();
+      const baseRgb = isBO ? '37,99,235' : '185,28,28';
+      const strokeStd = isBO ? '#2563eb' : '#b91c1c';
+      const tip = vals.map((v, i) => `${dates[i] || ('D' + (i + 1))}: ${fmtMetric ? fmtMetric(v) : fmt(v)}`).join(' | ');
+
+      const bars = vals.map((rawV, i) => {
+        const v = Math.max(0, Number(rawV || 0));
+        const isLast = (i === n - 1);
+        const cx = padX + slotW * i + slotW / 2;
+        const bx = cx - barW / 2;
+        const bh = v > 0 ? Math.max(4, (v / maxV) * plotH) : 2;
+        const by = baseY - bh;
+        const frac = n > 1 ? (i / (n - 1)) : 1;
+        const fillCol = isLast
+          ? (v > 0 ? '#f59e0b' : 'rgba(245,158,11,0.45)')
+          : `rgba(${baseRgb},${(0.32 + frac * 0.56).toFixed(2)})`;
+        const bStroke = isLast ? '#b45309' : strokeStd;
+        const dayNum = String(dates[i] || '').replace(/\D.*/, '') || String(i + 1);
+        return `<g>
+          <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2.5" fill="${fillCol}" stroke="${bStroke}" stroke-width="${isLast ? 1.2 : 0.7}"/>
+          <text x="${cx.toFixed(1)}" y="${(H - 2).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="8.8" font-weight="${isLast ? '900' : '700'}" fill="${isLast ? (dark ? '#fde047' : '#92400e') : (dark ? '#94a3b8' : '#64748b')}">${esc(dayNum)}</text>
+        </g>`;
+      }).join('');
+
       return `<svg class="pulse-spark-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-label="${esc(tip)}"><title>${esc(tip)}</title>
-        <defs><linearGradient id="sp_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${fillC}"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></linearGradient></defs>
-        <path d="${areaD}" fill="url(#sp_${uid})"/>
-        <path d="${lineD}" fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.4" fill="${stroke}" stroke="#ffffff" stroke-width="1.3"/>
+        <line x1="${padX}" y1="${baseY.toFixed(1)}" x2="${(W - padX).toFixed(1)}" y2="${baseY.toFixed(1)}" stroke="${dark ? '#475569' : '#cbd5e1'}" stroke-width="1.2"/>
+        ${bars}
       </svg>`;
     }
 
-    function formatStockChangeCell(curVal, prevVal, fmtMetric) {
-      const diff = curVal - prevVal;
-      if (prevVal === 0 && curVal === 0) {
-        return `<div class="pulse-chg-wrap"><span class="pulse-chg-pill pulse-chg-flat">— 0.0%</span><span class="pulse-chg-delta flat">0</span></div>`;
+    function formatPulsePctBadge(curVal, prevVal, isLiveSlot) {
+      if (isLiveSlot && curVal <= 0) {
+        return `<span class="pulse-pct-hi updating">⏳ Updating...</span>`;
+      }
+      if (prevVal <= 0 && curVal <= 0) {
+        return `<span class="pulse-pct-hi flat">— 0.0%</span>`;
       }
       if (prevVal <= 0 && curVal > 0) {
-        return `<div class="pulse-chg-wrap"><span class="pulse-chg-pill pulse-chg-up">▲ NEW</span><span class="pulse-chg-delta up">+${esc(fmtMetric(curVal))}</span></div>`;
+        return `<span class="pulse-pct-hi up">▲ NEW</span>`;
       }
-      const chgPct = ((curVal - prevVal) / Math.abs(prevVal)) * 100;
-      const isUp = diff > 0, isDn = diff < 0;
-      const cls = isUp ? 'pulse-chg-up' : (isDn ? 'pulse-chg-dn' : 'pulse-chg-flat');
-      const dCls = isUp ? 'up' : (isDn ? 'dn' : 'flat');
-      const arrow = isUp ? '▲ +' : (isDn ? '▼ ' : '— ');
-      const signVal = (diff >= 0 ? '+' : '-') + fmtMetric(Math.abs(diff));
-      return `<div class="pulse-chg-wrap"><span class="pulse-chg-pill ${cls}">${arrow}${chgPct.toFixed(1)}%</span><span class="pulse-chg-delta ${dCls}">${esc(signVal)}</span></div>`;
+      const diff = curVal - prevVal;
+      const chgPct = (diff / Math.abs(prevVal)) * 100;
+      const cls = diff > 0 ? 'up' : (diff < 0 ? 'dn' : 'flat');
+      const arrow = diff > 0 ? '▲ +' : (diff < 0 ? '▼ ' : '— ');
+      return `<span class="pulse-pct-hi ${cls}">${arrow}${chgPct.toFixed(1)}%</span>`;
+    }
+
+    function computePulseBucketPct(bucket, isBO, activePill) {
+      if (!bucket) return 0;
+      if (isBO) {
+        if (activePill.key === 'boConn') {
+          const cAch = Math.round((bucket.m3Ach || 0) / 500) + Math.round((bucket.m4Ach || 0) / 500) + Math.round((bucket.m5Ach || 0) / 50);
+          const cTgt = (bucket.pos || 0) * 300;
+          return pct(cAch, cTgt);
+        }
+        const mKey = activePill.key === 'pli' ? 'm3' : (activePill.key === 'rpli' ? 'm4' : 'm5');
+        return pct(bucket[mKey + 'Ach'] || 0, bucket[mKey + 'Tgt'] || 0);
+      }
+      if (activePill.key === 'totRev') return pct(bucket.m1Ach || 0, bucket.m1Tgt || 0);
+      if (activePill.key === 'comb')   return pct(bucket.m6Ach || 0, bucket.m6Tgt || 0);
+      if (activePill.key === 'dom')    return pct(bucket.m2Ach || 0, bucket.m1Tgt || 0);
+      if (activePill.key === 'par')    return pct(bucket.m3Ach || 0, (bucket.m6Tgt || bucket.m1Tgt || 0));
+      if (activePill.key === 'intl')   return pct(bucket.m4Ach || 0, (bucket.m6Tgt || bucket.m1Tgt || 0));
+      return pct(bucket.m1Ach || 0, bucket.m1Tgt || 0);
+    }
+
+    function shortPulseWeekLbl(lbl) {
+      return String(lbl || '')
+        .replace(/Nov 2026 \(Complete\)/i, "Nov '26")
+        .replace(/Nov-I Week of December/i, 'Nov-Dec')
+        .replace(/^([A-Za-z]{3})\s+Wk\s+(\d+).*/i, '$1 W$2')
+        .replace(/Current Live/i, 'Live')
+        .trim().slice(0, 10);
+    }
+
+    function buildPulse3WeekSeries(isBO, activePill, divFilter, subFilter, liveRecs) {
+      const sc = isBO ? BO_SCHEMA : PO_SCHEMA;
+      const sumHist = isBO ? boHistSummary : poHistSummary;
+      const pts = [];
+      let lastSumAch = -1;
+      if (Array.isArray(sumHist) && sumHist.length) {
+        sumHist.forEach(w => {
+          const agg = aggregateSummaryBuckets(w.buckets, divFilter, subFilter, sc);
+          const sAch = getMandatorySchema(sc).reduce((a, s) => a + (agg[s.key + 'Ach'] || 0), 0);
+          lastSumAch = sAch;
+          pts.push({
+            lbl: shortPulseWeekLbl(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel)),
+            pctVal: computePulseBucketPct(agg, isBO, activePill)
+          });
+        });
+      }
+      // Append Current Live point if live figures moved ahead of the last saved weekly snapshot
+      if (liveRecs && liveRecs.length) {
+        const liveAgg = sumStats(liveRecs, false, sc);
+        const liveSumAch = getMandatorySchema(sc).reduce((a, s) => a + (liveAgg[s.key + 'Ach'] || 0), 0);
+        if (!pts.length || Math.abs(liveSumAch - lastSumAch) > 0.5) {
+          pts.push({ lbl: 'Live', pctVal: computePulseBucketPct(liveAgg, isBO, activePill) });
+        }
+      }
+      return pts.slice(-3);
+    }
+
+    function buildPulseOffice3WeekSeries(officeId, series7, isBO, activePill) {
+      const rt = isBO ? 'BO' : 'HOSO';
+      const sc = isBO ? BO_SCHEMA : PO_SCHEMA;
+      const cached = singleOfficeTrendCache[rt + '::' + officeId];
+      if (cached && Array.isArray(cached.weekly) && cached.weekly.length >= 2) {
+        return cached.weekly.slice(-3).map(it => {
+          const b = Object.assign({ pos: 1 }, it);
+          return {
+            lbl: shortPulseWeekLbl(it.weekLabel || formatWeekDisplayLabel(it.weekKey, it.weekLabel)),
+            pctVal: computePulseBucketPct(b, isBO, activePill)
+          };
+        });
+      }
+      // Exact cumulative progression fallback for office rows using live cumulative minus recent daily increments
+      const liveRec = (isBO ? boLiveRecords : poLiveRecords).find(r => r.officeId === officeId);
+      if (!liveRec) return [];
+      const curPct = computePulseBucketPct(Object.assign({ pos: 1 }, liveRec), isBO, activePill);
+      const tgt = (() => {
+        if (isBO) {
+          if (activePill.key === 'boConn') return 300;
+          const mk = activePill.key === 'pli' ? 'm3' : (activePill.key === 'rpli' ? 'm4' : 'm5');
+          return liveRec[mk + 'Tgt'] || 0;
+        }
+        if (activePill.key === 'comb' || activePill.key === 'par' || activePill.key === 'intl') return liveRec.m6Tgt || liveRec.m1Tgt || 0;
+        return liveRec.m1Tgt || 0;
+      })();
+      if (tgt <= 0) return [{ lbl: 'Live', pctVal: curPct }];
+      const n = series7.length;
+      const sumAll7 = series7.reduce((a, b) => a + b, 0);
+      const sumLast3 = series7.slice(Math.max(0, n - 3)).reduce((a, b) => a + b, 0);
+      const p7 = Math.max(0, curPct - (sumAll7 / tgt) * 100);
+      const p3 = Math.max(0, curPct - (sumLast3 / tgt) * 100);
+      return [
+        { lbl: '7d Ago', pctVal: p7 },
+        { lbl: '3d Ago', pctVal: p3 },
+        { lbl: 'Today', pctVal: curPct }
+      ];
+    }
+
+    function formatPulse3WeekCell(pts) {
+      if (!pts || !pts.length) {
+        return `<div class="pulse-w3-wrap"><span class="pulse-w3-chain">—</span></div>`;
+      }
+      const fmtP = v => (Number(v || 0)).toFixed(1) + '%';
+      const firstV = pts[0].pctVal || 0;
+      const lastV = pts[pts.length - 1].pctVal || 0;
+      const netGain = lastV - firstV;
+      const lastCls = netGain > 0.05 ? 'up' : (netGain < -0.05 ? 'dn' : '');
+      const chainHtml = pts.map((p, idx) => {
+        const isLast = (idx === pts.length - 1);
+        const valSpan = isLast ? `<span class="pulse-w3-last ${lastCls}">${fmtP(p.pctVal)}</span>` : `<span>${fmtP(p.pctVal)}</span>`;
+        return (idx > 0 ? '<span class="pulse-w3-arr">→</span>' : '') + valSpan;
+      }).join('');
+      const lblChain = pts.map(p => p.lbl).join(' → ');
+      const gainTxt = pts.length > 1 ? ` (${netGain >= 0 ? '+' : ''}${netGain.toFixed(1)}%)` : '';
+      return `<div class="pulse-w3-wrap" title="${esc(lblChain + gainTxt)}">
+        <span class="pulse-w3-chain">${chainHtml}</span>
+        <span class="pulse-w3-sub">${esc(lblChain)}${gainTxt ? ` <strong style="color:${netGain >= 0 ? '#15803d' : '#b91c1c'};">${esc(gainTxt)}</strong>` : ''}</span>
+      </div>`;
     }
 
     function drillDownToDivision(divName) {
@@ -13317,40 +13986,71 @@
 
     function renderDailyPulseReport() {
       const ctx = computeDailySeriesContext();
-      const { isBO, chronoSlots, pillList, activePill, scoped, isDiv, isOff, bySub, showDivCol, getSlotVal, fmtMetric, dayTotals, curIdx, prevIdx, selDiv } = ctx;
+      const { isBO, chronoSlots, pillList, activePill, scoped, isDiv, isOff, bySub, showDivCol, getSlotVal, fmtMetric, dayTotals, selDiv } = ctx;
 
       document.getElementById('pulseSegPills').innerHTML = pillList.map(p =>
         `<button class="pill-chip ${p.key === dailyMetricKey ? 'active' : ''}" onclick="setDailyMetricKey('${p.key}')">${esc(p.short)}</button>`
       ).join('');
 
-      const curDay = curIdx >= 0 ? dayTotals[curIdx] : null;
-      const prevDay = prevIdx >= 0 ? dayTotals[prevIdx] : null;
-      const curLbl = curDay ? `${curDay.slot.shortDate} (${curDay.slot.dayName})` : 'Present Day';
-      const prevLbl = prevDay ? `${prevDay.slot.shortDate} (${prevDay.slot.dayName})` : 'Prev Day';
-      const curTot = curDay ? curDay.val : 0, prevTot = prevDay ? prevDay.val : 0;
-      const totDiff = curTot - prevTot;
-      const totChgPct = prevTot > 0 ? ((totDiff / prevTot) * 100) : (curTot > 0 ? 100 : 0);
-      const grand7 = dayTotals.reduce((a, d) => a + d.val, 0);
+      // Latest 3 working days in chronoSlots: d2 (Day-2, e.g. 18 Dec), d1 (Prev Day, e.g. 19 Dec), d0 (Present Day Live, e.g. 21 Dec)
+      const nDays = dayTotals.length;
+      const d0Idx = nDays - 1;
+      const d1Idx = nDays - 2;
+      const d2Idx = nDays - 3;
+
+      const d0Obj = d0Idx >= 0 ? dayTotals[d0Idx] : null;
+      const d1Obj = d1Idx >= 0 ? dayTotals[d1Idx] : null;
+      const d2Obj = d2Idx >= 0 ? dayTotals[d2Idx] : null;
+
+      const d0Short = d0Obj ? d0Obj.slot.shortDate : 'Present Day';
+      const d1Short = d1Obj ? d1Obj.slot.shortDate : 'Prev Day';
+      const d2Short = d2Obj ? d2Obj.slot.shortDate : 'Day -2';
+      const d0Lbl = d0Obj ? `${d0Obj.slot.shortDate} (${d0Obj.slot.dayName})` : 'Present Day';
+      const d1Lbl = d1Obj ? `${d1Obj.slot.shortDate} (${d1Obj.slot.dayName})` : 'Prev Day';
+      const d2Lbl = d2Obj ? `${d2Obj.slot.shortDate} (${d2Obj.slot.dayName})` : 'Day -2';
+      const d0LiveTag = (d0Obj && d0Obj.slot.updatedAt) ? `LIVE • Till ${d0Obj.slot.updatedAt}` : 'LIVE • Updating';
+
+      const d0Tot = d0Obj ? d0Obj.val : 0;
+      const d1Tot = d1Obj ? d1Obj.val : 0;
+      const d2Tot = d2Obj ? d2Obj.val : 0;
+
+      // Scope 3-week growth progression for top KPI card & Total footer
+      const selSubVal = document.getElementById('fSubDivision').value || '';
+      const selOidVal = document.getElementById('fOfficeName').value || '';
+      const livePool = isBO ? boLiveRecords : poLiveRecords;
+      const scopedLiveRecs = livePool.filter(r =>
+        (!selDiv || (r._divNorm || normDiv(r.division)) === normDiv(selDiv)) &&
+        (!selDiv || !selSubVal || (r._subNorm || normSub(r.subDivision)) === normSub(selSubVal)) &&
+        (!selOidVal || r.officeId === selOidVal)
+      );
+      const totW3Pts = selOidVal
+        ? buildPulseOffice3WeekSeries(selOidVal, dayTotals.map(d => d.val), isBO, activePill)
+        : buildPulse3WeekSeries(isBO, activePill, selDiv || '', selSubVal || '', scopedLiveRecs);
 
       document.getElementById('pulseReportTitle').textContent = `📊 Daily Pulse (${activePill.short}) — ${currentScopeText}`;
 
-      // Top 4 stock-ticker style KPI boxes + 7-day progress chart
+      // Top 4 KPI boxes aligned with the 3-day progression + Last 3 Weeks Growth
+      const d1VsD2Badge = formatPulsePctBadge(d1Tot, d2Tot, false);
+      const d0VsD1Badge = formatPulsePctBadge(d0Tot, d1Tot, true);
+      const totW3Text = totW3Pts.length ? totW3Pts.map(p => p.pctVal.toFixed(1) + '%').join(' → ') : '—';
+      const totW3Sub = totW3Pts.length ? totW3Pts.map(p => p.lbl).join(' → ') : 'Weekly trend';
+
       document.getElementById('pulseKpiBanner').innerHTML = `
-        <div class="pulse-stat-box"><div class="pulse-stat-lbl">Present Day (${esc(curLbl)})</div><div class="pulse-stat-val">${esc(fmtMetric(curTot))}</div><div class="pulse-stat-sub">${scoped.length} ${isBO ? 'BOs' : 'Offices'}</div></div>
-        <div class="pulse-stat-box"><div class="pulse-stat-lbl">Previous Day (${esc(prevLbl)})</div><div class="pulse-stat-val">${esc(fmtMetric(prevTot))}</div><div class="pulse-stat-sub">Prior working day</div></div>
-        <div class="pulse-stat-box ${totDiff > 0 ? 'ps-up' : (totDiff < 0 ? 'ps-dn' : '')}"><div class="pulse-stat-lbl">Day-on-Day Change</div><div class="pulse-stat-val" style="color:${totDiff > 0 ? '#15803d' : (totDiff < 0 ? '#b91c1c' : 'var(--text)')};">${totDiff > 0 ? '▲ +' : (totDiff < 0 ? '▼ ' : '— ')}${totChgPct.toFixed(1)}%</div><div class="pulse-stat-sub">${totDiff >= 0 ? '+' : '-'}${esc(fmtMetric(Math.abs(totDiff)))} vs prev day</div></div>
-        <div class="pulse-stat-box"><div class="pulse-stat-lbl">Last ${dayTotals.length} Working Days Total</div><div class="pulse-stat-val">${esc(fmtMetric(grand7))}</div><div class="pulse-stat-sub">Avg/Day: ${esc(fmtMetric(grand7 / Math.max(1, dayTotals.length)))}</div></div>`;
+        <div class="pulse-stat-box"><div class="pulse-stat-lbl">${esc(d2Lbl)}</div><div class="pulse-stat-val">${esc(fmtMetric(d2Tot))}</div><div class="pulse-stat-sub">${scoped.length} ${isBO ? 'BOs' : 'Offices'}</div></div>
+        <div class="pulse-stat-box ${d1Tot > d2Tot ? 'ps-up' : (d1Tot < d2Tot ? 'ps-dn' : '')}"><div class="pulse-stat-lbl">${esc(d1Lbl)}</div><div class="pulse-stat-val" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>${esc(fmtMetric(d1Tot))}</span>${d1VsD2Badge}</div><div class="pulse-stat-sub">vs ${esc(d2Short)}</div></div>
+        <div class="pulse-stat-box ps-live"><div class="pulse-stat-lbl" style="color:#92400e;display:flex;align-items:center;justify-content:space-between;gap:6px;"><span>${esc(d0Lbl)}</span><span class="pulse-live-pill" style="margin-top:0;font-size:9.2px;"><span class="pulse-live-dot"></span>${esc(d0LiveTag)}</span></div><div class="pulse-stat-val" style="color:#78350f;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>${esc(fmtMetric(d0Tot))}</span>${d0VsD1Badge}</div><div class="pulse-stat-sub" style="color:#92400e;">vs ${esc(d1Short)} (Still Updating)</div></div>
+        <div class="pulse-stat-box"><div class="pulse-stat-lbl">Last 3 Weeks % Growth</div><div class="pulse-stat-val" style="font-size:15.5px;color:#1e3a8a;">${esc(totW3Text)}</div><div class="pulse-stat-sub">${esc(totW3Sub)}</div></div>`;
 
       document.getElementById('pulseTopChart').innerHTML = build7DayAreaLineSVG(dayTotals, fmtMetric, isBO, 'pulseGradTop');
 
       document.getElementById('pulseHead').innerHTML = `<tr class="single-head">
         <th>${isOff ? 'Office Name' : (bySub ? 'Sub-Division Name' : 'Division Name')}</th>
         ${showDivCol ? '<th>Division</th>' : ''}
-        <th class="num">Present Day<div style="font-size:10.5px;font-weight:600;opacity:0.9;">${esc(curLbl)}</div></th>
-        <th class="num">Previous Day<div style="font-size:10.5px;font-weight:600;opacity:0.9;">${esc(prevLbl)}</div></th>
-        <th class="num">Day-on-Day %</th>
-        <th class="center">Last 7 Days Graph</th>
-        <th class="num anubandh-col-head">7-Day Total</th>
+        <th class="num">${esc(d2Lbl)}</th>
+        <th class="num">${esc(d1Lbl)}<div style="font-size:10.5px;font-weight:600;opacity:0.92;">% vs ${esc(d2Short)}</div></th>
+        <th class="num pulse-live-col-head">${esc(d0Lbl)}<div class="pulse-live-pill"><span class="pulse-live-dot"></span>${esc(d0LiveTag)}</div><div style="font-size:10px;font-weight:700;opacity:0.94;margin-top:2px;">% vs ${esc(d1Short)}</div></th>
+        <th class="center">Last 3 Weeks<div style="font-size:10.5px;font-weight:600;opacity:0.90;">% Growth</div></th>
+        <th class="center">Last 7 Days<div style="font-size:10.5px;font-weight:600;opacity:0.90;">Vertical Bars</div></th>
       </tr>`;
 
       const dateLabels = chronoSlots.map(sl => sl.shortDate);
@@ -13358,10 +14058,11 @@
       if (isOff) {
         rowsModel = scoped.map(it => {
           const series = chronoSlots.map(sl => getSlotVal(it.raw, sl.slotIdx));
-          const curV = curIdx >= 0 ? (series[curIdx] || 0) : 0;
-          const prevV = prevIdx >= 0 ? (series[prevIdx] || 0) : 0;
-          const tot = series.reduce((a, b) => a + b, 0);
-          return { name: it.poName, sub: getOfficeCategory(it.officeType) + ' • ' + it.officeId, officeId: it.officeId, div: it.division, curV, prevV, series, tot };
+          const d0V = d0Idx >= 0 ? (series[d0Idx] || 0) : 0;
+          const d1V = d1Idx >= 0 ? (series[d1Idx] || 0) : 0;
+          const d2V = d2Idx >= 0 ? (series[d2Idx] || 0) : 0;
+          const w3Pts = buildPulseOffice3WeekSeries(it.officeId, series, isBO, activePill);
+          return { name: it.poName, sub: getOfficeCategory(it.officeType) + ' • ' + it.officeId, officeId: it.officeId, div: it.division, d0V, d1V, d2V, series, w3Pts };
         });
       } else {
         const grpMap = {};
@@ -13376,21 +14077,24 @@
         });
         rowsModel = Object.keys(grpMap).map(gk => {
           const g = grpMap[gk];
-          const curV = curIdx >= 0 ? (g.series[curIdx] || 0) : 0;
-          const prevV = prevIdx >= 0 ? (g.series[prevIdx] || 0) : 0;
-          const tot = g.series.reduce((a, b) => a + b, 0);
+          const d0V = d0Idx >= 0 ? (g.series[d0Idx] || 0) : 0;
+          const d1V = d1Idx >= 0 ? (g.series[d1Idx] || 0) : 0;
+          const d2V = d2Idx >= 0 ? (g.series[d2Idx] || 0) : 0;
           const fullDivName = g.div || getParentDivForSub(gk);
-          return { name: gk, sub: `${g.cnt} ${isBO ? 'BOs' : 'Offices'}`, fullDiv: fullDivName, div: fullDivName.replace(/\s*Division$/i, ''), curV, prevV, series: g.series, tot };
+          const grpLiveRecs = bySub
+            ? livePool.filter(r => (r._subNorm || normSub(r.subDivision)) === normSub(gk) && (!fullDivName || (r._divNorm || normDiv(r.division)) === normDiv(fullDivName)))
+            : livePool.filter(r => (r._divNorm || normDiv(r.division)) === normDiv(gk));
+          const w3Pts = buildPulse3WeekSeries(isBO, activePill, bySub ? fullDivName : gk, bySub ? gk : '', grpLiveRecs);
+          return { name: gk, sub: `${g.cnt} ${isBO ? 'BOs' : 'Offices'}`, fullDiv: fullDivName, div: fullDivName.replace(/\s*Division$/i, ''), d0V, d1V, d2V, series: g.series, w3Pts };
         });
       }
-      rowsModel.sort((a, b) => b.curV - a.curV || b.tot - a.tot || a.name.localeCompare(b.name));
+      rowsModel.sort((a, b) => b.d0V - a.d0V || b.d1V - a.d1V || b.d2V - a.d2V || a.name.localeCompare(b.name));
 
       const limKey = 'pulse_rows', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
       const shown = rowsModel.length > lim ? rowsModel.slice(0, lim) : rowsModel;
       const rem = rowsModel.length - shown.length;
 
       document.getElementById('pulseBody').innerHTML = shown.map((rm, idx) => {
-        const upFlag = rm.curV > rm.prevV ? true : (rm.curV < rm.prevV ? false : null);
         const drillAttr = !rm.officeId
           ? (!bySub
               ? `onclick="drillDownToDivision('${esc(rm.name)}')"`
@@ -13402,23 +14106,22 @@
         return `<tr>
           <td>${nameCell}</td>
           ${showDivCol ? `<td>${esc(rm.div)}</td>` : ''}
-          <td class="num"><span class="pulse-price-now">${esc(fmtMetric(rm.curV))}</span></td>
-          <td class="num"><span class="pulse-price-prev">${esc(fmtMetric(rm.prevV))}</span></td>
-          <td class="num">${formatStockChangeCell(rm.curV, rm.prevV, fmtMetric)}</td>
-          <td class="pulse-spark-cell">${buildInlineSparklineSVG(rm.series, dateLabels, upFlag, 'r' + idx)}</td>
-          <td class="num anubandh-col-cell"><strong>${esc(fmtMetric(rm.tot))}</strong></td>
+          <td class="num"><span class="pulse-val-d2">${esc(fmtMetric(rm.d2V))}</span></td>
+          <td class="num"><div class="pulse-day-cell"><span class="pulse-val-main">${esc(fmtMetric(rm.d1V))}</span>${formatPulsePctBadge(rm.d1V, rm.d2V, false)}</div></td>
+          <td class="num pulse-live-col-cell"><div class="pulse-day-cell"><span class="pulse-live-val-row"><span class="pulse-live-dot ${rm.d0V > 0 ? '' : 'amber'}"></span><span class="pulse-live-val">${esc(fmtMetric(rm.d0V))}</span></span>${formatPulsePctBadge(rm.d0V, rm.d1V, true)}</div></td>
+          <td class="center">${formatPulse3WeekCell(rm.w3Pts)}</td>
+          <td class="pulse-spark-cell">${buildInline7DayBarSVG(rm.series, dateLabels, isBO, fmtMetric, 'r' + idx)}</td>
         </tr>`;
       }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${showDivCol ? 7 : 6}">Showing ${shown.length} of ${rowsModel.length} rows <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderDailyPulseReport()">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${rowsModel.length};renderDailyPulseReport()">Show All (${rowsModel.length})</button></td></tr>` : '');
 
-      const totUpFlag = curTot > prevTot ? true : (curTot < prevTot ? false : null);
       document.getElementById('pulseFoot').innerHTML = `<tr>
         <td>Total (${scoped.length} ${isBO ? 'BOs' : 'Offices'})</td>
         ${showDivCol ? '<td>All 9 Div.</td>' : ''}
-        <td class="num">${esc(fmtMetric(curTot))}</td>
-        <td class="num">${esc(fmtMetric(prevTot))}</td>
-        <td class="num">${formatStockChangeCell(curTot, prevTot, fmtMetric)}</td>
-        <td class="pulse-spark-cell">${buildInlineSparklineSVG(dayTotals.map(d => d.val), dateLabels, totUpFlag, 'ft')}</td>
-        <td class="num anubandh-col-cell">${esc(fmtMetric(grand7))}</td>
+        <td class="num">${esc(fmtMetric(d2Tot))}</td>
+        <td class="num"><div class="pulse-day-cell"><span>${esc(fmtMetric(d1Tot))}</span>${formatPulsePctBadge(d1Tot, d2Tot, false)}</div></td>
+        <td class="num pulse-live-col-cell"><div class="pulse-day-cell"><span class="pulse-live-val-row"><span class="pulse-live-dot ${d0Tot > 0 ? '' : 'amber'}"></span><span class="pulse-live-val">${esc(fmtMetric(d0Tot))}</span></span>${formatPulsePctBadge(d0Tot, d1Tot, true)}</div></td>
+        <td class="center">${formatPulse3WeekCell(totW3Pts)}</td>
+        <td class="pulse-spark-cell">${buildInline7DayBarSVG(dayTotals.map(d => d.val), dateLabels, isBO, fmtMetric, 'ft')}</td>
       </tr>`;
       applyTableSortingTo('#tablePulse'); applyDirectTableDomFilter('pulse');
     }
@@ -13442,9 +14145,9 @@
       const tbl = document.getElementById('tablePulse'); if (!tbl) return;
       const title = document.getElementById('pulseReportTitle').textContent || 'Daily Pulse Report';
       const clone = tbl.cloneNode(true);
-      clone.querySelectorAll('.pulse-spark-cell, th:nth-last-child(2)').forEach(el => el.remove());
+      clone.querySelectorAll('.pulse-spark-cell, th:last-child').forEach(el => el.remove());
       const hdrBg = reportType === 'BO' ? '#1e3a8a' : '#7f1d1d';
-      const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:${hdrBg};color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}</style></head><body><h2>${esc(title)}</h2>${clone.outerHTML}</body></html>`;
+      const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:${hdrBg};color:#fff;border:1px solid #999;padding:5px;}th.pulse-live-col-head{background:#b45309;color:#fffbeb;}td{border:1px solid #ccc;padding:4px 6px;}td.pulse-live-col-cell{background:#fef3c7;font-weight:bold;}</style></head><body><h2>${esc(title)}</h2>${clone.outerHTML}</body></html>`;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['\ufeff' + htmlDoc], { type:'application/vnd.ms-excel;charset=utf-8;' }));
       a.download = `Daily_Pulse_${reportType === 'BO' ? 'SDBU' : 'DBU'}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.xls`;
@@ -13456,7 +14159,7 @@
       const chartHtml = document.getElementById('pulseTopChart').innerHTML;
       const tblHtml = document.getElementById('tablePulse').outerHTML;
       const w = window.open('', '_blank'); if (!w) return alert('Please allow pop-ups.');
-      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Georgia,serif;font-size:11px;margin:0;}h2{font-family:Cambria,serif;font-size:15px;color:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};margin:0 0 8px;}table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:middle;}thead th{background:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};color:#fff;-webkit-print-color-adjust:exact;}td.num,th.num{text-align:right;font-family:'Roboto',sans-serif;}.pulse-chg-up{color:#15803d;font-weight:bold;}.pulse-chg-dn{color:#b91c1c;font-weight:bold;}tfoot td{font-weight:bold;background:#fef2f2;}</style></head><body><h2>${esc(title)}</h2>${chartHtml}${tblHtml}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Georgia,serif;font-size:11px;margin:0;}h2{font-family:Cambria,serif;font-size:15px;color:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};margin:0 0 8px;}table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:middle;}thead th{background:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};color:#fff;-webkit-print-color-adjust:exact;}thead th.pulse-live-col-head{background:#b45309!important;color:#fffbeb!important;}td.pulse-live-col-cell{background:#fef3c7!important;border-left:2px solid #f59e0b;border-right:2px solid #f59e0b;-webkit-print-color-adjust:exact;}td.num,th.num{text-align:right;font-family:'Roboto',sans-serif;}td.center,th.center{text-align:center;}.pulse-day-cell{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;}.pulse-pct-hi{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:bold;}.pulse-pct-hi.up{background:#dcfce7;color:#14532d;}.pulse-pct-hi.dn{background:#fee2e2;color:#991b1b;}.pulse-pct-hi.flat{background:#f1f5f9;color:#475569;}.pulse-w3-chain{font-family:'Roboto',sans-serif;font-weight:bold;font-size:10.5px;}.pulse-w3-arr{color:#d97706;}.pulse-w3-sub{font-size:9px;color:#475569;}tfoot td{font-weight:bold;background:#fef2f2;-webkit-print-color-adjust:exact;}</style></head><body><h2>${esc(title)}</h2>${chartHtml}${tblHtml}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
       w.document.close();
     }
 
@@ -14439,7 +15142,8 @@
     }
 
     function switchSvTab(tab) {
-      if (typeof closeReportFilterDrawer === 'function') closeReportFilterDrawer();
+      if (fsLivePortal) closeFullScreenReport();
+      if (typeof closeReportFilterDrawer === 'function') closeReportFilterDrawer(true);
       svActiveTab = tab;
       const map = { div:'Div', sub:'Sub', datemat:'DateMat', bo:'Bo', trend:'Trend' };
       Object.keys(map).forEach(k => {
