@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v41-Row1OnlySlateSage-RestoreRow2Row3Colors-SlowRichRoyalRedBlink -->
+  <!-- v43-WorkPendingMatchDone-FilterTexture-VividRedBlink-ExecutivePerfCardPalette-UltraFastLoad -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -419,24 +419,24 @@
     }
     /* Disable shimmer pseudo-elements inside dense tables & leaderboards to guarantee 60fps scroll */
     table .glow-green::after, .lb-list .glow-green::after, table .glow-red::after, .lb-list .glow-red::after, table .sv-spark-fill::after { display:none !important; }
-    /* Work Pending: Royal Crimson-Garnet Horizontal Bar — Slower (4.2s) Rich Dark <-> Light Royal Red Blink (Full Colour Intensity Retained) */
+    /* Work Pending: Balanced Royal Crimson <-> Luminous Scarlet-Ruby Horizontal Bar (Clear, Smooth 3.4s Breathing Blink) */
     .glow-red {
-      background:linear-gradient(90deg, #991b1b 0%, #881337 52%, #6b0f1a 100%);
-      box-shadow:0 0 10px rgba(153,27,27,0.46), inset 0 1px 1.5px rgba(255,255,255,0.22);
+      background:linear-gradient(90deg, #b91c1c 0%, #dc2626 52%, #b91c1c 100%);
+      box-shadow:0 0 9px rgba(220,38,38,0.44), inset 0 1px 1.5px rgba(255,255,255,0.28);
     }
     .glow-red::after {
       content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-      background:linear-gradient(90deg, #dc2626 0%, #b91c1c 56%, #991b1b 100%);
-      box-shadow:inset 0 1px 2px rgba(255,255,255,0.26);
+      background:linear-gradient(90deg, #f87171 0%, #ef4444 50%, #f87171 100%);
+      box-shadow:inset 0 1px 2px rgba(255,255,255,0.42);
       will-change:opacity;
-      animation:royalPendingSlowBlink 4.2s ease-in-out infinite;
+      animation:royalPendingSlowBlink 3.4s ease-in-out infinite;
     }
     body.dark-mode .glow-red {
-      background:linear-gradient(90deg, #881337 0%, #7f1d1d 52%, #5c0f0f 100%);
-      box-shadow:0 0 12px rgba(220,38,38,0.48), inset 0 1px 2px rgba(255,255,255,0.18);
+      background:linear-gradient(90deg, #b91c1c 0%, #dc2626 52%, #991b1b 100%);
+      box-shadow:0 0 12px rgba(239,68,68,0.52), inset 0 1px 2px rgba(255,255,255,0.22);
     }
     body.dark-mode .glow-red::after {
-      background:linear-gradient(90deg, #ef4444 0%, #dc2626 56%, #991b1b 100%);
+      background:linear-gradient(90deg, #fca5a5 0%, #f87171 50%, #ef4444 100%);
     }
     @keyframes royalGlowSlowFreq {
       0% { transform:translate3d(0,0,0); }
@@ -444,7 +444,7 @@
     }
     @keyframes royalPendingSlowBlink {
       0%, 100% { opacity:0; }
-      50% { opacity:0.86; }
+      50% { opacity:0.96; }
     }
 
     /* Collapsible Section Headers — Executive Satin Ribbon Boxes with Architectural Side Accents */
@@ -4375,93 +4375,31 @@
        + LARGER TEXT WITHOUT INCREASING BOX SIZE
        ============================================================================ */
 
-    /* 1. Row 1 KPI Cards (#kpiGrid) — Bottom Two Colors (#748D92 & #D3D9D4) + Diamond-Lattice Texture */
-    #kpiGrid .kpi-card:not(.kpi-achieved) {
+    /* 1. Row 1 KPI Cards (#kpiGrid) — Earlier Warm Original Colours Preserved + 3D Gauge Diamond-Lattice Texture */
+    #kpiGrid .kpi-card:not(.kpi-achieved):not(.dbu-pillar-card) {
       background:
-        repeating-linear-gradient(45deg, rgba(18,78,102,0.065) 0px, rgba(18,78,102,0.065) 1px, transparent 1px, transparent 20px),
-        repeating-linear-gradient(-45deg, rgba(18,78,102,0.065) 0px, rgba(18,78,102,0.065) 1px, transparent 1px, transparent 20px),
-        linear-gradient(155deg, #E2E8E3 0%, #D3D9D4 62%, #C3CECB 100%) !important;
-      border: 1.5px solid #748D92 !important;
-      border-top: 4px solid #124E66 !important;
-      box-shadow: 0 4px 14px rgba(33, 42, 49, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
-    }
-    #kpiGrid .kpi-card:not(.kpi-achieved):hover {
-      border-color: #124E66 !important;
-      box-shadow: 0 0 0 2px rgba(18, 78, 102, 0.36), 0 10px 24px rgba(33, 42, 49, 0.20) !important;
-    }
-    #kpiGrid .kpi-card.kpi-achieved {
-      background:
-        repeating-linear-gradient(45deg, rgba(22,163,74,0.07) 0px, rgba(22,163,74,0.07) 1px, transparent 1px, transparent 20px),
-        repeating-linear-gradient(-45deg, rgba(22,163,74,0.07) 0px, rgba(22,163,74,0.07) 1px, transparent 1px, transparent 20px),
-        linear-gradient(155deg, #eefbf3 0%, #d4f4e0 100%) !important;
-    }
-    #kpiGrid .kpi-card:not(.kpi-achieved) .kpi-label { color: #124E66 !important; }
-    #kpiGrid .kpi-card:not(.kpi-achieved) .kpi-value { color: #212A31 !important; }
-    #kpiGrid .kpi-card:not(.kpi-achieved) .kpi-pct-sm {
-      background: rgba(116, 141, 146, 0.24) !important;
-      color: #212A31 !important;
-      border: 1px solid rgba(116, 141, 146, 0.45);
-    }
-    #kpiGrid .kpi-card:not(.kpi-achieved) .kpi-icon-mini {
-      background: rgba(255, 255, 255, 0.76) !important;
-      border-color: rgba(116, 141, 146, 0.55) !important;
-    }
-    #kpiGrid .kpi-card:not(.kpi-achieved) .kpi-dual {
-      border-top-color: rgba(116, 141, 146, 0.50) !important;
-      color: #212A31 !important;
-    }
-    #kpiGrid .kpi-card:not(.kpi-achieved) .kpi-dual-lbl { color: #2E3944 !important; }
-    #kpiGrid .kpi-card.merged-posb-card:not(.kpi-achieved) .merged-pane-right {
-      border-left-color: rgba(116, 141, 146, 0.65) !important;
-      background: rgba(116, 141, 146, 0.14) !important;
-    }
-    #kpiGrid .kpi-card.merged-posb-card:not(.kpi-achieved) .inv-t-bottom {
-      border-top-color: rgba(116, 141, 146, 0.65) !important;
-      background: rgba(255, 255, 255, 0.28) !important;
-    }
-    #kpiGrid .kpi-card:not(.kpi-achieved) .posb-mand-pill {
-      background: rgba(18, 78, 102, 0.14) !important;
-      color: #124E66 !important;
-      border-color: rgba(18, 78, 102, 0.42) !important;
-    }
-    #kpiGrid .kpi-card:not(.kpi-achieved) .td-des-pill {
-      background: rgba(46, 57, 68, 0.14) !important;
-      color: #2E3944 !important;
-      border-color: rgba(116, 141, 146, 0.55) !important;
-    }
-
-    /* Row 1 DBU 3-Pillar Cards — Slate-Teal & Silver-Sage (#748D92 / #D3D9D4) + Diamond-Lattice Texture */
-    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) {
-      background: #E8EDE9 !important;
-      border: 1.5px solid #748D92 !important;
-      border-top: 4px solid #124E66 !important;
+        repeating-linear-gradient(45deg, rgba(180,83,9,0.065) 0px, rgba(180,83,9,0.065) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(180,83,9,0.065) 0px, rgba(180,83,9,0.065) 1px, transparent 1px, transparent 20px),
+        linear-gradient(155deg, #fff7ed 0%, #ffedd5 100%) !important;
     }
     #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-upper {
       background:
-        repeating-linear-gradient(45deg, rgba(18,78,102,0.07) 0px, rgba(18,78,102,0.07) 1px, transparent 1px, transparent 20px),
-        repeating-linear-gradient(-45deg, rgba(18,78,102,0.07) 0px, rgba(18,78,102,0.07) 1px, transparent 1px, transparent 20px),
-        linear-gradient(180deg, #DEE5E0 0%, #D3D9D4 65%, #C1CECA 100%) !important;
+        repeating-linear-gradient(45deg, rgba(180,83,9,0.07) 0px, rgba(180,83,9,0.07) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(180,83,9,0.07) 0px, rgba(180,83,9,0.07) 1px, transparent 1px, transparent 20px),
+        linear-gradient(180deg, #faf0da 0%, #f3e2bc 100%) !important;
     }
-    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-lower,
-    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-lower-split {
-      border-top-color: #748D92 !important;
-      background: linear-gradient(180deg, #EFF3F0 0%, #E2E7E3 100%) !important;
+    #kpiGrid .kpi-card.kpi-achieved:not(.dbu-pillar-card) {
+      background:
+        repeating-linear-gradient(45deg, rgba(22,163,74,0.07) 0px, rgba(22,163,74,0.07) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(22,163,74,0.07) 0px, rgba(22,163,74,0.07) 1px, transparent 1px, transparent 20px),
+        linear-gradient(155deg, #f0fdf4 0%, #dcfce7 100%) !important;
     }
-    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-sub-cell + .dbu-sub-cell {
-      border-left-color: #748D92 !important;
+    #kpiGrid .kpi-card.dbu-pillar-card.kpi-achieved .dbu-upper {
+      background:
+        repeating-linear-gradient(45deg, rgba(22,163,74,0.07) 0px, rgba(22,163,74,0.07) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(22,163,74,0.07) 0px, rgba(22,163,74,0.07) 1px, transparent 1px, transparent 20px),
+        linear-gradient(180deg, #e5f8ee 0%, #d2f1e1 100%) !important;
     }
-    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-seg-heading { color: #124E66 !important; }
-    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-hero-val { color: #212A31 !important; }
-    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-upper-meta { color: #2E3944 !important; }
-    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-upper-meta strong { color: #212A31 !important; }
-    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-comp-head { color: #2E3944 !important; }
-    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-comp-val { color: #212A31 !important; }
-    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-comp-chip {
-      background: rgba(116, 141, 146, 0.22) !important;
-      color: #124E66 !important;
-    }
-    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-comp-note { color: #2E3944 !important; }
-    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-comp-note strong { color: #124E66 !important; }
 
     /* 2. Work Done & Work Pending Header Bars — Related Slate-Teal/Charcoal Theme + 3D Gauge Diamond-Lattice Texture
           + LARGER TEXT WITHOUT INCREASING BOX SIZE */
@@ -4483,13 +4421,13 @@
     }
     .sec-toggle-bar.sec-bar-pend {
       background:
-        repeating-linear-gradient(45deg, rgba(211,217,212,0.11) 0px, rgba(211,217,212,0.11) 1px, transparent 1px, transparent 18px),
-        repeating-linear-gradient(-45deg, rgba(211,217,212,0.11) 0px, rgba(211,217,212,0.11) 1px, transparent 1px, transparent 18px),
-        linear-gradient(135deg, #212A31 0%, #2E3944 52%, #212A31 100%) !important;
+        repeating-linear-gradient(45deg, rgba(211,217,212,0.12) 0px, rgba(211,217,212,0.12) 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(211,217,212,0.12) 0px, rgba(211,217,212,0.12) 1px, transparent 1px, transparent 18px),
+        linear-gradient(135deg, #124E66 0%, #2E3944 54%, #124E66 100%) !important;
       border: 1.5px solid #748D92 !important;
       border-left: 5px solid #ef4444 !important;
       border-right: 5px solid #ef4444 !important;
-      box-shadow: 0 5px 15px rgba(33, 42, 49, 0.28), inset 0 1px 0 rgba(211, 217, 212, 0.24) !important;
+      box-shadow: 0 5px 15px rgba(18, 78, 102, 0.26), inset 0 1px 0 rgba(211, 217, 212, 0.28) !important;
     }
     .sec-toggle-bar.sec-bar-done:hover {
       border-color: #34d399 !important;
@@ -4562,14 +4500,47 @@
     }
 
     /* ============================================================================
-       EXECUTIVE 1-CLICK PERFORMANCE REPORT CARD (FIGURES + 3 CHARTS + ZOOM)
+       v43: FILTER BOX DIAMOND-LATTICE TEXTURE (MATCHING 3D GAUGE & KPI CARDS)
        ============================================================================ */
-    .pc-controls-panel {
+    .filter-controls-col > .panel,
+    .sv-filter-panel {
       background:
-        repeating-linear-gradient(45deg, rgba(18,78,102,0.04) 0px, rgba(18,78,102,0.04) 1px, transparent 1px, transparent 20px),
-        linear-gradient(135deg, #EDF1EE, #E2E7E3);
-      border: 1.5px solid #748D92 !important;
-      border-top: 4px solid #124E66 !important;
+        repeating-linear-gradient(45deg, rgba(18,78,102,0.055) 0px, rgba(18,78,102,0.055) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(18,78,102,0.055) 0px, rgba(18,78,102,0.055) 1px, transparent 1px, transparent 20px),
+        linear-gradient(155deg, rgba(255,255,255,0.94) 0%, rgba(246,241,228,0.91) 100%) !important;
+      border: 1.5px solid rgba(180, 83, 9, 0.30) !important;
+    }
+    .filter-controls-col > .report-deck {
+      background:
+        repeating-linear-gradient(45deg, rgba(180,83,9,0.045) 0px, rgba(180,83,9,0.045) 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(180,83,9,0.045) 0px, rgba(180,83,9,0.045) 1px, transparent 1px, transparent 18px),
+        linear-gradient(135deg, #fffbeb 0%, #fef2f2 100%) !important;
+    }
+
+    /* ============================================================================
+       v43: UNIFIED EXECUTIVE REVIEW PERFORMANCE CARD PALETTE
+       ("Imperial Navy-Slate #0F1E36 / #1B365D + Champagne Gold #C59B38 + Porcelain #FFFFFF")
+       Zero clashing rainbow colours — designed for official PMG / Regional Reviews
+       ============================================================================ */
+    #viewPerfCard .pc-controls-panel {
+      background:
+        repeating-linear-gradient(45deg, rgba(27,54,93,0.04) 0px, rgba(27,54,93,0.04) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(27,54,93,0.04) 0px, rgba(27,54,93,0.04) 1px, transparent 1px, transparent 20px),
+        linear-gradient(135deg, #FFFFFF 0%, #F4F6F9 100%) !important;
+      border: 1.5px solid #CBD5E1 !important;
+      border-top: 4px solid #1B365D !important;
+      box-shadow: 0 6px 18px rgba(15, 30, 54, 0.08);
+    }
+    #viewPerfCard .pc-controls-panel label {
+      color: #1B365D !important;
+    }
+    #viewPerfCard .pc-controls-panel select {
+      border-color: #CBD5E1 !important;
+      color: #0F1E36 !important;
+    }
+    #viewPerfCard .pc-controls-panel select:focus {
+      border-color: #1B365D !important;
+      box-shadow: 0 0 0 2.5px rgba(27, 54, 93, 0.18) !important;
     }
     .pc-action-bar {
       display: flex;
@@ -4579,88 +4550,298 @@
       gap: 9px;
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px dashed #748D92;
+      border-top: 1px solid #E2E8F0;
     }
     .pc-zoom-controls {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 8px;
-      border-radius: 9px;
-      background: #ffffff;
-      border: 1.5px solid #748D92;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
       font-family: 'Roboto', sans-serif;
       font-size: 12.5px;
       font-weight: 800;
-      color: #212A31;
+      color: #0F1E36;
     }
     .pc-zoom-controls button {
       padding: 3px 9px;
       font-size: 12.5px;
       box-shadow: none;
-      border-color: #cbd5e1;
+      background: #F8FAFC;
+      color: #0F1E36;
+      border: 1px solid #CBD5E1;
+    }
+    .pc-zoom-controls button:hover {
+      background: #1B365D;
+      color: #FFFFFF;
+      border-color: #1B365D;
+      transform: none;
+      box-shadow: none;
+    }
+    /* Cohesive Action Buttons (No Rainbow Clash: One Navy Primary + Refined Slate Outlines) */
+    #viewPerfCard .pc-share-btns button {
+      background: #FFFFFF !important;
+      color: #0F1E36 !important;
+      border: 1.5px solid #CBD5E1 !important;
+      box-shadow: 0 1px 3px rgba(15, 30, 54, 0.06) !important;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    #viewPerfCard .pc-share-btns button:hover {
+      background: #F1F5F9 !important;
+      border-color: #1B365D !important;
+      color: #1B365D !important;
+      transform: translateY(-1px);
+    }
+    #viewPerfCard .pc-share-btns button.btn-navy {
+      background: linear-gradient(135deg, #1B365D 0%, #0F1E36 100%) !important;
+      color: #FFFFFF !important;
+      border: 1.5px solid #0F1E36 !important;
+    }
+    #viewPerfCard .pc-share-btns button.btn-navy:hover {
+      background: linear-gradient(135deg, #24477A 0%, #1B365D 100%) !important;
+      border-color: #C59B38 !important;
+      color: #FFFFFF !important;
     }
     #perfCardZoomStage {
       width: 100%;
       overflow-x: auto;
       padding-bottom: 4px;
     }
+
+    /* Main Dossier Canvas — Clean Alabaster-Slate Surface */
     #perfCardCanvas {
-      border: 2px solid #124E66 !important;
-      box-shadow: 0 12px 32px rgba(33, 42, 49, 0.16);
+      background: #F4F6F9 !important;
+      border: 1.5px solid #B8C5D6 !important;
+      border-radius: 14px !important;
+      box-shadow: 0 12px 32px rgba(15, 30, 54, 0.13) !important;
+      color: #0F1E36 !important;
       transform-origin: top left;
       transition: transform 0.16s ease;
     }
+    /* Banner — Imperial Navy-Slate with Subtle Champagne-Gold Lattice & Thin Hairline Gold Rule */
     #perfCardCanvas .pc-banner {
       background:
-        repeating-linear-gradient(45deg, rgba(211,217,212,0.08) 0px, rgba(211,217,212,0.08) 1px, transparent 1px, transparent 20px),
-        repeating-linear-gradient(-45deg, rgba(211,217,212,0.08) 0px, rgba(211,217,212,0.08) 1px, transparent 1px, transparent 20px),
-        linear-gradient(135deg, #212A31 0%, #2E3944 45%, #124E66 100%) !important;
-      border-bottom: 4px solid #fbbf24 !important;
+        repeating-linear-gradient(45deg, rgba(212,175,55,0.065) 0px, rgba(212,175,55,0.065) 1px, transparent 1px, transparent 22px),
+        repeating-linear-gradient(-45deg, rgba(212,175,55,0.065) 0px, rgba(212,175,55,0.065) 1px, transparent 1px, transparent 22px),
+        linear-gradient(135deg, #0F1E36 0%, #1B365D 62%, #13294B 100%) !important;
+      border-bottom: 3px solid #C59B38 !important;
+      padding: 16px 22px !important;
     }
+    #perfCardCanvas .pc-banner-kicker {
+      color: #E8D49E !important;
+      letter-spacing: 0.7px;
+      font-size: 11.5px;
+    }
+    #perfCardCanvas .pc-banner-title {
+      color: #FFFFFF !important;
+      letter-spacing: 0.1px;
+    }
+    #perfCardCanvas .pc-banner-sub {
+      color: #CBD5E1 !important;
+    }
+    /* Sleek Frosted-Glass Count Boxes in Banner (Replaces Dark-Brown Neon Yellow Boxes!) */
+    #perfCardCanvas .pc-count-box,
+    #perfCardCanvas .pc-count-box.pc-box-highlight {
+      background: rgba(255, 255, 255, 0.09) !important;
+      border: 1.5px solid rgba(212, 175, 55, 0.58) !important;
+      border-radius: 10px !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+      min-width: 88px;
+      padding: 7px 14px !important;
+    }
+    #perfCardCanvas .pc-count-box.pc-box-achieved {
+      background: rgba(21, 128, 61, 0.28) !important;
+      border-color: rgba(134, 239, 172, 0.72) !important;
+    }
+    #perfCardCanvas .pc-count-num {
+      color: #FFFFFF !important;
+      font-size: 21px !important;
+      text-shadow: none !important;
+    }
+    #perfCardCanvas .pc-count-box.pc-box-achieved .pc-count-num { color: #BBF7D0 !important; }
+    #perfCardCanvas .pc-count-lbl {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      color: #E8D49E !important;
+      font-size: 10.5px !important;
+      letter-spacing: 0.5px;
+    }
+    #perfCardCanvas .anubandh-seal {
+      background: linear-gradient(135deg, #C59B38, #A17C22) !important;
+      color: #FFFFFF !important;
+      border-color: #F3E5AB !important;
+    }
+
+    /* Executive 5-Card KPI Strip — Crisp Porcelain White + Hairline Slate Border + Navy Top Bar */
     .pc-exec-kpi-strip {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 9px;
+      gap: 10px;
     }
     @media (max-width: 1050px) { .pc-exec-kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 640px)  { .pc-exec-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     body.mobile-view .pc-exec-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     .pc-exec-tile {
       border-radius: 10px;
-      padding: 9px 11px;
-      background:
-        repeating-linear-gradient(45deg, rgba(18,78,102,0.05) 0px, rgba(18,78,102,0.05) 1px, transparent 1px, transparent 18px),
-        linear-gradient(155deg, #E4EAE5 0%, #D3D9D4 100%);
-      border: 1.5px solid #748D92;
-      border-top: 3.5px solid #124E66;
+      padding: 10px 12px;
+      background: #FFFFFF;
+      border: 1px solid #D8E0EA;
+      border-top: 3px solid #1B365D;
+      box-shadow: 0 2px 8px rgba(15, 30, 54, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
-    .pc-exec-lbl { font-family: Cambria, Georgia, serif; font-size: 12px; font-weight: 700; color: #124E66; }
-    .pc-exec-val { font-family: 'Roboto', sans-serif !important; font-size: 18.5px; font-weight: 900; color: #212A31; line-height: 1.18; font-variant-numeric: tabular-nums; }
-    .pc-exec-sub { font-family: 'Roboto', sans-serif !important; font-size: 11px; font-weight: 700; color: #2E3944; }
+    .pc-exec-tile:first-child { border-top-color: #C59B38; }
+    .pc-exec-lbl { font-family: Cambria, Georgia, serif; font-size: 12px; font-weight: 700; color: #526277; text-transform: uppercase; letter-spacing: 0.25px; }
+    .pc-exec-val { font-family: 'Roboto', sans-serif !important; font-size: 19px; font-weight: 900; color: #0F1E36; line-height: 1.18; font-variant-numeric: tabular-nums; }
+    .pc-exec-sub { font-family: 'Roboto', sans-serif !important; font-size: 11.5px; font-weight: 600; color: #526277; }
+
+    /* Readiness Ring Cards — Clean Porcelain + Restrained Navy/Slate Left Accent */
+    #perfCardCanvas .pc-ring-card {
+      background: #FFFFFF !important;
+      border: 1px solid #D8E0EA !important;
+      border-left: 4px solid #1B365D !important;
+      box-shadow: 0 2px 8px rgba(15, 30, 54, 0.05) !important;
+    }
+    #perfCardCanvas .pc-ring-card.bo-accent {
+      border-left-color: #0F766E !important;
+    }
+    #perfCardCanvas .pc-ring-title { color: #0F1E36 !important; }
+    #perfCardCanvas .pc-pill-ho,
+    #perfCardCanvas .pc-pill-so {
+      background: #F1F5F9 !important;
+      color: #1B365D !important;
+      border: 1px solid #CBD5E1 !important;
+    }
+    #perfCardCanvas .pc-pill-ok {
+      background: #ECFDF5 !important;
+      color: #15803D !important;
+      border: 1px solid #BBF7D0 !important;
+    }
+    #perfCardCanvas .pc-pill-rem {
+      background: #FEF2F2 !important;
+      color: #B91C1C !important;
+      border: 1px solid #FECACA !important;
+    }
+
+    /* Office Performance Card Metric Tiles inside #perfCardCanvas — Unified Clean White */
+    #perfCardCanvas .pc-metric-tile,
+    #perfCardCanvas .pc-metric-tile.dbu-pc-pillar,
+    #perfCardCanvas .pc-metric-tile.merged-posb-tile {
+      background: #FFFFFF !important;
+      border: 1px solid #D8E0EA !important;
+      border-top: 3px solid #1B365D !important;
+      box-shadow: 0 2px 8px rgba(15, 30, 54, 0.05) !important;
+    }
+    #perfCardCanvas .pc-metric-tile.dbu-pc-pillar.pc-met {
+      border-top-color: #15803D !important;
+    }
+    #perfCardCanvas .dbu-pc-upper {
+      background: #FFFFFF !important;
+    }
+    #perfCardCanvas .dbu-pc-lower,
+    #perfCardCanvas .dbu-pc-split,
+    #perfCardCanvas .pc-inv-t-bottom {
+      background: #F8FAFC !important;
+      border-top: 1px dashed #CBD5E1 !important;
+    }
+    #perfCardCanvas .dbu-pc-sub + .dbu-pc-sub,
+    #perfCardCanvas .pc-merged-pane-right {
+      border-left: 1px dashed #CBD5E1 !important;
+      background: #F8FAFC !important;
+    }
+    #perfCardCanvas .pc-mt-name { color: #0F1E36 !important; }
+    #perfCardCanvas .posb-mand-pill {
+      background: #EEF2F7 !important; color: #1B365D !important; border-color: #CBD5E1 !important;
+    }
+    #perfCardCanvas .td-des-pill {
+      background: #F8FAFC !important; color: #526277 !important; border-color: #D8E0EA !important;
+    }
+
+    /* Section Header Bars inside Performance Card — Deep Executive Navy with Gold Left Accent */
     .pc-sec-hdr {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      padding: 7px 12px;
-      border-radius: 9px;
-      background:
-        repeating-linear-gradient(45deg, rgba(211,217,212,0.10) 0px, rgba(211,217,212,0.10) 1px, transparent 1px, transparent 18px),
-        linear-gradient(135deg, #212A31 0%, #124E66 100%);
-      color: #F0F4F1;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0F1E36 0%, #1B365D 100%);
+      border-left: 4px solid #C59B38;
+      color: #F8FAFC;
       font-family: Cambria, Georgia, serif;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
+      letter-spacing: 0.15px;
     }
+
+    /* Complete Segment Data Table inside Performance Card */
+    .pc-summary-tbl-wrap {
+      border: 1px solid #D8E0EA;
+      border-radius: 10px;
+      overflow-x: auto;
+      background: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 30, 54, 0.05);
+    }
+    .pc-summary-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .pc-summary-tbl th {
+      background: #1B365D !important;
+      color: #F8FAFC !important;
+      padding: 8px 10px;
+      font-family: Cambria, serif;
+      font-size: 13px;
+      border-bottom: 2px solid #C59B38 !important;
+    }
+    .pc-summary-tbl td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #E8EDF3;
+      background: #FFFFFF;
+      color: #0F1E36;
+    }
+    .pc-summary-tbl tr:nth-child(even) td { background: #F8FAFC; }
+    .pc-summary-tbl td.num, .pc-summary-tbl th.num { text-align: right; font-family: 'Roboto', sans-serif !important; }
+
+    /* Integrated 3-Chart Suite inside Performance Card */
     .pc-charts-suite {
       display: flex;
       flex-direction: column;
       gap: 12px;
+    }
+    .pc-chart-ctrl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: #FFFFFF;
+      border: 1px solid #D8E0EA;
+    }
+    /* Harmonize Pill Chips inside Performance Card to Deep Executive Navy (No Red/Orange Clash!) */
+    #perfCardCanvas .pill-chip {
+      background: #F8FAFC;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+      font-size: 12.5px;
+      padding: 3.5px 10px;
+    }
+    #perfCardCanvas .pill-chip:hover {
+      border-color: #1B365D;
+      color: #0F1E36;
+      box-shadow: none;
+    }
+    #perfCardCanvas .pill-chip.active {
+      background: #1B365D !important;
+      color: #FFFFFF !important;
+      border-color: #0F1E36 !important;
     }
     .pc-charts-2col {
       display: grid;
@@ -4670,11 +4851,12 @@
     @media (max-width: 960px) { .pc-charts-2col { grid-template-columns: 1fr; } }
     body.mobile-view .pc-charts-2col { grid-template-columns: 1fr !important; }
     .pc-chart-box {
-      background: #ffffff;
-      border: 1.5px solid #748D92;
-      border-radius: 11px;
-      padding: 10px 12px;
-      box-shadow: 0 4px 12px rgba(33, 42, 49, 0.08);
+      background: #FFFFFF;
+      border: 1px solid #D8E0EA;
+      border-top: 3px solid #1B365D;
+      border-radius: 10px;
+      padding: 11px 13px;
+      box-shadow: 0 2px 8px rgba(15, 30, 54, 0.05);
       overflow: hidden;
     }
     .pc-chart-box-head {
@@ -4685,64 +4867,89 @@
       gap: 6px;
       padding-bottom: 7px;
       margin-bottom: 8px;
-      border-bottom: 1.5px solid #D3D9D4;
+      border-bottom: 1px solid #E8EDF3;
       font-family: Cambria, Georgia, serif;
       font-size: 14.5px;
       font-weight: 800;
-      color: #124E66;
+      color: #0F1E36;
     }
     .pc-7day-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
     .pc-7day-chip {
       border-radius: 8px;
-      padding: 5px 8px;
-      background: linear-gradient(155deg, #EDF1EE, #D3D9D4);
-      border: 1px solid #748D92;
+      padding: 6px 8px;
+      background: #F8FAFC;
+      border: 1px solid #D8E0EA;
+      color: #0F1E36;
       text-align: center;
     }
     .pc-7day-chip.is-today {
-      background: linear-gradient(155deg, #124E66, #2E3944);
-      color: #ffffff;
-      border-color: #fbbf24;
+      background: linear-gradient(135deg, #0F1E36 0%, #1B365D 100%);
+      color: #FFFFFF;
+      border-color: #C59B38;
     }
-    .pc-7day-d { font-family: Cambria, serif; font-size: 11px; font-weight: 700; opacity: 0.9; }
+    .pc-7day-d { font-family: Cambria, serif; font-size: 11px; font-weight: 700; opacity: 0.88; }
     .pc-7day-v { font-family: 'Roboto', sans-serif !important; font-size: 14px; font-weight: 900; margin-top: 1px; }
-    .pc-7day-t { font-family: 'Roboto', sans-serif !important; font-size: 9.5px; font-weight: 700; opacity: 0.85; }
-    .pc-summary-tbl-wrap {
-      border: 1px solid #748D92;
-      border-radius: 9px;
-      overflow-x: auto;
+    .pc-7day-t { font-family: 'Roboto', sans-serif !important; font-size: 9.5px; font-weight: 700; opacity: 0.78; }
+
+    /* Spotlights (Top 3 / Achievers / Lowest 5) — Clean Porcelain + Restrained Semantic Top Rule */
+    #perfCardCanvas .pc-spot-box {
+      background: #FFFFFF !important;
+      border: 1px solid #D8E0EA !important;
+      box-shadow: 0 2px 8px rgba(15, 30, 54, 0.05) !important;
     }
-    .pc-summary-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    .pc-summary-tbl th {
-      background: linear-gradient(180deg, #2E3944, #212A31);
-      color: #F0F4F1;
-      padding: 7px 9px;
-      font-family: Cambria, serif;
-      font-size: 13px;
-      border-bottom: 2.5px solid #fbbf24;
+    #perfCardCanvas .pc-spot-box.top-box { border-top: 3.5px solid #15803D !important; }
+    #perfCardCanvas .pc-spot-box.rec-box { border-top: 3.5px solid #C59B38 !important; }
+    #perfCardCanvas .pc-spot-box.low-box { border-top: 3.5px solid #B91C1C !important; }
+    #perfCardCanvas .pc-spot-title { color: #0F1E36 !important; }
+    #perfCardCanvas .pc-rank-item {
+      background: #F8FAFC !important;
+      border: 1px solid #E8EDF3 !important;
     }
-    .pc-summary-tbl td {
-      padding: 6.5px 9px;
-      border-bottom: 1px solid #D3D9D4;
-      background: #ffffff;
+    #perfCardCanvas .pc-rank-item:hover {
+      border-color: #1B365D !important;
+      box-shadow: 0 3px 8px rgba(15, 30, 54, 0.08) !important;
     }
-    .pc-summary-tbl tr:nth-child(even) td { background: #F5F7F5; }
-    .pc-summary-tbl td.num, .pc-summary-tbl th.num { text-align: right; font-family: 'Roboto', sans-serif !important; }
-    .pc-chart-ctrl-bar {
+    #perfCardCanvas .medal-1 { background: #1B365D !important; color: #FFFFFF !important; }
+    #perfCardCanvas .medal-2 { background: #475569 !important; color: #FFFFFF !important; }
+    #perfCardCanvas .medal-3 { background: #64748B !important; color: #FFFFFF !important; }
+    #perfCardCanvas .medal-star { background: #C59B38 !important; color: #FFFFFF !important; }
+    #perfCardCanvas .medal-low { background: #FEF2F2 !important; color: #B91C1C !important; border: 1px solid #FECACA; }
+    #perfCardCanvas .pc-card-footer {
+      background: #EDF1F6 !important;
+      border-top: 1px solid #D8E0EA !important;
+      color: #526277 !important;
+    }
+
+    /* Help Desk Screenshot / Image Upload Preview (Max 2 MB) */
+    .help-img-upload-box {
+      border: 1.5px dashed var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: var(--surface-alt);
+    }
+    .help-img-preview-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 7px 10px;
-      border-radius: 9px;
-      background: #EDF1EE;
-      border: 1px solid #748D92;
+      gap: 10px;
+      margin-top: 8px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+    }
+    .help-img-thumb {
+      width: 54px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -5465,10 +5672,9 @@
             <input type="text" id="helpOffice" required placeholder="e.g., Kishangarh SO / Branch Office">
           </div>
           <div class="form-field">
-            <label for="helpDiv">Region / Division Name *</label>
+            <label for="helpDiv">Division Name *</label>
             <select id="helpDiv" required>
-              <option value="">-- Select Region / Division --</option>
-              <option value="Ajmer Region">Ajmer Region</option>
+              <option value="">-- Select Division --</option>
               <option value="Ajmer Division">Ajmer Division</option>
               <option value="Beawar Division">Beawar Division</option>
               <option value="Bhilwara Division">Bhilwara Division</option>
@@ -5484,6 +5690,23 @@
           <div class="form-field" style="grid-column:1 / -1;">
             <label for="helpDetails">Details of Discrepancy or Suggestion *</label>
             <textarea id="helpDetails" rows="4" required placeholder="Describe the data discrepancy, office/figure mismatch, or suggestion clearly..."></textarea>
+          </div>
+          <div class="form-field" style="grid-column:1 / -1;">
+            <label for="helpScreenshot">Attach Screenshot / Image (Optional — Max 2 MB, PNG / JPG / WEBP)</label>
+            <div class="help-img-upload-box">
+              <input type="file" id="helpScreenshot" accept="image/png,image/jpeg,image/webp,image/gif" onchange="onHelpImagePicked(event)">
+              <div id="helpImgError" style="color:#b91c1c;font-size:12px;font-weight:700;margin-top:5px;" class="hidden"></div>
+              <div id="helpImgPreviewRow" class="help-img-preview-row hidden">
+                <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+                  <img id="helpImgThumb" class="help-img-thumb" src="" alt="Screenshot preview">
+                  <div style="min-width:0;">
+                    <div id="helpImgName" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px;"></div>
+                    <div id="helpImgMeta" style="font-size:11.5px;color:var(--muted);font-weight:600;"></div>
+                  </div>
+                </div>
+                <button type="button" class="btn-danger" style="padding:4px 9px;font-size:12px;" onclick="clearHelpImage()">✕ Remove</button>
+              </div>
+            </div>
           </div>
         </div>
         <div id="helpFormStatus" class="help-form-status hidden"></div>
@@ -5919,13 +6142,13 @@
     const TABLE_PAGE_SIZE = 100;
     let tableRowLimits = {};
     const DASH_CACHE_DB = 'AjmerAnubandhCacheV2';
-    const DASH_CACHE_KEY = 'initial_payload_v3';
+    const DASH_CACHE_KEY = 'initial_payload_v34';
     let barChartMetric='anubandh', barChartLevel='div', lineChartMetric='anubandh', mainLineMode='weekly', lbMetric='overall', activeBoMonitorSlab='anubandh', reportGroupLevel='div';
     let officeChartMode='weekly', officeChartMetric='anubandh', currentOfficeRec=null, currentOfficeHistory={ weekly:[], monthly:[] };
     let lastDataFingerprint='', isPolling=false, livePollTimer=null, cachedRenderCtx=null;
     let tabRenderState = { summary:false, pulse:false, daily:false, count:false, conn:false, bomonitor:false, segmonitor:false, detail:false, chartview:false };
     let activeWeekConfig = null, isSplitModeBackend = false, dailyPayloadData = null, dailyLoading = false, dailyMetricKey = 'm1';
-    const DAILY_CACHE_KEY = 'daily_payload_v33';
+    const DAILY_CACHE_KEY = 'daily_payload_v34';
     let activeSegMonitorKey = 'anubandh';
     let segCollapsedState = {};
     let slabCollapsedState = { anubandh:false, s0:false, s1:true, s2:true, s3:true, s4:true, s5:false };
@@ -5977,8 +6200,21 @@
     const getSelectedDiv = () => { const v = document.getElementById('fScope').value; return v === 'region' ? '' : v; };
     const normDiv = s => String(s||'').toLowerCase().replace(/\bdivision\b/g,'').replace(/\s+/g,' ').trim();
     const normSub = s => { const c = String(s||'').toLowerCase().replace(/\bsub[\s-]*division\b/g,'').replace(/\s+/g,' ').trim(); return c === 'ajmer north' ? 'ajmer' : c; };
-    const canonicalDiv = s => Object.keys(DIV_SUBDIV_MAP).find(k => normDiv(k) === normDiv(s)) || String(s||'').trim();
-    const canonicalSub = (d, s) => { const cD = canonicalDiv(d), n = normSub(s); if (n === 'ajmer' && cD === 'Ajmer Division') return 'Ajmer Sub Division'; return (DIV_SUBDIV_MAP[cD]||[]).find(k => normSub(k) === n) || String(s||'').trim(); };
+    const _CANON_DIV_MAP = new Map();
+    const _CANON_SUB_MAP = new Map();
+    Object.keys(DIV_SUBDIV_MAP).forEach(d => {
+      _CANON_DIV_MAP.set(normDiv(d), d);
+      const subM = new Map();
+      (DIV_SUBDIV_MAP[d] || []).forEach(s => subM.set(normSub(s), s));
+      _CANON_SUB_MAP.set(d, subM);
+    });
+    const canonicalDiv = s => _CANON_DIV_MAP.get(normDiv(s)) || String(s||'').trim();
+    const canonicalSub = (d, s) => {
+      const cD = canonicalDiv(d), n = normSub(s);
+      if (n === 'ajmer' && cD === 'Ajmer Division') return 'Ajmer Sub Division';
+      const subM = _CANON_SUB_MAP.get(cD);
+      return (subM && subM.get(n)) || String(s||'').trim();
+    };
     function enrichRecord(r, isBO) {
       const div = canonicalDiv(r.division);
       const sub = canonicalSub(div, r.subDivision);
@@ -6115,8 +6351,8 @@
     }
 
     const LOADER_STARTED_AT = window.__LOADER_START__ || Date.now();
-    const LOADER_MIN_MS = 3000;
-    const LOADER_MAX_MS = 8000;
+    const LOADER_MIN_MS = 450;
+    const LOADER_MAX_MS = 6500;
     let loaderDismissed = false;
 
     function initPortal3DTilt() {
@@ -6538,9 +6774,38 @@
       })).catch(() => null);
     }
 
-    function unpackCompactRecords(rows, divs, subs, segCount) {
+    const _BO_STD_TGTS = [100, 50, 50000, 50000, 5000, 25, 25, 50];
+    function unpackCompactRecords(rows, divs, subs, segCount, packVer) {
       if (!Array.isArray(rows)) return [];
       const out = new Array(rows.length);
+      if (packVer === 2) {
+        const isBO = (segCount === 8);
+        for (let i = 0; i < rows.length; i++) {
+          const row = rows[i];
+          if (isBO) {
+            const tgts = Array.isArray(row[13]) ? row[13] : _BO_STD_TGTS;
+            out[i] = {
+              officeId: row[0] || '', poName: row[1] || '', officeType: row[2] || 'BPO',
+              division: divs[row[3]] || '', subDivision: subs[row[4]] || '',
+              m1Tgt: tgts[0], m1Ach: row[5] || 0, m2Tgt: tgts[1], m2Ach: row[6] || 0,
+              m3Tgt: tgts[2], m3Ach: row[7] || 0, m4Tgt: tgts[3], m4Ach: row[8] || 0,
+              m5Tgt: tgts[4], m5Ach: row[9] || 0, m6Tgt: tgts[5], m6Ach: row[10] || 0,
+              m7Tgt: tgts[6], m7Ach: row[11] || 0, m8Tgt: tgts[7], m8Ach: row[12] || 0
+            };
+          } else {
+            const dom = row[8] || 0, par = row[9] || 0, intl = row[10] || 0, comb = par + intl;
+            out[i] = {
+              officeId: row[0] || '', poName: row[1] || '', officeType: row[2] || 'SPO',
+              division: divs[row[3]] || '', subDivision: subs[row[4]] || '',
+              m1Tgt: row[5] || 0, m1Ach: dom + comb,
+              m2Tgt: 0, m2Ach: dom, m3Tgt: 0, m3Ach: par, m4Tgt: 0, m4Ach: intl,
+              m5Tgt: row[6] || 0, m5Ach: row[11] || 0,
+              m6Tgt: row[7] || 0, m6Ach: comb
+            };
+          }
+        }
+        return out;
+      }
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
         const rec = {
@@ -6581,10 +6846,16 @@
       return out;
     }
 
+    let lastPayloadBuiltAt = '';
     function applyInitialPayload(res, isManual, fromCache) {
       if (!res) return;
-      const poRaw = res.packed ? unpackCompactRecords(res.poRows, res.divs || [], res.subs || [], 6) : (res.poRecords || []);
-      const boRaw = res.packed ? unpackCompactRecords(res.boRows, res.divs || [], res.subs || [], 8) : (res.boRecords || []);
+      const builtAt = (res._meta && res._meta.builtAt) || '';
+      if (!isManual && builtAt && builtAt === lastPayloadBuiltAt && lastDataFingerprint) {
+        hideLoader(true);
+        return;
+      }
+      const poRaw = res.packed ? unpackCompactRecords(res.poRows, res.divs || [], res.subs || [], 6, res.packed) : (res.poRecords || []);
+      const boRaw = res.packed ? unpackCompactRecords(res.boRows, res.divs || [], res.subs || [], 8, res.packed) : (res.boRecords || []);
       const poWksRaw = res.poWeeks || [];
       const boWksRaw = res.boWeeks || [];
 
@@ -6595,6 +6866,7 @@
       const boMsLen = Array.isArray(res.boMonthSummary) ? res.boMonthSummary.length : 0;
       const fp = `${poRaw.length}|${poSum}|${poTypeSig}|${boRaw.length}|${boSum}|${poWksRaw.length}|${boWksRaw.length}|${poMsLen}|${boMsLen}`;
 
+      if (builtAt) lastPayloadBuiltAt = builtAt;
       if (fp !== lastDataFingerprint || isManual || !lastDataFingerprint) {
         lastDataFingerprint = fp;
         poLiveRecords = normalizeRecords(poRaw, false);
@@ -7689,6 +7961,47 @@
       tabRenderState[activeTab] = true;
     }
 
+    /* Single-Pass Aggregator: Computes KPI totals + Division map + Sub-Division map in ONE pass over data */
+    function computeScopeAggregatesSinglePass(data, isDiv, selD, isR) {
+      const sc = getSchema();
+      const total = emptyBucket(sc);
+      const divMap = {}, subMap = {};
+      (isDiv && selD ? [selD] : Object.keys(DIV_SUBDIV_MAP)).forEach(d => { divMap[d] = emptyBucket(sc); });
+      (isDiv && selD
+        ? (DIV_SUBDIV_MAP[selD] || []).map(sd => ({ sd, div: selD }))
+        : Object.entries(DIV_SUBDIV_MAP).flatMap(([d, subs]) => subs.map(sd => ({ sd, div: d })))
+      ).forEach(({ sd, div }) => { subMap[sd] = { ...emptyBucket(sc), _div: div, parentDiv: div }; });
+
+      const list = data || [];
+      for (let i = 0; i < list.length; i++) {
+        const r = list[i];
+        const dK = r.division || 'Unassigned';
+        const sK = r.subDivision || 'Unassigned';
+        let dm = divMap[dK]; if (!dm) dm = divMap[dK] = emptyBucket(sc);
+        let sm = subMap[sK]; if (!sm) sm = subMap[sK] = { ...emptyBucket(sc), _div: dK, parentDiv: dK };
+        if (!sm._div) sm._div = dK;
+        if (!sm.parentDiv) sm.parentDiv = dK;
+        total.pos++; dm.pos++; sm.pos++;
+        const isAnu = isAllCategories100(r, sc);
+        if (isAnu) { total.anubandh++; dm.anubandh++; sm.anubandh++; }
+        for (let j = 0; j < sc.length; j++) {
+          const k = sc[j].key;
+          const tV = r[k + 'Tgt'] || 0, aV = r[k + 'Ach'] || 0;
+          total[k + 'Tgt'] += tV; total[k + 'Ach'] += aV;
+          dm[k + 'Tgt'] += tV;    dm[k + 'Ach'] += aV;
+          sm[k + 'Tgt'] += tV;    sm[k + 'Ach'] += aV;
+          if (isR) {
+            const gV = r[k + 'Gain'] || 0;
+            total[k + 'Gain'] += gV; dm[k + 'Gain'] += gV; sm[k + 'Gain'] += gV;
+          }
+          if (tV > 0 && aV >= tV) {
+            total[k + 'Cnt']++; dm[k + 'Cnt']++; sm[k + 'Cnt']++;
+          }
+        }
+      }
+      return { total, divMap, subMap };
+    }
+
     function renderAll() {
       updateResetFilterButton();
       tableRowLimits = {};
@@ -7713,9 +8026,12 @@
 
       syncReportGroupLevelPills();
       const allSubs = (!isDiv && reportGroupLevel === 'sub');
-      const s = sumStats(data, isR), isOff = (isDiv && Boolean(sub)) || Boolean(oid), grp = isOff ? null : buildSummaryMap(data, isDiv, div, isR, allSubs);
-      cachedRenderCtx = { data, s, isDiv, div, sub, isR, isOff, grp };
-      tabRenderState = { summary:false, daily:false, count:false, conn:false, bomonitor:false, segmonitor:false, detail:false, chartview:false };
+      const isOff = (isDiv && Boolean(sub)) || Boolean(oid);
+      const agg = computeScopeAggregatesSinglePass(data, isDiv, div, isR);
+      const s = agg.total;
+      const grp = isOff ? null : ((isDiv || allSubs) ? agg.subMap : agg.divMap);
+      cachedRenderCtx = { data, s, isDiv, div, sub, isR, isOff, grp, divMap: agg.divMap, subMap: agg.subMap };
+      tabRenderState = { summary:false, pulse:false, daily:false, count:false, conn:false, bomonitor:false, segmonitor:false, detail:false, chartview:false };
 
       renderKpiCards(s, isR); render3DGauge(s.anubandh, s.pos);
       renderActiveTab();
@@ -7928,13 +8244,14 @@
     function renderLeaderboard(data) {
       const sc = getSchema(), selD = getSelectedDiv();
       document.getElementById('leaderboardHeading').textContent = `🏆 Performance Leaderboards — ${lbMetric==='overall'?'Overall Avg. %':(lbMetric==='anubandh'?'Anubandh %':(sc.find(s=>s.key===lbMetric)?.label||'')+' %')} (Top → Lowest)`;
-      const divMap = {}, subMap = {};
-      (selD ? [selD] : Object.keys(DIV_SUBDIV_MAP)).forEach(d => divMap[d] = emptyBucket(sc));
-      (selD ? (DIV_SUBDIV_MAP[selD]||[]).map(sd => ({sd,div:selD})) : Object.entries(DIV_SUBDIV_MAP).flatMap(([d,s]) => s.map(sd => ({sd,div:d})))).forEach(({sd,div}) => subMap[sd] = { ...emptyBucket(sc), parentDiv:div });
-      (data||[]).forEach(r => {
-        const dK = r.division||'Unassigned'; if (!divMap[dK]) divMap[dK]=emptyBucket(sc); const dm=divMap[dK]; dm.pos++; sc.forEach(s => { dm[s.key+'Tgt']+=r[s.key+'Tgt']||0; dm[s.key+'Ach']+=r[s.key+'Ach']||0; }); if (isAllCategories100(r,sc)) dm.anubandh++;
-        const sK = r.subDivision||'Unassigned'; if (!subMap[sK]) subMap[sK]={...emptyBucket(sc),parentDiv:dK}; const sm=subMap[sK]; sm.pos++; sc.forEach(s => { sm[s.key+'Tgt']+=r[s.key+'Tgt']||0; sm[s.key+'Ach']+=r[s.key+'Ach']||0; }); if (isAllCategories100(r,sc)) sm.anubandh++;
-      });
+      let divMap, subMap;
+      if (cachedRenderCtx && cachedRenderCtx.data === data && cachedRenderCtx.divMap && cachedRenderCtx.subMap) {
+        divMap = cachedRenderCtx.divMap;
+        subMap = cachedRenderCtx.subMap;
+      } else {
+        const agg = computeScopeAggregatesSinglePass(data, Boolean(selD), selD, false);
+        divMap = agg.divMap; subMap = agg.subMap;
+      }
       const scoreOf = m => !m.pos ? 0 : (lbMetric==='overall' ? getBucketAvgPct(m,sc) : (lbMetric==='anubandh' ? pct(m.anubandh,m.pos) : pct(m[lbMetric+'Ach'],m[lbMetric+'Tgt'])));
       const buildRows = (obj, isSub) => Object.keys(obj).map(k => ({ name:k, meta:isSub?`${(obj[k].parentDiv||'').replace(/\s*Division$/i,'')} • ${obj[k].pos} Off. • ★${obj[k].anubandh}`:`${obj[k].pos} Off. • ★${obj[k].anubandh} Anubandh`, score:scoreOf(obj[k]) })).sort((a,b) => b.score-a.score || a.name.localeCompare(b.name)).map((it,i) => {
         const r=i+1, rC=r<=3?'r'+r:'', rowC=r<=3?'rank-top-'+r:'', dn=isSub?it.name.replace(/\s*Sub Division$/i,''):it.name.replace(/\s*Division$/i,'');
@@ -8664,6 +8981,7 @@
       c.effIsSub = effIsSub;
       if (!c.isOff) c.grp = buildSummaryMap(c.data, c.isDiv, c.div, c.isR, reportGroupLevel === 'sub' && !c.isDiv);
       tabRenderState.summary = false;
+      tabRenderState.pulse = false;
       tabRenderState.daily = false;
       tabRenderState.count = false;
       tabRenderState.conn = false;
@@ -9090,9 +9408,6 @@
       const wkCfg = (dailyPayloadData && dailyPayloadData.weekConfig) || activeWeekConfig || getDefaultRollingConfigFallback();
       const rawSlots = (wkCfg.slots && wkCfg.slots.length === 7) ? wkCfg.slots : getDefaultRollingConfigFallback().slots;
       const chronoSlots = rawSlots.filter(s => Boolean(s.dateISO) && !s.isHoliday).slice().sort((a, b) => a.dateISO.localeCompare(b.dateISO));
-      const divs = (dailyPayloadData && dailyPayloadData.divs) || [];
-      const subs = (dailyPayloadData && dailyPayloadData.subs) || [];
-      const rawRows = dailyPayloadData ? (isBO ? (dailyPayloadData.boDailyRows || []) : (dailyPayloadData.poDailyRows || [])) : [];
       const dN = (!opts.isRegion && opts.div) ? normDiv(opts.div) : '';
       const sN = (!opts.isRegion && opts.sub) ? normSub(opts.sub) : '';
       const oid = opts.officeRec ? opts.officeRec.officeId : '';
@@ -9110,17 +9425,10 @@
       };
       const fmtM = val => actDailyPill.isConn ? (fmtConn(val) + 'c') : (actDailyPill.isRupee ? ('₹' + fmt(val)) : fmt(val));
 
-      const scopedDaily = rawRows.filter(rr => {
-        if (oid) return rr[0] === oid;
-        const d = canonicalDiv(divs[rr[3]] || '');
-        const s = canonicalSub(d, subs[rr[4]] || '');
-        if (dN && normDiv(d) !== dN) return false;
-        if (dN && sN && normSub(s) !== sN) return false;
-        return true;
-      });
+      const scopedDaily = getScopedDailyItems(isBO, dN, sN, oid);
       const dayTotals = chronoSlots.map(sl => {
         let sum = 0;
-        for (let i = 0; i < scopedDaily.length; i++) sum += getVal(scopedDaily[i], sl.slotIdx);
+        for (let i = 0; i < scopedDaily.length; i++) sum += getVal(scopedDaily[i].raw, sl.slotIdx);
         return { slot: sl, val: sum };
       });
       const grand7 = dayTotals.reduce((a, d) => a + d.val, 0);
@@ -9140,7 +9448,7 @@
       }).join('')}</div>` : '';
 
       const chart7Html = dailyPayloadData
-        ? (strip7Html + build7DayAreaLineSVG(dayTotals, fmtM, isBO, 'pc7DayGrad'))
+        ? (strip7Html + build7DayAreaLineSVG(dayTotals, fmtM, isBO, 'pc7DayGrad', '#1B365D'))
         : '<div style="padding:20px;text-align:center;color:var(--muted);font-weight:700;">⏳ Loading Last 7 Working Days progress chart...</div>';
 
       // 2. Compute Week-wise & Month-wise Series for the selected Performance Card scope!
@@ -9238,14 +9546,14 @@
                 <span>📈 Week-wise Trend — ${esc(metricTitle)}</span>
                 <button type="button" class="btn-act-neutral no-print" style="padding:2px 8px;font-size:11.5px;" onclick="openFullScreenReport('pc_weekly')">⛶ Full Screen</button>
               </div>
-              <div class="chart-3d-scroll">${buildPcCompactLineSVG(weekPts, false, 'wk_' + rt, isBO ? '#124E66' : '#b91c1c')}</div>
+              <div class="chart-3d-scroll">${buildPcCompactLineSVG(weekPts, false, 'wk_' + rt, '#1E40AF')}</div>
             </div>
             <div class="pc-chart-box" id="pcChartMonthlyBox">
               <div class="pc-chart-box-head">
                 <span>🗓️ Month-wise Trend — ${esc(metricTitle)}</span>
                 <button type="button" class="btn-act-neutral no-print" style="padding:2px 8px;font-size:11.5px;" onclick="openFullScreenReport('pc_monthly')">⛶ Full Screen</button>
               </div>
-              <div class="chart-3d-scroll">${buildPcCompactLineSVG(monthPts, true, 'mo_' + rt, '#059669')}</div>
+              <div class="chart-3d-scroll">${buildPcCompactLineSVG(monthPts, true, 'mo_' + rt, '#0F766E')}</div>
             </div>
           </div>
         </div>`
@@ -9405,7 +9713,7 @@
         <div class="pc-exec-tile"><div class="pc-exec-lbl">📅 Last 7 Working Days</div><div class="pc-exec-val">${esc(chartsObj.fmtM(chartsObj.grand7))}</div><div class="pc-exec-sub">${chartsObj.dodPct>=0?'▲ +':'▼ '}${chartsObj.dodPct.toFixed(1)}% vs Prev Day</div></div>
       </div>`;
 
-      const ringsHtml = `<div class="pc-rings-grid" style="${(showDbu && showSdbu) ? '' : 'grid-template-columns:1fr;'}">${showDbu ? `<div class="pc-ring-card">${buildMiniRingSVG(pS.anubandh,pS.pos,'#124E66')}<div><div class="pc-ring-title">🏛️ ${oType ? oType+'s' : 'HOs / SOs'} Anubandh (DBU)</div><div class="pc-ho-so-split">${(!oType || oType==='HO') ? `<span class="pc-pill-ho">★ Anubandh HO: ${hoAnu}/${hoC}</span>` : ''}${(!oType || oType==='SO') ? `<span class="pc-pill-so">★ Anubandh SO: ${soAnu}/${soC}</span>` : ''}</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${pS.anubandh}</span><span class="pc-pill-rem">Pending: ${Math.max(0,pS.pos-pS.anubandh)}</span></div></div></div>` : ''}${showSdbu ? `<div class="pc-ring-card bo-accent">${buildMiniRingSVG(bS.anubandh,bS.pos,'#2E3944')}<div><div class="pc-ring-title">🏘️ BOs Anubandh (SDBU • 500c)</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${bS.anubandh}</span><span class="pc-pill-rem">Pending: ${Math.max(0,bS.pos-bS.anubandh)}</span></div></div></div>` : ''}</div>`;
+      const ringsHtml = `<div class="pc-rings-grid" style="${(showDbu && showSdbu) ? '' : 'grid-template-columns:1fr;'}">${showDbu ? `<div class="pc-ring-card">${buildMiniRingSVG(pS.anubandh,pS.pos,'#1B365D')}<div><div class="pc-ring-title">🏛️ ${oType ? oType+'s' : 'HOs / SOs'} Anubandh (DBU)</div><div class="pc-ho-so-split">${(!oType || oType==='HO') ? `<span class="pc-pill-ho">★ Anubandh HO: ${hoAnu}/${hoC}</span>` : ''}${(!oType || oType==='SO') ? `<span class="pc-pill-so">★ Anubandh SO: ${soAnu}/${soC}</span>` : ''}</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${pS.anubandh}</span><span class="pc-pill-rem">Pending: ${Math.max(0,pS.pos-pS.anubandh)}</span></div></div></div>` : ''}${showSdbu ? `<div class="pc-ring-card bo-accent">${buildMiniRingSVG(bS.anubandh,bS.pos,'#0F766E')}<div><div class="pc-ring-title">🏘️ BOs Anubandh (SDBU • 500c)</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${bS.anubandh}</span><span class="pc-pill-rem">Pending: ${Math.max(0,bS.pos-bS.anubandh)}</span></div></div></div>` : ''}</div>`;
 
       // Complete Segment-wise Summary Data Table (DBU + SDBU Essential Figures in One Glance!)
       let segTableRows = '';
@@ -9995,18 +10303,76 @@
       if (inp) { inp.required = Boolean(isOther); if (!isOther) inp.value = ''; }
     }
 
+    const HELP_MAX_IMG_BYTES = 2 * 1024 * 1024; // 2 MB limit
+    let helpAttachedImage = null; // { name, mime, sizeKB, base64 }
+
+    function clearHelpImage() {
+      helpAttachedImage = null;
+      const inp = document.getElementById('helpScreenshot');
+      const err = document.getElementById('helpImgError');
+      const row = document.getElementById('helpImgPreviewRow');
+      const thumb = document.getElementById('helpImgThumb');
+      if (inp) inp.value = '';
+      if (err) { err.textContent = ''; err.classList.add('hidden'); }
+      if (row) row.classList.add('hidden');
+      if (thumb) thumb.src = '';
+    }
+
+    function onHelpImagePicked(ev) {
+      const f = ev && ev.target && ev.target.files && ev.target.files[0];
+      const err = document.getElementById('helpImgError');
+      const row = document.getElementById('helpImgPreviewRow');
+      const thumb = document.getElementById('helpImgThumb');
+      const nmEl = document.getElementById('helpImgName');
+      const metaEl = document.getElementById('helpImgMeta');
+      helpAttachedImage = null;
+      if (err) { err.textContent = ''; err.classList.add('hidden'); }
+      if (row) row.classList.add('hidden');
+      if (!f) return;
+
+      if (!f.type || !f.type.startsWith('image/')) {
+        if (err) { err.textContent = 'Only image files (PNG, JPG, WEBP, GIF) are allowed.'; err.classList.remove('hidden'); }
+        ev.target.value = '';
+        return;
+      }
+      if (f.size > HELP_MAX_IMG_BYTES) {
+        const mb = (f.size / (1024 * 1024)).toFixed(2);
+        if (err) { err.textContent = `Image size is ${mb} MB — maximum allowed is 2.00 MB. Please choose a smaller image or screenshot.`; err.classList.remove('hidden'); }
+        ev.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || '');
+        const commaIdx = dataUrl.indexOf(',');
+        const b64 = commaIdx !== -1 ? dataUrl.slice(commaIdx + 1) : '';
+        const sizeKB = Math.max(1, Math.round(f.size / 1024));
+        helpAttachedImage = { name: f.name, mime: f.type, sizeKB, base64: b64 };
+        if (thumb) thumb.src = dataUrl;
+        if (nmEl) nmEl.textContent = f.name;
+        if (metaEl) metaEl.textContent = `${sizeKB >= 1024 ? (f.size / (1024 * 1024)).toFixed(2) + ' MB' : sizeKB + ' KB'} • Ready to upload`;
+        if (row) row.classList.remove('hidden');
+      };
+      reader.onerror = () => {
+        if (err) { err.textContent = 'Could not read image file. Please try again.'; err.classList.remove('hidden'); }
+      };
+      reader.readAsDataURL(f);
+    }
+
     function openHelpDeskModal() {
       const st = document.getElementById('helpFormStatus');
       if (st) { st.className = 'help-form-status hidden'; st.textContent = ''; }
       onHelpDesigChange();
-      // Auto-prefill Region / Division based on current filter
+      clearHelpImage();
+      // Auto-prefill Division ONLY when a specific Division is selected (Ajmer Region removed)
       const curScope = document.body.classList.contains('sv-open')
         ? (document.getElementById('svScope')?.value || 'region')
         : (document.getElementById('fScope')?.value || 'region');
       const divSel = document.getElementById('helpDiv');
       if (divSel) {
-        if (curScope === 'region') divSel.value = 'Ajmer Region';
-        else if ([...divSel.options].some(o => o.value === curScope)) divSel.value = curScope;
+        if (curScope !== 'region' && [...divSel.options].some(o => o.value === curScope)) divSel.value = curScope;
+        else divSel.value = '';
       }
       document.getElementById('helpDeskModal').classList.add('open');
     }
@@ -10030,6 +10396,11 @@
         st.className = 'help-form-status err';
         return;
       }
+      if (!divisionName) {
+        st.textContent = 'Please select your Division Name.';
+        st.className = 'help-form-status err';
+        return;
+      }
       if (!/^\d{10}$/.test(mobile)) {
         st.textContent = 'Please enter a valid 10-digit mobile number.';
         st.className = 'help-form-status err';
@@ -10041,7 +10412,11 @@
         refId,
         timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
         dashboard: document.body.classList.contains('sv-open') ? 'Sahastraveer' : (reportType === 'BO' ? 'SDBU (BOs)' : 'DBU (HOs/SOs)'),
-        name, empId, designation, officeName, divisionName, mobile, details
+        name, empId, designation, officeName, divisionName, mobile, details,
+        attachmentName: helpAttachedImage ? helpAttachedImage.name : '',
+        attachmentMime: helpAttachedImage ? helpAttachedImage.mime : '',
+        attachmentSizeKB: helpAttachedImage ? helpAttachedImage.sizeKB : 0,
+        attachmentBase64: helpAttachedImage ? helpAttachedImage.base64 : ''
       };
 
       const targetUrl = String(HELP_SHEET_API_URL || '').trim();
@@ -10072,12 +10447,14 @@
         st.className = 'help-form-status ok';
         document.getElementById('helpDeskForm').reset();
         onHelpDesigChange();
+        clearHelpImage();
         showStatus(`Help Desk entry submitted (${confirmedId || refId}).`, 'success', 4000);
       };
 
-      // Tier 1: Reliable GET (same CORS-safe Apps Script transport as getInitialData, avoids POST-redirect CORS block)
-      const getUrl = `${targetUrl}${targetUrl.includes('?') ? '&' : '?'}${new URLSearchParams({ action: 'submitHelpEntry', payload: JSON.stringify(payload), _t: String(Date.now()) })}`;
-      if (getUrl.length <= 1900) {
+      // Tier 1: Reliable GET (ONLY when no image attachment is present; image uploads go via POST)
+      if (!payload.attachmentBase64) {
+        const getUrl = `${targetUrl}${targetUrl.includes('?') ? '&' : '?'}${new URLSearchParams({ action: 'submitHelpEntry', payload: JSON.stringify(payload), _t: String(Date.now()) })}`;
+        if (getUrl.length <= 1900) {
         try {
           const r = await fetch(getUrl, { method: 'GET', credentials: 'omit', redirect: 'follow', cache: 'no-store' });
           if (r.ok) {
@@ -10088,6 +10465,7 @@
             } catch (_) {}
           }
         } catch (_) {}
+        }
       }
 
       // Tier 2: Standard CORS POST (text/plain avoids preflight OPTIONS)
@@ -10216,6 +10594,37 @@
       return { slotDates: slots.map(s=>s.dateISO), slots, compiledUpToDate:'2026-12-13', holidays:{}, workingSundays:{}, segmentDates:{poPosb:'',boPosb:'',boIppb:'',boAadhar:''}, windowLabel:'Last 7 Working Days' };
     }
 
+    const _ZERO_DAILY_SLOTS = [[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]];
+    function getScopedDailyItems(isBO, dN, sN, selOid) {
+      const out = [];
+      if (!dailyPayloadData) return out;
+      if (dailyPayloadData.sparse) {
+        const recs = isBO ? boLiveRecords : poLiveRecords;
+        const dMap = isBO ? (dailyPayloadData.boDailyMap || {}) : (dailyPayloadData.poDailyMap || {});
+        for (let i = 0; i < recs.length; i++) {
+          const r = recs[i];
+          if (selOid && r.officeId !== selOid) continue;
+          if (dN && (r._divNorm || normDiv(r.division)) !== dN) continue;
+          if (dN && sN && (r._subNorm || normSub(r.subDivision)) !== sN) continue;
+          const slots = dMap[String(r.officeId || '').trim().toUpperCase()] || _ZERO_DAILY_SLOTS;
+          out.push({ raw: [r.officeId, r.poName, r.officeType, 0, 0, null, slots], officeId: r.officeId, poName: r.poName, officeType: r.officeType, division: r.division, subDivision: r.subDivision });
+        }
+        return out;
+      }
+      const divs = dailyPayloadData.divs || [], subs = dailyPayloadData.subs || [];
+      const rawRows = isBO ? (dailyPayloadData.boDailyRows || []) : (dailyPayloadData.poDailyRows || []);
+      for (let i = 0; i < rawRows.length; i++) {
+        const rr = rawRows[i];
+        if (selOid && rr[0] !== selOid) continue;
+        const div = canonicalDiv(divs[rr[3]] || '');
+        const sub = canonicalSub(div, subs[rr[4]] || '');
+        if (dN && normDiv(div) !== dN) continue;
+        if (dN && sN && normSub(sub) !== sN) continue;
+        out.push({ raw: rr, officeId: rr[0], poName: rr[1], officeType: rr[2], division: div, subDivision: sub });
+      }
+      return out;
+    }
+
     function renderDailyMonitor() {
       const isBO = (reportType === 'BO');
       const wkCfg = (dailyPayloadData && dailyPayloadData.weekConfig) || activeWeekConfig || getDefaultRollingConfigFallback();
@@ -10246,9 +10655,6 @@
       ).join('');
       document.getElementById('dailyReportTitle').textContent = `📅 Last 7 Working Days (${activePill.short}) — ${currentScopeText}`;
 
-      const divs = (dailyPayloadData && dailyPayloadData.divs) || [];
-      const subs = (dailyPayloadData && dailyPayloadData.subs) || [];
-      const rawRows = dailyPayloadData ? (isBO ? (dailyPayloadData.boDailyRows || []) : (dailyPayloadData.poDailyRows || [])) : [];
       const selDiv = getSelectedDiv(), dN = selDiv ? normDiv(selDiv) : '';
       const selSub = document.getElementById('fSubDivision').value, sN = selSub ? normSub(selSub) : '';
       const selOid = document.getElementById('fOfficeName').value;
@@ -10272,16 +10678,7 @@
       };
       const fmtMetric = val => activePill.isConn ? (fmtConn(val) + 'c') : (activePill.isRupee ? ('₹' + fmt(val)) : fmt(val));
 
-      const scoped = [];
-      for (let i = 0; i < rawRows.length; i++) {
-        const rr = rawRows[i];
-        const div = canonicalDiv(divs[rr[3]] || '');
-        const sub = canonicalSub(div, subs[rr[4]] || '');
-        if (dN && normDiv(div) !== dN) continue;
-        if (dN && sN && normSub(sub) !== sN) continue;
-        if (selOid && rr[0] !== selOid) continue;
-        scoped.push({ raw: rr, officeId: rr[0], poName: rr[1], officeType: rr[2], division: div, subDivision: sub });
-      }
+      const scoped = getScopedDailyItems(isBO, dN, sN, selOid);
 
       // Totals per chronological working slot
       const slotTotals = {};
@@ -10418,9 +10815,6 @@
       if (!pillList.some(p => p.key === dailyMetricKey)) dailyMetricKey = pillList[0].key;
       const activePill = pillList.find(p => p.key === dailyMetricKey) || pillList[0];
 
-      const divs = (dailyPayloadData && dailyPayloadData.divs) || [];
-      const subs = (dailyPayloadData && dailyPayloadData.subs) || [];
-      const rawRows = dailyPayloadData ? (isBO ? (dailyPayloadData.boDailyRows || []) : (dailyPayloadData.poDailyRows || [])) : [];
       const selDiv = getSelectedDiv(), dN = selDiv ? normDiv(selDiv) : '';
       const selSub = document.getElementById('fSubDivision').value, sN = selSub ? normSub(selSub) : '';
       const selOid = document.getElementById('fOfficeName').value;
@@ -10443,16 +10837,7 @@
       };
       const fmtMetric = val => activePill.isConn ? (fmtConn(val) + 'c') : (activePill.isRupee ? ('₹' + fmt(val)) : fmt(val));
 
-      const scoped = [];
-      for (let i = 0; i < rawRows.length; i++) {
-        const rr = rawRows[i];
-        const div = canonicalDiv(divs[rr[3]] || '');
-        const sub = canonicalSub(div, subs[rr[4]] || '');
-        if (dN && normDiv(div) !== dN) continue;
-        if (dN && sN && normSub(sub) !== sN) continue;
-        if (selOid && rr[0] !== selOid) continue;
-        scoped.push({ raw: rr, officeId: rr[0], poName: rr[1], officeType: rr[2], division: div, subDivision: sub });
-      }
+      const scoped = getScopedDailyItems(isBO, dN, sN, selOid);
 
       const dayTotals = chronoSlots.map(sl => {
         let sum = 0;
@@ -10469,7 +10854,7 @@
       return { isBO, wkCfg, chronoSlots, pillList, activePill, scoped, isDiv, isOff, bySub, showDivCol, getSlotVal, fmtMetric, dayTotals, curIdx, prevIdx, selDiv };
     }
 
-    function build7DayAreaLineSVG(dayTotals, fmtMetric, isBO, svgId) {
+    function build7DayAreaLineSVG(dayTotals, fmtMetric, isBO, svgId, customStroke) {
       if (!dayTotals || !dayTotals.length) {
         return '<div style="padding:20px;text-align:center;color:var(--muted);font-weight:700;">No working-day data uploaded yet for the last 7 working days.</div>';
       }
@@ -10483,9 +10868,9 @@
       });
       const lastV = pts[pts.length - 1].val, prevV = pts.length > 1 ? pts[pts.length - 2].val : lastV;
       const up = lastV >= prevV;
-      const strokeCol = up ? '#15803d' : '#b91c1c';
-      const fillTop = up ? 'rgba(22,163,74,0.28)' : 'rgba(220,38,38,0.24)';
-      const fillBot = up ? 'rgba(22,163,74,0.02)' : 'rgba(220,38,38,0.02)';
+      const strokeCol = customStroke || (up ? '#15803d' : '#b91c1c');
+      const fillTop = customStroke ? 'rgba(27,54,93,0.22)' : (up ? 'rgba(22,163,74,0.28)' : 'rgba(220,38,38,0.24)');
+      const fillBot = customStroke ? 'rgba(27,54,93,0.02)' : (up ? 'rgba(22,163,74,0.02)' : 'rgba(220,38,38,0.02)');
       const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
       const areaD = `${pathD} L ${pts[pts.length - 1].x.toFixed(1)} ${baseY} L ${pts[0].x.toFixed(1)} ${baseY} Z`;
       const gridLines = [0.25, 0.5, 0.75, 1].map(fr => {
@@ -10553,6 +10938,28 @@
       return `<div class="pulse-chg-wrap"><span class="pulse-chg-pill ${cls}">${arrow}${chgPct.toFixed(1)}%</span><span class="pulse-chg-delta ${dCls}">${esc(signVal)}</span></div>`;
     }
 
+    function drillDownToDivision(divName) {
+      const sel = document.getElementById('fScope');
+      if (!sel || !divName) return;
+      if ([...sel.options].some(o => o.value === divName)) {
+        sel.value = divName;
+        onScopeChange();
+      }
+    }
+    function drillDownToSubDivision(divName, subName) {
+      const fSc = document.getElementById('fScope'), fSub = document.getElementById('fSubDivision');
+      if (!fSc || !fSub || !subName) return;
+      const parentDiv = divName || getParentDivForSub(subName);
+      if (parentDiv && [...fSc.options].some(o => o.value === parentDiv)) {
+        fSc.value = parentDiv;
+        syncFilterState();
+      }
+      if ([...fSub.options].some(o => o.value === subName)) {
+        fSub.value = subName;
+        onSubDivisionChange();
+      }
+    }
+
     function renderDailyPulseReport() {
       const ctx = computeDailySeriesContext();
       const { isBO, chronoSlots, pillList, activePill, scoped, isDiv, isOff, bySub, showDivCol, getSlotVal, fmtMetric, dayTotals, curIdx, prevIdx, selDiv } = ctx;
@@ -10617,7 +11024,8 @@
           const curV = curIdx >= 0 ? (g.series[curIdx] || 0) : 0;
           const prevV = prevIdx >= 0 ? (g.series[prevIdx] || 0) : 0;
           const tot = g.series.reduce((a, b) => a + b, 0);
-          return { name: gk, sub: `${g.cnt} ${isBO ? 'BOs' : 'Offices'}`, div: (g.div || getParentDivForSub(gk)).replace(/\s*Division$/i, ''), curV, prevV, series: g.series, tot };
+          const fullDivName = g.div || getParentDivForSub(gk);
+          return { name: gk, sub: `${g.cnt} ${isBO ? 'BOs' : 'Offices'}`, fullDiv: fullDivName, div: fullDivName.replace(/\s*Division$/i, ''), curV, prevV, series: g.series, tot };
         });
       }
       rowsModel.sort((a, b) => b.curV - a.curV || b.tot - a.tot || a.name.localeCompare(b.name));
@@ -10628,9 +11036,14 @@
 
       document.getElementById('pulseBody').innerHTML = shown.map((rm, idx) => {
         const upFlag = rm.curV > rm.prevV ? true : (rm.curV < rm.prevV ? false : null);
+        const drillAttr = !rm.officeId
+          ? (!bySub
+              ? `onclick="drillDownToDivision('${esc(rm.name)}')"`
+              : `onclick="drillDownToSubDivision('${esc(rm.fullDiv || '')}','${esc(rm.name)}')"`)
+          : '';
         const nameCell = rm.officeId
           ? `<a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(rm.officeId)}')">${esc(rm.name)}</a><div class="pulse-name-sub">${esc(rm.sub)}</div>`
-          : `<div class="pulse-name-main">${esc(rm.name)}</div><div class="pulse-name-sub">${esc(rm.sub)}</div>`;
+          : `<a href="javascript:void(0)" class="drill-link pulse-name-main" ${drillAttr}>${esc(rm.name)}</a><div class="pulse-name-sub">${esc(rm.sub)}</div>`;
         return `<tr>
           <td>${nameCell}</td>
           ${showDivCol ? `<td>${esc(rm.div)}</td>` : ''}
@@ -11313,21 +11726,16 @@
     setTimeout(() => hideLoader(true), LOADER_MAX_MS);
     initPortal3DTilt(); initDisplayPreferences(); initDropdowns(); reorderReportTabs(false);
 
-    // Hydrate smoothly from local IndexedDB cache (<30ms), then sync from pre-stored Drive cache (Refresh stays live)
+    // Start RAM/Drive cache network fetch IMMEDIATELY (0ms delay) in parallel with local IndexedDB hydration (<25ms!)
+    fetchLatestFromSheet(false);
     readLocalDashCache().then(cached => {
-      if (cached) {
+      if (cached && !lastDataFingerprint) {
         requestAnimationFrame(() => {
           applyInitialPayload(cached, false, true);
-          updateSyncPill('Data sync. every hour', 'Loaded from local cache — syncing pre-stored Drive snapshot...');
+          updateSyncPill('Data sync. every hour', 'Loaded instantly from local cache — checking latest RAM/Drive snapshot...');
         });
-      } else {
-        requestAnimationFrame(() => renderAll());
       }
-      setTimeout(() => fetchLatestFromSheet(false), 250);
-    }).catch(() => {
-      requestAnimationFrame(() => renderAll());
-      setTimeout(() => fetchLatestFromSheet(false), 250);
-    });
+    }).catch(() => {});
     startLiveAutoSync();
 
     /* ==================== SAHASTRAVEER MINI-DASHBOARD ENGINE (ZERO-LAG, LAZY-LOADED) ==================== */
