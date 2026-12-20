@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v43-WorkPendingMatchDone-FilterTexture-VividRedBlink-ExecutivePerfCardPalette-UltraFastLoad -->
+  <!-- v44-15RowVisibleScroll-LargerReportTableFonts-FullSize7DayChart-PerfCardRankedOfficesModal -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3480,7 +3480,7 @@
       position: sticky; left: 0; bottom: auto; z-index: 4;
     }
     #svViewSub .table-wrap {
-      max-height: 460px !important;
+      max-height: 785px !important;
       overflow-y: auto !important;
       overflow-x: auto;
     }
@@ -3525,7 +3525,7 @@
 
       #sahastraveerSection .report-bar { padding: 8px 10px; gap: 6px; }
       #sahastraveerSection .report-bar-title { font-size: 14px; }
-      #svViewSub .table-wrap { max-height: 390px !important; }
+      #svViewSub .table-wrap { max-height: 740px !important; }
     }
 
     body.mobile-view #sahastraveerSection { max-width: 100%; }
@@ -3562,7 +3562,7 @@
     body.mobile-view .sv-tab-btn { font-size: 12px; padding: 5px 10px; }
     body.mobile-view #sahastraveerSection .report-bar { padding: 8px 10px; gap: 6px; }
     body.mobile-view #sahastraveerSection .report-bar-title { font-size: 14px; }
-    body.mobile-view #svViewSub .table-wrap { max-height: 390px !important; }
+    body.mobile-view #svViewSub .table-wrap { max-height: 740px !important; }
 
     /* ==================== v29 UPGRADES: MOBILE HEADER, 6-DOT GAUGE, BLINK KPI, ROYAL GOLD BARS, COMPACT ROW 2-3, LARGER REPORT FONTS ==================== */
 
@@ -4475,9 +4475,12 @@
        UNIVERSAL >15-ROW VERTICAL SCROLL RULE (ALL REPORTS — DESKTOP & MOBILE)
        ============================================================================ */
     .table-wrap.has-vscroll {
-      max-height: 545px !important;
+      max-height: 785px !important;
       overflow-y: auto !important;
       overflow-x: auto !important;
+    }
+    #viewPulse .table-wrap.has-vscroll {
+      max-height: 1120px !important;
     }
     .table-wrap.no-vscroll {
       max-height: none !important;
@@ -4950,6 +4953,203 @@
       border-radius: 6px;
       border: 1px solid var(--border);
       flex-shrink: 0;
+    }
+
+    /* ============================================================================
+       v44: LARGER REPORT TABLE FONTS + 15-ROW SCROLL + FULL-SIZE 7-DAY CHART
+       + PERFORMANCE CARD RANKED OFFICES POP-UP MODAL
+       ============================================================================ */
+
+    /* 1. Larger, Crisp Font Sizes Across ALL Tables Under Reports Section */
+    #standardReportsWrap table,
+    #perfCardCanvas .pc-summary-tbl,
+    #pcRankedOfficesModal table {
+      font-size: 16.5px !important;
+    }
+    #standardReportsWrap th,
+    #standardReportsWrap td,
+    #pcRankedOfficesModal th,
+    #pcRankedOfficesModal td {
+      padding: 9px 10px !important;
+    }
+    #standardReportsWrap thead tr.grp-row th {
+      font-size: 15.8px !important;
+    }
+    #standardReportsWrap thead tr.sub-row th,
+    #standardReportsWrap thead tr.single-head th,
+    #perfCardCanvas .pc-summary-tbl th,
+    #pcRankedOfficesModal thead th {
+      font-size: 15.2px !important;
+    }
+    #standardReportsWrap table td .badge,
+    #pcRankedOfficesModal table td .badge {
+      font-size: 14px !important;
+    }
+    #standardReportsWrap tfoot td {
+      font-size: 16.2px !important;
+    }
+    #standardReportsWrap .drill-link,
+    #standardReportsWrap .po-link,
+    #pcRankedOfficesModal .po-link {
+      font-size: 16px !important;
+    }
+    #standardReportsWrap .otype-tag,
+    #pcRankedOfficesModal .otype-tag {
+      font-size: 12.5px !important;
+    }
+    #standardReportsWrap .slab-link {
+      font-size: 15px !important;
+    }
+    #tablePulse .pulse-name-main { font-size: 17px !important; }
+    #tablePulse .pulse-name-sub { font-size: 12.5px !important; }
+    #tablePulse .pulse-price-now { font-size: 18.5px !important; }
+    #tablePulse .pulse-price-prev { font-size: 15.5px !important; }
+    #tablePulse .pulse-chg-pill { font-size: 14px !important; }
+    #tablePulse .pulse-chg-delta { font-size: 12.5px !important; }
+
+    #sahastraveerSection table.sv-table,
+    #sahastraveerSection table.sv-table td,
+    #svDetailModal table.sv-table,
+    #svDetailModal table.sv-table td {
+      font-size: 16.5px !important;
+    }
+    #sahastraveerSection table.sv-table thead th,
+    #svDetailModal table.sv-table thead th {
+      font-size: 15.5px !important;
+    }
+    #sahastraveerSection .sv-num-link { font-size: 16px !important; }
+
+    @media (max-width: 768px) {
+      #standardReportsWrap table,
+      #perfCardCanvas .pc-summary-tbl,
+      #pcRankedOfficesModal table { font-size: 15px !important; }
+      #standardReportsWrap thead tr.grp-row th { font-size: 14.5px !important; }
+      #standardReportsWrap thead tr.sub-row th,
+      #standardReportsWrap thead tr.single-head th,
+      #pcRankedOfficesModal thead th { font-size: 14px !important; }
+      #standardReportsWrap .drill-link,
+      #standardReportsWrap .po-link { font-size: 14.8px !important; }
+      #sahastraveerSection table.sv-table,
+      #sahastraveerSection table.sv-table td { font-size: 15.5px !important; }
+    }
+    body.mobile-view #standardReportsWrap table,
+    body.mobile-view #perfCardCanvas .pc-summary-tbl,
+    body.mobile-view #pcRankedOfficesModal table { font-size: 15px !important; }
+    body.mobile-view #standardReportsWrap thead tr.grp-row th { font-size: 14.5px !important; }
+    body.mobile-view #standardReportsWrap thead tr.sub-row th,
+    body.mobile-view #standardReportsWrap thead tr.single-head th { font-size: 14px !important; }
+    body.mobile-view #sahastraveerSection table.sv-table,
+    body.mobile-view #sahastraveerSection table.sv-table td { font-size: 15.5px !important; }
+
+    /* 2. Match Chart View Last 7 Working Days Progress Box to Exact Week-wise Line Chart Size */
+    #chartView7DayBox {
+      min-height: 550px;
+      padding: 2px 2px 6px;
+    }
+
+    /* 3. Performance Card Spotlights — View More Action Buttons & Ranked Offices Pop-up Modal */
+    .pc-spot-more-btn {
+      margin-top: auto;
+      padding: 7px 11px !important;
+      width: 100%;
+      justify-content: center;
+      border-radius: 8px !important;
+      font-family: Cambria, Georgia, serif !important;
+      font-size: 13.5px !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+    .pc-spot-more-btn.more-top {
+      background: #ECFDF5 !important;
+      color: #15803D !important;
+      border: 1.5px solid #86EFAC !important;
+    }
+    .pc-spot-more-btn.more-top:hover {
+      background: #15803D !important;
+      color: #FFFFFF !important;
+      border-color: #15803D !important;
+    }
+    .pc-spot-more-btn.more-low {
+      background: #FEF2F2 !important;
+      color: #B91C1C !important;
+      border: 1.5px solid #FECACA !important;
+    }
+    .pc-spot-more-btn.more-low:hover {
+      background: #B91C1C !important;
+      color: #FFFFFF !important;
+      border-color: #B91C1C !important;
+    }
+    .pc-spot-more-btn.more-anu {
+      background: #FFFBEB !important;
+      color: #92400E !important;
+      border: 1.5px solid #FDE68A !important;
+    }
+    .pc-spot-more-btn.more-anu:hover {
+      background: #B45309 !important;
+      color: #FFFFFF !important;
+      border-color: #B45309 !important;
+    }
+    #perfCardCanvas .pc-rank-item.is-clickable {
+      cursor: pointer;
+    }
+    #pcRankedOfficesModal { z-index: 1185; }
+    .pc-rm-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      border-radius: 9px;
+      background: #F4F6F9;
+      border: 1px solid #D8E0EA;
+    }
+    .pc-rm-search {
+      flex: 1;
+      min-width: 190px;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 6px 10px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 7px;
+      background: #FFFFFF;
+      color: #0F1E36;
+    }
+    .pc-rm-prog-brief {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: #1E293B;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .pc-rm-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0F1E36;
+      white-space: nowrap;
+    }
+    .pc-rm-chip.ok { background: #ECFDF5; border-color: #BBF7D0; color: #15803D; }
+    .pc-rm-chip.warn { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+    .pc-rm-chip.low { background: #FEF2F2; border-color: #FECACA; color: #B91C1C; }
+    #pcRankedOfficesModal thead tr.single-head th {
+      background: linear-gradient(180deg, #1B365D, #0F1E36) !important;
+      border-bottom: 3px solid #C59B38 !important;
+    }
+    #pcRankedOfficesModal .modal {
+      border-top: 5px solid #1B365D !important;
     }
   </style>
 </head>
@@ -5767,6 +5967,45 @@
   <div id="lbGroupPerfModal" class="modal-backdrop"><div class="modal modal-analytics" id="lbGroupPerfModalBox"><div class="modal-head"><div><h2 id="lbGroupModalTitle">Division Performance</h2><div class="modal-sub" id="lbGroupModalSub">-</div></div><div style="display:flex;gap:6px;align-items:center;" class="no-print"><button class="btn-gold" id="btnLbGroupSnap" style="padding:4px 10px;font-size:12.5px;" onclick="captureLbGroupModalPNG()">📸 Save PNG</button><button onclick="closeModal('lbGroupPerfModal')">✕ Close</button></div></div><div id="lbGroupModalBody"></div></div></div>
   <div id="segmentInfoModal" class="modal-backdrop"><div class="modal" id="segmentInfoModalBox"><div class="modal-head"><div><h2 id="segModalTitle">Segment Details</h2><div class="modal-sub" id="segModalSub">-</div></div><button class="no-print" onclick="closeModal('segmentInfoModal')">✕ Close</button></div><div id="segModalBody"></div></div></div>
   <div id="groupDetailModal" class="modal-backdrop"><div class="modal modal-wide"><div class="modal-head"><div><h2 id="groupModalTitle">Division Detailed Report</h2><div class="modal-sub" id="groupModalSub">Click any Office Name for Line Chart</div></div><button class="no-print" onclick="closeModal('groupDetailModal')">✕ Close</button></div><div class="table-wrap" style="max-height:68vh;"><table><thead id="groupModalHead"></thead><tbody id="groupModalBody"></tbody></table></div></div></div>
+  <!-- PERFORMANCE CARD RANKED OFFICES POP-UP MODAL (TOP / LOWEST / ANUBANDH — BY OFFICE TYPE) -->
+  <div id="pcRankedOfficesModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-wide" id="pcRankedModalBox">
+      <div class="modal-head">
+        <div>
+          <h2 id="pcRankedModalTitle">Good Performing Offices</h2>
+          <div class="modal-sub" id="pcRankedModalSub">-</div>
+        </div>
+        <button type="button" class="no-print" onclick="closeModal('pcRankedOfficesModal')">✕ Close</button>
+      </div>
+      <div class="pc-rm-toolbar no-print">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div id="pcRmTypePills" class="chart-pills"></div>
+          <div id="pcRmModePills" class="chart-pills"></div>
+        </div>
+        <input type="text" id="pcRmSearchInput" class="pc-rm-search" placeholder="Search Office Name, Sub-Division or Division..." oninput="renderPcRankedModalTable()">
+        <span id="pcRmCountBadge" style="font-family:'Roboto',sans-serif;font-size:12.5px;font-weight:800;color:#1B365D;white-space:nowrap;"></span>
+      </div>
+      <div class="table-wrap" style="max-height:62vh;">
+        <table id="tablePcRankedModal">
+          <thead>
+            <tr class="single-head">
+              <th class="center" style="width:52px;">#</th>
+              <th>Office Name</th>
+              <th>Sub-Division Name</th>
+              <th>Brief Progress Data</th>
+              <th class="num" style="width:128px;">Overall %</th>
+            </tr>
+          </thead>
+          <tbody id="pcRankedModalBody"></tbody>
+        </table>
+      </div>
+      <div class="modal-footer no-print">
+        <button type="button" class="btn-gold" id="btnPcRmSnap" onclick="capturePcRankedModalPNG()">📸 Screenshot</button>
+        <button type="button" class="btn-excel" onclick="downloadPcRankedModalExcel()">📊 Download Excel</button>
+        <button type="button" onclick="closeModal('pcRankedOfficesModal')">Close</button>
+      </div>
+    </div>
+  </div>
   <div id="achieversModal" class="modal-backdrop"><div class="modal modal-analytics" id="achieversModalBox"><div class="modal-head"><div><h2 id="achieversModalTitle">100% Achievers</h2><div class="modal-sub" id="achieversModalSub">-</div></div><button class="no-print" onclick="closeModal('achieversModal')">✕ Close</button></div><div class="table-wrap" style="max-height:62vh;"><table id="tableAchieversModal"><thead><tr class="single-head" id="achieversHeadRow"></tr></thead><tbody id="achieversBody"></tbody></table></div><div class="modal-footer no-print"><button class="btn-gold" id="btnAchModalSnap" onclick="captureAchieversModalPNG()">📸 Screenshot</button><button class="btn-excel" id="btnAchModalExcel" onclick="downloadAchieversModalExcel()">📊 Download Excel</button><button onclick="closeModal('achieversModal')">Close</button></div></div></div>
   <div id="officeAnalysisModal" class="modal-backdrop top-layer"><div class="modal modal-analytics" id="officeAnalysisModalBox"><div class="modal-head"><div><h2 id="officeModalTitle">Office Performance Details</h2><div class="modal-sub" id="officeModalSub">-</div></div><div style="display:flex;gap:6px;align-items:center;" class="no-print"><button class="btn-gold" id="btnOfficeModalSnap" style="padding:4px 10px;font-size:12.5px;" onclick="captureOfficeModalPNG()">📸 Save PNG</button><button onclick="closeModal('officeAnalysisModal')">✕ Close</button></div></div><div id="officeModalPerfCard" class="office-modal-pc-wrap"></div><div class="office-modal-trend-head"><span class="office-modal-trend-title">📈 Performance Trend Line Chart (%)</span><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><div id="officeMetricPills" class="chart-pills"></div></div></div><div id="officeChartBox" class="svg-chart-box">Loading...</div></div></div>
   <div id="loginModal" class="modal-backdrop top-layer"><div class="modal" style="max-width:340px;"><div class="modal-head"><h2>Admin Access</h2></div><div class="form-field"><label>Passcode</label><input type="password" id="passcodeInput" onkeydown="if(event.key==='Enter') submitLogin()"></div><div class="modal-footer"><button onclick="closeModal('loginModal')">Cancel</button><button class="btn-primary" onclick="submitLogin()">Unlock</button></div></div></div>
@@ -9685,8 +9924,15 @@
       const hoC=hoList.length, soC=soList.length;
       const hoAnu=hoList.filter(r=>isAllCategories100(r,PO_SCHEMA)).length, soAnu=soList.filter(r=>isAllCategories100(r,PO_SCHEMA)).length;
       const pS=sumStats(pos,false,PO_SCHEMA), bS=sumStats(bos,false,BO_SCHEMA);
-      const comb = [...pos.map(r=>({...r,score:getOfficeCappedAvgPct(r,PO_SCHEMA),isAnu:isAllCategories100(r,PO_SCHEMA)})), ...bos.map(r=>({...r,score:getOfficeCappedAvgPct(r,BO_SCHEMA),isAnu:isAllCategories100(r,BO_SCHEMA)}))];
-      const top3=[...comb].sort((a,b)=>b.score-a.score).slice(0,3), low5=[...comb].sort((a,b)=>a.score-b.score).slice(0,5), rec3=comb.filter(x=>x.isAnu).slice(0,3);
+      const comb = [
+        ...pos.map(r=>({...r, _isBO:false, _oCat:getOfficeCategory(r.officeType), score:getOfficeCappedAvgPct(r,PO_SCHEMA), isAnu:isAllCategories100(r,PO_SCHEMA)})),
+        ...bos.map(r=>({...r, _isBO:true,  _oCat:'BO', score:getOfficeCappedAvgPct(r,BO_SCHEMA), isAnu:isAllCategories100(r,BO_SCHEMA)}))
+      ];
+      pcLastScopeCtx = { isRegion, div, sub, oType, scopeTitle: isRegion ? 'Ajmer Region' : (sub || div), allPos, allBos };
+      const top3=[...comb].sort((a,b)=>b.score-a.score || a.poName.localeCompare(b.poName)).slice(0,3);
+      const low5=[...comb].sort((a,b)=>a.score-b.score || a.poName.localeCompare(b.poName)).slice(0,5);
+      const allAnuList = comb.filter(x=>x.isAnu).sort((a,b)=>b.score-a.score || a.poName.localeCompare(b.poName));
+      const rec3 = allAnuList.slice(0,3);
       const typeTag = oType ? ` • ${oType}s Only` : '';
       const showDbu = (!oType || oType === 'HO' || oType === 'SO') && pos.length > 0;
       const showSdbu = (!oType || oType === 'BO') && bos.length > 0;
@@ -9745,7 +9991,23 @@
       const subBannerTxt = isRegion ? `Office of the PMG, Southern Region, Ajmer • All 9 Divisions • ${dateStr}` : `Southern Region, Ajmer • ${dateStr}`;
       const fmtRankName = o => isRegion ? `${esc(o.poName)} <span style="font-size:11px;font-weight:500;color:var(--muted);">(${esc(o.division.replace(/\s*Division$/i,''))})</span>` : esc(o.poName);
 
-      cv.innerHTML = `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • ${kickerTxt} Executive Performance Report Card${typeTag}</div><div class="pc-banner-title">${esc(titleTxt)}</div><div class="pc-banner-sub">${subBannerTxt}</div></div><div class="pc-office-pills">${(!oType || oType==='HO')?`<div class="pc-count-box"><div class="pc-count-num">${hoC}</div><div class="pc-count-lbl">HOs</div></div>`:''}${(!oType || oType==='SO')?`<div class="pc-count-box"><div class="pc-count-num">${soC}</div><div class="pc-count-lbl">SOs</div></div>`:''}${(!oType || oType==='BO')?`<div class="pc-count-box"><div class="pc-count-num">${bos.length}</div><div class="pc-count-lbl">BOs</div></div>`:''}</div></div><div class="pc-body">${execStripHtml}${ringsHtml}${segTableHtml}${chartsObj.html}<div class="pc-spotlights-grid"><div class="pc-spot-box top-box"><div class="pc-spot-title" title="Each segment capped at 100% max">🏆 Top 3 Offices <span style="font-size:11px;font-weight:400;color:var(--muted);">(max 100%/seg)</span></div>${top3.length ? top3.map((o,i)=>`<div class="pc-rank-item"><div class="pc-rank-left"><span class="pc-medal medal-${i+1}">${i+1}</span><div class="pc-rank-name">${fmtRankName(o)}</div></div>${badge(o.score)}</div>`).join('') : '<div style="color:var(--muted)">No offices</div>'}</div><div class="pc-spot-box rec-box"><div class="pc-spot-title">⭐ Anubandh Achievers</div>${rec3.length?rec3.map(o=>`<div class="pc-rank-item"><div class="pc-rank-left"><span class="pc-medal medal-star">★</span><div class="pc-rank-name">${fmtRankName(o)}</div></div><span class="badge bg-gold">ANUBANDH</span></div>`).join(''):'<div style="color:var(--muted)">None yet</div>'}</div><div class="pc-spot-box low-box"><div class="pc-spot-title">⚠️ Lowest 5 Offices</div>${low5.length ? low5.map((o,i)=>`<div class="pc-rank-item"><div class="pc-rank-left"><span class="pc-medal medal-low">${i+1}</span><div class="pc-rank-name">${fmtRankName(o)}</div></div>${badge(o.score)}</div>`).join('') : '<div style="color:var(--muted)">No offices</div>'}</div></div></div><div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer • Campaign: 01.11.2026 – 31.03.2027</span><span>Generated: ${dateStr}</span></div>`;
+      cv.innerHTML = `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • ${kickerTxt} Executive Performance Report Card${typeTag}</div><div class="pc-banner-title">${esc(titleTxt)}</div><div class="pc-banner-sub">${subBannerTxt}</div></div><div class="pc-office-pills">${(!oType || oType==='HO')?`<div class="pc-count-box"><div class="pc-count-num">${hoC}</div><div class="pc-count-lbl">HOs</div></div>`:''}${(!oType || oType==='SO')?`<div class="pc-count-box"><div class="pc-count-num">${soC}</div><div class="pc-count-lbl">SOs</div></div>`:''}${(!oType || oType==='BO')?`<div class="pc-count-box"><div class="pc-count-num">${bos.length}</div><div class="pc-count-lbl">BOs</div></div>`:''}</div></div><div class="pc-body">${execStripHtml}${ringsHtml}${segTableHtml}${chartsObj.html}<div class="pc-spotlights-grid">
+        <div class="pc-spot-box top-box">
+          <div class="pc-spot-title" title="Each segment capped at 100% max">🏆 Top 3 Offices <span style="font-size:11px;font-weight:400;color:var(--muted);">(max 100%/seg)</span></div>
+          ${top3.length ? top3.map((o,i)=>`<div class="pc-rank-item is-clickable" onclick="openOfficeAnalysisModal('${esc(o.officeId)}', ${o._isBO})" title="Click for office performance details"><div class="pc-rank-left"><span class="pc-medal medal-${i+1}">${i+1}</span><div class="pc-rank-name">${fmtRankName(o)}</div></div>${badge(o.score)}</div>`).join('') : '<div style="color:var(--muted)">No offices</div>'}
+          ${comb.length > 3 ? `<button type="button" class="pc-spot-more-btn more-top no-print" onclick="openPcRankedModal('top')">🏆 View More Good Performing Offices (${fmt(comb.length)}) →</button>` : ''}
+        </div>
+        <div class="pc-spot-box rec-box">
+          <div class="pc-spot-title">⭐ Anubandh Achievers (${fmt(allAnuList.length)})</div>
+          ${rec3.length?rec3.map(o=>`<div class="pc-rank-item is-clickable" onclick="openOfficeAnalysisModal('${esc(o.officeId)}', ${o._isBO})" title="Click for office performance details"><div class="pc-rank-left"><span class="pc-medal medal-star">★</span><div class="pc-rank-name">${fmtRankName(o)}</div></div><span class="badge bg-gold">ANUBANDH</span></div>`).join(''):'<div style="color:var(--muted)">None yet</div>'}
+          ${allAnuList.length > 3 ? `<button type="button" class="pc-spot-more-btn more-anu no-print" onclick="openPcRankedModal('anubandh')">⭐ View All Anubandh Achievers (${fmt(allAnuList.length)}) →</button>` : ''}
+        </div>
+        <div class="pc-spot-box low-box">
+          <div class="pc-spot-title">⚠️ Lowest 5 Offices</div>
+          ${low5.length ? low5.map((o,i)=>`<div class="pc-rank-item is-clickable" onclick="openOfficeAnalysisModal('${esc(o.officeId)}', ${o._isBO})" title="Click for office performance details"><div class="pc-rank-left"><span class="pc-medal medal-low">${i+1}</span><div class="pc-rank-name">${fmtRankName(o)}</div></div>${badge(o.score)}</div>`).join('') : '<div style="color:var(--muted)">No offices</div>'}
+          ${comb.length > 5 ? `<button type="button" class="pc-spot-more-btn more-low no-print" onclick="openPcRankedModal('low')">⚠️ View More Lowest Performing Offices (${fmt(comb.length)}) →</button>` : ''}
+        </div>
+      </div></div><div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer • Campaign: 01.11.2026 – 31.03.2027</span><span>Generated: ${dateStr}</span></div>`;
       applyPerfCardZoom();
     }
 
@@ -9761,6 +10023,184 @@
       w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>${styles}\n@page{size:A4 landscape;margin:7mm;}body{padding:0!important;background:#fff!important;}#perfCardCanvas{box-shadow:none!important;}</style></head><body>${clone.outerHTML}<script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script></body></html>`);
       w.document.close();
     }
+    /* ==================== PERFORMANCE CARD RANKED OFFICES POP-UP MODAL (BY OFFICE TYPE) ==================== */
+    let pcLastScopeCtx = { isRegion: true, div: '', sub: '', oType: '', scopeTitle: 'Ajmer Region', allPos: [], allBos: [] };
+    let pcRmState = { mode: 'top', oType: '', limit: 50, lastRows: [] };
+
+    function openPcRankedModal(mode) {
+      pcRmState.mode = (mode === 'low' || mode === 'anubandh') ? mode : 'top';
+      pcRmState.oType = pcLastScopeCtx.oType || '';
+      pcRmState.limit = 50;
+      const inp = document.getElementById('pcRmSearchInput');
+      if (inp) inp.value = '';
+      renderPcRankedModalTable();
+      document.getElementById('pcRankedOfficesModal').classList.add('open');
+    }
+
+    function setPcRmOfficeType(ot) {
+      pcRmState.oType = ot || '';
+      pcRmState.limit = 50;
+      renderPcRankedModalTable();
+    }
+
+    function setPcRmMode(m) {
+      pcRmState.mode = m;
+      pcRmState.limit = 50;
+      renderPcRankedModalTable();
+    }
+
+    function buildOfficeBriefProgressHtml(r, isBO) {
+      if (!isBO) {
+        const m1P = pct(r.m1Ach || 0, r.m1Tgt || 0);
+        const m6P = pct(r.m6Ach || 0, r.m6Tgt || 0);
+        const m5P = pct(r.m5Ach || 0, r.m5Tgt || 0);
+        const met = getMandatorySchema(PO_SCHEMA).filter(s => isSegmentAchieved(r, s.key)).length;
+        const cCls = p => p >= 100 ? 'ok' : (p >= 50 ? 'warn' : 'low');
+        return `<div class="pc-rm-prog-brief">
+          <span class="pc-rm-chip ${cCls(m1P)}">Rev: ₹${fmt(r.m1Ach||0)} (${m1P.toFixed(0)}%)</span>
+          <span class="pc-rm-chip ${cCls(m6P)}">Par+Int: ₹${fmt(r.m6Ach||0)} (${m6P.toFixed(0)}%)</span>
+          <span class="pc-rm-chip ${cCls(m5P)}">POSB: ${fmt(r.m5Ach||0)} (${m5P.toFixed(0)}%)</span>
+          <span class="pc-rm-chip ${met===3?'ok':''}">Seg: ${met}/3</span>
+        </div>`;
+      } else {
+        const totConn = getBoTotalConnections(r);
+        const met = getMandatorySchema(BO_SCHEMA).filter(s => isSegmentAchieved(r, s.key)).length;
+        const connPct = pct(totConn, BO_TOTAL_TARGET_CONNECTIONS);
+        const cCls = connPct >= 100 ? 'ok' : (connPct >= 50 ? 'warn' : 'low');
+        const pliRpli = (r.m3Ach || 0) + (r.m4Ach || 0);
+        return `<div class="pc-rm-prog-brief">
+          <span class="pc-rm-chip ${cCls}">Conn: ${fmtConn(totConn)} / 500c</span>
+          <span class="pc-rm-chip ${met>=7?'ok':''}">Seg: ${met}/7</span>
+          <span class="pc-rm-chip">POSB: ${fmt(r.m1Ach||0)}</span>
+          <span class="pc-rm-chip">PLI+RPLI: ₹${fmt(pliRpli)}</span>
+          <span class="pc-rm-chip">Book: ₹${fmt(r.m5Ach||0)}</span>
+        </div>`;
+      }
+    }
+
+    function renderPcRankedModalTable() {
+      const ctx = pcLastScopeCtx;
+      const ot = pcRmState.oType;
+      const mode = pcRmState.mode;
+      const q = (document.getElementById('pcRmSearchInput')?.value || '').trim().toLowerCase();
+
+      const hoCnt = ctx.allPos.filter(r => getOfficeCategory(r.officeType) === 'HO').length;
+      const soCnt = ctx.allPos.filter(r => getOfficeCategory(r.officeType) === 'SO').length;
+      const boCnt = ctx.allBos.length;
+      const allCnt = ctx.allPos.length + boCnt;
+
+      // Office Type Filter Pills
+      const typePillsEl = document.getElementById('pcRmTypePills');
+      if (typePillsEl) {
+        typePillsEl.innerHTML = [
+          { k: '',   lbl: `All (${fmt(allCnt)})` },
+          { k: 'HO', lbl: `🏛️ HO (${fmt(hoCnt)})` },
+          { k: 'SO', lbl: `📮 SO (${fmt(soCnt)})` },
+          { k: 'BO', lbl: `🏘️ BO (${fmt(boCnt)})` }
+        ].map(p => `<button type="button" class="pill-chip ${ot === p.k ? 'active' : ''}" onclick="setPcRmOfficeType('${p.k}')">${esc(p.lbl)}</button>`).join('');
+      }
+
+      // Ranking Order Pills
+      const modePillsEl = document.getElementById('pcRmModePills');
+      if (modePillsEl) {
+        modePillsEl.innerHTML = [
+          { k: 'top',      lbl: '🏆 Top → Low' },
+          { k: 'low',      lbl: '⚠️ Lowest → High' },
+          { k: 'anubandh', lbl: '⭐ Anubandh Only' }
+        ].map(p => `<button type="button" class="pill-chip ${mode === p.k ? 'active' : ''}" onclick="setPcRmMode('${p.k}')">${esc(p.lbl)}</button>`).join('');
+      }
+
+      const posSel = (ot === 'BO') ? [] : (ot ? ctx.allPos.filter(r => getOfficeCategory(r.officeType) === ot) : ctx.allPos);
+      const bosSel = (ot === 'HO' || ot === 'SO') ? [] : ctx.allBos;
+
+      let list = [
+        ...posSel.map(r => ({ rec: r, isBO: false, oCat: getOfficeCategory(r.officeType), score: getOfficeCappedAvgPct(r, PO_SCHEMA), isAnu: isAllCategories100(r, PO_SCHEMA) })),
+        ...bosSel.map(r => ({ rec: r, isBO: true,  oCat: 'BO', score: getOfficeCappedAvgPct(r, BO_SCHEMA), isAnu: isAllCategories100(r, BO_SCHEMA) }))
+      ];
+
+      if (mode === 'anubandh') list = list.filter(x => x.isAnu);
+      if (q) {
+        list = list.filter(x =>
+          (x.rec.poName || '').toLowerCase().includes(q) ||
+          (x.rec.subDivision || '').toLowerCase().includes(q) ||
+          (x.rec.division || '').toLowerCase().includes(q) ||
+          (x.rec.officeId || '').toLowerCase().includes(q)
+        );
+      }
+
+      if (mode === 'low') list.sort((a, b) => a.score - b.score || a.rec.poName.localeCompare(b.rec.poName));
+      else list.sort((a, b) => b.score - a.score || a.rec.poName.localeCompare(b.rec.poName));
+
+      pcRmState.lastRows = list;
+
+      const typeLbl = ot ? `${ot}s Only` : 'All Office Types (HO / SO / BO)';
+      const titleMap = {
+        top: `🏆 Good Performing Offices (Top → Lowest) — ${typeLbl}`,
+        low: `⚠️ Lowest Performing Offices (Lowest → Highest) — ${typeLbl}`,
+        anubandh: `⭐ Anubandh Qualified Offices — ${typeLbl}`
+      };
+      document.getElementById('pcRankedModalTitle').textContent = titleMap[mode] || titleMap.top;
+      document.getElementById('pcRankedModalSub').textContent = `${ctx.scopeTitle} • Click any Office Name for full Performance Card & Trend`;
+      document.getElementById('pcRmCountBadge').textContent = `${fmt(list.length)} Offices`;
+
+      const lim = pcRmState.limit || 50;
+      const shown = list.length > lim ? list.slice(0, lim) : list;
+      const rem = list.length - shown.length;
+
+      const bodyEl = document.getElementById('pcRankedModalBody');
+      if (!shown.length) {
+        bodyEl.innerHTML = '<tr><td colspan="5" class="center" style="padding:20px;color:var(--muted);font-weight:700;">No matching offices found for the selected office type / filter.</td></tr>';
+        return;
+      }
+
+      bodyEl.innerHTML = shown.map((it, idx) => {
+        const r = it.rec;
+        const subCell = ctx.isRegion
+          ? `<strong>${esc(r.subDivision)}</strong><div style="font-size:12px;color:var(--muted);">${esc(r.division)}</div>`
+          : `<strong>${esc(r.subDivision)}</strong>`;
+        return `<tr>
+          <td class="center"><strong>${idx + 1}</strong></td>
+          <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}', ${it.isBO})">${esc(r.poName)}</a> ${formatOfficeTypeBadge(r.officeType)}${it.isAnu ? '<span class="anubandh-seal">★ ANUBANDH</span>' : ''}</td>
+          <td>${subCell}</td>
+          <td>${buildOfficeBriefProgressHtml(r, it.isBO)}</td>
+          <td class="num">${badge(it.score)}</td>
+        </tr>`;
+      }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="5">Showing ${fmt(shown.length)} of ${fmt(list.length)} offices <button type="button" class="btn-load-more" onclick="pcRmState.limit=${lim + 50};renderPcRankedModalTable()">Show +${Math.min(50, rem)} More</button><button type="button" class="btn-load-more" onclick="pcRmState.limit=${list.length};renderPcRankedModalTable()">Show All (${fmt(list.length)})</button></td></tr>` : '');
+
+      applyTableSortingTo('#tablePcRankedModal');
+    }
+
+    async function capturePcRankedModalPNG() {
+      if (typeof html2canvas === 'undefined') return alert('Screenshot library loading...');
+      const box = document.getElementById('pcRankedModalBox');
+      const btn = document.getElementById('btnPcRmSnap'), orig = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Capturing...'; }
+      try {
+        const canvas = await captureElementFullCanvas(box, { expandVertical: pcRmState.lastRows.length <= 80, backgroundColor: '#ffffff' });
+        const fn = `PerfCard_${pcRmState.mode}_${pcRmState.oType || 'All'}_${pcLastScopeCtx.scopeTitle.replace(/[^a-zA-Z0-9]+/g,'_')}.png`;
+        downloadCanvasPng(canvas, fn);
+        showStatus('Ranked Offices Screenshot saved!', 'success', 3000);
+      } catch (e) { showStatus('Screenshot failed: ' + e.message, 'error'); }
+      if (btn) { btn.disabled = false; btn.textContent = orig; }
+    }
+
+    function downloadPcRankedModalExcel() {
+      const rows = pcRmState.lastRows || [];
+      const title = document.getElementById('pcRankedModalTitle').textContent || 'Ranked Offices';
+      const trs = rows.map((it, idx) => {
+        const r = it.rec;
+        const progTxt = !it.isBO
+          ? `Rev: ₹${fmt(r.m1Ach||0)} (${pct(r.m1Ach||0,r.m1Tgt||0).toFixed(1)}%) | Par+Int: ₹${fmt(r.m6Ach||0)} (${pct(r.m6Ach||0,r.m6Tgt||0).toFixed(1)}%) | POSB: ${fmt(r.m5Ach||0)} (${pct(r.m5Ach||0,r.m5Tgt||0).toFixed(1)}%)`
+          : `Conn: ${fmtConn(getBoTotalConnections(r))}/500c | POSB: ${fmt(r.m1Ach||0)} | PLI+RPLI: ₹${fmt((r.m3Ach||0)+(r.m4Ach||0))} | Booking: ₹${fmt(r.m5Ach||0)}`;
+        return `<tr><td>${idx+1}</td><td>${esc(r.officeId)}</td><td>${esc(r.poName)}</td><td>${esc(it.oCat)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td><td>${esc(progTxt)}</td><td>${it.score.toFixed(1)}%</td><td>${it.isAnu?'ANUBANDH':'In Progress'}</td></tr>`;
+      }).join('');
+      const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:#1B365D;color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}</style></head><body><h2>${esc(title)} — ${esc(pcLastScopeCtx.scopeTitle)}</h2><table><thead><tr><th>Rank</th><th>Office ID</th><th>Office Name</th><th>Type</th><th>Division</th><th>Sub-Division</th><th>Brief Progress Data</th><th>Overall %</th><th>Status</th></tr></thead><tbody>${trs}</tbody></table></body></html>`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + htmlDoc], { type:'application/vnd.ms-excel;charset=utf-8;' }));
+      a.download = `PerfCard_${pcRmState.mode}_${pcRmState.oType || 'All'}_${pcLastScopeCtx.scopeTitle.replace(/[^a-zA-Z0-9]+/g,'_')}.xls`;
+      a.click();
+    }
+
 
     async function capturePerfCard(act) {
       if (typeof html2canvas==='undefined') return;
@@ -9941,14 +10381,20 @@
     function downloadReportPDF(t) { const tbl = getExportableTableClone(t).outerHTML, w = window.open('','_blank'); if (!w) return alert('Allow pop-ups'); w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Georgia,serif;font-size:11px;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #ccc;padding:4px 6px;}thead th{background:#7f1d1d;color:#fff;-webkit-print-color-adjust:exact;}a{color:#111;text-decoration:none;}</style></head><body><h2>Ajmer Region — ${esc(currentScopeText)}</h2>${tbl}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`); w.document.close(); }
 
     function openAchieversModal(k, t) { openCountDetailModal('__ALL__', false, k, t); }
+    let currentOfficeIsBO = false;
     function renderOfficeMetricPills() {
-      const sc = getTargetSchema();
+      const sc = getTargetSchema(currentOfficeIsBO ? BO_SCHEMA : PO_SCHEMA);
       document.getElementById('officeMetricPills').innerHTML = `<button class="pill-chip ${officeChartMetric==='anubandh'?'active':''}" onclick="setOfficeChartMetric('anubandh')">★ Anubandh</button>` + sc.map(m => `<button class="pill-chip ${officeChartMetric===m.key?'active':''}" onclick="setOfficeChartMetric('${m.key}')">${esc(m.short)}</button>`).join('');
     }
-    function openOfficeAnalysisModal(id) {
-      const r = currentFilteredData.find(x=>x.officeId===id) || getCurrentLiveRecords().find(x=>x.officeId===id); if (!r) return;
-      const isBO = (reportType === 'BO');
-      currentOfficeRec = r; const sc = getSchema();
+    function openOfficeAnalysisModal(id, isBOOverride) {
+      const isBO = (typeof isBOOverride === 'boolean') ? isBOOverride : (reportType === 'BO');
+      const pool = (typeof isBOOverride === 'boolean') ? (isBO ? boLiveRecords : poLiveRecords) : currentFilteredData;
+      const r = pool.find(x=>x.officeId===id) || (isBO ? boLiveRecords : poLiveRecords).find(x=>x.officeId===id);
+      if (!r) return;
+      currentOfficeIsBO = isBO;
+      currentOfficeRec = r;
+      const sc = isBO ? BO_SCHEMA : PO_SCHEMA;
+      const rt = isBO ? 'BO' : 'HOSO';
       if (officeChartMetric!=='anubandh' && !sc.some(s=>s.key===officeChartMetric)) officeChartMetric = 'anubandh';
       document.getElementById('officeModalTitle').innerHTML = `${esc(r.poName)} — Performance Card & Trend`;
       document.getElementById('officeModalSub').textContent = `${r.division} → ${r.subDivision} • ${isBO ? 'SDBU (BO) • ' + fmtConn(getBoTotalConnections(r)) + ' / 500 Conn.' : 'DBU (' + getOfficeCategory(r.officeType) + ')'}`;
@@ -9956,7 +10402,7 @@
       renderOfficeMetricPills();
       document.getElementById('officeChartBox').innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-weight:700;">Loading trend chart...</div>';
       document.getElementById('officeAnalysisModal').classList.add('open');
-      const ck = reportType + '::' + id;
+      const ck = rt + '::' + id;
       if (singleOfficeTrendCache[ck]) {
         currentOfficeHistory = singleOfficeTrendCache[ck];
         renderOfficeLineChart();
@@ -9970,7 +10416,7 @@
       }).withFailureHandler(() => {
         currentOfficeHistory = { weekly:[], monthly:[] };
         if (currentOfficeRec && currentOfficeRec.officeId === id) renderOfficeLineChart();
-      }).getOfficeHistory(id, reportType);
+      }).getOfficeHistory(id, rt);
     }
     function setOfficeChartMetric(k) {
       officeChartMetric = k;
@@ -9993,7 +10439,7 @@
     }
     function setOfficeChartMode(m) { officeChartMode='weekly'; renderOfficeLineChart(); }
     function renderOfficeLineChart() {
-      const sc = getSchema(), isBO = reportType === 'BO', isAnu = officeChartMetric==='anubandh', m = isAnu ? null : (sc.find(x=>x.key===officeChartMetric) || sc[0]);
+      const isBO = Boolean(currentOfficeIsBO), sc = isBO ? BO_SCHEMA : PO_SCHEMA, isAnu = officeChartMetric==='anubandh', m = isAnu ? null : (sc.find(x=>x.key===officeChartMetric) || sc[0]);
       const calcOffPt = (label, it) => {
         if (isAnu) {
           const prog = getOfficeAnubandhProgress(it, sc);
@@ -10854,13 +11300,18 @@
       return { isBO, wkCfg, chronoSlots, pillList, activePill, scoped, isDiv, isOff, bySub, showDivCol, getSlotVal, fmtMetric, dayTotals, curIdx, prevIdx, selDiv };
     }
 
-    function build7DayAreaLineSVG(dayTotals, fmtMetric, isBO, svgId, customStroke) {
+    function build7DayAreaLineSVG(dayTotals, fmtMetric, isBO, svgId, customStroke, largeMode) {
       if (!dayTotals || !dayTotals.length) {
-        return '<div style="padding:20px;text-align:center;color:var(--muted);font-weight:700;">No working-day data uploaded yet for the last 7 working days.</div>';
+        return '<div style="padding:28px;text-align:center;color:var(--muted);font-weight:700;">No working-day data uploaded yet for the last 7 working days.</div>';
       }
-      const n = dayTotals.length, W = 940, H = 225, pL = 56, pR = 36, pT = 32, pB = 42;
+      const dark = isDarkMode(), isLg = Boolean(largeMode);
+      const n = dayTotals.length;
+      const W = isLg ? Math.max(1180, n * 155 + 160) : 940;
+      const H = isLg ? 560 : 225;
+      const pL = isLg ? 94 : 56, pR = isLg ? 44 : 36, pT = isLg ? 42 : 32, pB = isLg ? 66 : 42;
       const cW = W - pL - pR, cH = H - pT - pB, baseY = pT + cH;
-      const maxV = Math.max(1, ...dayTotals.map(d => d.val));
+      const rawMax = Math.max(1, ...dayTotals.map(d => d.val));
+      const maxV = isLg ? (rawMax * 1.12) : rawMax;
       const pts = dayTotals.map((d, i) => {
         const x = n === 1 ? (pL + cW / 2) : (pL + (i / (n - 1)) * cW);
         const y = baseY - (d.val / maxV) * cH;
@@ -10869,30 +11320,67 @@
       const lastV = pts[pts.length - 1].val, prevV = pts.length > 1 ? pts[pts.length - 2].val : lastV;
       const up = lastV >= prevV;
       const strokeCol = customStroke || (up ? '#15803d' : '#b91c1c');
-      const fillTop = customStroke ? 'rgba(27,54,93,0.22)' : (up ? 'rgba(22,163,74,0.28)' : 'rgba(220,38,38,0.24)');
+      const fillTop = customStroke ? 'rgba(27,54,93,0.22)' : (up ? 'rgba(22,163,74,0.26)' : 'rgba(220,38,38,0.22)');
       const fillBot = customStroke ? 'rgba(27,54,93,0.02)' : (up ? 'rgba(22,163,74,0.02)' : 'rgba(220,38,38,0.02)');
       const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
       const areaD = `${pathD} L ${pts[pts.length - 1].x.toFixed(1)} ${baseY} L ${pts[0].x.toFixed(1)} ${baseY} Z`;
-      const gridLines = [0.25, 0.5, 0.75, 1].map(fr => {
+
+      const ticks = isLg ? [0, 0.25, 0.5, 0.75, 1] : [0.25, 0.5, 0.75, 1];
+      const gridFrame = isLg
+        ? `<rect x="${pL}" y="${pT}" width="${cW}" height="${cH}" rx="8" fill="${dark ? 'rgba(15,23,42,0.45)' : 'rgba(255,253,247,0.72)'}" stroke="${dark ? '#334155' : '#e5dfd8'}"/>`
+        : '';
+      const gridLines = ticks.map(fr => {
         const gy = baseY - fr * cH;
-        return `<line x1="${pL}" y1="${gy.toFixed(1)}" x2="${W - pR}" y2="${gy.toFixed(1)}" stroke="${isDarkMode() ? '#334155' : '#e5dfd8'}" stroke-dasharray="4,4"/>`;
+        const lblVal = Math.round(maxV * fr);
+        return `<line x1="${pL}" y1="${gy.toFixed(1)}" x2="${W - pR}" y2="${gy.toFixed(1)}" stroke="${dark ? '#334155' : '#e5dfd8'}" stroke-dasharray="4,4"/>`
+          + (isLg ? `<text x="${pL - 10}" y="${(gy + 4.5).toFixed(1)}" text-anchor="end" font-family="'Roboto',sans-serif" font-size="12" font-weight="700" fill="${dark ? '#cbd5e1' : '#4b5563'}">${esc(fmtMetric(lblVal))}</text>` : '');
       }).join('');
+
+      let deltaSvg = '';
+      if (isLg && pts.length > 1) {
+        for (let i = 0; i < pts.length - 1; i++) {
+          const a = pts[i], b = pts[i + 1], diff = b.val - a.val;
+          if (a.val === 0 && b.val === 0) continue;
+          const pctTxt = a.val > 0 ? ((diff >= 0 ? '+' : '') + ((diff / a.val) * 100).toFixed(1) + '%') : (b.val > 0 ? 'NEW' : '0%');
+          const mx = (a.x + b.x) / 2, my = Math.min(baseY - 12, (a.y + b.y) / 2 + 22);
+          deltaSvg += `<text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="12.5" font-weight="800" fill="${diff >= 0 ? '#15803d' : '#b91c1c'}" stroke="${dark ? '#0f172a' : '#ffffff'}" stroke-width="3.5" paint-order="stroke">${esc(pctTxt)}</text>`;
+        }
+      }
+
       const dots = pts.map((p, i) => {
         const isLast = (i === pts.length - 1);
+        const valStr = fmtMetric(p.val);
+        if (isLg) {
+          const boxW = Math.max(76, valStr.length * 8.2 + 18), boxH = 24;
+          const boxY = Math.max(pT + 4, p.y - 38);
+          return `<g>
+            ${isLast ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="13" fill="${strokeCol}" opacity="0.20"/>` : ''}
+            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? 7 : 5.5}" fill="#ffffff" stroke="${strokeCol}" stroke-width="3"/>
+            <rect x="${(p.x - boxW / 2).toFixed(1)}" y="${boxY.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" rx="6" fill="${dark ? '#0f172a' : '#ffffff'}" stroke="${strokeCol}" stroke-width="1.6"/>
+            <text x="${p.x.toFixed(1)}" y="${(boxY + 16.5).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="13" font-weight="800" fill="${dark ? '#f8fafc' : '#111827'}">${esc(valStr)}</text>
+            <text x="${p.x.toFixed(1)}" y="${(baseY + 23).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="13.5" font-weight="800" fill="${dark ? '#e2e8f0' : '#1f2937'}">${esc(p.slot.shortDate)}</text>
+            <text x="${p.x.toFixed(1)}" y="${(baseY + 41).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="700" fill="#64748b">${esc(p.slot.dayName)}${p.slot.updatedAt ? (' • Till ' + esc(p.slot.updatedAt)) : ''}</text>
+          </g>`;
+        }
         return `<g>
           ${isLast ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9" fill="${strokeCol}" opacity="0.22"/>` : ''}
           <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? 5.5 : 4.2}" fill="#ffffff" stroke="${strokeCol}" stroke-width="2.6"/>
-          <text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isLast ? 12.5 : 11.5}" font-weight="800" fill="${isDarkMode() ? '#f8fafc' : '#111827'}">${esc(fmtMetric(p.val))}</text>
-          <text x="${p.x.toFixed(1)}" y="${(baseY + 18).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="12" font-weight="700" fill="${isDarkMode() ? '#cbd5e1' : '#374151'}">${esc(p.slot.shortDate)}</text>
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isLast ? 12.5 : 11.5}" font-weight="800" fill="${dark ? '#f8fafc' : '#111827'}">${esc(valStr)}</text>
+          <text x="${p.x.toFixed(1)}" y="${(baseY + 18).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="12" font-weight="700" fill="${dark ? '#cbd5e1' : '#374151'}">${esc(p.slot.shortDate)}</text>
           <text x="${p.x.toFixed(1)}" y="${(baseY + 32).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10" font-weight="700" fill="#64748b">${esc(p.slot.dayName)}</text>
         </g>`;
       }).join('');
-      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:1040px;min-width:600px;height:auto;display:block;margin:0 auto;">
+
+      const maxCssW = isLg ? (W + 'px') : '1040px';
+      const minCssW = isLg ? '880px' : '600px';
+      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${maxCssW};min-width:${minCssW};height:auto;display:block;margin:0 auto;">
         <defs><linearGradient id="${svgId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${fillTop}"/><stop offset="100%" stop-color="${fillBot}"/></linearGradient></defs>
+        ${gridFrame}
         ${gridLines}
-        <line x1="${pL}" y1="${baseY}" x2="${W - pR}" y2="${baseY}" stroke="${isDarkMode() ? '#475569' : '#cbd5e1'}" stroke-width="1.5"/>
+        <line x1="${pL}" y1="${baseY}" x2="${W - pR}" y2="${baseY}" stroke="${dark ? '#475569' : '#cbd5e1'}" stroke-width="1.6"/>
         <path d="${areaD}" fill="url(#${svgId})"/>
-        <path d="${pathD}" fill="none" stroke="${strokeCol}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${pathD}" fill="none" stroke="${strokeCol}" stroke-width="${isLg ? 4 : 3.2}" stroke-linecap="round" stroke-linejoin="round"/>
+        ${deltaSvg}
         ${dots}
       </svg>`;
     }
@@ -11080,7 +11568,7 @@
         ).join('');
       }
       if (headEl) headEl.textContent = `📈 Last 7 Working Days Progress — ${ctx.activePill.short} (${currentScopeText})`;
-      boxEl.innerHTML = build7DayAreaLineSVG(ctx.dayTotals, ctx.fmtMetric, ctx.isBO, 'cv7DayGrad');
+      boxEl.innerHTML = build7DayAreaLineSVG(ctx.dayTotals, ctx.fmtMetric, ctx.isBO, 'cv7DayGrad', '', true);
     }
 
     function downloadPulseExcel() {
