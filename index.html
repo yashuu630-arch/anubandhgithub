@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v53-ChartAutoCollapseFilters-LiveInteractiveFullScreenAllControls -->
+  <!-- v54-ThemeMatchedDailyPulseAndDayWiseLiveHighlight -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6300,23 +6300,33 @@
       border: 1px solid #cbd5e1;
     }
     .pulse-pct-hi.updating {
-      background: linear-gradient(135deg, #fef3c7, #fde68a);
-      color: #92400e;
-      border: 1px solid #f59e0b;
-      animation: pulseLiveBlink 1.4s ease-in-out infinite;
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      color: #065f46;
+      border: 1px solid #34d399;
+      box-shadow: 0 1px 4px rgba(16, 185, 129, 0.18);
+      animation: pulseLiveBlink 1.45s ease-in-out infinite;
     }
     body.dark-mode .pulse-pct-hi.up { background: rgba(22, 163, 74, 0.25); color: #86efac; border-color: #22c55e; }
     body.dark-mode .pulse-pct-hi.dn { background: rgba(220, 38, 38, 0.25); color: #fca5a5; border-color: #ef4444; }
     body.dark-mode .pulse-pct-hi.flat { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border-color: #475569; }
+    body.dark-mode .pulse-pct-hi.updating { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border-color: #34d399; }
 
-    /* Highlighted Present-Date Live Updating Column (Distinct Eye-Catching Golden Spotlight) */
+    /* Theme-Matched Present-Date Live Updating Column (DBU: Deep Garnet + Soft Blush | SDBU: Royal Sapphire + Soft Ice-Sky) */
     #tablePulse thead tr.single-head th.pulse-live-col-head {
-      background: linear-gradient(180deg, #b45309 0%, #92400e 100%) !important;
-      color: #fffbeb !important;
-      border-bottom: 3px solid #fde047 !important;
-      border-left: 2.5px solid #fbbf24 !important;
-      border-right: 2.5px solid #fbbf24 !important;
-      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.45);
+      background: linear-gradient(180deg, #681010 0%, #4a0808 100%) !important;
+      color: #ffffff !important;
+      border-bottom: 3px solid #4ade80 !important;
+      border-left: 2.5px solid #dc2626 !important;
+      border-right: 2.5px solid #dc2626 !important;
+      box-shadow: inset 0 1px 0 rgba(254, 202, 202, 0.35);
+    }
+    body.bo-theme #tablePulse thead tr.single-head th.pulse-live-col-head {
+      background: linear-gradient(180deg, #162e6e 0%, #0f1f4d 100%) !important;
+      color: #ffffff !important;
+      border-bottom: 3px solid #4ade80 !important;
+      border-left: 2.5px solid #3b82f6 !important;
+      border-right: 2.5px solid #3b82f6 !important;
+      box-shadow: inset 0 1px 0 rgba(191, 219, 254, 0.35);
     }
     .pulse-live-pill {
       display: inline-flex;
@@ -6325,13 +6335,13 @@
       margin-top: 3px;
       padding: 1.5px 7px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.34);
-      border: 1px solid #fde047;
-      color: #fef08a;
+      background: rgba(6, 78, 59, 0.62);
+      border: 1px solid rgba(74, 222, 128, 0.85);
+      color: #dcfce7;
       font-family: 'Roboto', sans-serif !important;
-      font-size: 10px;
+      font-size: 9.8px;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
       text-transform: uppercase;
       white-space: nowrap;
       animation: pulseLiveBlink 1.35s ease-in-out infinite;
@@ -6342,44 +6352,70 @@
       height: 7px;
       border-radius: 50%;
       background: #22c55e;
-      box-shadow: 0 0 8px #4ade80;
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.28), 0 0 8px #4ade80;
       vertical-align: middle;
       flex-shrink: 0;
-      animation: pulseLiveBlink 1.2s ease-in-out infinite;
+      animation: pulseLiveBlink 1.15s ease-in-out infinite;
     }
-    .pulse-live-dot.amber {
-      background: #f59e0b;
-      box-shadow: 0 0 8px #fbbf24;
+    .pulse-live-dot.sm {
+      width: 6px;
+      height: 6px;
     }
     @keyframes pulseLiveBlink {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.34; }
+      50% { opacity: 0.28; }
     }
     #tablePulse tbody td.pulse-live-col-cell {
-      background: linear-gradient(180deg, #fffdf2 0%, #fef3c7 100%) !important;
-      border-left: 2.5px solid #f59e0b !important;
-      border-right: 2.5px solid #f59e0b !important;
+      background: linear-gradient(180deg, #fff6f6 0%, #fdeaea 100%) !important;
+      border-left: 2px solid rgba(185, 28, 28, 0.45) !important;
+      border-right: 2px solid rgba(185, 28, 28, 0.45) !important;
     }
     #tablePulse tbody tr:nth-child(even) td.pulse-live-col-cell {
-      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%) !important;
+      background: linear-gradient(180deg, #fff1f1 0%, #fbe1e1 100%) !important;
     }
     #tablePulse tbody tr:hover td.pulse-live-col-cell {
-      background: linear-gradient(180deg, #fef9c3 0%, #fcd34d 100%) !important;
+      background: linear-gradient(180deg, #fee8e8 0%, #f9d5d5 100%) !important;
     }
     #tablePulse tfoot td.pulse-live-col-cell {
-      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%) !important;
-      color: #78350f !important;
-      border-left: 2.5px solid #d97706 !important;
-      border-right: 2.5px solid #d97706 !important;
+      background: linear-gradient(180deg, #fee2e2 0%, #fecaca 100%) !important;
+      color: #7f1d1d !important;
+      border-left: 2px solid #b91c1c !important;
+      border-right: 2px solid #b91c1c !important;
+    }
+    body.bo-theme #tablePulse tbody td.pulse-live-col-cell {
+      background: linear-gradient(180deg, #f2f8ff 0%, #e1efff 100%) !important;
+      border-left: 2px solid rgba(37, 99, 235, 0.45) !important;
+      border-right: 2px solid rgba(37, 99, 235, 0.45) !important;
+    }
+    body.bo-theme #tablePulse tbody tr:nth-child(even) td.pulse-live-col-cell {
+      background: linear-gradient(180deg, #ebf4ff 0%, #d6e9ff 100%) !important;
+    }
+    body.bo-theme #tablePulse tbody tr:hover td.pulse-live-col-cell {
+      background: linear-gradient(180deg, #e0efff 0%, #c8e1ff 100%) !important;
+    }
+    body.bo-theme #tablePulse tfoot td.pulse-live-col-cell {
+      background: linear-gradient(180deg, #dbeafe 0%, #bfdbfe 100%) !important;
+      color: #1e3a8a !important;
+      border-left: 2px solid #1d4ed8 !important;
+      border-right: 2px solid #1d4ed8 !important;
     }
     body.dark-mode #tablePulse tbody td.pulse-live-col-cell {
-      background: linear-gradient(180deg, rgba(180, 83, 9, 0.24), rgba(146, 64, 14, 0.34)) !important;
-      border-left-color: #fbbf24 !important;
-      border-right-color: #fbbf24 !important;
+      background: linear-gradient(180deg, rgba(185, 28, 28, 0.20), rgba(127, 29, 29, 0.30)) !important;
+      border-left-color: #f87171 !important;
+      border-right-color: #f87171 !important;
     }
     body.dark-mode #tablePulse tfoot td.pulse-live-col-cell {
-      background: rgba(180, 83, 9, 0.42) !important;
-      color: #fef08a !important;
+      background: rgba(153, 27, 27, 0.42) !important;
+      color: #fecaca !important;
+    }
+    body.bo-theme.dark-mode #tablePulse tbody td.pulse-live-col-cell {
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.22), rgba(30, 58, 138, 0.34)) !important;
+      border-left-color: #60a5fa !important;
+      border-right-color: #60a5fa !important;
+    }
+    body.bo-theme.dark-mode #tablePulse tfoot td.pulse-live-col-cell {
+      background: rgba(30, 58, 138, 0.48) !important;
+      color: #bfdbfe !important;
     }
     .pulse-live-val-row {
       display: inline-flex;
@@ -6390,21 +6426,153 @@
       font-family: 'Roboto', sans-serif !important;
       font-size: 18px !important;
       font-weight: 900 !important;
-      color: #78350f;
+      color: #7f1d1d;
       font-variant-numeric: tabular-nums;
       line-height: 1.15;
     }
-    body.dark-mode .pulse-live-val { color: #fef08a; }
+    body.bo-theme .pulse-live-val { color: #1e3a8a; }
+    body.dark-mode .pulse-live-val { color: #fecaca; }
+    body.bo-theme.dark-mode .pulse-live-val { color: #bfdbfe; }
 
-    /* Top KPI Box Highlight for Present Day Live Card */
+    /* Top KPI Box Highlight for Present Day Live Card (Theme-Matched DBU Crimson / SDBU Sapphire) */
     .pulse-stat-box.ps-live {
-      border-left: 4px solid #d97706 !important;
-      border-color: #f59e0b !important;
-      background: linear-gradient(155deg, #fffbeb 0%, #fef3c7 100%) !important;
-      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.16);
+      border-left: 4px solid #b91c1c !important;
+      border-color: rgba(185, 28, 28, 0.38) !important;
+      background: linear-gradient(155deg, #fff6f6 0%, #fdeaea 100%) !important;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.12);
     }
+    .pulse-stat-box.ps-live .ps-live-lbl { color: #7f1d1d; }
+    .pulse-stat-box.ps-live .ps-live-val { color: #7f1d1d; }
+    .pulse-stat-box.ps-live .ps-live-sub { color: #991b1b; }
+    body.bo-theme .pulse-stat-box.ps-live {
+      border-left-color: #1d4ed8 !important;
+      border-color: rgba(37, 99, 235, 0.38) !important;
+      background: linear-gradient(155deg, #f0f7ff 0%, #dbeafe 100%) !important;
+      box-shadow: 0 3px 10px rgba(30, 58, 138, 0.13);
+    }
+    body.bo-theme .pulse-stat-box.ps-live .ps-live-lbl { color: #1e3a8a; }
+    body.bo-theme .pulse-stat-box.ps-live .ps-live-val { color: #1e3a8a; }
+    body.bo-theme .pulse-stat-box.ps-live .ps-live-sub { color: #1d4ed8; }
     body.dark-mode .pulse-stat-box.ps-live {
-      background: linear-gradient(155deg, rgba(146, 64, 14, 0.35), rgba(120, 53, 15, 0.48)) !important;
+      background: linear-gradient(155deg, rgba(127, 29, 29, 0.36), rgba(92, 15, 15, 0.48)) !important;
+      border-color: #f87171 !important;
+    }
+    body.dark-mode .pulse-stat-box.ps-live .ps-live-lbl,
+    body.dark-mode .pulse-stat-box.ps-live .ps-live-val,
+    body.dark-mode .pulse-stat-box.ps-live .ps-live-sub { color: #fecaca; }
+    body.bo-theme.dark-mode .pulse-stat-box.ps-live {
+      background: linear-gradient(155deg, rgba(30, 58, 138, 0.42), rgba(23, 37, 84, 0.56)) !important;
+      border-color: #60a5fa !important;
+    }
+    body.bo-theme.dark-mode .pulse-stat-box.ps-live .ps-live-lbl,
+    body.bo-theme.dark-mode .pulse-stat-box.ps-live .ps-live-val,
+    body.bo-theme.dark-mode .pulse-stat-box.ps-live .ps-live-sub { color: #bfdbfe; }
+
+    /* Subtle Theme-Matched Live Highlight for Today / Present-Date Column in Day-wise Report (#tableDaily) */
+    #tableDaily thead tr.single-head th.daily-today-head {
+      background: linear-gradient(180deg, #681010 0%, #4a0808 100%) !important;
+      border-bottom: 3px solid #4ade80 !important;
+      border-left: 2px solid #dc2626 !important;
+      border-right: 2px solid #dc2626 !important;
+    }
+    body.bo-theme #tableDaily thead tr.single-head th.daily-today-head {
+      background: linear-gradient(180deg, #162e6e 0%, #0f1f4d 100%) !important;
+      border-bottom: 3px solid #4ade80 !important;
+      border-left: 2px solid #3b82f6 !important;
+      border-right: 2px solid #3b82f6 !important;
+    }
+    .daily-live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(6, 78, 59, 0.62);
+      border: 1px solid rgba(74, 222, 128, 0.85);
+      color: #dcfce7;
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 9.2px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      animation: pulseLiveBlink 1.35s ease-in-out infinite;
+    }
+    #tableDaily tbody td.daily-today-cell {
+      background: #fff7f7 !important;
+      border-left: 1.5px solid rgba(185, 28, 28, 0.34) !important;
+      border-right: 1.5px solid rgba(185, 28, 28, 0.34) !important;
+      color: #7f1d1d;
+      font-weight: 800;
+    }
+    #tableDaily tbody tr:nth-child(even) td.daily-today-cell {
+      background: #fef0f0 !important;
+    }
+    #tableDaily tbody tr:hover td.daily-today-cell {
+      background: #fde4e4 !important;
+    }
+    #tableDaily tfoot td.daily-today-cell {
+      background: #fee2e2 !important;
+      color: #7f1d1d !important;
+      border-left: 1.5px solid #b91c1c !important;
+      border-right: 1.5px solid #b91c1c !important;
+    }
+    body.bo-theme #tableDaily tbody td.daily-today-cell {
+      background: #f3f8ff !important;
+      border-left: 1.5px solid rgba(37, 99, 235, 0.34) !important;
+      border-right: 1.5px solid rgba(37, 99, 235, 0.34) !important;
+      color: #1e3a8a;
+      font-weight: 800;
+    }
+    body.bo-theme #tableDaily tbody tr:nth-child(even) td.daily-today-cell {
+      background: #e9f3ff !important;
+    }
+    body.bo-theme #tableDaily tbody tr:hover td.daily-today-cell {
+      background: #dcebff !important;
+    }
+    body.bo-theme #tableDaily tfoot td.daily-today-cell {
+      background: #dbeafe !important;
+      color: #1e3a8a !important;
+      border-left: 1.5px solid #1d4ed8 !important;
+      border-right: 1.5px solid #1d4ed8 !important;
+    }
+    body.dark-mode #tableDaily tbody td.daily-today-cell {
+      background: rgba(185, 28, 28, 0.16) !important;
+      border-left-color: rgba(248, 113, 113, 0.50) !important;
+      border-right-color: rgba(248, 113, 113, 0.50) !important;
+      color: #fecaca;
+    }
+    body.bo-theme.dark-mode #tableDaily tbody td.daily-today-cell {
+      background: rgba(37, 99, 235, 0.18) !important;
+      border-left-color: rgba(96, 165, 250, 0.55) !important;
+      border-right-color: rgba(96, 165, 250, 0.55) !important;
+      color: #bfdbfe;
+    }
+    .daily-day-card.dc-today-live {
+      border-top: 3.5px solid #16a34a !important;
+      border-color: rgba(185, 28, 28, 0.42) !important;
+      background: linear-gradient(155deg, #fff6f6 0%, #fdeaea 100%) !important;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.10);
+    }
+    body.bo-theme .daily-day-card.dc-today-live {
+      border-top-color: #16a34a !important;
+      border-color: rgba(37, 99, 235, 0.42) !important;
+      background: linear-gradient(155deg, #f2f8ff 0%, #e1efff 100%) !important;
+      box-shadow: 0 3px 10px rgba(30, 58, 138, 0.12);
+    }
+    .daily-day-card.dc-today-live .ddc-tag {
+      background: #dcfce7 !important;
+      color: #065f46 !important;
+      border: 1px solid #4ade80;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .daily-today-val-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
     }
 
     /* Last 3 Weeks % Growth Arrow Progression Cell (x% -> y% -> z%) */
@@ -13487,15 +13655,23 @@
         ? `<div class="preview-box" style="margin:0 0 8px;font-size:12.5px;">ℹ️ Split sheets not initialized yet. Enter Admin Mode and click <strong>⚡ Setup Split Sheets</strong>.</div>`
         : `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:7px;font-size:12px;color:var(--muted);font-weight:700;"><span>📦 Compiled Baseline Up To: <strong style="color:var(--text);">${esc(wkCfg.compiledUpToDate || '2026-12-13')}</strong> • Showing Last ${chronoSlots.length} Working Days (Oldest → Today)</span><span>${isBO ? 'Daily Streams: PLI, RPLI & PO Booking (POSB/TD/IPPB/Aadhar updated period-wise)' : 'Daily Streams: Domestic, Parcel & Int. Mails (POSB updated period-wise)'}</span></div>`;
 
+      // Identify the live/present working-day slot (Slot 1 = newest working day, e.g., 21.12.2026)
+      const liveDaySlotObj = chronoSlots.slice().reverse().find(sl => !sl.isHoliday) || null;
+      const liveDaySlotIdx = liveDaySlotObj ? liveDaySlotObj.slotIdx : -1;
+
       const stripCards = chronoSlots.map(sl => {
         const val = slotTotals[sl.slotIdx] || 0;
-        const isTodaySlot = (sl.slotIdx === 0);
-        const cls = sl.isHoliday ? 'dc-holiday' : (sl.isWorkingSunday ? 'dc-sun-work' : (val > 0 ? 'dc-active' : 'dc-empty'));
-        const tag = sl.isHoliday ? 'HOLIDAY' : (sl.isWorkingSunday ? '★ WORK SUN' : (isTodaySlot ? 'LATEST' : (val > 0 ? 'DONE' : 'AWAITING')));
+        const isTodaySlot = (sl.slotIdx === liveDaySlotIdx && !sl.isHoliday);
+        const cls = sl.isHoliday ? 'dc-holiday' : (isTodaySlot ? 'dc-today-live' : (sl.isWorkingSunday ? 'dc-sun-work' : (val > 0 ? 'dc-active' : 'dc-empty')));
+        const tagHtml = sl.isHoliday
+          ? 'HOLIDAY'
+          : (isTodaySlot
+              ? `<span class="pulse-live-dot sm"></span>UPDATING`
+              : (sl.isWorkingSunday ? '★ WORK SUN' : (val > 0 ? 'DONE' : 'AWAITING')));
         return `<div class="daily-day-card ${cls}">
-          <div class="ddc-top"><span>${esc(sl.dayName)} • ${esc(sl.shortDate)}</span><span class="ddc-tag">${esc(tag)}</span></div>
+          <div class="ddc-top"><span>${esc(sl.dayName)} • ${esc(sl.shortDate)}</span><span class="ddc-tag">${tagHtml}</span></div>
           <div class="ddc-val">${sl.isHoliday ? '—' : fmtMetric(val)}</div>
-          <div class="ddc-sub">${sl.isHoliday ? 'Marked Holiday' : (sl.updatedAt ? ('Till ' + esc(sl.updatedAt)) : (isTodaySlot ? 'Latest Working Day' : ('Day ' + (sl.slotIdx + 1))))}</div>
+          <div class="ddc-sub">${sl.isHoliday ? 'Marked Holiday' : (sl.updatedAt ? ('Updating • Till ' + esc(sl.updatedAt)) : (isTodaySlot ? 'Live • Updating' : ('Day ' + (sl.slotIdx + 1))))}</div>
         </div>`;
       }).join('');
       document.getElementById('dailyWeekBanner').innerHTML = splitNotice + `<div class="daily-7-grid" style="grid-template-columns:repeat(${Math.max(1, Math.min(7, chronoSlots.length))},minmax(0,1fr));">${stripCards}</div>`;
@@ -13519,11 +13695,25 @@
       }).join('');
       document.getElementById('dailyMiniChart').innerHTML = `<svg width="${bw}" height="${bh}" viewBox="0 0 ${bw} ${bh}" style="width:100%;max-width:960px;min-width:600px;height:auto;display:block;margin:0 auto;"><rect x="${pL}" y="${pT}" width="${cW}" height="${cH}" rx="7" fill="${isDarkMode()?'rgba(15,23,42,0.45)':'rgba(255,251,235,0.55)'}" stroke="${isDarkMode()?'#334155':'#e5dfd8'}"/>${barsSvg}</svg>`;
 
-      // 3. Chronological Matrix Table (Oldest -> Today)
-      const headDays = chronoSlots.map(sl =>
-        `<th class="num ${sl.isHoliday ? 'daily-hol-head' : ''}">${esc(sl.shortDate)}<div style="font-size:10.5px;font-weight:600;opacity:0.9;">${esc(sl.dayName)}${sl.isHoliday ? ' (Hol.)' : (sl.isWorkingSunday ? ' ★' : '')}</div></th>`
-      ).join('');
+      // 3. Chronological Matrix Table (Oldest -> Today, with Today/Present Day subtly highlighted & blinking green dot)
+      const headDays = chronoSlots.map(sl => {
+        const isLiveCol = (!sl.isHoliday && sl.slotIdx === liveDaySlotIdx);
+        const liveSub = isLiveCol
+          ? `<div class="daily-live-tag"><span class="pulse-live-dot sm"></span>${sl.updatedAt ? ('Till ' + esc(sl.updatedAt)) : 'Updating'}</div>`
+          : '';
+        return `<th class="num ${sl.isHoliday ? 'daily-hol-head' : (isLiveCol ? 'daily-today-head' : '')}">${esc(sl.shortDate)}<div style="font-size:10.5px;font-weight:600;opacity:0.9;">${esc(sl.dayName)}${sl.isHoliday ? ' (Hol.)' : (sl.isWorkingSunday ? ' ★' : '')}</div>${liveSub}</th>`;
+      }).join('');
       document.getElementById('dailyHead').innerHTML = `<tr class="single-head"><th>${isOff ? 'Office Name' : (bySub ? 'Sub-Division Name' : 'Division Name')}</th>${showDivCol ? '<th>Division</th>' : ''}<th class="num">${isOff ? 'Type' : (isBO ? 'BOs' : 'POs')}</th>${headDays}<th class="num anubandh-col-head">7-Day Total</th><th class="num">Daily Avg.</th></tr>`;
+
+      const renderDailyCell = (sl, val) => {
+        if (sl.isHoliday) return `<td class="center daily-hol-cell">Hol.</td>`;
+        const isLiveCol = (sl.slotIdx === liveDaySlotIdx);
+        const disp = val ? fmtMetric(val) : '<span style="color:var(--muted)">0</span>';
+        if (isLiveCol) {
+          return `<td class="num daily-today-cell"><span class="daily-today-val-wrap"><span class="pulse-live-dot sm"></span><span>${disp}</span></span></td>`;
+        }
+        return `<td class="num">${disp}</td>`;
+      };
 
       let bodyHtml = '';
       if (isOff) {
@@ -13535,7 +13725,7 @@
         const limKey = 'daily_off', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
         const shown = sortedOff.length > lim ? sortedOff.slice(0, lim) : sortedOff;
         const rem = sortedOff.length - shown.length;
-        bodyHtml = shown.map(it => `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(it.officeId)}')">${esc(it.poName)}</a></td><td class="center">${formatOfficeTypeBadge(it.officeType)}</td>${chronoSlots.map(sl => sl.isHoliday ? `<td class="center daily-hol-cell">Hol.</td>` : `<td class="num">${it.valsBySlot[sl.slotIdx] ? fmtMetric(it.valsBySlot[sl.slotIdx]) : '<span style="color:var(--muted)">0</span>'}</td>`).join('')}<td class="num anubandh-col-cell"><strong>${fmtMetric(it.tot)}</strong></td><td class="num">${fmtMetric(it.tot / activeDayCnt)}</td></tr>`).join('')
+        bodyHtml = shown.map(it => `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(it.officeId)}')">${esc(it.poName)}</a></td><td class="center">${formatOfficeTypeBadge(it.officeType)}</td>${chronoSlots.map(sl => renderDailyCell(sl, it.valsBySlot[sl.slotIdx])).join('')}<td class="num anubandh-col-cell"><strong>${fmtMetric(it.tot)}</strong></td><td class="num">${fmtMetric(it.tot / activeDayCnt)}</td></tr>`).join('')
           + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${chronoSlots.length + 4}">Showing ${shown.length} of ${sortedOff.length} offices <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderDailyMonitor()">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${sortedOff.length};renderDailyMonitor()">Show All (${sortedOff.length})</button></td></tr>` : '');
       } else {
         const grpMap = {};
@@ -13552,21 +13742,29 @@
           const g = grpMap[gk];
           const tot = chronoSlots.reduce((a, sl) => a + (sl.isHoliday ? 0 : g.slots[sl.slotIdx]), 0);
           const divNm = showDivCol ? (g.div || getParentDivForSub(gk)).replace(/\s*Division$/i, '') : '';
-          return `<tr><td><strong>${esc(gk)}</strong></td>${showDivCol ? `<td>${esc(divNm)}</td>` : ''}<td class="num">${g.cnt}</td>${chronoSlots.map(sl => sl.isHoliday ? `<td class="center daily-hol-cell">Hol.</td>` : `<td class="num">${g.slots[sl.slotIdx] ? fmtMetric(g.slots[sl.slotIdx]) : '<span style="color:var(--muted)">0</span>'}</td>`).join('')}<td class="num anubandh-col-cell"><strong>${fmtMetric(tot)}</strong></td><td class="num">${fmtMetric(tot / activeDayCnt)}</td></tr>`;
+          return `<tr><td><strong>${esc(gk)}</strong></td>${showDivCol ? `<td>${esc(divNm)}</td>` : ''}<td class="num">${g.cnt}</td>${chronoSlots.map(sl => renderDailyCell(sl, g.slots[sl.slotIdx])).join('')}<td class="num anubandh-col-cell"><strong>${fmtMetric(tot)}</strong></td><td class="num">${fmtMetric(tot / activeDayCnt)}</td></tr>`;
         }).join('');
       }
       document.getElementById('dailyBody').innerHTML = bodyHtml || `<tr><td colspan="${chronoSlots.length + 5}" class="center" style="padding:16px;color:var(--muted);">No daily figures entered yet for the rolling 7 working days.</td></tr>`;
 
       const grandTot = chronoSlots.reduce((a, sl) => a + (sl.isHoliday ? 0 : (slotTotals[sl.slotIdx] || 0)), 0);
-      document.getElementById('dailyFoot').innerHTML = `<tr><td>Total</td>${showDivCol ? '<td>All 9 Div.</td>' : ''}<td class="${isOff ? 'center' : 'num'}">${scoped.length}</td>${chronoSlots.map(sl => sl.isHoliday ? `<td class="center daily-hol-cell">Hol.</td>` : `<td class="num">${fmtMetric(slotTotals[sl.slotIdx] || 0)}</td>`).join('')}<td class="num anubandh-col-cell">${fmtMetric(grandTot)}</td><td class="num">${fmtMetric(grandTot / activeDayCnt)}</td></tr>`;
+      document.getElementById('dailyFoot').innerHTML = `<tr><td>Total</td>${showDivCol ? '<td>All 9 Div.</td>' : ''}<td class="${isOff ? 'center' : 'num'}">${scoped.length}</td>${chronoSlots.map(sl => {
+        if (sl.isHoliday) return `<td class="center daily-hol-cell">Hol.</td>`;
+        const isLiveCol = (sl.slotIdx === liveDaySlotIdx);
+        return isLiveCol
+          ? `<td class="num daily-today-cell"><span class="daily-today-val-wrap"><span class="pulse-live-dot sm"></span><span>${fmtMetric(slotTotals[sl.slotIdx] || 0)}</span></span></td>`
+          : `<td class="num">${fmtMetric(slotTotals[sl.slotIdx] || 0)}</td>`;
+      }).join('')}<td class="num anubandh-col-cell">${fmtMetric(grandTot)}</td><td class="num">${fmtMetric(grandTot / activeDayCnt)}</td></tr>`;
       applyTableSortingTo('#tableDaily'); applyDirectTableDomFilter('daily');
     }
 
     function downloadDailyExcel() {
       const tbl = document.getElementById('tableDaily'); if (!tbl) return;
       const title = document.getElementById('dailyReportTitle').textContent || 'Day-wise Performance';
-      const hdrBg = reportType === 'BO' ? '#1e3a8a' : '#7f1d1d';
-      const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:${hdrBg};color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}</style></head><body><h2>${esc(title)}</h2>${tbl.outerHTML}</body></html>`;
+      const isBoD = (reportType === 'BO');
+      const hdrBg = isBoD ? '#1e3a8a' : '#7f1d1d';
+      const tdHiBg = isBoD ? '#e9f3ff' : '#fef0f0';
+      const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:${hdrBg};color:#fff;border:1px solid #999;padding:5px;}th.daily-today-head{background:${isBoD?'#162e6e':'#5c0c0c'};}td{border:1px solid #ccc;padding:4px 6px;}td.daily-today-cell{background:${tdHiBg};font-weight:bold;}</style></head><body><h2>${esc(title)}</h2>${tbl.outerHTML}</body></html>`;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['\ufeff' + htmlDoc], { type:'application/vnd.ms-excel;charset=utf-8;' }));
       a.download = `Last7WorkingDays_${reportType==='BO'?'SDBU':'DBU'}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.xls`;
@@ -13576,7 +13774,7 @@
       const title = document.getElementById('dailyReportTitle').textContent || 'Day-wise Performance';
       const tbl = document.getElementById('tableDaily').outerHTML;
       const w = window.open('', '_blank'); if (!w) return alert('Please allow pop-ups.');
-      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Georgia,serif;font-size:11px;margin:0;}h2{font-family:Cambria,serif;font-size:15px;color:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};margin:0 0 8px;}table{width:100%;border-collapse:collapse;font-size:10.5px;}th,td{border:1px solid #cbd5e1;padding:4px 6px;}thead th{background:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};color:#fff;-webkit-print-color-adjust:exact;}td.num,th.num{text-align:right;font-family:'Roboto',sans-serif;}tfoot td{font-weight:bold;background:#fef2f2;}</style></head><body><h2>${esc(title)}</h2>${tbl}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Georgia,serif;font-size:11px;margin:0;}h2{font-family:Cambria,serif;font-size:15px;color:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};margin:0 0 8px;}table{width:100%;border-collapse:collapse;font-size:10.5px;}th,td{border:1px solid #cbd5e1;padding:4px 6px;}thead th{background:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};color:#fff;-webkit-print-color-adjust:exact;}thead th.daily-today-head{background:${reportType==='BO'?'#162e6e':'#5c0c0c'}!important;}td.daily-today-cell{background:${reportType==='BO'?'#e9f3ff':'#fef0f0'}!important;font-weight:bold;-webkit-print-color-adjust:exact;}td.num,th.num{text-align:right;font-family:'Roboto',sans-serif;}tfoot td{font-weight:bold;background:#fef2f2;}</style></head><body><h2>${esc(title)}</h2>${tbl}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
       w.document.close();
     }
 
@@ -13813,13 +14011,13 @@
         const by = baseY - bh;
         const frac = n > 1 ? (i / (n - 1)) : 1;
         const fillCol = isLast
-          ? (v > 0 ? '#f59e0b' : 'rgba(245,158,11,0.45)')
+          ? (v > 0 ? '#16a34a' : 'rgba(22,163,74,0.38)')
           : `rgba(${baseRgb},${(0.32 + frac * 0.56).toFixed(2)})`;
-        const bStroke = isLast ? '#b45309' : strokeStd;
+        const bStroke = isLast ? '#15803d' : strokeStd;
         const dayNum = String(dates[i] || '').replace(/\D.*/, '') || String(i + 1);
         return `<g>
           <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="2.5" fill="${fillCol}" stroke="${bStroke}" stroke-width="${isLast ? 1.2 : 0.7}"/>
-          <text x="${cx.toFixed(1)}" y="${(H - 2).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="8.8" font-weight="${isLast ? '900' : '700'}" fill="${isLast ? (dark ? '#fde047' : '#92400e') : (dark ? '#94a3b8' : '#64748b')}">${esc(dayNum)}</text>
+          <text x="${cx.toFixed(1)}" y="${(H - 2).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="8.8" font-weight="${isLast ? '900' : '700'}" fill="${isLast ? (dark ? '#4ade80' : '#15803d') : (dark ? '#94a3b8' : '#64748b')}">${esc(dayNum)}</text>
         </g>`;
       }).join('');
 
@@ -13831,7 +14029,7 @@
 
     function formatPulsePctBadge(curVal, prevVal, isLiveSlot) {
       if (isLiveSlot && curVal <= 0) {
-        return `<span class="pulse-pct-hi updating">⏳ Updating...</span>`;
+        return `<span class="pulse-pct-hi updating"><span class="pulse-live-dot sm"></span>Updating...</span>`;
       }
       if (prevVal <= 0 && curVal <= 0) {
         return `<span class="pulse-pct-hi flat">— 0.0%</span>`;
@@ -14038,7 +14236,7 @@
       document.getElementById('pulseKpiBanner').innerHTML = `
         <div class="pulse-stat-box"><div class="pulse-stat-lbl">${esc(d2Lbl)}</div><div class="pulse-stat-val">${esc(fmtMetric(d2Tot))}</div><div class="pulse-stat-sub">${scoped.length} ${isBO ? 'BOs' : 'Offices'}</div></div>
         <div class="pulse-stat-box ${d1Tot > d2Tot ? 'ps-up' : (d1Tot < d2Tot ? 'ps-dn' : '')}"><div class="pulse-stat-lbl">${esc(d1Lbl)}</div><div class="pulse-stat-val" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>${esc(fmtMetric(d1Tot))}</span>${d1VsD2Badge}</div><div class="pulse-stat-sub">vs ${esc(d2Short)}</div></div>
-        <div class="pulse-stat-box ps-live"><div class="pulse-stat-lbl" style="color:#92400e;display:flex;align-items:center;justify-content:space-between;gap:6px;"><span>${esc(d0Lbl)}</span><span class="pulse-live-pill" style="margin-top:0;font-size:9.2px;"><span class="pulse-live-dot"></span>${esc(d0LiveTag)}</span></div><div class="pulse-stat-val" style="color:#78350f;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>${esc(fmtMetric(d0Tot))}</span>${d0VsD1Badge}</div><div class="pulse-stat-sub" style="color:#92400e;">vs ${esc(d1Short)} (Still Updating)</div></div>
+        <div class="pulse-stat-box ps-live"><div class="pulse-stat-lbl ps-live-lbl" style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span>${esc(d0Lbl)}</span><span class="pulse-live-pill" style="margin-top:0;font-size:9.2px;"><span class="pulse-live-dot sm"></span>${esc(d0LiveTag)}</span></div><div class="pulse-stat-val ps-live-val" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>${esc(fmtMetric(d0Tot))}</span>${d0VsD1Badge}</div><div class="pulse-stat-sub ps-live-sub">vs ${esc(d1Short)} (Still Updating)</div></div>
         <div class="pulse-stat-box"><div class="pulse-stat-lbl">Last 3 Weeks % Growth</div><div class="pulse-stat-val" style="font-size:15.5px;color:#1e3a8a;">${esc(totW3Text)}</div><div class="pulse-stat-sub">${esc(totW3Sub)}</div></div>`;
 
       document.getElementById('pulseTopChart').innerHTML = build7DayAreaLineSVG(dayTotals, fmtMetric, isBO, 'pulseGradTop');
@@ -14108,7 +14306,7 @@
           ${showDivCol ? `<td>${esc(rm.div)}</td>` : ''}
           <td class="num"><span class="pulse-val-d2">${esc(fmtMetric(rm.d2V))}</span></td>
           <td class="num"><div class="pulse-day-cell"><span class="pulse-val-main">${esc(fmtMetric(rm.d1V))}</span>${formatPulsePctBadge(rm.d1V, rm.d2V, false)}</div></td>
-          <td class="num pulse-live-col-cell"><div class="pulse-day-cell"><span class="pulse-live-val-row"><span class="pulse-live-dot ${rm.d0V > 0 ? '' : 'amber'}"></span><span class="pulse-live-val">${esc(fmtMetric(rm.d0V))}</span></span>${formatPulsePctBadge(rm.d0V, rm.d1V, true)}</div></td>
+          <td class="num pulse-live-col-cell"><div class="pulse-day-cell"><span class="pulse-live-val-row"><span class="pulse-live-dot"></span><span class="pulse-live-val">${esc(fmtMetric(rm.d0V))}</span></span>${formatPulsePctBadge(rm.d0V, rm.d1V, true)}</div></td>
           <td class="center">${formatPulse3WeekCell(rm.w3Pts)}</td>
           <td class="pulse-spark-cell">${buildInline7DayBarSVG(rm.series, dateLabels, isBO, fmtMetric, 'r' + idx)}</td>
         </tr>`;
@@ -14119,7 +14317,7 @@
         ${showDivCol ? '<td>All 9 Div.</td>' : ''}
         <td class="num">${esc(fmtMetric(d2Tot))}</td>
         <td class="num"><div class="pulse-day-cell"><span>${esc(fmtMetric(d1Tot))}</span>${formatPulsePctBadge(d1Tot, d2Tot, false)}</div></td>
-        <td class="num pulse-live-col-cell"><div class="pulse-day-cell"><span class="pulse-live-val-row"><span class="pulse-live-dot ${d0Tot > 0 ? '' : 'amber'}"></span><span class="pulse-live-val">${esc(fmtMetric(d0Tot))}</span></span>${formatPulsePctBadge(d0Tot, d1Tot, true)}</div></td>
+        <td class="num pulse-live-col-cell"><div class="pulse-day-cell"><span class="pulse-live-val-row"><span class="pulse-live-dot"></span><span class="pulse-live-val">${esc(fmtMetric(d0Tot))}</span></span>${formatPulsePctBadge(d0Tot, d1Tot, true)}</div></td>
         <td class="center">${formatPulse3WeekCell(totW3Pts)}</td>
         <td class="pulse-spark-cell">${buildInline7DayBarSVG(dayTotals.map(d => d.val), dateLabels, isBO, fmtMetric, 'ft')}</td>
       </tr>`;
@@ -14146,8 +14344,11 @@
       const title = document.getElementById('pulseReportTitle').textContent || 'Daily Pulse Report';
       const clone = tbl.cloneNode(true);
       clone.querySelectorAll('.pulse-spark-cell, th:last-child').forEach(el => el.remove());
-      const hdrBg = reportType === 'BO' ? '#1e3a8a' : '#7f1d1d';
-      const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:${hdrBg};color:#fff;border:1px solid #999;padding:5px;}th.pulse-live-col-head{background:#b45309;color:#fffbeb;}td{border:1px solid #ccc;padding:4px 6px;}td.pulse-live-col-cell{background:#fef3c7;font-weight:bold;}</style></head><body><h2>${esc(title)}</h2>${clone.outerHTML}</body></html>`;
+      const isBoExp = (reportType === 'BO');
+      const hdrBg = isBoExp ? '#1e3a8a' : '#7f1d1d';
+      const liveHdBg = isBoExp ? '#162e6e' : '#5c0c0c';
+      const liveTdBg = isBoExp ? '#e8f3ff' : '#fdeaea';
+      const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:${hdrBg};color:#fff;border:1px solid #999;padding:5px;}th.pulse-live-col-head{background:${liveHdBg};color:#fff;}td{border:1px solid #ccc;padding:4px 6px;}td.pulse-live-col-cell{background:${liveTdBg};font-weight:bold;}</style></head><body><h2>${esc(title)}</h2>${clone.outerHTML}</body></html>`;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['\ufeff' + htmlDoc], { type:'application/vnd.ms-excel;charset=utf-8;' }));
       a.download = `Daily_Pulse_${reportType === 'BO' ? 'SDBU' : 'DBU'}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.xls`;
@@ -14159,7 +14360,7 @@
       const chartHtml = document.getElementById('pulseTopChart').innerHTML;
       const tblHtml = document.getElementById('tablePulse').outerHTML;
       const w = window.open('', '_blank'); if (!w) return alert('Please allow pop-ups.');
-      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Georgia,serif;font-size:11px;margin:0;}h2{font-family:Cambria,serif;font-size:15px;color:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};margin:0 0 8px;}table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:middle;}thead th{background:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};color:#fff;-webkit-print-color-adjust:exact;}thead th.pulse-live-col-head{background:#b45309!important;color:#fffbeb!important;}td.pulse-live-col-cell{background:#fef3c7!important;border-left:2px solid #f59e0b;border-right:2px solid #f59e0b;-webkit-print-color-adjust:exact;}td.num,th.num{text-align:right;font-family:'Roboto',sans-serif;}td.center,th.center{text-align:center;}.pulse-day-cell{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;}.pulse-pct-hi{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:bold;}.pulse-pct-hi.up{background:#dcfce7;color:#14532d;}.pulse-pct-hi.dn{background:#fee2e2;color:#991b1b;}.pulse-pct-hi.flat{background:#f1f5f9;color:#475569;}.pulse-w3-chain{font-family:'Roboto',sans-serif;font-weight:bold;font-size:10.5px;}.pulse-w3-arr{color:#d97706;}.pulse-w3-sub{font-size:9px;color:#475569;}tfoot td{font-weight:bold;background:#fef2f2;-webkit-print-color-adjust:exact;}</style></head><body><h2>${esc(title)}</h2>${chartHtml}${tblHtml}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Georgia,serif;font-size:11px;margin:0;}h2{font-family:Cambria,serif;font-size:15px;color:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};margin:0 0 8px;}table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:middle;}thead th{background:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};color:#fff;-webkit-print-color-adjust:exact;}thead th.pulse-live-col-head{background:${reportType==='BO'?'#162e6e':'#5c0c0c'}!important;color:#fff!important;}td.pulse-live-col-cell{background:${reportType==='BO'?'#e8f3ff':'#fdeaea'}!important;border-left:2px solid ${reportType==='BO'?'#2563eb':'#b91c1c'};border-right:2px solid ${reportType==='BO'?'#2563eb':'#b91c1c'};-webkit-print-color-adjust:exact;}td.num,th.num{text-align:right;font-family:'Roboto',sans-serif;}td.center,th.center{text-align:center;}.pulse-day-cell{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;}.pulse-pct-hi{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:bold;}.pulse-pct-hi.up{background:#dcfce7;color:#14532d;}.pulse-pct-hi.dn{background:#fee2e2;color:#991b1b;}.pulse-pct-hi.flat{background:#f1f5f9;color:#475569;}.pulse-w3-chain{font-family:'Roboto',sans-serif;font-weight:bold;font-size:10.5px;}.pulse-w3-arr{color:#d97706;}.pulse-w3-sub{font-size:9px;color:#475569;}tfoot td{font-weight:bold;background:#fef2f2;-webkit-print-color-adjust:exact;}</style></head><body><h2>${esc(title)}</h2>${chartHtml}${tblHtml}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
       w.document.close();
     }
 
