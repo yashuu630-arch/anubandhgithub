@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v50-CleanBarConnections-7DayBarConn-SmoothCollapsibleTableFilterDrawer -->
+  <!-- v51-SdbuDailyConnPct-CleanDbuChartsInPerfCard -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10656,6 +10656,7 @@
 
     function aggregateSummaryBuckets(buckets, divFilter, subFilter, sc) {
       const a = emptyBucket(sc);
+      const isBoSchema = (sc === BO_SCHEMA);
       const dN = divFilter ? normDiv(divFilter) : '', sN = subFilter ? normSub(subFilter) : '';
       (buckets || []).forEach(b => {
         if (dN && normDiv(b.division) !== dN) return;
@@ -10664,7 +10665,7 @@
         a.anubandh += b.anubandh || 0;
         sc.forEach(s => {
           let tVal = b[s.key + 'Tgt'] || 0;
-          if (reportType === 'BO' && (b.pos || 0) > 0) {
+          if (isBoSchema && (b.pos || 0) > 0) {
             if (s.key === 'm1') tVal = (b.pos || 0) * 100;
             else if (s.key === 'm2') tVal = (b.pos || 0) * 50;
           }
@@ -11187,14 +11188,17 @@
       const W = Math.max(540, pts.length * 98 + 110), H = 260;
       const pL = 48, pR = 26, pT = 28, pB = 50, cW = W - pL - pR, cH = H - pT - pB, fY = pT + cH;
       const maxActual = Math.max(10, ...pts.map(p => Number(p.val || 0)));
-      const yCap = maxActual > 100 ? Math.ceil(maxActual / 20) * 20 : Math.max(25, Math.min(100, Math.ceil((maxActual + 5) / 10) * 10));
+      const yCap = maxActual > 100
+        ? Math.ceil(maxActual / 25) * 25
+        : Math.max(25, Math.min(100, Math.ceil((maxActual + 5) / 10) * 10));
       const yOf = v => fY - (Math.min(yCap, Math.max(0, Number(v || 0))) / yCap) * cH;
       const n = pts.length;
       const xOf = i => n === 1 ? (pL + cW / 2) : (pL + (i / (n - 1)) * cW);
 
       const gridColor = dark ? '#334155' : '#D3D9D4';
       const lblColor = dark ? '#cbd5e1' : '#2E3944';
-      const step = yCap <= 30 ? 5 : (yCap <= 60 ? 10 : 20);
+      const rawStep = yCap / 5;
+      const step = yCap <= 30 ? 5 : (yCap <= 60 ? 10 : (yCap <= 100 ? 20 : Math.max(25, Math.ceil(rawStep / 25) * 25)));
       let gridSvg = `<rect x="${pL}" y="${pT}" width="${cW}" height="${cH}" rx="7" fill="${dark ? 'rgba(15,23,42,0.45)' : '#F8FAF8'}" stroke="${gridColor}"/>`;
       for (let v = 0; v <= yCap; v += step) {
         const y = yOf(v);
@@ -11236,7 +11240,7 @@
         </g>`;
       }).join('');
 
-      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:100%;min-width:440px;height:auto;display:block;margin:0 auto;">
+      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;min-width:${Math.min(W, 440)}px;height:auto;display:block;margin:0 auto;">
         <defs><linearGradient id="pcG_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${accentCol}" stop-opacity="0.24"/><stop offset="100%" stop-color="${accentCol}" stop-opacity="0.02"/></linearGradient></defs>
         ${gridSvg}
         ${areaD ? `<path d="${areaD}" fill="url(#pcG_${uid})"/>` : ''}
@@ -11278,6 +11282,15 @@
       const fmtM = val => actDailyPill.isConn ? (fmtConn(val) + 'c') : (actDailyPill.isRupee ? ('₹' + fmt(val)) : fmt(val));
 
       const scopedDaily = getScopedDailyItems(isBO, dN, sN, oid);
+      const scopedTgt = (() => {
+        if (isBO) {
+          if (actDailyPill.key === 'boConn') return scopedDaily.length * 300; // 100c PLI + 100c RPLI + 100c PO Booking per BO
+          if (actDailyPill.key === 'pli')    return scopedDaily.length * 50000;
+          if (actDailyPill.key === 'rpli')   return scopedDaily.length * 50000;
+          if (actDailyPill.key === 'book')   return scopedDaily.length * 5000;
+        }
+        return 0;
+      })();
       const dayTotals = chronoSlots.map(sl => {
         let sum = 0;
         for (let i = 0; i < scopedDaily.length; i++) sum += getVal(scopedDaily[i].raw, sl.slotIdx);
@@ -11286,7 +11299,8 @@
           if (actDailyPill.isConn) conn = Math.round(sum);
           else if (actDailyPill.perConn > 0) conn = Math.round(sum / actDailyPill.perConn);
         }
-        return { slot: sl, val: sum, conn, isConnMetric: Boolean(actDailyPill.isConn) };
+        const achPct = scopedTgt > 0 ? (sum / scopedTgt) * 100 : null;
+        return { slot: sl, val: sum, conn, achPct, isConnMetric: Boolean(actDailyPill.isConn) };
       });
       const grand7 = dayTotals.reduce((a, d) => a + d.val, 0);
       let curIdx = dayTotals.length - 1;
@@ -13076,6 +13090,15 @@
       const fmtMetric = val => activePill.isConn ? (fmtConn(val) + 'c') : (activePill.isRupee ? ('₹' + fmt(val)) : fmt(val));
 
       const scoped = getScopedDailyItems(isBO, dN, sN, selOid);
+      const scopedTgt = (() => {
+        if (isBO) {
+          if (activePill.key === 'boConn') return scoped.length * 300;
+          if (activePill.key === 'pli')    return scoped.length * 50000;
+          if (activePill.key === 'rpli')   return scoped.length * 50000;
+          if (activePill.key === 'book')   return scoped.length * 5000;
+        }
+        return 0;
+      })();
 
       const dayTotals = chronoSlots.map(sl => {
         let sum = 0;
@@ -13085,7 +13108,8 @@
           if (activePill.isConn) conn = Math.round(sum);
           else if (activePill.perConn > 0) conn = Math.round(sum / activePill.perConn);
         }
-        return { slot: sl, val: sum, conn, isConnMetric: Boolean(activePill.isConn) };
+        const achPct = scopedTgt > 0 ? (sum / scopedTgt) * 100 : null;
+        return { slot: sl, val: sum, conn, achPct, isConnMetric: Boolean(activePill.isConn) };
       });
       // Determine Present Day (latest date with data, or rightmost chronological day) and Previous Day
       let curIdx = dayTotals.length - 1;
@@ -13119,26 +13143,29 @@
       const strokeCol = customStroke || (up ? '#15803d' : '#b91c1c');
       const fillTop = customStroke ? 'rgba(27,54,93,0.22)' : (up ? 'rgba(22,163,74,0.26)' : 'rgba(220,38,38,0.22)');
       const fillBot = customStroke ? 'rgba(27,54,93,0.02)' : (up ? 'rgba(22,163,74,0.02)' : 'rgba(220,38,38,0.02)');
-      const ptsExt = pts.map((p, i) => ({ ...p, conn: dayTotals[i].conn, isConnMetric: dayTotals[i].isConnMetric }));
+      const ptsExt = pts.map((p, i) => ({
+        ...p,
+        conn: dayTotals[i].conn,
+        achPct: dayTotals[i].achPct,
+        isConnMetric: dayTotals[i].isConnMetric
+      }));
       const pathD = ptsExt.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
       const areaD = `${pathD} L ${ptsExt[ptsExt.length - 1].x.toFixed(1)} ${baseY} L ${ptsExt[0].x.toFixed(1)} ${baseY} Z`;
 
-      // Light, Same-Hue Progressive-Intensity Vertical Bars underneath Line Chart (Royal Blue for SDBU, Warm Crimson for DBU)
+      // Progressive Royal-Blue vertical bars ONLY for SDBU (holds Connections count; keeps DBU clean without empty red strips!)
       const xStep7 = n > 1 ? (cW / (n - 1)) : 120;
       const barW7 = isLg ? Math.min(62, Math.max(30, xStep7 * 0.42)) : Math.min(36, Math.max(20, xStep7 * 0.34));
-      const barBaseRgb = isBO ? '37,99,235' : '185,28,28';
-      const barStrokeCol = isBO ? '#60a5fa' : '#fca5a5';
-      const barTextCol = dark ? '#e0f2fe' : (isBO ? '#1e3a8a' : '#7f1d1d');
+      const barTextCol = dark ? '#e0f2fe' : '#1e3a8a';
       const hasConnData = Boolean(isBO && ptsExt.some(p => typeof p.conn === 'number'));
 
-      const bars7Svg = ptsExt.map((p, i) => {
+      const bars7Svg = hasConnData ? ptsExt.map((p, i) => {
         const bH = Math.max(0, baseY - p.y);
         const frac = n > 1 ? (i / (n - 1)) : 1;
         const fillOp = (0.14 + frac * 0.24).toFixed(2);
         const strokeOp = (0.28 + frac * 0.30).toFixed(2);
         const bx = p.x - barW7 / 2;
         let connLblSvg = '';
-        if (hasConnData && typeof p.conn === 'number') {
+        if (typeof p.conn === 'number') {
           const cTxt = isLg ? (fmtConn(p.conn) + ' conn.') : (fmtConn(p.conn) + 'c');
           const ty = bH >= (isLg ? 32 : 20)
             ? Math.min(baseY - (isLg ? 10 : 6), p.y + Math.max(isLg ? 22 : 14, bH * 0.54))
@@ -13146,10 +13173,10 @@
           connLblSvg = `<text x="${p.x.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isLg ? 11.8 : 9.8}" font-weight="800" fill="${barTextCol}" stroke="${dark ? '#0f172a' : '#ffffff'}" stroke-width="2.4" paint-order="stroke">${esc(cTxt)}</text>`;
         }
         return `<g>
-          ${bH > 1 ? `<rect x="${bx.toFixed(1)}" y="${p.y.toFixed(1)}" width="${barW7.toFixed(1)}" height="${bH.toFixed(1)}" rx="${isLg ? 6 : 4}" fill="rgba(${barBaseRgb},${fillOp})" stroke="${barStrokeCol}" stroke-opacity="${strokeOp}" stroke-width="1.2"/>` : ''}
+          ${bH > 1 ? `<rect x="${bx.toFixed(1)}" y="${p.y.toFixed(1)}" width="${barW7.toFixed(1)}" height="${bH.toFixed(1)}" rx="${isLg ? 6 : 4}" fill="rgba(37,99,235,${fillOp})" stroke="#60a5fa" stroke-opacity="${strokeOp}" stroke-width="1.2"/>` : ''}
           ${connLblSvg}
         </g>`;
-      }).join('');
+      }).join('') : '';
 
       const ticks = isLg ? [0, 0.25, 0.5, 0.75, 1] : [0.25, 0.5, 0.75, 1];
       const gridFrame = isLg
@@ -13162,39 +13189,49 @@
           + (isLg ? `<text x="${pL - 10}" y="${(gy + 4.5).toFixed(1)}" text-anchor="end" font-family="'Roboto',sans-serif" font-size="12" font-weight="700" fill="${dark ? '#cbd5e1' : '#4b5563'}">${esc(fmtMetric(lblVal))}</text>` : '');
       }).join('');
 
+      // Show Day-on-Day % improvement along line segments in BOTH Chart View & Performance Card!
       let deltaSvg = '';
-      if (isLg && ptsExt.length > 1) {
+      if (ptsExt.length > 1) {
         for (let i = 0; i < ptsExt.length - 1; i++) {
           const a = ptsExt[i], b = ptsExt[i + 1], diff = b.val - a.val;
           if (a.val === 0 && b.val === 0) continue;
           const pctTxt = a.val > 0 ? ((diff >= 0 ? '+' : '') + ((diff / a.val) * 100).toFixed(1) + '%') : (b.val > 0 ? 'NEW' : '0%');
-          const mx = (a.x + b.x) / 2, my = Math.min(baseY - 12, (a.y + b.y) / 2 + 22);
-          deltaSvg += `<text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="12.5" font-weight="800" fill="${diff >= 0 ? '#15803d' : '#b91c1c'}" stroke="${dark ? '#0f172a' : '#ffffff'}" stroke-width="3.5" paint-order="stroke">${esc(pctTxt)}</text>`;
+          const mx = (a.x + b.x) / 2, my = Math.min(baseY - (isLg ? 12 : 8), (a.y + b.y) / 2 + (isLg ? 22 : 15));
+          deltaSvg += `<text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isLg ? 12.5 : 10}" font-weight="800" fill="${diff >= 0 ? '#15803d' : '#b91c1c'}" stroke="${dark ? '#0f172a' : '#ffffff'}" stroke-width="${isLg ? 3.5 : 2.6}" paint-order="stroke">${esc(pctTxt)}</text>`;
         }
       }
 
+      const fmtDailyPct = v => (typeof v === 'number' && isFinite(v)) ? (v > 0 && v < 10 ? v.toFixed(2) + '%' : v.toFixed(1) + '%') : '';
       const dots = ptsExt.map((p, i) => {
         const isLast = (i === ptsExt.length - 1);
         const valStr = fmtMetric(p.val);
-        const connTipStr = (hasConnData && typeof p.conn === 'number') ? `${fmtConn(p.conn)} conn.` : '';
-        const showTopVal = !(hasConnData && p.isConnMetric);
+        const pctStr = fmtDailyPct(p.achPct);
+        // For SDBU Daily Conn., show % Achievement in top pill (connections remain inside the vertical bar — zero duplication!)
+        const topLbl = (hasConnData && p.isConnMetric) ? (pctStr || valStr) : valStr;
+        const tipExtra = (hasConnData && typeof p.conn === 'number')
+          ? ` (${fmtConn(p.conn)} conn.${pctStr ? ' • ' + pctStr + ' of tgt' : ''})`
+          : '';
         if (isLg) {
-          const boxW = Math.max(76, valStr.length * 8.2 + 20), boxH = 24;
+          const boxW = Math.max(76, topLbl.length * 8.2 + 20), boxH = 24;
           const boxY = Math.max(pT + 3, p.y - boxH - 12);
           return `<g>
-            <title>${esc(p.slot.shortDate)}: ${esc(valStr)}${connTipStr && !p.isConnMetric ? ' (' + esc(connTipStr) + ')' : ''}</title>
+            <title>${esc(p.slot.shortDate)}: ${esc(valStr)}${esc(tipExtra)}</title>
             ${isLast ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="13" fill="${strokeCol}" opacity="0.20"/>` : ''}
             <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? 7 : 5.5}" fill="#ffffff" stroke="${strokeCol}" stroke-width="3"/>
-            ${showTopVal ? `<rect x="${(p.x - boxW / 2).toFixed(1)}" y="${boxY.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" rx="6" fill="${dark ? '#0f172a' : '#ffffff'}" stroke="${strokeCol}" stroke-width="1.6"/><text x="${p.x.toFixed(1)}" y="${(boxY + 16).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="13" font-weight="800" fill="${dark ? '#f8fafc' : '#111827'}">${esc(valStr)}</text>` : ''}
+            <rect x="${(p.x - boxW / 2).toFixed(1)}" y="${boxY.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" rx="6" fill="${dark ? '#0f172a' : '#ffffff'}" stroke="${strokeCol}" stroke-width="1.6"/>
+            <text x="${p.x.toFixed(1)}" y="${(boxY + 16).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="13" font-weight="800" fill="${dark ? '#f8fafc' : '#111827'}">${esc(topLbl)}</text>
             <text x="${p.x.toFixed(1)}" y="${(baseY + 23).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="13.5" font-weight="800" fill="${dark ? '#e2e8f0' : '#1f2937'}">${esc(p.slot.shortDate)}</text>
             <text x="${p.x.toFixed(1)}" y="${(baseY + 41).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="700" fill="#64748b">${esc(p.slot.dayName)}${p.slot.updatedAt ? (' • Till ' + esc(p.slot.updatedAt)) : ''}</text>
           </g>`;
         }
+        const cBoxW = Math.max(46, topLbl.length * 7.2 + 12), cBoxH = 18;
+        const cBoxY = Math.max(4, p.y - cBoxH - 8);
         return `<g>
-          <title>${esc(p.slot.shortDate)}: ${esc(valStr)}${connTipStr && !p.isConnMetric ? ' (' + esc(connTipStr) + ')' : ''}</title>
+          <title>${esc(p.slot.shortDate)}: ${esc(valStr)}${esc(tipExtra)}</title>
           ${isLast ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9" fill="${strokeCol}" opacity="0.22"/>` : ''}
           <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? 5.5 : 4.2}" fill="#ffffff" stroke="${strokeCol}" stroke-width="2.6"/>
-          ${showTopVal ? `<text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isLast ? 12.2 : 11.2}" font-weight="800" fill="${dark ? '#f8fafc' : '#111827'}">${esc(valStr)}</text>` : ''}
+          <rect x="${(p.x - cBoxW / 2).toFixed(1)}" y="${cBoxY.toFixed(1)}" width="${cBoxW.toFixed(1)}" height="${cBoxH}" rx="4" fill="${dark ? '#0f172a' : '#ffffff'}" stroke="${strokeCol}" stroke-width="1.2"/>
+          <text x="${p.x.toFixed(1)}" y="${(cBoxY + 12.8).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10.8" font-weight="800" fill="${dark ? '#f8fafc' : '#111827'}">${esc(topLbl)}</text>
           <text x="${p.x.toFixed(1)}" y="${(baseY + 18).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="12" font-weight="700" fill="${dark ? '#cbd5e1' : '#374151'}">${esc(p.slot.shortDate)}</text>
           <text x="${p.x.toFixed(1)}" y="${(baseY + 32).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10" font-weight="700" fill="#64748b">${esc(p.slot.dayName)}</text>
         </g>`;
