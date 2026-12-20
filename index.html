@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v39-ExplicitCampaignWeekPicker-MidpointMatch-PastWeekHistoryBackfill-AdminWeeksStatus -->
+  <!-- v40-SlateSageKPITheme-DiamondLatticeTexture-15RowSmartScroll-ExecutivePerfReportCard3ChartsZoom -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4370,6 +4370,483 @@
       background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a;
       font-size: 12px; font-weight: 700;
     }
+
+    /* ============================================================================
+       v40: SLATE-TEAL & SILVER-SAGE THEME (#212A31 #2E3944 #124E66 #748D92 #D3D9D4)
+       + 3D GAUGE DIAMOND-LATTICE TEXTURE ON KPI, WORK DONE & WORK PENDING BOXES
+       + LARGER TEXT WITHOUT INCREASING BOX SIZE
+       ============================================================================ */
+
+    /* 1. Row 1 KPI Cards (#kpiGrid) — Bottom Two Colors (#748D92 & #D3D9D4) + Diamond-Lattice Texture */
+    #kpiGrid .kpi-card:not(.kpi-achieved) {
+      background:
+        repeating-linear-gradient(45deg, rgba(18,78,102,0.065) 0px, rgba(18,78,102,0.065) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(18,78,102,0.065) 0px, rgba(18,78,102,0.065) 1px, transparent 1px, transparent 20px),
+        linear-gradient(155deg, #E2E8E3 0%, #D3D9D4 62%, #C3CECB 100%) !important;
+      border: 1.5px solid #748D92 !important;
+      border-top: 4px solid #124E66 !important;
+      box-shadow: 0 4px 14px rgba(33, 42, 49, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+    }
+    #kpiGrid .kpi-card:not(.kpi-achieved):hover {
+      border-color: #124E66 !important;
+      box-shadow: 0 0 0 2px rgba(18, 78, 102, 0.36), 0 10px 24px rgba(33, 42, 49, 0.20) !important;
+    }
+    #kpiGrid .kpi-card.kpi-achieved {
+      background:
+        repeating-linear-gradient(45deg, rgba(22,163,74,0.07) 0px, rgba(22,163,74,0.07) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(22,163,74,0.07) 0px, rgba(22,163,74,0.07) 1px, transparent 1px, transparent 20px),
+        linear-gradient(155deg, #eefbf3 0%, #d4f4e0 100%) !important;
+    }
+    #kpiGrid .kpi-card:not(.kpi-achieved) .kpi-label { color: #124E66 !important; }
+    #kpiGrid .kpi-card:not(.kpi-achieved) .kpi-value { color: #212A31 !important; }
+    #kpiGrid .kpi-card:not(.kpi-achieved) .kpi-pct-sm {
+      background: rgba(116, 141, 146, 0.24) !important;
+      color: #212A31 !important;
+      border: 1px solid rgba(116, 141, 146, 0.45);
+    }
+    #kpiGrid .kpi-card:not(.kpi-achieved) .kpi-icon-mini {
+      background: rgba(255, 255, 255, 0.76) !important;
+      border-color: rgba(116, 141, 146, 0.55) !important;
+    }
+    #kpiGrid .kpi-card:not(.kpi-achieved) .kpi-dual {
+      border-top-color: rgba(116, 141, 146, 0.50) !important;
+      color: #212A31 !important;
+    }
+    #kpiGrid .kpi-card:not(.kpi-achieved) .kpi-dual-lbl { color: #2E3944 !important; }
+    #kpiGrid .kpi-card.merged-posb-card:not(.kpi-achieved) .merged-pane-right {
+      border-left-color: rgba(116, 141, 146, 0.65) !important;
+      background: rgba(116, 141, 146, 0.14) !important;
+    }
+    #kpiGrid .kpi-card.merged-posb-card:not(.kpi-achieved) .inv-t-bottom {
+      border-top-color: rgba(116, 141, 146, 0.65) !important;
+      background: rgba(255, 255, 255, 0.28) !important;
+    }
+    #kpiGrid .kpi-card:not(.kpi-achieved) .posb-mand-pill {
+      background: rgba(18, 78, 102, 0.14) !important;
+      color: #124E66 !important;
+      border-color: rgba(18, 78, 102, 0.42) !important;
+    }
+    #kpiGrid .kpi-card:not(.kpi-achieved) .td-des-pill {
+      background: rgba(46, 57, 68, 0.14) !important;
+      color: #2E3944 !important;
+      border-color: rgba(116, 141, 146, 0.55) !important;
+    }
+
+    /* Row 1 DBU 3-Pillar Cards — Slate-Teal & Silver-Sage (#748D92 / #D3D9D4) + Diamond-Lattice Texture */
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) {
+      background: #E8EDE9 !important;
+      border: 1.5px solid #748D92 !important;
+      border-top: 4px solid #124E66 !important;
+    }
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-upper {
+      background:
+        repeating-linear-gradient(45deg, rgba(18,78,102,0.07) 0px, rgba(18,78,102,0.07) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(18,78,102,0.07) 0px, rgba(18,78,102,0.07) 1px, transparent 1px, transparent 20px),
+        linear-gradient(180deg, #DEE5E0 0%, #D3D9D4 65%, #C1CECA 100%) !important;
+    }
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-lower,
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-lower-split {
+      border-top-color: #748D92 !important;
+      background: linear-gradient(180deg, #EFF3F0 0%, #E2E7E3 100%) !important;
+    }
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-sub-cell + .dbu-sub-cell {
+      border-left-color: #748D92 !important;
+    }
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-seg-heading { color: #124E66 !important; }
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-hero-val { color: #212A31 !important; }
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-upper-meta { color: #2E3944 !important; }
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-upper-meta strong { color: #212A31 !important; }
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-comp-head { color: #2E3944 !important; }
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-comp-val { color: #212A31 !important; }
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-comp-chip {
+      background: rgba(116, 141, 146, 0.22) !important;
+      color: #124E66 !important;
+    }
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-comp-note { color: #2E3944 !important; }
+    #kpiGrid .kpi-card.dbu-pillar-card:not(.kpi-achieved) .dbu-comp-note strong { color: #124E66 !important; }
+
+    /* 2. Work Done & Work Pending Header Bars — Related Slate-Teal/Charcoal Theme + 3D Gauge Diamond-Lattice Texture
+          + LARGER TEXT WITHOUT INCREASING BOX SIZE */
+    .sec-toggle-bar.sec-bar-done,
+    .sec-toggle-bar.sec-bar-pend {
+      padding: 5px 18px !important;
+      min-height: 36px;
+      border-radius: 10px !important;
+    }
+    .sec-toggle-bar.sec-bar-done {
+      background:
+        repeating-linear-gradient(45deg, rgba(211,217,212,0.12) 0px, rgba(211,217,212,0.12) 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(211,217,212,0.12) 0px, rgba(211,217,212,0.12) 1px, transparent 1px, transparent 18px),
+        linear-gradient(135deg, #124E66 0%, #2E3944 54%, #124E66 100%) !important;
+      border: 1.5px solid #748D92 !important;
+      border-left: 5px solid #10b981 !important;
+      border-right: 5px solid #10b981 !important;
+      box-shadow: 0 5px 15px rgba(18, 78, 102, 0.26), inset 0 1px 0 rgba(211, 217, 212, 0.28) !important;
+    }
+    .sec-toggle-bar.sec-bar-pend {
+      background:
+        repeating-linear-gradient(45deg, rgba(211,217,212,0.11) 0px, rgba(211,217,212,0.11) 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(211,217,212,0.11) 0px, rgba(211,217,212,0.11) 1px, transparent 1px, transparent 18px),
+        linear-gradient(135deg, #212A31 0%, #2E3944 52%, #212A31 100%) !important;
+      border: 1.5px solid #748D92 !important;
+      border-left: 5px solid #ef4444 !important;
+      border-right: 5px solid #ef4444 !important;
+      box-shadow: 0 5px 15px rgba(33, 42, 49, 0.28), inset 0 1px 0 rgba(211, 217, 212, 0.24) !important;
+    }
+    .sec-toggle-bar.sec-bar-done:hover {
+      border-color: #34d399 !important;
+      box-shadow: 0 7px 20px rgba(18, 78, 102, 0.36) !important;
+    }
+    .sec-toggle-bar.sec-bar-pend:hover {
+      border-color: #f87171 !important;
+      box-shadow: 0 7px 20px rgba(33, 42, 49, 0.38) !important;
+    }
+    /* Larger Header Title Text (19px!) while keeping exact compact bar height */
+    .sec-bar-done .seg-strip-title.done-t {
+      font-size: 19px !important;
+      line-height: 1.15 !important;
+      letter-spacing: 0.25px;
+      color: #ECFDF5 !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
+    }
+    .sec-bar-pend .seg-strip-title.pend-t {
+      font-size: 19px !important;
+      line-height: 1.15 !important;
+      letter-spacing: 0.25px;
+      color: #FEE2E2 !important;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+    .sec-bar-done .sec-bar-chev {
+      background: rgba(211, 217, 212, 0.20) !important;
+      color: #D3D9D4 !important;
+      border-color: rgba(211, 217, 212, 0.48) !important;
+    }
+    .sec-bar-pend .sec-bar-chev {
+      background: rgba(211, 217, 212, 0.18) !important;
+      color: #D3D9D4 !important;
+      border-color: rgba(211, 217, 212, 0.44) !important;
+    }
+    @media (max-width: 680px) {
+      .sec-toggle-bar.sec-bar-done, .sec-toggle-bar.sec-bar-pend { padding: 4.5px 12px !important; }
+      .sec-bar-done .seg-strip-title.done-t, .sec-bar-pend .seg-strip-title.pend-t { font-size: 16.5px !important; }
+    }
+    body.mobile-view .sec-toggle-bar.sec-bar-done,
+    body.mobile-view .sec-toggle-bar.sec-bar-pend { padding: 4.5px 12px !important; }
+    body.mobile-view .sec-bar-done .seg-strip-title.done-t,
+    body.mobile-view .sec-bar-pend .seg-strip-title.pend-t { font-size: 16.5px !important; }
+
+    /* 3. Work Done & Work Pending Cards (#doneGrid & #pendingGrid) — Related Slate-Teal/Silver-Sage Theme
+          + 3D Gauge Diamond-Lattice Texture + Larger Crisp Text WITHOUT Increasing Box Height */
+    #doneGrid .mini-stat-card.done-card:not(.dbu-pillar-card) {
+      background:
+        repeating-linear-gradient(45deg, rgba(18,78,102,0.06) 0px, rgba(18,78,102,0.06) 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(18,78,102,0.06) 0px, rgba(18,78,102,0.06) 1px, transparent 1px, transparent 18px),
+        linear-gradient(155deg, #E5ECE9 0%, #D3D9D4 100%) !important;
+      border: 1.5px solid #748D92 !important;
+      border-left: 4px solid #124E66 !important;
+      padding: 5px 8px !important;
+      gap: 1.5px !important;
+    }
+    #pendingGrid .mini-stat-card.pend-card:not(.dbu-pillar-card) {
+      background:
+        repeating-linear-gradient(45deg, rgba(46,57,68,0.065) 0px, rgba(46,57,68,0.065) 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(46,57,68,0.065) 0px, rgba(46,57,68,0.065) 1px, transparent 1px, transparent 18px),
+        linear-gradient(155deg, #E7EAE8 0%, #D3D9D4 100%) !important;
+      border: 1.5px solid #748D92 !important;
+      border-left: 4px solid #b91c1c !important;
+      padding: 5px 8px !important;
+      gap: 1.5px !important;
+    }
+    #pendingGrid .mini-stat-card.pend-cleared {
+      background:
+        repeating-linear-gradient(45deg, rgba(211,217,212,0.08) 0px, rgba(211,217,212,0.08) 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(211,217,212,0.08) 0px, rgba(211,217,212,0.08) 1px, transparent 1px, transparent 18px),
+        linear-gradient(155deg, #212A31 0%, #2E3944 100%) !important;
+      border-color: #748D92 !important;
+      border-left: 4px solid #10b981 !important;
+    }
+    #doneGrid .mini-stat-card.done-card.dbu-pillar-card,
+    #pendingGrid .mini-stat-card.pend-card.dbu-pillar-card {
+      border: 1.5px solid #748D92 !important;
+      border-left: 1.5px solid #748D92 !important;
+      border-top: 4px solid #124E66 !important;
+    }
+    #pendingGrid .mini-stat-card.pend-card.dbu-pillar-card {
+      border-top-color: #b91c1c !important;
+    }
+    #doneGrid .mini-stat-card.done-card .dbu-upper {
+      background:
+        repeating-linear-gradient(45deg, rgba(18,78,102,0.065) 0px, rgba(18,78,102,0.065) 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(18,78,102,0.065) 0px, rgba(18,78,102,0.065) 1px, transparent 1px, transparent 18px),
+        linear-gradient(180deg, #E2EAE6 0%, #D3D9D4 100%) !important;
+      padding: 6px 11px 6px !important;
+      gap: 3px !important;
+    }
+    #pendingGrid .mini-stat-card.pend-card .dbu-upper {
+      background:
+        repeating-linear-gradient(45deg, rgba(46,57,68,0.065) 0px, rgba(46,57,68,0.065) 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(46,57,68,0.065) 0px, rgba(46,57,68,0.065) 1px, transparent 1px, transparent 18px),
+        linear-gradient(180deg, #E5E8E7 0%, #D3D9D4 100%) !important;
+      padding: 6px 11px 6px !important;
+      gap: 3px !important;
+    }
+    #pendingGrid .mini-stat-card.pend-cleared .dbu-upper {
+      background:
+        repeating-linear-gradient(45deg, rgba(211,217,212,0.09) 0px, rgba(211,217,212,0.09) 1px, transparent 1px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(211,217,212,0.09) 0px, rgba(211,217,212,0.09) 1px, transparent 1px, transparent 18px),
+        linear-gradient(180deg, #212A31 0%, #2E3944 100%) !important;
+      padding: 6px 11px 6px !important;
+      gap: 3px !important;
+    }
+    #doneGrid .mini-stat-card.done-card .dbu-lower,
+    #doneGrid .mini-stat-card.done-card .dbu-lower-split,
+    #pendingGrid .mini-stat-card.pend-card .dbu-lower,
+    #pendingGrid .mini-stat-card.pend-card .dbu-lower-split {
+      border-top-color: #748D92 !important;
+      background: linear-gradient(180deg, #EEF2EF 0%, #E1E6E2 100%) !important;
+      padding: 5px 11px 6px !important;
+    }
+    #doneGrid .mini-stat-card.done-card .dbu-lower-split,
+    #pendingGrid .mini-stat-card.pend-card .dbu-lower-split { padding: 0 !important; }
+    #doneGrid .mini-stat-card.done-card .dbu-sub-cell + .dbu-sub-cell,
+    #pendingGrid .mini-stat-card.pend-card .dbu-sub-cell + .dbu-sub-cell {
+      border-left-color: #748D92 !important;
+    }
+    #doneGrid .mini-stat-card.done-card .merged-pane-right,
+    #pendingGrid .mini-stat-card.pend-card .merged-pane-right {
+      border-left-color: rgba(116, 141, 146, 0.65) !important;
+      background: rgba(116, 141, 146, 0.12) !important;
+    }
+    #doneGrid .mini-stat-card.done-card .inv-t-bottom,
+    #pendingGrid .mini-stat-card.pend-card .inv-t-bottom {
+      border-top-color: rgba(116, 141, 146, 0.65) !important;
+      background: rgba(255, 255, 255, 0.25) !important;
+    }
+    #doneGrid .ms-name, #doneGrid .dbu-seg-heading { color: #124E66 !important; font-size: 13px !important; line-height: 1.12; }
+    #pendingGrid .pend-card .ms-name, #pendingGrid .pend-card .dbu-seg-heading { color: #212A31 !important; font-size: 13px !important; line-height: 1.12; }
+    #doneGrid .dbu-seg-heading, #pendingGrid .dbu-seg-heading { font-size: 16px !important; }
+    #doneGrid .ms-val { color: #065f46 !important; font-size: 15px !important; line-height: 1.12; }
+    #pendingGrid .pend-card .ms-val { color: #991b1b !important; font-size: 15px !important; line-height: 1.12; }
+    #doneGrid .dbu-hero-val, #pendingGrid .dbu-hero-val { font-size: 18.5px !important; line-height: 1.12; }
+    #doneGrid .dbu-pct-pill, #pendingGrid .dbu-pct-pill { font-size: 14.5px !important; padding: 1.5px 8px !important; }
+    #doneGrid .ms-sub, #pendingGrid .pend-card .ms-sub { color: #2E3944 !important; font-size: 10.8px !important; }
+    #doneGrid .ms-conn-pill, #pendingGrid .pend-card .ms-conn-pill {
+      background: rgba(116, 141, 146, 0.22) !important;
+      color: #212A31 !important;
+      font-size: 10.5px !important;
+    }
+
+    /* ============================================================================
+       UNIVERSAL >15-ROW VERTICAL SCROLL RULE (ALL REPORTS — DESKTOP & MOBILE)
+       ============================================================================ */
+    .table-wrap.has-vscroll {
+      max-height: 545px !important;
+      overflow-y: auto !important;
+      overflow-x: auto !important;
+    }
+    .table-wrap.no-vscroll {
+      max-height: none !important;
+      overflow-y: visible !important;
+      overflow-x: auto !important;
+    }
+    .table-wrap.no-vscroll table tfoot td {
+      position: static !important;
+    }
+    .table-wrap.no-vscroll table tfoot td:first-child {
+      position: sticky !important;
+      left: 0 !important;
+      bottom: auto !important;
+      z-index: 4;
+    }
+    .table-wrap.has-vscroll table thead {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 3;
+    }
+
+    /* ============================================================================
+       EXECUTIVE 1-CLICK PERFORMANCE REPORT CARD (FIGURES + 3 CHARTS + ZOOM)
+       ============================================================================ */
+    .pc-controls-panel {
+      background:
+        repeating-linear-gradient(45deg, rgba(18,78,102,0.04) 0px, rgba(18,78,102,0.04) 1px, transparent 1px, transparent 20px),
+        linear-gradient(135deg, #EDF1EE, #E2E7E3);
+      border: 1.5px solid #748D92 !important;
+      border-top: 4px solid #124E66 !important;
+    }
+    .pc-action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #748D92;
+    }
+    .pc-zoom-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1.5px solid #748D92;
+      font-family: 'Roboto', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #212A31;
+    }
+    .pc-zoom-controls button {
+      padding: 3px 9px;
+      font-size: 12.5px;
+      box-shadow: none;
+      border-color: #cbd5e1;
+    }
+    #perfCardZoomStage {
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    #perfCardCanvas {
+      border: 2px solid #124E66 !important;
+      box-shadow: 0 12px 32px rgba(33, 42, 49, 0.16);
+      transform-origin: top left;
+      transition: transform 0.16s ease;
+    }
+    #perfCardCanvas .pc-banner {
+      background:
+        repeating-linear-gradient(45deg, rgba(211,217,212,0.08) 0px, rgba(211,217,212,0.08) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(211,217,212,0.08) 0px, rgba(211,217,212,0.08) 1px, transparent 1px, transparent 20px),
+        linear-gradient(135deg, #212A31 0%, #2E3944 45%, #124E66 100%) !important;
+      border-bottom: 4px solid #fbbf24 !important;
+    }
+    .pc-exec-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+    @media (max-width: 1050px) { .pc-exec-kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 640px)  { .pc-exec-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    body.mobile-view .pc-exec-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .pc-exec-tile {
+      border-radius: 10px;
+      padding: 9px 11px;
+      background:
+        repeating-linear-gradient(45deg, rgba(18,78,102,0.05) 0px, rgba(18,78,102,0.05) 1px, transparent 1px, transparent 18px),
+        linear-gradient(155deg, #E4EAE5 0%, #D3D9D4 100%);
+      border: 1.5px solid #748D92;
+      border-top: 3.5px solid #124E66;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pc-exec-lbl { font-family: Cambria, Georgia, serif; font-size: 12px; font-weight: 700; color: #124E66; }
+    .pc-exec-val { font-family: 'Roboto', sans-serif !important; font-size: 18.5px; font-weight: 900; color: #212A31; line-height: 1.18; font-variant-numeric: tabular-nums; }
+    .pc-exec-sub { font-family: 'Roboto', sans-serif !important; font-size: 11px; font-weight: 700; color: #2E3944; }
+    .pc-sec-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background:
+        repeating-linear-gradient(45deg, rgba(211,217,212,0.10) 0px, rgba(211,217,212,0.10) 1px, transparent 1px, transparent 18px),
+        linear-gradient(135deg, #212A31 0%, #124E66 100%);
+      color: #F0F4F1;
+      font-family: Cambria, Georgia, serif;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+    .pc-charts-suite {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pc-charts-2col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 960px) { .pc-charts-2col { grid-template-columns: 1fr; } }
+    body.mobile-view .pc-charts-2col { grid-template-columns: 1fr !important; }
+    .pc-chart-box {
+      background: #ffffff;
+      border: 1.5px solid #748D92;
+      border-radius: 11px;
+      padding: 10px 12px;
+      box-shadow: 0 4px 12px rgba(33, 42, 49, 0.08);
+      overflow: hidden;
+    }
+    .pc-chart-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1.5px solid #D3D9D4;
+      font-family: Cambria, Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #124E66;
+    }
+    .pc-7day-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .pc-7day-chip {
+      border-radius: 8px;
+      padding: 5px 8px;
+      background: linear-gradient(155deg, #EDF1EE, #D3D9D4);
+      border: 1px solid #748D92;
+      text-align: center;
+    }
+    .pc-7day-chip.is-today {
+      background: linear-gradient(155deg, #124E66, #2E3944);
+      color: #ffffff;
+      border-color: #fbbf24;
+    }
+    .pc-7day-d { font-family: Cambria, serif; font-size: 11px; font-weight: 700; opacity: 0.9; }
+    .pc-7day-v { font-family: 'Roboto', sans-serif !important; font-size: 14px; font-weight: 900; margin-top: 1px; }
+    .pc-7day-t { font-family: 'Roboto', sans-serif !important; font-size: 9.5px; font-weight: 700; opacity: 0.85; }
+    .pc-summary-tbl-wrap {
+      border: 1px solid #748D92;
+      border-radius: 9px;
+      overflow-x: auto;
+    }
+    .pc-summary-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .pc-summary-tbl th {
+      background: linear-gradient(180deg, #2E3944, #212A31);
+      color: #F0F4F1;
+      padding: 7px 9px;
+      font-family: Cambria, serif;
+      font-size: 13px;
+      border-bottom: 2.5px solid #fbbf24;
+    }
+    .pc-summary-tbl td {
+      padding: 6.5px 9px;
+      border-bottom: 1px solid #D3D9D4;
+      background: #ffffff;
+    }
+    .pc-summary-tbl tr:nth-child(even) td { background: #F5F7F5; }
+    .pc-summary-tbl td.num, .pc-summary-tbl th.num { text-align: right; font-family: 'Roboto', sans-serif !important; }
+    .pc-chart-ctrl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: #EDF1EE;
+      border: 1px solid #748D92;
+    }
   </style>
 </head>
 <body class="portal-open">
@@ -4806,18 +5283,32 @@
           </div>
         </div>
 
-        <!-- TAB 6: Performance Card (Directly below Report Selection Bar) -->
+        <!-- TAB 6: Executive Performance Report Card (All Figures + Last 7 Days, Weekly & Monthly Charts + Zoom & Full Screen) -->
         <div id="viewPerfCard" class="hidden">
           <div class="pc-controls-panel no-print">
-            <div class="pc-controls-grid">
+            <div class="pc-controls-grid" style="grid-template-columns:repeat(4, minmax(0, 1fr));">
               <div class="filter-group"><label>1. Select Region / Division</label><select id="pcDivision" onchange="onPcDivisionChange()"></select></div>
               <div class="filter-group"><label>2. Select Sub-Division (Optional)</label><select id="pcSubDivision" onchange="onPcSubDivisionChange()"></select></div>
               <div class="filter-group"><label>3. Select Office Type</label><select id="pcOfficeType" onchange="onPcOfficeTypeChange()"><option value="">All Office Types</option><option value="HO">HO (Head Post Office)</option><option value="SO">SO (Sub Post Office)</option><option value="BO">BO (Branch Post Office)</option></select></div>
-              <div class="filter-group"><label>4. Select Specific Office</label><select id="pcOffice" onchange="renderPerfCard()"></select></div>
-              <div class="pc-share-btns"><button class="btn-act-neutral" onclick="openFullScreenReport('perfcard')">⛶ Full Screen</button><button class="btn-wa" id="btnPcSnap" onclick="capturePerfCard('download')">📸 Save PNG</button><button class="btn-gold" id="btnPcShare" onclick="capturePerfCard('share')">📤 Share WhatsApp</button></div>
+              <div class="filter-group"><label>4. Select Specific Office</label><select id="pcOffice" onchange="onPcOfficeChange()"></select></div>
+            </div>
+            <div class="pc-action-bar">
+              <div class="pc-zoom-controls" title="Zoom Performance Report Card">
+                <span>🔍 Zoom:</span>
+                <button type="button" onclick="adjustPerfCardZoom(-1)" title="Zoom Out">−</button>
+                <span id="pcZoomVal" style="min-width:42px;text-align:center;">100%</span>
+                <button type="button" onclick="adjustPerfCardZoom(1)" title="Zoom In">+</button>
+                <button type="button" onclick="resetPerfCardZoom()" title="Reset to 100%">Reset</button>
+              </div>
+              <div class="pc-share-btns">
+                <button class="btn-navy" onclick="openFullScreenReport('perfcard')">⛶ Full Screen</button>
+                <button class="btn-wa" id="btnPcSnap" onclick="capturePerfCard('download')">📸 Save PNG</button>
+                <button class="btn-pdf" onclick="printPerfCardPDF()">📄 PDF / Print</button>
+                <button class="btn-gold" id="btnPcShare" onclick="capturePerfCard('share')">📤 Share WhatsApp</button>
+              </div>
             </div>
           </div>
-          <div id="perfCardCanvas"></div>
+          <div id="perfCardZoomStage"><div id="perfCardCanvas"></div></div>
         </div>
       </div>
     </div>
@@ -5537,7 +6028,7 @@
     let lastDataFingerprint='', isPolling=false, livePollTimer=null, cachedRenderCtx=null;
     let tabRenderState = { summary:false, pulse:false, daily:false, count:false, conn:false, bomonitor:false, segmonitor:false, detail:false, chartview:false };
     let activeWeekConfig = null, isSplitModeBackend = false, dailyPayloadData = null, dailyLoading = false, dailyMetricKey = 'm1';
-    const DAILY_CACHE_KEY = 'daily_payload_v30';
+    const DAILY_CACHE_KEY = 'daily_payload_v33';
     let activeSegMonitorKey = 'anubandh';
     let segCollapsedState = {};
     let slabCollapsedState = { anubandh:false, s0:false, s1:true, s2:true, s3:true, s4:true, s5:false };
@@ -6247,7 +6738,13 @@
     function manualRefresh() {
       const b = document.getElementById('btnRefresh');
       b.disabled = true; b.textContent = '↻ Refreshing...';
-      fetchLatestFromSheet(true, () => { b.disabled = false; b.textContent = '↻ Refresh'; });
+      dailyPayloadData = null;
+      fetchLatestFromSheet(true, () => {
+        b.disabled = false; b.textContent = '↻ Refresh';
+        if (activeTab === 'daily' || activeTab === 'pulse' || activeTab === 'chartview' || activeTab === 'perfcard') {
+          refreshDailyMonitor(true);
+        }
+      });
     }
 
     function updateSyncPill(text, tip) {
@@ -7227,7 +7724,23 @@
             cIdx += cs;
           });
         });
+        syncTableVerticalScroll(tbl);
       });
+    }
+
+    /* Universal >15-Row Vertical Scroll Controller (Applies to EVERY Report Table) */
+    function syncTableVerticalScroll(tbl) {
+      if (!tbl) return;
+      const wrap = tbl.closest('.table-wrap');
+      if (!wrap || wrap.closest('#fsReportBody') || wrap.closest('.modal')) return;
+      const tbody = tbl.tBodies && tbl.tBodies[0];
+      if (!tbody) return;
+      const dataRows = [...tbody.rows].filter(r => !r.classList.contains('load-more-row') && r.style.display !== 'none');
+      const needScroll = dataRows.length > 15;
+      wrap.style.maxHeight = '';
+      wrap.style.overflowY = '';
+      wrap.classList.toggle('has-vscroll', needScroll);
+      wrap.classList.toggle('no-vscroll', !needScroll);
     }
 
     function sortTableByColumn(tbl, th, colIdx) {
@@ -7264,7 +7777,7 @@
     function renderActiveTab() {
       if (!cachedRenderCtx) return;
       const c = cachedRenderCtx;
-      if (activeTab === 'perfcard') { populatePcOfficeDropdown(); renderPerfCard(); return; }
+      if (activeTab === 'perfcard') { populatePcOfficeDropdown(); ensurePerfCardAssetsAndRender(); return; }
       if (tabRenderState[activeTab]) return;
       const allSubs = (!c.isDiv && reportGroupLevel === 'sub');
       if (activeTab === 'summary') { renderSummary(c.isOff ? c.data : c.grp, c.s, c.isDiv, c.isR, c.isOff, allSubs); renderLeaderboard(c.data); }
@@ -8496,10 +9009,351 @@
       sel.innerHTML = h;
       if ([...sel.options].some(o=>o.value===cur)) sel.value=cur; else sel.value='';
     }
-    function onPcDivisionChange() { populatePcSubDivisions(); renderPerfCard(); }
-    function onPcSubDivisionChange() { populatePcOfficeDropdown(); renderPerfCard(); }
-    function onPcOfficeTypeChange() { populatePcOfficeDropdown(); renderPerfCard(); }
-    function buildMiniRingSVG(a, t, col) { const p=t>0?(a/t)*100:0, R=30, C=2*Math.PI*R, off=C-(Math.min(100,p)/100)*C; return `<svg width="78" height="78" viewBox="0 0 78 78" style="flex-shrink:0;"><circle cx="39" cy="39" r="${R}" fill="none" stroke="${isDarkMode()?'#334155':'#e5e7eb'}" stroke-width="8"/><circle cx="39" cy="39" r="${R}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 39 39)"/><text x="39" y="38" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="14" font-weight="bold" fill="${isDarkMode()?'#f8fafc':'#111827'}">${p.toFixed(0)}%</text><text x="39" y="51" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10" fill="${isDarkMode()?'#cbd5e1':'#6b7280'}">${a}/${t}</text></svg>`; }
+    let pcZoomPct = 100;
+    let pcChartStream = 'HOSO'; // 'HOSO' | 'BO'
+    let pcTrendMetric = 'overall';
+    let pcDailyMetric = 'totRev';
+
+    function onPcDivisionChange() { populatePcSubDivisions(); ensurePerfCardAssetsAndRender(); }
+    function onPcSubDivisionChange() { populatePcOfficeDropdown(); ensurePerfCardAssetsAndRender(); }
+    function onPcOfficeTypeChange() {
+      const oType = document.getElementById('pcOfficeType')?.value || '';
+      if (oType === 'BO') pcChartStream = 'BO';
+      else if (oType === 'HO' || oType === 'SO') pcChartStream = 'HOSO';
+      populatePcOfficeDropdown();
+      ensurePerfCardAssetsAndRender();
+    }
+    function onPcOfficeChange() { ensurePerfCardAssetsAndRender(); }
+
+    function setPcChartStream(rt) {
+      pcChartStream = (rt === 'BO') ? 'BO' : 'HOSO';
+      pcDailyMetric = (pcChartStream === 'BO') ? 'boConn' : 'totRev';
+      const sc = (pcChartStream === 'BO') ? BO_SCHEMA : PO_SCHEMA;
+      if (pcTrendMetric !== 'overall' && pcTrendMetric !== 'anubandh' && !sc.some(s => s.key === pcTrendMetric)) pcTrendMetric = 'overall';
+      renderPerfCard();
+    }
+    function setPcTrendMetric(k) { pcTrendMetric = k; renderPerfCard(); }
+    function setPcDailyMetric(k) { pcDailyMetric = k; renderPerfCard(); }
+
+    function adjustPerfCardZoom(step) {
+      pcZoomPct = Math.max(70, Math.min(150, pcZoomPct + step * 10));
+      applyPerfCardZoom();
+    }
+    function resetPerfCardZoom() {
+      pcZoomPct = 100;
+      applyPerfCardZoom();
+    }
+    function applyPerfCardZoom() {
+      const lbl = document.getElementById('pcZoomVal');
+      const cv = document.getElementById('perfCardCanvas');
+      if (lbl) lbl.textContent = pcZoomPct + '%';
+      if (!cv) return;
+      if (pcZoomPct === 100) {
+        cv.style.zoom = '';
+        cv.style.transform = '';
+        cv.style.width = '';
+      } else if ('zoom' in cv.style && !/firefox/i.test(navigator.userAgent)) {
+        cv.style.transform = '';
+        cv.style.width = '';
+        cv.style.zoom = (pcZoomPct / 100).toFixed(2);
+      } else {
+        cv.style.zoom = '';
+        cv.style.transform = `scale(${(pcZoomPct / 100).toFixed(2)})`;
+        cv.style.width = `${(10000 / pcZoomPct).toFixed(1)}%`;
+      }
+    }
+
+    function ensurePerfCardAssetsAndRender() {
+      // 1. Always render immediately with available data
+      renderPerfCard();
+      // 2. Ensure Rolling 7 Working Days data is loaded
+      if (!dailyPayloadData) {
+        ensureDailyLoadedAndRender();
+      }
+      // 3. Ensure Single Office History or Regional/Divisional Weekly + Monthly History is loaded
+      const offVal = document.getElementById('pcOffice')?.value || '';
+      if (offVal && typeof google !== 'undefined' && google.script && google.script.run) {
+        const [k, id] = offVal.split('::');
+        const rt = (k === 'BO') ? 'BO' : 'HOSO';
+        const ck = rt + '::' + id;
+        if (!singleOfficeTrendCache[ck]) {
+          google.script.run.withSuccessHandler(res => {
+            singleOfficeTrendCache[ck] = {
+              weekly: consolidateBaselineWeeks((res && res.weekly) || []),
+              monthly: (res && res.monthly) || []
+            };
+            if (activeTab === 'perfcard') renderPerfCard();
+          }).withFailureHandler(() => {}).getOfficeHistory(id, rt);
+        }
+      } else if (typeof google !== 'undefined' && google.script && google.script.run) {
+        ['HOSO', 'BO'].forEach(rt => {
+          const hasW = (rt === 'BO' ? boHistSummary.length : poHistSummary.length) > 0;
+          const hasM = (rt === 'BO' ? boMonthSummary.length : poMonthSummary.length) > 0;
+          if (!hasW && !histSummaryLoaded[rt]) {
+            google.script.run.withSuccessHandler(res => {
+              if (Array.isArray(res)) {
+                if (rt === 'BO') boHistSummary = res; else poHistSummary = res;
+                histSummaryLoaded[rt] = true;
+                if (activeTab === 'perfcard') renderPerfCard();
+              }
+            }).withFailureHandler(() => {}).getHistorySummary(rt);
+          }
+          if (!hasM) {
+            google.script.run.withSuccessHandler(mRes => {
+              if (Array.isArray(mRes)) {
+                if (rt === 'BO') boMonthSummary = mRes; else poMonthSummary = mRes;
+                if (activeTab === 'perfcard') renderPerfCard();
+              }
+            }).withFailureHandler(() => {}).getMonthlySummary(rt);
+          }
+        });
+      }
+    }
+
+    function buildMiniRingSVG(a, t, col) { const p=t>0?(a/t)*100:0, R=30, C=2*Math.PI*R, off=C-(Math.min(100,p)/100)*C; return `<svg width="78" height="78" viewBox="0 0 78 78" style="flex-shrink:0;"><circle cx="39" cy="39" r="${R}" fill="none" stroke="${isDarkMode()?'#334155':'#cbd5e1'}" stroke-width="8"/><circle cx="39" cy="39" r="${R}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 39 39)"/><text x="39" y="38" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="14" font-weight="bold" fill="${isDarkMode()?'#f8fafc':'#212A31'}">${p.toFixed(0)}%</text><text x="39" y="51" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10" fill="${isDarkMode()?'#cbd5e1':'#2E3944'}">${a}/${t}</text></svg>`; }
+
+    function buildPcCompactLineSVG(pts, isMonthly, uid, accentCol) {
+      if (!pts || !pts.length) {
+        return '<div style="padding:24px;text-align:center;color:var(--muted);font-weight:700;">Trend history will appear as periods are saved.</div>';
+      }
+      const dark = isDarkMode();
+      const W = Math.max(540, pts.length * 98 + 110), H = 260;
+      const pL = 48, pR = 26, pT = 28, pB = 50, cW = W - pL - pR, cH = H - pT - pB, fY = pT + cH;
+      const maxActual = Math.max(10, ...pts.map(p => Number(p.val || 0)));
+      const yCap = maxActual > 100 ? Math.ceil(maxActual / 20) * 20 : Math.max(25, Math.min(100, Math.ceil((maxActual + 5) / 10) * 10));
+      const yOf = v => fY - (Math.min(yCap, Math.max(0, Number(v || 0))) / yCap) * cH;
+      const n = pts.length;
+      const xOf = i => n === 1 ? (pL + cW / 2) : (pL + (i / (n - 1)) * cW);
+
+      const gridColor = dark ? '#334155' : '#D3D9D4';
+      const lblColor = dark ? '#cbd5e1' : '#2E3944';
+      const step = yCap <= 30 ? 5 : (yCap <= 60 ? 10 : 20);
+      let gridSvg = `<rect x="${pL}" y="${pT}" width="${cW}" height="${cH}" rx="7" fill="${dark ? 'rgba(15,23,42,0.45)' : '#F8FAF8'}" stroke="${gridColor}"/>`;
+      for (let v = 0; v <= yCap; v += step) {
+        const y = yOf(v);
+        gridSvg += `<line x1="${pL}" y1="${y.toFixed(1)}" x2="${W - pR}" y2="${y.toFixed(1)}" stroke="${gridColor}" stroke-dasharray="3,4"/>`;
+        gridSvg += `<text x="${pL - 7}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="'Roboto',sans-serif" font-size="10.5" font-weight="700" fill="${lblColor}">${v}%</text>`;
+      }
+      if (yCap >= 100) {
+        const y100 = yOf(100);
+        gridSvg += `<line x1="${pL}" y1="${y100.toFixed(1)}" x2="${W - pR}" y2="${y100.toFixed(1)}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6,3"/>`;
+      }
+
+      const co = pts.map((pt, i) => ({ ...pt, val: Math.max(0, Number(pt.val || 0)), x: xOf(i), y: yOf(pt.val) }));
+      const pathD = co.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+      const areaD = co.length > 1 ? `${pathD} L ${co[co.length - 1].x.toFixed(1)} ${fY} L ${co[0].x.toFixed(1)} ${fY} Z` : '';
+
+      let deltaSvg = '';
+      for (let i = 0; i < co.length - 1; i++) {
+        const a = co[i], b = co[i + 1], d = b.val - a.val;
+        const dTxt = (d >= 0 ? '+' : '') + d.toFixed(1) + '%';
+        const mx = (a.x + b.x) / 2, my = Math.min(fY - 8, (a.y + b.y) / 2 + 17);
+        deltaSvg += `<text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10.5" font-weight="800" fill="${d >= 0 ? '#15803d' : '#b91c1c'}" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">${dTxt}</text>`;
+      }
+
+      const shortX = l => String(l || '')
+        .replace(/Nov 2026 \(Complete\)/i, "Nov '26")
+        .replace(/^([A-Za-z]{3})\s+Wk\s+(\d+)\s*\((\d{2})–(\d{2})\s+[A-Za-z]{3}\)$/i, '$1 Wk $2')
+        .replace(/2026/g, "'26").replace(/2027/g, "'27");
+
+      const nodesSvg = co.map((c, idx) => {
+        const isLast = (idx === co.length - 1);
+        const pctTxt = c.val.toFixed(1) + '%';
+        return `<g>
+          <title>${esc(c.label)}: ${pctTxt}${c.note ? ' (' + esc(c.note) + ')' : ''}</title>
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 5.6 : 4.4}" fill="#ffffff" stroke="${accentCol}" stroke-width="2.6"/>
+          <rect x="${(c.x - 24).toFixed(1)}" y="${Math.max(pT + 2, c.y - 25).toFixed(1)}" width="48" height="17" rx="4" fill="#ffffff" stroke="${accentCol}" stroke-width="1.2"/>
+          <text x="${c.x.toFixed(1)}" y="${Math.max(pT + 14, c.y - 13).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10.5" font-weight="800" fill="#212A31">${pctTxt}</text>
+          <text x="${c.x.toFixed(1)}" y="${(fY + 17).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="11" font-weight="700" fill="${lblColor}">${esc(shortX(c.label).slice(0, 15))}</text>
+          ${c.note ? `<text x="${c.x.toFixed(1)}" y="${(fY + 32).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="9.5" font-weight="600" fill="#748D92">${esc(c.note.slice(0, 18))}</text>` : ''}
+        </g>`;
+      }).join('');
+
+      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:100%;min-width:440px;height:auto;display:block;margin:0 auto;">
+        <defs><linearGradient id="pcG_${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${accentCol}" stop-opacity="0.24"/><stop offset="100%" stop-color="${accentCol}" stop-opacity="0.02"/></linearGradient></defs>
+        ${gridSvg}
+        ${areaD ? `<path d="${areaD}" fill="url(#pcG_${uid})"/>` : ''}
+        <path d="${pathD}" fill="none" stroke="${accentCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        ${deltaSvg}
+        ${nodesSvg}
+      </svg>`;
+    }
+
+    function buildPerfCardChartsSuiteHtml(opts) {
+      // opts: { isBO, isRegion, div, sub, officeRec, allowStreamSwitch }
+      const isBO = opts.isBO, rt = isBO ? 'BO' : 'HOSO';
+      const sc = isBO ? BO_SCHEMA : PO_SCHEMA;
+      const targetSc = getTargetSchema(sc);
+      const dailyPills = getDailyPillList(isBO);
+      if (!dailyPills.some(p => p.key === pcDailyMetric)) pcDailyMetric = dailyPills[0].key;
+      const actDailyPill = dailyPills.find(p => p.key === pcDailyMetric) || dailyPills[0];
+      if (pcTrendMetric !== 'overall' && pcTrendMetric !== 'anubandh' && !targetSc.some(s => s.key === pcTrendMetric)) pcTrendMetric = 'overall';
+
+      // 1. Compute Last 7 Working Days Series for the selected Performance Card scope!
+      const wkCfg = (dailyPayloadData && dailyPayloadData.weekConfig) || activeWeekConfig || getDefaultRollingConfigFallback();
+      const rawSlots = (wkCfg.slots && wkCfg.slots.length === 7) ? wkCfg.slots : getDefaultRollingConfigFallback().slots;
+      const chronoSlots = rawSlots.filter(s => Boolean(s.dateISO) && !s.isHoliday).slice().sort((a, b) => a.dateISO.localeCompare(b.dateISO));
+      const divs = (dailyPayloadData && dailyPayloadData.divs) || [];
+      const subs = (dailyPayloadData && dailyPayloadData.subs) || [];
+      const rawRows = dailyPayloadData ? (isBO ? (dailyPayloadData.boDailyRows || []) : (dailyPayloadData.poDailyRows || [])) : [];
+      const dN = (!opts.isRegion && opts.div) ? normDiv(opts.div) : '';
+      const sN = (!opts.isRegion && opts.sub) ? normSub(opts.sub) : '';
+      const oid = opts.officeRec ? opts.officeRec.officeId : '';
+
+      const getVal = (rowArr, slotIdx) => {
+        const mat = rowArr[6]; if (!mat || !mat[slotIdx]) return 0;
+        const v = mat[slotIdx], a0 = Number(v[0]||0), a1 = Number(v[1]||0), a2 = Number(v[2]||0);
+        if (isBO) {
+          if (actDailyPill.key === 'boConn') return Math.round(a0/500) + Math.round(a1/500) + Math.round(a2/50);
+          return Number(v[actDailyPill.idx] || 0);
+        }
+        if (actDailyPill.key === 'totRev') return a0 + a1 + a2;
+        if (actDailyPill.key === 'comb') return a1 + a2;
+        return Number(v[actDailyPill.idx] || 0);
+      };
+      const fmtM = val => actDailyPill.isConn ? (fmtConn(val) + 'c') : (actDailyPill.isRupee ? ('₹' + fmt(val)) : fmt(val));
+
+      const scopedDaily = rawRows.filter(rr => {
+        if (oid) return rr[0] === oid;
+        const d = canonicalDiv(divs[rr[3]] || '');
+        const s = canonicalSub(d, subs[rr[4]] || '');
+        if (dN && normDiv(d) !== dN) return false;
+        if (dN && sN && normSub(s) !== sN) return false;
+        return true;
+      });
+      const dayTotals = chronoSlots.map(sl => {
+        let sum = 0;
+        for (let i = 0; i < scopedDaily.length; i++) sum += getVal(scopedDaily[i], sl.slotIdx);
+        return { slot: sl, val: sum };
+      });
+      const grand7 = dayTotals.reduce((a, d) => a + d.val, 0);
+      let curIdx = dayTotals.length - 1;
+      for (let i = dayTotals.length - 1; i >= 0; i--) { if (dayTotals[i].val > 0) { curIdx = i; break; } }
+      const curV = curIdx >= 0 ? dayTotals[curIdx].val : 0;
+      const prevV = curIdx > 0 ? dayTotals[curIdx - 1].val : 0;
+      const dodPct = prevV > 0 ? (((curV - prevV) / prevV) * 100) : (curV > 0 ? 100 : 0);
+
+      const strip7Html = dayTotals.length ? `<div class="pc-7day-strip">${dayTotals.map((d, i) => {
+        const isLatest = (i === dayTotals.length - 1);
+        return `<div class="pc-7day-chip ${isLatest ? 'is-today' : ''}">
+          <div class="pc-7day-d">${esc(d.slot.dayName)} • ${esc(d.slot.shortDate)}</div>
+          <div class="pc-7day-v">${esc(fmtM(d.val))}</div>
+          <div class="pc-7day-t">${d.slot.updatedAt ? ('Till ' + esc(d.slot.updatedAt)) : (isLatest ? 'Latest Day' : 'Completed')}</div>
+        </div>`;
+      }).join('')}</div>` : '';
+
+      const chart7Html = dailyPayloadData
+        ? (strip7Html + build7DayAreaLineSVG(dayTotals, fmtM, isBO, 'pc7DayGrad'))
+        : '<div style="padding:20px;text-align:center;color:var(--muted);font-weight:700;">⏳ Loading Last 7 Working Days progress chart...</div>';
+
+      // 2. Compute Week-wise & Month-wise Series for the selected Performance Card scope!
+      const isAnu = (pcTrendMetric === 'anubandh'), isOv = (pcTrendMetric === 'overall');
+      const segM = (isAnu || isOv) ? null : (sc.find(x => x.key === pcTrendMetric) || sc[0]);
+      const metricTitle = isAnu ? '★ Anubandh %' : (isOv ? '📊 Overall Avg. %' : segM.short);
+
+      const makeSinglePt = (label, rec) => {
+        if (!rec) return { label, val: 0 };
+        if (isAnu) { const pr = getOfficeAnubandhProgress(rec, sc); return { label, val: pr.val, note: `${pr.met}/${pr.total} seg` }; }
+        if (isOv) return { label, val: getOfficeCappedAvgPct(rec, sc), note: 'Avg. mandatory' };
+        const tU = (isBO && segM.key === 'm1') ? 100 : ((isBO && segM.key === 'm2') ? 50 : (rec[segM.key + 'Tgt'] || 0));
+        return { label, val: pct(rec[segM.key + 'Ach'] || 0, tU) };
+      };
+      const makeBucketPt = (label, b) => {
+        if (isAnu) return { label, val: pct(b.anubandh, b.pos), note: `${b.anubandh}/${b.pos} Anu.` };
+        if (isOv) {
+          const mand = getMandatorySchema(sc);
+          let sp = 0, c = 0;
+          mand.forEach(x => { const t = b[x.key + 'Tgt'] || 0; if (t > 0) { sp += pct(b[x.key + 'Ach'] || 0, t); c++; } });
+          return { label, val: c ? (sp / c) : 0, note: 'Mandatory avg.' };
+        }
+        return { label, val: pct(b[segM.key + 'Ach'] || 0, b[segM.key + 'Tgt'] || 0) };
+      };
+
+      let weekPts = [], monthPts = [];
+      if (opts.officeRec) {
+        const cached = singleOfficeTrendCache[rt + '::' + opts.officeRec.officeId];
+        if (cached) {
+          weekPts = (cached.weekly || []).map(it => makeSinglePt(it.weekLabel || formatWeekDisplayLabel(it.weekKey, it.weekLabel), it));
+          monthPts = (cached.monthly || []).map(it => makeSinglePt(it.monthLabel, it));
+        }
+        if (!weekPts.length) weekPts = [makeSinglePt('Current Live', opts.officeRec)];
+        if (!monthPts.length) monthPts = [makeSinglePt('Current Live', opts.officeRec)];
+      } else {
+        const sumHist = isBO ? boHistSummary : poHistSummary;
+        const monHist = isBO ? boMonthSummary : poMonthSummary;
+        const divArg = opts.isRegion ? '' : (opts.div || '');
+        const subArg = opts.isRegion ? '' : (opts.sub || '');
+        const liveList = (isBO ? boLiveRecords : poLiveRecords).filter(r =>
+          (!dN || normDiv(r.division) === dN) && (!dN || !sN || normSub(r.subDivision) === sN)
+        );
+        const liveB = sumStats(liveList, false, sc);
+
+        if (sumHist.length) {
+          weekPts = sumHist.map(w => makeBucketPt(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel), aggregateSummaryBuckets(w.buckets, divArg, subArg, sc)));
+        } else {
+          weekPts = [makeBucketPt('Current Live', liveB)];
+        }
+        if (monHist.length) {
+          monthPts = monHist.map(mo => makeBucketPt(mo.monthLabel, aggregateSummaryBuckets(mo.buckets, divArg, subArg, sc)));
+        } else {
+          monthPts = [makeBucketPt('Current Live', liveB)];
+        }
+      }
+
+      const streamBarHtml = opts.allowStreamSwitch
+        ? `<div class="chart-pills"><button type="button" class="pill-chip ${!isBO?'active':''}" onclick="setPcChartStream('HOSO')">🏛️ DBU (HOs/SOs)</button><button type="button" class="pill-chip ${isBO?'active':''}" onclick="setPcChartStream('BO')">🏘️ SDBU (BOs)</button></div>`
+        : `<span style="font-size:12px;font-weight:800;color:#124E66;">${isBO ? '🏘️ SDBU (BOs) Charts' : '🏛️ DBU (HOs/SOs) Charts'}</span>`;
+
+      const trendPillsHtml = `<div class="chart-pills">
+        <button type="button" class="pill-chip ${pcTrendMetric==='overall'?'active':''}" onclick="setPcTrendMetric('overall')">📊 Overall %</button>
+        <button type="button" class="pill-chip ${pcTrendMetric==='anubandh'?'active':''}" onclick="setPcTrendMetric('anubandh')">★ Anubandh</button>
+        ${targetSc.map(s => `<button type="button" class="pill-chip ${pcTrendMetric===s.key?'active':''}" onclick="setPcTrendMetric('${s.key}')">${esc(s.short)}</button>`).join('')}
+      </div>`;
+
+      const dailyPillsHtml = `<div class="chart-pills">${dailyPills.map(p => `<button type="button" class="pill-chip ${pcDailyMetric===p.key?'active':''}" onclick="setPcDailyMetric('${p.key}')">${esc(p.short)}</button>`).join('')}</div>`;
+
+      return {
+        grand7, curV, prevV, dodPct, fmtM, actDailyPill,
+        html: `<div class="pc-charts-suite">
+          <div class="pc-sec-hdr">
+            <span>📈 Integrated Performance Charts — Last 7 Working Days, Week-wise &amp; Month-wise</span>
+            <span style="font-size:12px;font-weight:600;color:#D3D9D4;">7-Day Total: ${esc(fmtM(grand7))} • DoD: ${dodPct>=0?'▲ +':'▼ '}${dodPct.toFixed(1)}%</span>
+          </div>
+          <div class="pc-chart-ctrl-bar no-print">
+            ${streamBarHtml}
+            ${trendPillsHtml}
+          </div>
+
+          <div class="pc-chart-box" id="pcChart7DayBox">
+            <div class="pc-chart-box-head">
+              <span>📅 Last 7 Working Days Progress — ${esc(actDailyPill.short)}</span>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print">
+                ${dailyPillsHtml}
+                <button type="button" class="btn-act-neutral" style="padding:2px 8px;font-size:11.5px;" onclick="openFullScreenReport('pc_7day')">⛶ Full Screen</button>
+              </div>
+            </div>
+            <div class="chart-3d-scroll">${chart7Html}</div>
+          </div>
+
+          <div class="pc-charts-2col">
+            <div class="pc-chart-box" id="pcChartWeeklyBox">
+              <div class="pc-chart-box-head">
+                <span>📈 Week-wise Trend — ${esc(metricTitle)}</span>
+                <button type="button" class="btn-act-neutral no-print" style="padding:2px 8px;font-size:11.5px;" onclick="openFullScreenReport('pc_weekly')">⛶ Full Screen</button>
+              </div>
+              <div class="chart-3d-scroll">${buildPcCompactLineSVG(weekPts, false, 'wk_' + rt, isBO ? '#124E66' : '#b91c1c')}</div>
+            </div>
+            <div class="pc-chart-box" id="pcChartMonthlyBox">
+              <div class="pc-chart-box-head">
+                <span>🗓️ Month-wise Trend — ${esc(metricTitle)}</span>
+                <button type="button" class="btn-act-neutral no-print" style="padding:2px 8px;font-size:11.5px;" onclick="openFullScreenReport('pc_monthly')">⛶ Full Screen</button>
+              </div>
+              <div class="chart-3d-scroll">${buildPcCompactLineSVG(monthPts, true, 'mo_' + rt, '#059669')}</div>
+            </div>
+          </div>
+        </div>`
+      };
+    }
 
     function buildOfficePerfCardHtml(rec, isBO, includeFooter) {
       const dateStr = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
@@ -8507,6 +9361,7 @@
       const met = mandSc.filter(s => isSegmentAchieved(rec, s.key)).length, isAnu = met === mandSc.length;
       const oCat = getOfficeCategory(rec.officeType);
       const totBoConn = isBO ? getBoTotalConnections(rec) : 0;
+      const ovScore = getOfficeCappedAvgPct(rec, sc);
       let tilesHtml = '';
 
       if (!isBO) {
@@ -8521,7 +9376,7 @@
             <div class="dbu-pc-upper">
               <div class="pc-mt-top"><span class="pc-mt-name">📈 Total Revenue</span>${badge(m1P)}</div>
               <div class="glow-track"><div class="glow-fill ${glowBarClass(m1P)}" style="width:${Math.min(100,m1P).toFixed(1)}%;"></div></div>
-              <div class="pc-mt-foot"><span>Ach: <strong>₹${fmt(m1A)}</strong></span><span>Tgt: ₹${fmt(m1T)}</span></div>
+              <div class="pc-mt-foot"><span>Ach: <strong>₹${fmt(m1A)}</strong></span><span>Tgt: ₹${fmt(m1T)}</span><span>Pend: ₹${fmt(Math.max(0,m1T-m1A))}</span></div>
             </div>
             <div class="dbu-pc-lower">
               <div class="dbu-comp-head"><span>✉️ Domestic Mails</span><span class="dbu-comp-chip">${m2Sh.toFixed(1)}% share</span></div>
@@ -8534,13 +9389,13 @@
             <div class="dbu-pc-upper">
               <div class="pc-mt-top"><span class="pc-mt-name">📦🌐 Parcel + International Mails</span>${badge(m6P)}</div>
               <div class="glow-track"><div class="glow-fill ${glowBarClass(m6P)}" style="width:${Math.min(100,m6P).toFixed(1)}%;"></div></div>
-              <div class="pc-mt-foot"><span>Ach: <strong>₹${fmt(m6A)}</strong></span><span>Min. Tgt: ₹${fmt(m6T)}</span></div>
+              <div class="pc-mt-foot"><span>Ach: <strong>₹${fmt(m6A)}</strong></span><span>Min. Tgt: ₹${fmt(m6T)}</span><span>Pend: ₹${fmt(Math.max(0,m6T-m6A))}</span></div>
             </div>
             <div class="dbu-pc-split">
               <div class="dbu-pc-sub">
                 <div class="dbu-comp-head"><span>📦 Parcel</span><span class="dbu-comp-chip">${m3Sh.toFixed(0)}%</span></div>
                 <div class="dbu-comp-val">₹${fmt(m3A)}</div>
-                </div>
+              </div>
               <div class="dbu-pc-sub">
                 <div class="dbu-comp-head"><span>🌐 Int. Mails</span><span class="dbu-comp-chip">${m4Sh.toFixed(0)}%</span></div>
                 <div class="dbu-comp-val">₹${fmt(m4A)}</div>
@@ -8552,7 +9407,7 @@
             <div class="dbu-pc-upper">
               <div class="pc-mt-top"><span class="pc-mt-name">🏦 POSB Net Addition</span>${badge(m5P)}</div>
               <div class="glow-track"><div class="glow-fill ${glowBarClass(m5P)}" style="width:${Math.min(100,m5P).toFixed(1)}%;"></div></div>
-              <div class="pc-mt-foot"><span>Ach: <strong>${fmt(m5A)} acc.</strong></span><span>Tgt: ${fmt(m5T)} acc.</span></div>
+              <div class="pc-mt-foot"><span>Ach: <strong>${fmt(m5A)} acc.</strong></span><span>Tgt: ${fmt(m5T)} acc.</span><span>Pend: ${fmt(Math.max(0,m5T-m5A))}</span></div>
             </div>
             <div class="dbu-pc-lower">
               <div class="dbu-comp-head"><span>★ Qualification Status</span><span class="dbu-comp-chip">${met}/${mandSc.length} Met</span></div>
@@ -8560,7 +9415,6 @@
             </div>
           </div>`;
       } else {
-        // Inverted-T (┴) Merged POSB Net (Mandatory: 100c) + TD Net (Desirable: 50c) tile in SDBU Office Performance Card
         const posb = sc[0], td = sc[1];
         const pT = rec.m1Tgt || 100, pA = rec.m1Ach || 0, pPct = pct(pA, pT), pAC = toBoConn(pA, posb), pTC = toBoConn(pT, posb);
         const tT = rec.m2Tgt || 50, tA = rec.m2Ach || 0, tPct = pct(tA, tT), tAC = toBoConn(tA, td), tTC = toBoConn(tT, td);
@@ -8581,7 +9435,7 @@
           </div>
           <div class="pc-inv-t-bottom">
             <span>Accounts Ach: <strong>${fmt(pA)}</strong> (<strong>${fmt(tA)}</strong> TD)</span>
-            <span>Tgt: <strong>${fmt(pT)}</strong> (<strong>${fmt(tT)}</strong> TD des.)</span>
+            <span>Pending: <strong>${fmt(Math.max(0, pT - pA))}</strong> acc.</span>
           </div>
         </div>`;
 
@@ -8589,14 +9443,19 @@
           if (s.key === 'm1' || s.key === 'm2') return '';
           const t = rec[s.key+'Tgt'] || 0, a = rec[s.key+'Ach'] || 0, p = pct(a, t);
           const connInfo = ` (${fmtConn(toBoConn(a, s))}/${fmtConn(toBoConn(t, s))}c)`;
-          return `<div class="pc-metric-tile"><div class="pc-mt-top"><span class="pc-mt-name">${s.icon} ${esc(s.label)}</span>${badge(p)}</div><div class="glow-track"><div class="glow-fill ${glowBarClass(p)}" style="width:${Math.min(100,p).toFixed(1)}%;"></div></div><div class="pc-mt-foot"><span>Ach: <strong>${fmtVal(a,s)}</strong>${connInfo}</span><span>Tgt: ${fmtVal(t,s)}</span></div></div>`;
+          return `<div class="pc-metric-tile"><div class="pc-mt-top"><span class="pc-mt-name">${s.icon} ${esc(s.label)}</span>${badge(p)}</div><div class="glow-track"><div class="glow-fill ${glowBarClass(p)}" style="width:${Math.min(100,p).toFixed(1)}%;"></div></div><div class="pc-mt-foot"><span>Ach: <strong>${fmtVal(a,s)}</strong>${connInfo}</span><span>Pend: ${fmtVal(Math.max(0,t-a),s)}</span></div></div>`;
         }).join('');
       }
 
       const mandBoxCls = `pc-count-box pc-box-highlight ${isAnu ? 'pc-box-achieved' : ''}`;
       const connBoxCls = `pc-count-box pc-box-highlight ${totBoConn >= BO_TOTAL_TARGET_CONNECTIONS ? 'pc-box-achieved' : ''}`;
 
-      return `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • ${esc(oCat)} Office Performance Card (${isBO?'SDBU':'DBU'})</div><div class="pc-banner-title">${esc(rec.poName)} ${formatOfficeTypeBadge(rec.officeType)} ${isAnu?'<span class="anubandh-seal">★ ANUBANDH</span>':''}</div><div class="pc-banner-sub">${esc(rec.division)} → ${esc(rec.subDivision)} • ${dateStr}</div></div><div class="pc-office-pills"><div class="${mandBoxCls}"><div class="pc-count-num">${met} / ${mandSc.length}</div><div class="pc-count-lbl">Segments</div></div>${isBO?`<div class="${connBoxCls}"><div class="pc-count-num">${fmtConn(totBoConn)} / 500</div><div class="pc-count-lbl">Connections</div></div>`:''}</div></div><div class="pc-body"><div class="pc-metric-grid ${!isBO?'dbu-pc-3col':''}">${tilesHtml}</div></div>${includeFooter ? `<div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer</span><span>${dateStr}</span></div>` : ''}`;
+      // When rendered inside full Performance Report Card (includeFooter=true), include the complete 3-chart suite!
+      const chartsBlock = includeFooter
+        ? buildPerfCardChartsSuiteHtml({ isBO, isRegion: false, div: rec.division, sub: rec.subDivision, officeRec: rec, allowStreamSwitch: false }).html
+        : '';
+
+      return `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • ${esc(oCat)} Executive Performance Report Card (${isBO?'SDBU':'DBU'})</div><div class="pc-banner-title">${esc(rec.poName)} ${formatOfficeTypeBadge(rec.officeType)} ${isAnu?'<span class="anubandh-seal">★ ANUBANDH</span>':''}</div><div class="pc-banner-sub">Office ID: ${esc(rec.officeId)} • ${esc(rec.division)} → ${esc(rec.subDivision)} • ${dateStr}</div></div><div class="pc-office-pills"><div class="pc-count-box"><div class="pc-count-num">${ovScore.toFixed(1)}%</div><div class="pc-count-lbl">Overall %</div></div><div class="${mandBoxCls}"><div class="pc-count-num">${met} / ${mandSc.length}</div><div class="pc-count-lbl">Segments</div></div>${isBO?`<div class="${connBoxCls}"><div class="pc-count-num">${fmtConn(totBoConn)} / 500</div><div class="pc-count-lbl">Connections</div></div>`:''}</div></div><div class="pc-body"><div class="pc-metric-grid ${!isBO?'dbu-pc-3col':''}">${tilesHtml}</div>${chartsBlock}</div>${includeFooter ? `<div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer • Campaign: 01.11.2026 – 31.03.2027</span><span>Generated: ${dateStr}</span></div>` : ''}`;
     }
 
     function renderPerfCard() {
@@ -8604,12 +9463,15 @@
       const sub = isRegion ? '' : document.getElementById('pcSubDivision').value;
       const oTypeEl = document.getElementById('pcOfficeType'), oType = oTypeEl ? oTypeEl.value : '';
       const offVal = document.getElementById('pcOffice').value, dateStr = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}), cv = document.getElementById('perfCardCanvas');
+
       if (offVal) {
         const [k,id]=offVal.split('::'), isBO=k==='BO', rec=(isBO?boLiveRecords:poLiveRecords).find(r=>r.officeId===id);
         if (!rec) { cv.innerHTML='<div style="padding:20px;text-align:center;">No data</div>'; return; }
         cv.innerHTML = buildOfficePerfCardHtml(rec, isBO, true);
+        applyPerfCardZoom();
         return;
       }
+
       const m = r => (isRegion || normDiv(r.division)===normDiv(div)) && (isRegion || !sub || normSub(r.subDivision)===normSub(sub));
       const allPos = poLiveRecords.filter(m), allBos = boLiveRecords.filter(m);
       const pos = (oType === 'BO') ? [] : (oType ? allPos.filter(r => getOfficeCategory(r.officeType) === oType) : allPos);
@@ -8621,57 +9483,78 @@
       const comb = [...pos.map(r=>({...r,score:getOfficeCappedAvgPct(r,PO_SCHEMA),isAnu:isAllCategories100(r,PO_SCHEMA)})), ...bos.map(r=>({...r,score:getOfficeCappedAvgPct(r,BO_SCHEMA),isAnu:isAllCategories100(r,BO_SCHEMA)}))];
       const top3=[...comb].sort((a,b)=>b.score-a.score).slice(0,3), low5=[...comb].sort((a,b)=>a.score-b.score).slice(0,5), rec3=comb.filter(x=>x.isAnu).slice(0,3);
       const typeTag = oType ? ` • ${oType}s Only` : '';
-      const showDbuRing = (!oType || oType === 'HO' || oType === 'SO');
-      const showSdbuRing = (!oType || oType === 'BO');
-      const ringsHtml = `<div class="pc-rings-grid" style="${(showDbuRing && showSdbuRing) ? '' : 'grid-template-columns:1fr;'}">${showDbuRing ? `<div class="pc-ring-card">${buildMiniRingSVG(pS.anubandh,pS.pos,'#b91c1c')}<div><div class="pc-ring-title">🏛️ ${oType ? oType+'s' : 'HOs / SOs'} Anubandh (DBU)</div><div class="pc-ho-so-split">${(!oType || oType==='HO') ? `<span class="pc-pill-ho">★ Anubandh HO: ${hoAnu}/${hoC}</span>` : ''}${(!oType || oType==='SO') ? `<span class="pc-pill-so">★ Anubandh SO: ${soAnu}/${soC}</span>` : ''}</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Total: ${pS.anubandh}</span><span class="pc-pill-rem">Rem: ${Math.max(0,pS.pos-pS.anubandh)}</span></div></div></div>` : ''}${showSdbuRing ? `<div class="pc-ring-card bo-accent">${buildMiniRingSVG(bS.anubandh,bS.pos,'#1e3a8a')}<div><div class="pc-ring-title">🏘️ BOs Anubandh (SDBU • 500c)</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ ${bS.anubandh}</span><span class="pc-pill-rem">Rem: ${Math.max(0,bS.pos-bS.anubandh)}</span></div></div></div>` : ''}</div>`;
+      const showDbu = (!oType || oType === 'HO' || oType === 'SO') && pos.length > 0;
+      const showSdbu = (!oType || oType === 'BO') && bos.length > 0;
 
-      // Regional DBU 3-Mandatory-Segment Strip (Shown cleanly in Ajmer Region Performance Card when DBU offices are included)
-      let regionDbuStripHtml = '';
-      if (isRegion && showDbuRing && pos.length) {
-        const m1P = pct(pS.m1Ach, pS.m1Tgt), m6P = pct(pS.m6Ach, pS.m6Tgt), m5P = pct(pS.m5Ach, pS.m5Tgt);
-        const m2Sh = pS.m1Ach > 0 ? (pS.m2Ach / pS.m1Ach) * 100 : 0;
-        const m3Sh = pS.m6Ach > 0 ? (pS.m3Ach / pS.m6Ach) * 100 : 0, m4Sh = pS.m6Ach > 0 ? (pS.m4Ach / pS.m6Ach) * 100 : 0;
-        regionDbuStripHtml = `<div class="pc-metric-grid dbu-pc-3col">
-          <div class="pc-metric-tile dbu-pc-pillar ${m1P>=100?'pc-met':''}">
-            <div class="dbu-pc-upper">
-              <div class="pc-mt-top"><span class="pc-mt-name">📈 Total Revenue</span>${badge(m1P)}</div>
-              <div class="glow-track sm"><div class="glow-fill ${glowBarClass(m1P)}" style="width:${Math.min(100,m1P).toFixed(1)}%;"></div></div>
-              <div class="pc-mt-foot"><span>Ach: <strong>₹${fmt(pS.m1Ach)}</strong></span><span>Tgt: ₹${fmt(pS.m1Tgt)}</span></div>
-            </div>
-            <div class="dbu-pc-lower">
-              <div class="dbu-comp-note"><span>✉️ Domestic Mails (${m2Sh.toFixed(1)}%):</span><strong>₹${fmt(pS.m2Ach)}</strong></div>
-            </div>
-          </div>
-          <div class="pc-metric-tile dbu-pc-pillar ${m6P>=100?'pc-met':''}">
-            <div class="dbu-pc-upper">
-              <div class="pc-mt-top"><span class="pc-mt-name">📦🌐 Parcel + International Mails</span>${badge(m6P)}</div>
-              <div class="glow-track sm"><div class="glow-fill ${glowBarClass(m6P)}" style="width:${Math.min(100,m6P).toFixed(1)}%;"></div></div>
-              <div class="pc-mt-foot"><span>Ach: <strong>₹${fmt(pS.m6Ach)}</strong></span><span>Min. Tgt: ₹${fmt(pS.m6Tgt)}</span></div>
-            </div>
-            <div class="dbu-pc-split">
-              <div class="dbu-pc-sub"><div class="dbu-comp-note"><span>📦 Parcel (${m3Sh.toFixed(0)}%):</span><strong>₹${fmt(pS.m3Ach)}</strong></div></div>
-              <div class="dbu-pc-sub"><div class="dbu-comp-note"><span>🌐 Int. (${m4Sh.toFixed(0)}%):</span><strong>₹${fmt(pS.m4Ach)}</strong></div></div>
-            </div>
-          </div>
-          <div class="pc-metric-tile dbu-pc-pillar ${m5P>=100?'pc-met':''}">
-            <div class="dbu-pc-upper">
-              <div class="pc-mt-top"><span class="pc-mt-name">🏦 POSB Net Addition</span>${badge(m5P)}</div>
-              <div class="glow-track sm"><div class="glow-fill ${glowBarClass(m5P)}" style="width:${Math.min(100,m5P).toFixed(1)}%;"></div></div>
-              <div class="pc-mt-foot"><span>Ach: <strong>${fmt(pS.m5Ach)} acc.</strong></span><span>Tgt: ${fmt(pS.m5Tgt)} acc.</span></div>
-            </div>
-            <div class="dbu-pc-lower">
-              <div class="dbu-comp-note"><span>★ Offices ≥100% POSB:</span><strong>${pS.m5Cnt} / ${pS.pos} Off.</strong></div>
-            </div>
-          </div>
-        </div>`;
+      // Determine chart stream based on office type filter
+      const chartIsBO = (oType === 'BO') ? true : ((oType === 'HO' || oType === 'SO') ? false : (pcChartStream === 'BO'));
+      const chartsObj = buildPerfCardChartsSuiteHtml({
+        isBO: chartIsBO, isRegion, div, sub, officeRec: null, allowStreamSwitch: (showDbu && showSdbu)
+      });
+
+      // Executive 5-Card Essential Figures Strip
+      const totOff = pos.length + bos.length;
+      const totAnu = pS.anubandh + bS.anubandh;
+      const dbuRevPct = pct(pS.m1Ach, pS.m1Tgt);
+      const boTotConnAch = BO_SCHEMA.reduce((a, s) => s.isSubSegment ? a : (a + toBoConn(bS[s.key + 'Ach'] || 0, s)), 0);
+      const boTotConnTgt = bos.length * BO_TOTAL_TARGET_CONNECTIONS;
+      const boConnPct = pct(boTotConnAch, boTotConnTgt);
+
+      const execStripHtml = `<div class="pc-exec-kpi-strip">
+        <div class="pc-exec-tile"><div class="pc-exec-lbl">★ Anubandh Qualified</div><div class="pc-exec-val">${fmt(totAnu)} / ${fmt(totOff)}</div><div class="pc-exec-sub">${pct(totAnu, totOff).toFixed(1)}% of all offices</div></div>
+        ${showDbu ? `<div class="pc-exec-tile"><div class="pc-exec-lbl">📈 DBU Total Revenue</div><div class="pc-exec-val">₹${fmt(pS.m1Ach)}</div><div class="pc-exec-sub">${dbuRevPct.toFixed(1)}% • Pend: ₹${fmt(Math.max(0, pS.m1Tgt - pS.m1Ach))}</div></div>` : ''}
+        ${showDbu ? `<div class="pc-exec-tile"><div class="pc-exec-lbl">🏦 DBU POSB Net</div><div class="pc-exec-val">${fmt(pS.m5Ach)} acc.</div><div class="pc-exec-sub">${pct(pS.m5Ach, pS.m5Tgt).toFixed(1)}% • Tgt: ${fmt(pS.m5Tgt)}</div></div>` : ''}
+        ${showSdbu ? `<div class="pc-exec-tile"><div class="pc-exec-lbl">🏘️ SDBU Connections</div><div class="pc-exec-val">${fmtConn(boTotConnAch)}c</div><div class="pc-exec-sub">${boConnPct.toFixed(1)}% • Tgt: ${fmtConn(boTotConnTgt)}c</div></div>` : ''}
+        <div class="pc-exec-tile"><div class="pc-exec-lbl">📅 Last 7 Working Days</div><div class="pc-exec-val">${esc(chartsObj.fmtM(chartsObj.grand7))}</div><div class="pc-exec-sub">${chartsObj.dodPct>=0?'▲ +':'▼ '}${chartsObj.dodPct.toFixed(1)}% vs Prev Day</div></div>
+      </div>`;
+
+      const ringsHtml = `<div class="pc-rings-grid" style="${(showDbu && showSdbu) ? '' : 'grid-template-columns:1fr;'}">${showDbu ? `<div class="pc-ring-card">${buildMiniRingSVG(pS.anubandh,pS.pos,'#124E66')}<div><div class="pc-ring-title">🏛️ ${oType ? oType+'s' : 'HOs / SOs'} Anubandh (DBU)</div><div class="pc-ho-so-split">${(!oType || oType==='HO') ? `<span class="pc-pill-ho">★ Anubandh HO: ${hoAnu}/${hoC}</span>` : ''}${(!oType || oType==='SO') ? `<span class="pc-pill-so">★ Anubandh SO: ${soAnu}/${soC}</span>` : ''}</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${pS.anubandh}</span><span class="pc-pill-rem">Pending: ${Math.max(0,pS.pos-pS.anubandh)}</span></div></div></div>` : ''}${showSdbu ? `<div class="pc-ring-card bo-accent">${buildMiniRingSVG(bS.anubandh,bS.pos,'#2E3944')}<div><div class="pc-ring-title">🏘️ BOs Anubandh (SDBU • 500c)</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${bS.anubandh}</span><span class="pc-pill-rem">Pending: ${Math.max(0,bS.pos-bS.anubandh)}</span></div></div></div>` : ''}</div>`;
+
+      // Complete Segment-wise Summary Data Table (DBU + SDBU Essential Figures in One Glance!)
+      let segTableRows = '';
+      if (showDbu) {
+        [
+          { nm: '🏛️ DBU — Total Revenue (Mandatory 1/3)', t: '₹' + fmt(pS.m1Tgt), a: '₹' + fmt(pS.m1Ach), p: '₹' + fmt(Math.max(0, pS.m1Tgt - pS.m1Ach)), pc: pct(pS.m1Ach, pS.m1Tgt), off: `${pS.m1Cnt}/${pS.pos}` },
+          { nm: '   ↳ Domestic Mails (Component)', t: '—', a: '₹' + fmt(pS.m2Ach), p: '—', pc: null, off: '—' },
+          { nm: '🏛️ DBU — Parcel + Int. Mails (Mandatory 2/3)', t: '₹' + fmt(pS.m6Tgt), a: '₹' + fmt(pS.m6Ach), p: '₹' + fmt(Math.max(0, pS.m6Tgt - pS.m6Ach)), pc: pct(pS.m6Ach, pS.m6Tgt), off: `${pS.m6Cnt}/${pS.pos}` },
+          { nm: '   ↳ Parcel Revenue | Int. Mails', t: '—', a: `₹${fmt(pS.m3Ach)} | ₹${fmt(pS.m4Ach)}`, p: '—', pc: null, off: '—' },
+          { nm: '🏛️ DBU — POSB Net Addition (Mandatory 3/3)', t: fmt(pS.m5Tgt) + ' acc.', a: fmt(pS.m5Ach) + ' acc.', p: fmt(Math.max(0, pS.m5Tgt - pS.m5Ach)) + ' acc.', pc: pct(pS.m5Ach, pS.m5Tgt), off: `${pS.m5Cnt}/${pS.pos}` }
+        ].forEach(rw => {
+          segTableRows += `<tr><td><strong>${esc(rw.nm)}</strong></td><td class="num">${esc(rw.t)}</td><td class="num"><strong>${esc(rw.a)}</strong></td><td class="num">${esc(rw.p)}</td><td class="num">${rw.pc === null ? '—' : badge(rw.pc)}</td><td class="num">${esc(rw.off)}</td></tr>`;
+        });
       }
+      if (showSdbu) {
+        BO_SCHEMA.forEach(s => {
+          const tV = bS[s.key + 'Tgt'] || 0, aV = bS[s.key + 'Ach'] || 0, pendV = Math.max(0, tV - aV), pcV = pct(aV, tV);
+          const connTxt = ` (${fmtConn(toBoConn(aV, s))}/${fmtConn(toBoConn(tV, s))}c)`;
+          segTableRows += `<tr><td><strong>🏘️ SDBU — ${esc(s.label)}</strong></td><td class="num">${esc(fmtVal(tV, s))}</td><td class="num"><strong>${esc(fmtVal(aV, s))}</strong><span style="font-size:11px;color:var(--muted);">${esc(connTxt)}</span></td><td class="num">${esc(fmtVal(pendV, s))}</td><td class="num">${badge(pcV)}</td><td class="num">${bS[s.key + 'Cnt'] || 0}/${bS.pos}</td></tr>`;
+        });
+      }
+      const segTableHtml = segTableRows ? `<div>
+        <div class="pc-sec-hdr" style="margin-bottom:8px;"><span>📋 Complete Segment-wise Performance Figures (Target, Achieved, Pending &amp; 100% Offices)</span></div>
+        <div class="pc-summary-tbl-wrap"><table class="pc-summary-tbl"><thead><tr><th>Segment</th><th class="num">Target</th><th class="num">Achieved</th><th class="num">Pending</th><th class="num">% Ach.</th><th class="num">★ 100% Off.</th></tr></thead><tbody>${segTableRows}</tbody></table></div>
+      </div>` : '';
 
       const kickerTxt = isRegion ? 'Regional' : (sub ? 'Sub-Division' : 'Division');
       const titleTxt = isRegion ? 'Ajmer Region' : (sub || div);
       const subBannerTxt = isRegion ? `Office of the PMG, Southern Region, Ajmer • All 9 Divisions • ${dateStr}` : `Southern Region, Ajmer • ${dateStr}`;
       const fmtRankName = o => isRegion ? `${esc(o.poName)} <span style="font-size:11px;font-weight:500;color:var(--muted);">(${esc(o.division.replace(/\s*Division$/i,''))})</span>` : esc(o.poName);
 
-      cv.innerHTML = `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • ${kickerTxt} Performance Card${typeTag}</div><div class="pc-banner-title">${esc(titleTxt)}</div><div class="pc-banner-sub">${subBannerTxt}</div></div><div class="pc-office-pills">${(!oType || oType==='HO')?`<div class="pc-count-box"><div class="pc-count-num">${hoC}</div><div class="pc-count-lbl">HOs</div></div>`:''}${(!oType || oType==='SO')?`<div class="pc-count-box"><div class="pc-count-num">${soC}</div><div class="pc-count-lbl">SOs</div></div>`:''}${(!oType || oType==='BO')?`<div class="pc-count-box"><div class="pc-count-num">${bos.length}</div><div class="pc-count-lbl">BOs</div></div>`:''}</div></div><div class="pc-body">${ringsHtml}${regionDbuStripHtml}<div class="pc-spotlights-grid"><div class="pc-spot-box top-box"><div class="pc-spot-title" title="Each segment capped at 100% max so surplus in one segment does not offset shortfall in another">🏆 Top 3 Offices <span style="font-size:11px;font-weight:400;color:var(--muted);">(max 100%/seg)</span></div>${top3.length ? top3.map((o,i)=>`<div class="pc-rank-item"><div class="pc-rank-left"><span class="pc-medal medal-${i+1}">${i+1}</span><div class="pc-rank-name">${fmtRankName(o)}</div></div>${badge(o.score)}</div>`).join('') : '<div style="color:var(--muted)">No offices</div>'}</div><div class="pc-spot-box rec-box"><div class="pc-spot-title">⭐ Anubandh Achievers</div>${rec3.length?rec3.map(o=>`<div class="pc-rank-item"><div class="pc-rank-left"><span class="pc-medal medal-star">★</span><div class="pc-rank-name">${fmtRankName(o)}</div></div><span class="badge bg-gold">ANUBANDH</span></div>`).join(''):'<div style="color:var(--muted)">None yet</div>'}</div><div class="pc-spot-box low-box"><div class="pc-spot-title">⚠️ Lowest 5 Offices</div>${low5.length ? low5.map((o,i)=>`<div class="pc-rank-item"><div class="pc-rank-left"><span class="pc-medal medal-low">${i+1}</span><div class="pc-rank-name">${fmtRankName(o)}</div></div>${badge(o.score)}</div>`).join('') : '<div style="color:var(--muted)">No offices</div>'}</div></div></div><div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer</span><span>${dateStr}</span></div>`;
+      cv.innerHTML = `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • ${kickerTxt} Executive Performance Report Card${typeTag}</div><div class="pc-banner-title">${esc(titleTxt)}</div><div class="pc-banner-sub">${subBannerTxt}</div></div><div class="pc-office-pills">${(!oType || oType==='HO')?`<div class="pc-count-box"><div class="pc-count-num">${hoC}</div><div class="pc-count-lbl">HOs</div></div>`:''}${(!oType || oType==='SO')?`<div class="pc-count-box"><div class="pc-count-num">${soC}</div><div class="pc-count-lbl">SOs</div></div>`:''}${(!oType || oType==='BO')?`<div class="pc-count-box"><div class="pc-count-num">${bos.length}</div><div class="pc-count-lbl">BOs</div></div>`:''}</div></div><div class="pc-body">${execStripHtml}${ringsHtml}${segTableHtml}${chartsObj.html}<div class="pc-spotlights-grid"><div class="pc-spot-box top-box"><div class="pc-spot-title" title="Each segment capped at 100% max">🏆 Top 3 Offices <span style="font-size:11px;font-weight:400;color:var(--muted);">(max 100%/seg)</span></div>${top3.length ? top3.map((o,i)=>`<div class="pc-rank-item"><div class="pc-rank-left"><span class="pc-medal medal-${i+1}">${i+1}</span><div class="pc-rank-name">${fmtRankName(o)}</div></div>${badge(o.score)}</div>`).join('') : '<div style="color:var(--muted)">No offices</div>'}</div><div class="pc-spot-box rec-box"><div class="pc-spot-title">⭐ Anubandh Achievers</div>${rec3.length?rec3.map(o=>`<div class="pc-rank-item"><div class="pc-rank-left"><span class="pc-medal medal-star">★</span><div class="pc-rank-name">${fmtRankName(o)}</div></div><span class="badge bg-gold">ANUBANDH</span></div>`).join(''):'<div style="color:var(--muted)">None yet</div>'}</div><div class="pc-spot-box low-box"><div class="pc-spot-title">⚠️ Lowest 5 Offices</div>${low5.length ? low5.map((o,i)=>`<div class="pc-rank-item"><div class="pc-rank-left"><span class="pc-medal medal-low">${i+1}</span><div class="pc-rank-name">${fmtRankName(o)}</div></div>${badge(o.score)}</div>`).join('') : '<div style="color:var(--muted)">No offices</div>'}</div></div></div><div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer • Campaign: 01.11.2026 – 31.03.2027</span><span>Generated: ${dateStr}</span></div>`;
+      applyPerfCardZoom();
+    }
+
+    function printPerfCardPDF() {
+      const cv = document.getElementById('perfCardCanvas'); if (!cv) return;
+      const pcD = document.getElementById('pcDivision').value, pcS = document.getElementById('pcSubDivision').value;
+      const title = `Performance Report Card — ${pcD === 'region' ? 'Ajmer Region' : (pcS || pcD)}`;
+      const clone = cv.cloneNode(true);
+      clone.style.zoom = ''; clone.style.transform = ''; clone.style.width = '100%';
+      clone.querySelectorAll('.no-print').forEach(n => n.remove());
+      const styles = [...document.querySelectorAll('style')].map(s => s.innerHTML).join('\n');
+      const w = window.open('', '_blank'); if (!w) return alert('Please allow pop-ups to save PDF / Print.');
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>${styles}\n@page{size:A4 landscape;margin:7mm;}body{padding:0!important;background:#fff!important;}#perfCardCanvas{box-shadow:none!important;}</style></head><body>${clone.outerHTML}<script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script></body></html>`);
+      w.document.close();
     }
 
     async function capturePerfCard(act) {
@@ -9048,7 +9931,10 @@
         detail:     { el: document.getElementById('viewDetail'), titleEl: 'detailReportTitle', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
         barchart:   { el: document.querySelector('#viewChartView .bar-chart-section'), titleEl: 'barChartHeading', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
         linechart:  { el: document.querySelector('#viewChartView .line-chart-card'), titleEl: 'lineChartHeading', sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
-        perfcard:   { el: document.getElementById('perfCardCanvas'), titleEl: null, titleText: 'Anubandh Performance Card', sub: () => `${currentScopeText} • ${currentPeriodText}` },
+        perfcard:   { el: document.getElementById('perfCardCanvas'), titleEl: null, titleText: 'Executive Performance Report Card', sub: () => `${document.getElementById('pcDivision')?.value === 'region' ? 'Ajmer Region' : (document.getElementById('pcSubDivision')?.value || document.getElementById('pcDivision')?.value || currentScopeText)} • ${currentPeriodText}` },
+        pc_7day:    { el: document.getElementById('pcChart7DayBox'), titleEl: null, titleText: 'Last 7 Working Days Progress Chart', sub: () => `Performance Report Card • ${currentPeriodText}` },
+        pc_weekly:  { el: document.getElementById('pcChartWeeklyBox'), titleEl: null, titleText: 'Week-wise Performance Trend Chart', sub: () => `Performance Report Card • ${currentPeriodText}` },
+        pc_monthly: { el: document.getElementById('pcChartMonthlyBox'), titleEl: null, titleText: 'Month-wise Performance Trend Chart', sub: () => `Performance Report Card • ${currentPeriodText}` },
         sv_div:     { el: document.getElementById('svViewDiv'), titleEl: 'svDivTitle', sub: () => `Sahastraveer Drive • ${svScopeText}` },
         sv_sub:     { el: document.getElementById('svViewSub'), titleEl: 'svSubTitle', sub: () => `Sahastraveer Drive • ${svScopeText}` },
         sv_datemat: { el: document.getElementById('svViewDateMat'), titleEl: 'svDateMatTitle', sub: () => `Sahastraveer Drive • ${svScopeText}` },
@@ -9065,7 +9951,7 @@
       document.getElementById('fsModalSub').textContent = cfg.sub ? cfg.sub() : '';
       document.getElementById('fsZoomVal').textContent = '100%';
 
-      const isChartFs = (kind === 'linechart' || kind === 'barchart' || kind === 'sv_trend');
+      const isChartFs = (kind === 'linechart' || kind === 'barchart' || kind === 'sv_trend' || kind === 'daily7chart' || kind === 'pc_7day' || kind === 'pc_weekly' || kind === 'pc_monthly');
       const body = document.getElementById('fsReportBody');
       body.innerHTML = '';
       body.classList.toggle('fs-sv-theme', kind.startsWith('sv_'));
@@ -9089,6 +9975,9 @@
       clone.style.margin = '0';
       clone.style.boxShadow = 'none';
       clone.style.border = 'none';
+      clone.style.zoom = '';
+      clone.style.transform = '';
+      clone.style.width = '';
       if (isChartFs) {
         clone.style.width = '100%';
         clone.style.height = '100%';
@@ -9149,6 +10038,18 @@
       document.getElementById('fsZoomVal').textContent = fsCurrentZoom + '%';
       const body = document.getElementById('fsReportBody');
       if (!body) return;
+      if (fsCurrentSourceKey === 'perfcard') {
+        const inner = body.firstElementChild;
+        if (inner) {
+          if ('zoom' in inner.style && !/firefox/i.test(navigator.userAgent)) {
+            inner.style.zoom = (fsCurrentZoom / 100).toFixed(2);
+          } else {
+            inner.style.transformOrigin = 'top left';
+            inner.style.transform = `scale(${(fsCurrentZoom / 100).toFixed(2)})`;
+          }
+        }
+        return;
+      }
       body.querySelectorAll('table').forEach(t => { t.style.fontSize = (15 * fsCurrentZoom / 100).toFixed(1) + 'px'; });
       body.querySelectorAll('svg').forEach(s => {
         const vbW = parseFloat(s.dataset.vbW) || 1180;
@@ -9356,6 +10257,7 @@
       if (activeTab === 'daily') renderDailyMonitor();
       if (activeTab === 'pulse') renderDailyPulseReport();
       if (activeTab === 'chartview') render7DayProgressChartCard();
+      if (activeTab === 'perfcard') renderPerfCard();
     }
 
     function ensureDailyLoadedAndRender() {
@@ -9507,7 +10409,7 @@
         return `<div class="daily-day-card ${cls}">
           <div class="ddc-top"><span>${esc(sl.dayName)} • ${esc(sl.shortDate)}</span><span class="ddc-tag">${esc(tag)}</span></div>
           <div class="ddc-val">${sl.isHoliday ? '—' : fmtMetric(val)}</div>
-          <div class="ddc-sub">${sl.isHoliday ? 'Marked Holiday' : (isTodaySlot ? 'Sheet Slot 1' : ('Sheet Slot ' + (sl.slotIdx + 1)))}</div>
+          <div class="ddc-sub">${sl.isHoliday ? 'Marked Holiday' : (sl.updatedAt ? ('Till ' + esc(sl.updatedAt)) : (isTodaySlot ? 'Latest Working Day' : ('Day ' + (sl.slotIdx + 1))))}</div>
         </div>`;
       }).join('');
       document.getElementById('dailyWeekBanner').innerHTML = splitNotice + `<div class="daily-7-grid" style="grid-template-columns:repeat(${Math.max(1, Math.min(7, chronoSlots.length))},minmax(0,1fr));">${stripCards}</div>`;
