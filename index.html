@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v55-6WkArchiveSideKey-StandaloneCharts-Pulse4WkCombo-MobileFullView -->
+  <!-- v56-PulseVerticalChartsSeparateFSAndTallClean4WkGraph -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6818,50 +6818,65 @@
       border-color: #0d9488 !important;
     }
 
-    /* Daily Pulse Dual Top Charts: Left = Last 7 Working Days | Right = Last 4 Weeks Combo (Bar: Per-Week vs Line: Cumulative) */
+    /* Daily Pulse Vertically Stacked Charts (Up-Down) + Separate Full-Screen Chart & Table Cards */
     .pulse-charts-dual {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: 12px;
-      margin: 8px 0 6px;
-      align-items: stretch;
-    }
-    @media (max-width: 1020px) {
-      .pulse-charts-dual { grid-template-columns: 1fr; gap: 10px; }
-    }
-    body.mobile-view .pulse-charts-dual { grid-template-columns: 1fr !important; gap: 10px; }
-    .pulse-chart-pane {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px 6px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 12px;
+      margin: 10px 0 12px;
+    }
+    .pulse-chart-pane {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top: 3.5px solid var(--ip-red);
+      border-radius: 11px;
+      padding: 10px 14px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
       min-width: 0;
       overflow: hidden;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
     }
+    body.bo-theme .pulse-chart-pane { border-top-color: var(--ip-navy); }
     .pulse-chart-pane-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       font-family: Cambria, Georgia, serif;
-      font-size: 13.5px;
+      font-size: 15.5px;
       font-weight: 800;
       color: var(--ip-red-dark);
-      padding-bottom: 4px;
-      border-bottom: 1px dashed var(--border);
+      padding-bottom: 7px;
+      border-bottom: 1.5px solid var(--border);
     }
     body.bo-theme .pulse-chart-pane-head { color: var(--ip-navy); }
+    .pulse-pane-ctrls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pulse-pane-ctrls .pill-chip { font-size: 12px; padding: 3px 9px; }
+    .pulse-table-subcard {
+      margin-top: 2px;
+      border: 1.5px solid var(--border);
+      border-top: 3.5px solid var(--ip-red);
+      border-radius: 11px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    }
+    body.bo-theme .pulse-table-subcard { border-top-color: var(--ip-navy); }
     .pulse-combo-legend {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       flex-wrap: wrap;
       font-family: 'Roboto', sans-serif;
-      font-size: 10.8px;
+      font-size: 11.2px;
       font-weight: 700;
       color: var(--muted);
     }
@@ -6869,24 +6884,40 @@
     .pcl-bar-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; background: #dc2626; opacity: 0.72; }
     body.bo-theme .pcl-bar-sw { background: #2563eb; }
     .pcl-line-sw { width: 15px; height: 3px; border-radius: 2px; display: inline-block; background: #059669; }
+    /* Spacious Tall Rows & Clean Graph-Only Last-4-Weeks Cell in Daily Pulse Table */
+    #tablePulse tbody td {
+      height: 98px !important;
+      padding: 6px 11px !important;
+      vertical-align: middle;
+    }
+    #tablePulse tfoot td {
+      height: 92px;
+      padding: 6px 11px !important;
+      vertical-align: middle;
+    }
     .pulse-combo-cell {
       padding: 4px 8px !important;
       text-align: center !important;
-      width: 224px;
-      min-width: 212px;
+      width: 244px;
+      min-width: 232px;
+    }
+    .pulse-spark-cell {
+      padding: 4px 8px !important;
+      text-align: center !important;
+      width: 204px;
+      min-width: 194px;
     }
     .pulse-combo-svg {
       display: block;
       margin: 0 auto;
       overflow: visible;
     }
-    .pulse-combo-meta {
-      font-family: 'Roboto', sans-serif !important;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 1px;
-      white-space: nowrap;
+    #fsReportBody .fs-live-active .pulse-chart-pane-head {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
     }
 
     /* Universal Touch-Smooth Chart & Table Scrolling (Every Phone, Tablet & WebView) */
@@ -6938,8 +6969,10 @@
       .modal { padding: 12px; max-height: 92vh; max-height: 92dvh; }
       .modal.modal-wide, .modal.modal-analytics { max-width: 98vw; width: 98vw; }
       .modal-head { flex-wrap: wrap; gap: 7px; }
-      .pulse-combo-cell { width: 196px; min-width: 188px; }
-      .pulse-spark-cell { width: 164px; min-width: 156px; }
+      .pulse-combo-cell { width: 222px; min-width: 214px; }
+      .pulse-spark-cell { width: 186px; min-width: 178px; }
+      .pulse-chart-pane { padding: 8px 9px 6px; }
+      .pulse-chart-pane-head { font-size: 14px; }
       .filter-refresh-cell { flex-wrap: wrap; justify-content: flex-start; }
     }
     body.mobile-view #tablePulse,
@@ -7252,42 +7285,72 @@
             </div>
           </div>
 
-          <!-- TAB 1A: Stock-Market-Style Daily Pulse (Present Date + % Improvement vs Previous Day + Wide-Row 7-Day Mini Sparklines) -->
+          <!-- TAB 1A: Stock-Market-Style Daily Pulse (Vertical Stacked Charts + Separate Full Screen & All Keys for Each Chart & Table) -->
           <div id="viewPulse" class="hidden">
             <div class="table-card" id="pulseCaptureArea">
               <div class="report-bar">
                 <span class="report-bar-title" id="pulseReportTitle">📊 Daily Pulse — Day-on-Day Improvement &amp; 7-Day Trend</span>
                 <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;" class="no-print">
                   <div id="pulseSegPills" class="chart-pills"></div>
-                  <div class="chart-pills rep-lvl-toggle" data-rep-lvl>
-                    <button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button>
-                    <button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button>
-                  </div>
-                  <button type="button" class="tbl-filter-trigger no-print" id="tfBtn_pulse" data-tf-key="pulse" onclick="toggleReportFilterDrawer('pulse', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_pulse"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
-                  <div class="report-bar-actions"><button type="button" class="btn-sync-ic act-icon-btn" onclick="refreshDailyMonitor(true)" title="Sync Latest Daily Data" aria-label="Sync Latest Daily Data"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('pulse')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnPulseSnap" onclick="captureReportPNG('pulse','btnPulseSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadPulseExcel()" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadPulsePDF()" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
+                  <div class="report-bar-actions"><button type="button" class="btn-sync-ic act-icon-btn" onclick="refreshDailyMonitor(true)" title="Sync Latest Daily Data" aria-label="Sync Latest Daily Data"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('pulse')" title="Full Screen Complete Daily Pulse" aria-label="Full Screen Complete Daily Pulse"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnPulseSnap" onclick="captureReportPNG('pulse','btnPulseSnap')" title="Screenshot Complete Daily Pulse (PNG)" aria-label="Screenshot Complete Daily Pulse (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadPulseExcel()" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadPulsePDF('all')" title="Print / Save Complete PDF" aria-label="Print / Save Complete PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
                 </div>
               </div>
-              <div style="padding:11px 14px 4px;">
+              <div style="padding:11px 14px 12px;">
                 <div id="pulseKpiBanner" class="pulse-kpi-banner"></div>
+
+                <!-- Vertically Stacked Charts (Up & Down) with Individual Full Screen & All Controls -->
                 <div class="pulse-charts-dual">
-                  <div class="pulse-chart-pane">
+                  <!-- CHART 1: Last 7 Working Days Trend -->
+                  <div class="pulse-chart-pane" id="pulseChart7DayCard">
                     <div class="pulse-chart-pane-head">
-                      <span>📅 Last 7 Working Days Trend</span>
-                      <span style="font-family:'Roboto',sans-serif;font-size:10.8px;color:var(--muted);">Daily Incremental</span>
+                      <span id="pulse7DayTitle">📅 Last 7 Working Days Trend</span>
+                      <div class="pulse-pane-ctrls no-print">
+                        <div id="pulse7DaySegPills" class="chart-pills"></div>
+                        <button type="button" class="tbl-filter-trigger tf-sm no-print" id="tfBtn_pulse_7day" data-tf-key="pulse_7day" onclick="toggleReportFilterDrawer('pulse_7day', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_pulse_7day"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
+                        <div class="report-bar-actions"><button type="button" class="btn-sync-ic act-icon-btn act-sm" onclick="refreshDailyMonitor(true)" title="Sync Latest Daily Data" aria-label="Sync Latest Daily Data"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button><button type="button" class="btn-act-neutral act-icon-btn act-sm" onclick="openFullScreenReport('pulse_7day')" title="Full Screen 7-Day Trend Chart" aria-label="Full Screen 7-Day Trend Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn act-sm" id="btnPulse7DaySnap" onclick="captureReportPNG('pulse_7day','btnPulse7DaySnap')" title="Screenshot 7-Day Chart (PNG)" aria-label="Screenshot 7-Day Chart (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-pdf act-icon-btn act-sm" onclick="downloadPulseChartPDF('pulse_7day')" title="Print / Save 7-Day Chart PDF" aria-label="Print / Save 7-Day Chart PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
+                      </div>
                     </div>
+                    <div class="mobile-scroll-hint no-print">↔ Swipe chart left / right to view all 7 working days</div>
                     <div id="pulseTopChart" class="chart-3d-scroll"></div>
                   </div>
-                  <div class="pulse-chart-pane">
+
+                  <!-- CHART 2: Last 4 Weeks Combo (Per-Week Bar vs Cumulative Line) -->
+                  <div class="pulse-chart-pane" id="pulseChart4WkCard">
                     <div class="pulse-chart-pane-head">
-                      <span>📊 Last 4 Weeks — Per-Week Bar vs Cumulative Line</span>
-                      <span class="pulse-combo-legend"><span class="pcl-item"><span class="pcl-bar-sw"></span>Per-Week % (Bar)</span><span class="pcl-item"><span class="pcl-line-sw"></span>Cumulative % (Line)</span></span>
+                      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                        <span id="pulse4WkTitle">📊 Last 4 Weeks — Per-Week Bar vs Cumulative Line</span>
+                        <span class="pulse-combo-legend"><span class="pcl-item"><span class="pcl-bar-sw"></span>Per-Week % (Bar)</span><span class="pcl-item"><span class="pcl-line-sw"></span>Cumulative % (Line)</span></span>
+                      </div>
+                      <div class="pulse-pane-ctrls no-print">
+                        <div id="pulse4WkSegPills" class="chart-pills"></div>
+                        <button type="button" class="archive-side-key" data-arc-btn="1" style="height:28px;font-size:11.5px;padding:0 9px;" onclick="toggleOlderWeeksArchive('pulse')" title="Fetch older archived weeks from Google Drive">📦 Older Weeks</button>
+                        <button type="button" class="tbl-filter-trigger tf-sm no-print" id="tfBtn_pulse_4wk" data-tf-key="pulse_4wk" onclick="toggleReportFilterDrawer('pulse_4wk', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_pulse_4wk"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
+                        <div class="report-bar-actions"><button type="button" class="btn-sync-ic act-icon-btn act-sm" onclick="refreshDailyMonitor(true)" title="Sync Latest Daily Data" aria-label="Sync Latest Daily Data"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button><button type="button" class="btn-act-neutral act-icon-btn act-sm" onclick="openFullScreenReport('pulse_4wk')" title="Full Screen 4-Week Combo Chart" aria-label="Full Screen 4-Week Combo Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn act-sm" id="btnPulse4WkSnap" onclick="captureReportPNG('pulse_4wk','btnPulse4WkSnap')" title="Screenshot 4-Week Combo Chart (PNG)" aria-label="Screenshot 4-Week Combo Chart (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-pdf act-icon-btn act-sm" onclick="downloadPulseChartPDF('pulse_4wk')" title="Print / Save 4-Week Chart PDF" aria-label="Print / Save 4-Week Chart PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
+                      </div>
                     </div>
+                    <div class="mobile-scroll-hint no-print">↔ Swipe chart left / right to view all 4 weeks</div>
                     <div id="pulse4WeekComboChart" class="chart-3d-scroll"></div>
                   </div>
                 </div>
+
+                <!-- TABLE CARD: Dedicated Daily Pulse Table with Own Full Screen & All Controls -->
+                <div class="pulse-table-subcard" id="pulseTableCard">
+                  <div class="report-bar">
+                    <span class="report-bar-title" id="pulseTableTitle">📋 Daily Pulse Performance Table</span>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print">
+                      <div id="pulseTableSegPills" class="chart-pills"></div>
+                      <div class="chart-pills rep-lvl-toggle" data-rep-lvl>
+                        <button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button>
+                        <button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button>
+                      </div>
+                      <button type="button" class="tbl-filter-trigger no-print" id="tfBtn_pulse" data-tf-key="pulse" onclick="toggleReportFilterDrawer('pulse', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_pulse"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
+                      <div class="report-bar-actions"><button type="button" class="btn-sync-ic act-icon-btn" onclick="refreshDailyMonitor(true)" title="Sync Latest Daily Data" aria-label="Sync Latest Daily Data"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('pulse_table')" title="Full Screen Daily Pulse Table" aria-label="Full Screen Daily Pulse Table"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnPulseTableSnap" onclick="captureReportPNG('pulse_table','btnPulseTableSnap')" title="Screenshot Table (PNG)" aria-label="Screenshot Table (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadPulseExcel()" title="Download Table Excel" aria-label="Download Table Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadPulsePDF('table')" title="Print / Save Table PDF" aria-label="Print / Save Table PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
+                    </div>
+                  </div>
+                  <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view 4-Week Combo Graph &amp; 7-Day Bars</div>
+                  <div class="table-wrap"><table id="tablePulse"><thead id="pulseHead"></thead><tbody id="pulseBody"></tbody><tfoot id="pulseFoot"></tfoot></table></div>
+                </div>
               </div>
-              <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view 4-Week Combo Graph &amp; 7-Day Bars</div>
-              <div class="table-wrap"><table id="tablePulse"><thead id="pulseHead"></thead><tbody id="pulseBody"></tbody><tfoot id="pulseFoot"></tfoot></table></div>
             </div>
           </div>
 
@@ -8526,7 +8589,7 @@
       sv_sub: 'svSubTable',
       sv_datemat: 'svDateMatTable'
     };
-    const CHART_ONLY_FILTER_KEYS = new Set(['barchart', 'linechart', 'daily7chart', 'sv_trend', 'lb', 'pc_7day', 'pc_weekly', 'pc_monthly']);
+    const CHART_ONLY_FILTER_KEYS = new Set(['barchart', 'linechart', 'daily7chart', 'pulse_7day', 'pulse_4wk', 'sv_trend', 'lb', 'pc_7day', 'pc_weekly', 'pc_monthly']);
     let activeFilterDrawerKey = '';
     let _rfdOffOpts = [];
     let _rfdOffHlIdx = -1;
@@ -8684,7 +8747,7 @@
         return;
       }
       const btn = document.getElementById('tfBtn_' + key);
-      const headerBar = btn ? btn.closest('.report-bar, .chart-title, .pc-chart-box-head, .lb-toolbar') : null;
+      const headerBar = btn ? btn.closest('.report-bar, .chart-title, .pc-chart-box-head, .lb-toolbar, .pulse-chart-pane-head') : null;
       if (!headerBar || !headerBar.parentNode) return;
 
       clearTimeout(_rfdOpenTimer);
@@ -11021,6 +11084,9 @@
       const targetMap = {
         summary: { el: document.getElementById('viewSummary') && document.getElementById('viewSummary').querySelector('.table-card'), prefix:'Summary_Report', label:'Summary Report' },
         pulse: { el: document.getElementById('pulseCaptureArea'), prefix:'Daily_Pulse_Report', label:'Daily Pulse Report' },
+        pulse_7day: { el: document.getElementById('pulseChart7DayCard'), prefix:'Daily_Pulse_7Day_Chart', label:'Daily Pulse — Last 7 Working Days Chart' },
+        pulse_4wk: { el: document.getElementById('pulseChart4WkCard'), prefix:'Daily_Pulse_4Week_Combo_Chart', label:'Daily Pulse — Last 4 Weeks Combo Chart' },
+        pulse_table: { el: document.getElementById('pulseTableCard'), prefix:'Daily_Pulse_Table', label:'Daily Pulse Performance Table' },
         daily: { el: document.getElementById('dailyMonitorCaptureArea'), prefix:'Daywise_Performance', label:'Day-wise Performance Report' },
         daily7chart: { el: document.getElementById('chartView7DayCard'), prefix:'Last7Days_Progress_Chart', label:'Last 7 Working Days Chart' },
         count: { el: document.getElementById('viewCount'), prefix:'Offices_Achieved', label:'Offices Achieved Report' },
@@ -13563,6 +13629,9 @@
       return {
         summary:    { el: document.querySelector('#viewSummary .table-card'), titleEl: 'summaryReportTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
         pulse:      { el: document.getElementById('pulseCaptureArea'), titleEl: 'pulseReportTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Day-on-Day Pulse` },
+        pulse_7day: { el: document.getElementById('pulseChart7DayCard'), titleEl: 'pulse7DayTitle', allowStream: true, isChart: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Last 7 Working Days` },
+        pulse_4wk:  { el: document.getElementById('pulseChart4WkCard'), titleEl: 'pulse4WkTitle', allowStream: true, isChart: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Last 4 Weeks Bar vs Cumulative Line` },
+        pulse_table:{ el: document.getElementById('pulseTableCard'), titleEl: 'pulseTableTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Daily Pulse Table` },
         daily:      { el: document.getElementById('dailyMonitorCaptureArea'), titleEl: 'dailyReportTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Rolling 7 Working Days` },
         daily7chart:{ el: document.getElementById('chartView7DayCard'), titleEl: 'chart7DayHeading', allowStream: true, isChart: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • Last 7 Working Days` },
         lb:         { el: document.getElementById('lbCaptureBoth'), titleEl: 'leaderboardHeading', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
@@ -14571,12 +14640,12 @@
     }
 
     function buildInline7DayBarSVG(vals, dates, isBO, fmtMetric, uid) {
-      const W = 176, H = 50, padX = 7, padT = 8, padB = 14;
+      const W = 192, H = 76, padX = 8, padT = 11, padB = 16;
       const plotW = W - padX * 2, plotH = H - padT - padB, baseY = padT + plotH;
       const n = Math.max(1, vals.length);
       const maxV = Math.max(1, ...vals.map(v => Math.max(0, Number(v || 0))));
       const slotW = plotW / n;
-      const barW = Math.max(10, Math.min(18, slotW * 0.64));
+      const barW = Math.max(12, Math.min(20, slotW * 0.66));
       const dark = isDarkMode();
       const baseRgb = isBO ? '37,99,235' : '185,28,28';
       const strokeStd = isBO ? '#2563eb' : '#b91c1c';
@@ -14741,13 +14810,13 @@
       ];
     }
 
-    /* Full Dual-Axis Combo Chart for Daily Pulse Top Card: Vertical Bars = Per-Week Added % | Line = Cumulative Progress % */
+    /* Full-Width Dual-Axis Combo Chart for Daily Pulse Vertical Card: Vertical Bars = Per-Week Added % | Line = Cumulative Progress % */
     function buildPulse4WeekComboTopSVG(pts, isBO) {
       if (!pts || !pts.length) {
         return '<div style="padding:28px;text-align:center;color:var(--muted);font-weight:700;">Weekly snapshots will appear here once weeks are saved.</div>';
       }
       const dark = isDarkMode(), n = pts.length;
-      const W = 560, H = 225, pL = 46, pR = 46, pT = 30, pB = 42;
+      const W = 940, H = 250, pL = 56, pR = 56, pT = 34, pB = 46;
       const cW = W - pL - pR, cH = H - pT - pB, baseY = pT + cH;
 
       const maxCum = Math.max(10, ...pts.map(p => Number(p.cumPct || 0)));
@@ -14758,18 +14827,18 @@
       const yCum = v => baseY - (Math.min(yCumCap, Math.max(0, v)) / Math.max(1, yCumCap)) * cH;
       const yBar = v => baseY - (Math.min(yWkCap, Math.max(0, v)) / Math.max(1, yWkCap)) * (cH * 0.78);
       const slotW = cW / n;
-      const barW = Math.min(48, Math.max(26, slotW * 0.44));
+      const barW = Math.min(72, Math.max(36, slotW * 0.36));
       const barRgb = isBO ? '37,99,235' : '185,28,28';
       const barStroke = isBO ? '#1d4ed8' : '#b91c1c';
       const lineCol = '#059669';
 
-      let grid = `<rect x="${pL}" y="${pT}" width="${cW}" height="${cH}" rx="7" fill="${dark ? 'rgba(15,23,42,0.45)' : '#fffdf8'}" stroke="${dark ? '#334155' : '#e5dfd8'}"/>`;
+      let grid = `<rect x="${pL}" y="${pT}" width="${cW}" height="${cH}" rx="8" fill="${dark ? 'rgba(15,23,42,0.45)' : '#fffdf8'}" stroke="${dark ? '#334155' : '#e5dfd8'}"/>`;
       [0, 0.25, 0.5, 0.75, 1].forEach(fr => {
         const gy = baseY - fr * cH;
         const lVal = Math.round(yCumCap * fr), rVal = Math.round(yWkCap * fr);
-        grid += `<line x1="${pL}" y1="${gy.toFixed(1)}" x2="${W - pR}" y2="${gy.toFixed(1)}" stroke="${dark ? '#334155' : '#e8e2d8'}" stroke-dasharray="3,4"/>`;
-        grid += `<text x="${pL - 6}" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" font-family="'Roboto',sans-serif" font-size="10" font-weight="700" fill="${lineCol}">${lVal}%</text>`;
-        grid += `<text x="${W - pR + 6}" y="${(gy + 3.5).toFixed(1)}" text-anchor="start" font-family="'Roboto',sans-serif" font-size="10" font-weight="700" fill="${barStroke}">+${rVal}%</text>`;
+        grid += `<line x1="${pL}" y1="${gy.toFixed(1)}" x2="${W - pR}" y2="${gy.toFixed(1)}" stroke="${dark ? '#334155' : '#e8e2d8'}" stroke-dasharray="4,4"/>`;
+        grid += `<text x="${pL - 8}" y="${(gy + 4).toFixed(1)}" text-anchor="end" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="700" fill="${lineCol}">${lVal}%</text>`;
+        grid += `<text x="${W - pR + 8}" y="${(gy + 4).toFixed(1)}" text-anchor="start" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="700" fill="${barStroke}">+${rVal}%</text>`;
       });
 
       const coords = pts.map((p, i) => ({
@@ -14780,15 +14849,15 @@
       }));
 
       const barsSvg = coords.map((c, i) => {
-        const bh = Math.max(3, baseY - c.by);
+        const bh = Math.max(4, baseY - c.by);
         const op = (0.36 + (n > 1 ? (i / (n - 1)) * 0.42 : 0.4)).toFixed(2);
         const bx = c.cx - barW / 2;
-        const lblY = bh >= 22 ? (c.by + 14) : (c.by - 4);
-        const lblFill = bh >= 22 ? '#ffffff' : barStroke;
+        const lblY = bh >= 26 ? (c.by + 17) : (c.by - 5);
+        const lblFill = bh >= 26 ? '#ffffff' : barStroke;
         return `<g>
           <title>${esc(c.lbl)} — Per-Week Added: +${c.perWkPct.toFixed(1)}% | Cumulative: ${c.cumPct.toFixed(1)}%</title>
-          <rect x="${bx.toFixed(1)}" y="${c.by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="rgba(${barRgb},${op})" stroke="${barStroke}" stroke-width="1.3"/>
-          <text x="${c.cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10" font-weight="800" fill="${lblFill}">+${c.perWkPct.toFixed(1)}%</text>
+          <rect x="${bx.toFixed(1)}" y="${c.by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="rgba(${barRgb},${op})" stroke="${barStroke}" stroke-width="1.4"/>
+          <text x="${c.cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="800" fill="${lblFill}">+${c.perWkPct.toFixed(1)}%</text>
         </g>`;
       }).join('');
 
@@ -14796,45 +14865,45 @@
       const nodesSvg = coords.map((c, i) => {
         const isLast = (i === coords.length - 1);
         const pillTxt = c.cumPct.toFixed(1) + '%';
-        const pw = Math.max(44, pillTxt.length * 6.8 + 10);
-        const py = Math.max(4, c.cy - 23);
+        const pw = Math.max(54, pillTxt.length * 7.5 + 14);
+        const py = Math.max(4, c.cy - 27);
         return `<g>
-          ${isLast ? `<circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="8.5" fill="${lineCol}" opacity="0.22"/>` : ''}
-          <circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="${isLast ? 5.2 : 4.2}" fill="#ffffff" stroke="${lineCol}" stroke-width="2.6"/>
-          <rect x="${(c.cx - pw / 2).toFixed(1)}" y="${py.toFixed(1)}" width="${pw.toFixed(1)}" height="16.5" rx="4" fill="${dark ? '#0f172a' : '#ffffff'}" stroke="${lineCol}" stroke-width="1.3"/>
-          <text x="${c.cx.toFixed(1)}" y="${(py + 11.8).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10" font-weight="900" fill="${dark ? '#6ee7b7' : '#065f46'}">${pillTxt}</text>
-          <text x="${c.cx.toFixed(1)}" y="${(baseY + 17).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="11.5" font-weight="700" fill="${dark ? '#e2e8f0' : '#1f2937'}">${esc(c.lbl)}</text>
-          <text x="${c.cx.toFixed(1)}" y="${(baseY + 31).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="9.5" font-weight="700" fill="#64748b">Bar: +${c.perWkPct.toFixed(1)}%</text>
+          ${isLast ? `<circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="10.5" fill="${lineCol}" opacity="0.22"/>` : ''}
+          <circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="${isLast ? 6.2 : 5}" fill="#ffffff" stroke="${lineCol}" stroke-width="3"/>
+          <rect x="${(c.cx - pw / 2).toFixed(1)}" y="${py.toFixed(1)}" width="${pw.toFixed(1)}" height="19" rx="5" fill="${dark ? '#0f172a' : '#ffffff'}" stroke="${lineCol}" stroke-width="1.5"/>
+          <text x="${c.cx.toFixed(1)}" y="${(py + 13.5).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="900" fill="${dark ? '#6ee7b7' : '#065f46'}">${pillTxt}</text>
+          <text x="${c.cx.toFixed(1)}" y="${(baseY + 20).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="13" font-weight="800" fill="${dark ? '#e2e8f0' : '#1f2937'}">${esc(c.lbl)}</text>
+          <text x="${c.cx.toFixed(1)}" y="${(baseY + 35).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10.8" font-weight="700" fill="#64748b">Per-Week: +${c.perWkPct.toFixed(1)}%</text>
         </g>`;
       }).join('');
 
-      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:640px;min-width:340px;height:auto;display:block;margin:0 auto;">
+      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:1040px;min-width:560px;height:auto;display:block;margin:0 auto;">
         ${grid}
         ${barsSvg}
-        ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+        ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="${lineCol}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
         ${nodesSvg}
       </svg>`;
     }
 
-    /* Inline 4-Week Mini Combo Graph inside EVERY Daily Pulse Table Row: Vertical Bars (Per-Week %) + Overlay Line (Cumulative %) */
+    /* Tall, Spacious Inline 4-Week Combo Graph inside EVERY Daily Pulse Row (Graph-Only — No Bottom Cum/Wk Text!) */
     function buildInline4WeekComboSVG(pts, isBO) {
       if (!pts || !pts.length) {
         return `<div class="pulse-w3-wrap"><span class="pulse-w3-chain">—</span></div>`;
       }
       const dark = isDarkMode(), n = pts.length;
-      const W = 204, H = 56, padX = 10, padT = 13, padB = 14;
+      const W = 228, H = 82, padX = 12, padT = 16, padB = 16;
       const plotW = W - padX * 2, plotH = H - padT - padB, baseY = padT + plotH;
       const maxCum = Math.max(10, ...pts.map(p => Number(p.cumPct || 0)));
       const maxWk = Math.max(4, ...pts.map(p => Number(p.perWkPct || 0)));
       const slotW = plotW / n;
-      const barW = Math.max(14, Math.min(24, slotW * 0.50));
+      const barW = Math.max(18, Math.min(30, slotW * 0.56));
       const barRgb = isBO ? '37,99,235' : '185,28,28';
       const barStroke = isBO ? '#2563eb' : '#b91c1c';
       const lineCol = '#059669';
 
       const coords = pts.map((p, i) => {
         const cx = padX + slotW * i + slotW / 2;
-        const bh = p.perWkPct > 0 ? Math.max(4, (p.perWkPct / maxWk) * (plotH * 0.78)) : 2;
+        const bh = p.perWkPct > 0 ? Math.max(5, (p.perWkPct / maxWk) * (plotH * 0.78)) : 2.5;
         const by = baseY - bh;
         const cy = baseY - (Math.max(0, p.cumPct) / maxCum) * (plotH * 0.96);
         return { ...p, cx, by, bh, cy };
@@ -14842,32 +14911,37 @@
 
       const barsSvg = coords.map((c, i) => {
         const op = (0.34 + (n > 1 ? (i / (n - 1)) * 0.44 : 0.4)).toFixed(2);
-        return `<rect x="${(c.cx - barW / 2).toFixed(1)}" y="${c.by.toFixed(1)}" width="${barW.toFixed(1)}" height="${c.bh.toFixed(1)}" rx="2.5" fill="rgba(${barRgb},${op})" stroke="${barStroke}" stroke-width="0.9"/>`;
+        const showInBar = c.bh >= 15 && c.perWkPct >= 0.1;
+        const inBarY = Math.min(baseY - 3.5, c.by + c.bh / 2 + 3.2);
+        const wkTxt = '+' + (c.perWkPct >= 10 ? c.perWkPct.toFixed(0) : c.perWkPct.toFixed(1)) + '%';
+        return `<g>
+          <rect x="${(c.cx - barW / 2).toFixed(1)}" y="${c.by.toFixed(1)}" width="${barW.toFixed(1)}" height="${c.bh.toFixed(1)}" rx="3" fill="rgba(${barRgb},${op})" stroke="${barStroke}" stroke-width="1"/>
+          ${showInBar ? `<text x="${c.cx.toFixed(1)}" y="${inBarY.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="8.2" font-weight="800" fill="#ffffff" stroke="rgba(15,23,42,0.45)" stroke-width="1.4" paint-order="stroke">${wkTxt}</text>` : ''}
+        </g>`;
       }).join('');
 
       const pathD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.cx.toFixed(1)} ${c.cy.toFixed(1)}`).join(' ');
       const dotsSvg = coords.map((c, i) => {
         const isLast = (i === coords.length - 1);
-        const shortL = c.lbl.replace(/Dec\s*/i, 'D').replace(/Jan\s*/i, 'J').replace(/Feb\s*/i, 'F').replace(/Mar\s*/i, 'M').replace(/Nov\s*'26/i, 'Nov').slice(0, 5);
+        const shortL = c.lbl.replace(/Dec\s*/i, 'D').replace(/Jan\s*/i, 'J').replace(/Feb\s*/i, 'F').replace(/Mar\s*/i, 'M').replace(/Nov\s*'26/i, 'Nov').slice(0, 6);
+        const cumTxt = (c.cumPct >= 100 ? c.cumPct.toFixed(0) : c.cumPct.toFixed(1)) + '%';
         return `<g>
-          <circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="${isLast ? 3.4 : 2.6}" fill="#ffffff" stroke="${lineCol}" stroke-width="1.8"/>
-          <text x="${c.cx.toFixed(1)}" y="${Math.max(9.5, c.cy - 4.2).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="8.4" font-weight="${isLast ? '900' : '700'}" fill="${dark ? '#6ee7b7' : '#065f46'}">${c.cumPct.toFixed(0)}%</text>
-          <text x="${c.cx.toFixed(1)}" y="${(H - 2).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="8.2" font-weight="${isLast ? '900' : '700'}" fill="${dark ? '#94a3b8' : '#64748b'}">${esc(shortL)}</text>
+          <circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="${isLast ? 4.1 : 3.2}" fill="#ffffff" stroke="${lineCol}" stroke-width="2.1"/>
+          <text x="${c.cx.toFixed(1)}" y="${Math.max(11, c.cy - 5.5).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="9.5" font-weight="${isLast ? '900' : '800'}" fill="${dark ? '#6ee7b7' : '#065f46'}" stroke="${dark ? '#0f172a' : '#ffffff'}" stroke-width="2.4" paint-order="stroke">${cumTxt}</text>
+          <text x="${c.cx.toFixed(1)}" y="${(H - 3).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="9" font-weight="${isLast ? '900' : '700'}" fill="${dark ? '#cbd5e1' : '#475569'}">${esc(shortL)}</text>
         </g>`;
       }).join('');
 
-      const lastPt = pts[pts.length - 1];
       const tipTxt = pts.map(p => `${p.lbl}: Cum ${p.cumPct.toFixed(1)}% (Bar +${p.perWkPct.toFixed(1)}%)`).join(' | ');
       const excelPlain = pts.map(p => `${p.lbl}: ${p.cumPct.toFixed(1)}% (+${p.perWkPct.toFixed(1)}%)`).join(' → ');
 
       return `<div class="pulse-w3-wrap" title="${esc(tipTxt)}" data-excel-txt="${esc(excelPlain)}">
         <svg class="pulse-combo-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-label="${esc(tipTxt)}">
-          <line x1="${padX}" y1="${baseY.toFixed(1)}" x2="${(W - padX).toFixed(1)}" y2="${baseY.toFixed(1)}" stroke="${dark ? '#475569' : '#cbd5e1'}" stroke-width="1.1"/>
+          <line x1="${padX}" y1="${baseY.toFixed(1)}" x2="${(W - padX).toFixed(1)}" y2="${baseY.toFixed(1)}" stroke="${dark ? '#475569' : '#cbd5e1'}" stroke-width="1.2"/>
           ${barsSvg}
-          ${coords.length > 1 ? `<path d="${pathD}" fill="none" stroke="${lineCol}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+          ${coords.length > 1 ? `<path d="${pathD}" fill="none" stroke="${lineCol}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
           ${dotsSvg}
         </svg>
-        <div class="pulse-combo-meta"><span style="color:${lineCol};">Cum: ${lastPt.cumPct.toFixed(1)}%</span> • <span style="color:${barStroke};">Wk: +${lastPt.perWkPct.toFixed(1)}%</span></div>
       </div>`;
     }
 
@@ -14897,9 +14971,14 @@
       const ctx = computeDailySeriesContext();
       const { isBO, chronoSlots, pillList, activePill, scoped, isDiv, isOff, bySub, showDivCol, getSlotVal, fmtMetric, dayTotals, selDiv } = ctx;
 
-      document.getElementById('pulseSegPills').innerHTML = pillList.map(p =>
+      const pillsHtml = pillList.map(p =>
         `<button class="pill-chip ${p.key === dailyMetricKey ? 'active' : ''}" onclick="setDailyMetricKey('${p.key}')">${esc(p.short)}</button>`
       ).join('');
+      ['pulseSegPills', 'pulse7DaySegPills', 'pulse4WkSegPills', 'pulseTableSegPills'].forEach(pid => {
+        const el = document.getElementById(pid);
+        if (el) el.innerHTML = pillsHtml;
+      });
+      syncArchiveSideKeyButtons();
 
       // Latest 3 working days in chronoSlots: d2 (Day-2, e.g. 18 Dec), d1 (Prev Day, e.g. 19 Dec), d0 (Present Day Live, e.g. 21 Dec)
       const nDays = dayTotals.length;
@@ -14937,6 +15016,12 @@
         : buildPulse4WeekSeries(isBO, activePill, selDiv || '', selSubVal || '', scopedLiveRecs);
 
       document.getElementById('pulseReportTitle').textContent = `📊 Daily Pulse (${activePill.short}) — ${currentScopeText}`;
+      const t7El = document.getElementById('pulse7DayTitle');
+      if (t7El) t7El.textContent = `📅 Last 7 Working Days Trend (${activePill.short}) — ${currentScopeText}`;
+      const t4El = document.getElementById('pulse4WkTitle');
+      if (t4El) t4El.textContent = `📊 Last 4 Weeks — Per-Week Bar vs Cumulative Line (${activePill.short})`;
+      const tTblEl = document.getElementById('pulseTableTitle');
+      if (tTblEl) tTblEl.textContent = `📋 Daily Pulse Table (${activePill.short}) — ${currentScopeText}`;
 
       // Top 4 KPI boxes aligned with 3-day progression + Last 4 Weeks Cumulative vs Per-Week
       const d1VsD2Badge = formatPulsePctBadge(d1Tot, d2Tot, false);
@@ -15073,12 +15158,23 @@
       a.click();
     }
 
-    function downloadPulsePDF() {
-      const title = document.getElementById('pulseReportTitle').textContent || 'Daily Pulse Report';
-      const chartHtml = `<div style="display:flex;gap:10px;align-items:flex-start;">` + document.getElementById('pulseTopChart').innerHTML + (document.getElementById('pulse4WeekComboChart')?.innerHTML || '') + `</div>`;
+    function downloadPulseChartPDF(kind) {
+      const is4 = (kind === 'pulse_4wk');
+      const title = document.getElementById(is4 ? 'pulse4WkTitle' : 'pulse7DayTitle')?.textContent || 'Daily Pulse Chart';
+      const svgBox = document.getElementById(is4 ? 'pulse4WeekComboChart' : 'pulseTopChart');
+      if (!svgBox) return;
+      const w = window.open('', '_blank'); if (!w) return alert('Please allow pop-ups.');
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:10mm;}body{font-family:'Bookman Old Style',Georgia,serif;margin:0;color:#111;}h2{font-family:Cambria,serif;font-size:16px;color:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};margin:0 0 10px;border-bottom:2px solid #f59e0b;padding-bottom:4px;}svg{width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;display:block;margin:0 auto;-webkit-print-color-adjust:exact;print-color-adjust:exact;}</style></head><body><h2>${esc(title)}</h2>${svgBox.innerHTML}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
+      w.document.close();
+    }
+
+    function downloadPulsePDF(scopeMode) {
+      const onlyTable = (scopeMode === 'table');
+      const title = document.getElementById(onlyTable ? 'pulseTableTitle' : 'pulseReportTitle')?.textContent || 'Daily Pulse Report';
+      const chartHtml = onlyTable ? '' : `<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:10px;"><div>${document.getElementById('pulseTopChart')?.innerHTML || ''}</div><div>${document.getElementById('pulse4WeekComboChart')?.innerHTML || ''}</div></div>`;
       const tblHtml = document.getElementById('tablePulse').outerHTML;
       const w = window.open('', '_blank'); if (!w) return alert('Please allow pop-ups.');
-      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Georgia,serif;font-size:11px;margin:0;}h2{font-family:Cambria,serif;font-size:15px;color:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};margin:0 0 8px;}table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:middle;}thead th{background:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};color:#fff;-webkit-print-color-adjust:exact;}thead th.pulse-live-col-head{background:${reportType==='BO'?'#162e6e':'#5c0c0c'}!important;color:#fff!important;}td.pulse-live-col-cell{background:${reportType==='BO'?'#e8f3ff':'#fdeaea'}!important;border-left:2px solid ${reportType==='BO'?'#2563eb':'#b91c1c'};border-right:2px solid ${reportType==='BO'?'#2563eb':'#b91c1c'};-webkit-print-color-adjust:exact;}td.num,th.num{text-align:right;font-family:'Roboto',sans-serif;}td.center,th.center{text-align:center;}.pulse-day-cell{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;}.pulse-pct-hi{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:bold;}.pulse-pct-hi.up{background:#dcfce7;color:#14532d;}.pulse-pct-hi.dn{background:#fee2e2;color:#991b1b;}.pulse-pct-hi.flat{background:#f1f5f9;color:#475569;}.pulse-w3-chain{font-family:'Roboto',sans-serif;font-weight:bold;font-size:10.5px;}.pulse-w3-arr{color:#d97706;}.pulse-w3-sub{font-size:9px;color:#475569;}tfoot td{font-weight:bold;background:#fef2f2;-webkit-print-color-adjust:exact;}</style></head><body><h2>${esc(title)}</h2>${chartHtml}${tblHtml}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Georgia,serif;font-size:11px;margin:0;}h2{font-family:Cambria,serif;font-size:15px;color:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};margin:0 0 8px;}table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:middle;}thead th{background:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};color:#fff;-webkit-print-color-adjust:exact;}thead th.pulse-live-col-head{background:${reportType==='BO'?'#162e6e':'#5c0c0c'}!important;color:#fff!important;}td.pulse-live-col-cell{background:${reportType==='BO'?'#e8f3ff':'#fdeaea'}!important;border-left:2px solid ${reportType==='BO'?'#2563eb':'#b91c1c'};border-right:2px solid ${reportType==='BO'?'#2563eb':'#b91c1c'};-webkit-print-color-adjust:exact;}td.num,th.num{text-align:right;font-family:'Roboto',sans-serif;}td.center,th.center{text-align:center;}.pulse-day-cell{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;}.pulse-pct-hi{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:bold;}.pulse-pct-hi.up{background:#dcfce7;color:#14532d;}.pulse-pct-hi.dn{background:#fee2e2;color:#991b1b;}.pulse-pct-hi.flat{background:#f1f5f9;color:#475569;}tfoot td{font-weight:bold;background:#fef2f2;-webkit-print-color-adjust:exact;}svg{max-width:100%;height:auto;}</style></head><body><h2>${esc(title)}</h2>${chartHtml}${tblHtml}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
       w.document.close();
     }
 
