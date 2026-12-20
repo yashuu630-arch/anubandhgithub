@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v54-ThemeMatchedDailyPulseAndDayWiseLiveHighlight -->
+  <!-- v55-6WkArchiveSideKey-StandaloneCharts-Pulse4WkCombo-MobileFullView -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
     /* Loader & 3D Entry Portal */
     .bg-stage {
       position:fixed; inset:0;
-      width:100%; height:100dvh;
+      width:100%; height:100vh; height:100dvh; min-height:-webkit-fill-available;
       overflow:hidden;
     }
     .bg-stage::before {
@@ -6745,6 +6745,225 @@
     #fsReportBody .rfd-off-list {
       z-index: 1220 !important;
     }
+    /* ============================================================================
+       v55: ARCHIVE SIDE-KEY BUTTON, DAILY PULSE 4-WEEK COMBO CHART (BAR + LINE),
+       STANDALONE CHART MODE & UNIVERSAL MOBILE FULL-VIEW POLISH
+       ============================================================================ */
+    button.archive-side-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-family: 'Inter', Cambria, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.16);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+    }
+    button.archive-side-key:hover {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border-color: #b45309;
+      transform: translateY(-1px);
+    }
+    button.archive-side-key.is-loaded {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #ecfdf5;
+      border-color: #34d399;
+      box-shadow: 0 3px 10px rgba(5, 150, 105, 0.28);
+    }
+    button.archive-side-key.is-loaded:hover {
+      background: linear-gradient(135deg, #047857, #059669);
+      color: #ffffff;
+    }
+    button.archive-side-key.in-filter {
+      height: 38px;
+      border-radius: 7px;
+      padding: 0 11px;
+      font-size: 12.5px;
+    }
+    body.bo-theme button.archive-side-key:not(.is-loaded) {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      color: #1e3a8a;
+      border-color: #3b82f6;
+    }
+    body.bo-theme button.archive-side-key:not(.is-loaded):hover {
+      background: linear-gradient(135deg, #2563eb, #1e3a8a);
+      color: #ffffff;
+    }
+    .calc-mode-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+    .calc-mode-pills .pill-chip {
+      padding: 3px 9px;
+      font-size: 12px;
+      border-color: transparent;
+    }
+    .calc-mode-pills .pill-chip.active {
+      background: linear-gradient(135deg, #0f766e, #115e59) !important;
+      color: #ffffff !important;
+      border-color: #0d9488 !important;
+    }
+
+    /* Daily Pulse Dual Top Charts: Left = Last 7 Working Days | Right = Last 4 Weeks Combo (Bar: Per-Week vs Line: Cumulative) */
+    .pulse-charts-dual {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 12px;
+      margin: 8px 0 6px;
+      align-items: stretch;
+    }
+    @media (max-width: 1020px) {
+      .pulse-charts-dual { grid-template-columns: 1fr; gap: 10px; }
+    }
+    body.mobile-view .pulse-charts-dual { grid-template-columns: 1fr !important; gap: 10px; }
+    .pulse-chart-pane {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .pulse-chart-pane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: Cambria, Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ip-red-dark);
+      padding-bottom: 4px;
+      border-bottom: 1px dashed var(--border);
+    }
+    body.bo-theme .pulse-chart-pane-head { color: var(--ip-navy); }
+    .pulse-combo-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      font-family: 'Roboto', sans-serif;
+      font-size: 10.8px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .pcl-item { display: inline-flex; align-items: center; gap: 4px; }
+    .pcl-bar-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; background: #dc2626; opacity: 0.72; }
+    body.bo-theme .pcl-bar-sw { background: #2563eb; }
+    .pcl-line-sw { width: 15px; height: 3px; border-radius: 2px; display: inline-block; background: #059669; }
+    .pulse-combo-cell {
+      padding: 4px 8px !important;
+      text-align: center !important;
+      width: 224px;
+      min-width: 212px;
+    }
+    .pulse-combo-svg {
+      display: block;
+      margin: 0 auto;
+      overflow: visible;
+    }
+    .pulse-combo-meta {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    /* Universal Touch-Smooth Chart & Table Scrolling (Every Phone, Tablet & WebView) */
+    .chart-3d-scroll, .svg-chart-box {
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #d97706 rgba(148,163,184,0.18);
+    }
+    .chart-3d-scroll::-webkit-scrollbar, .svg-chart-box::-webkit-scrollbar { height: 7px; }
+    .chart-3d-scroll::-webkit-scrollbar-track, .svg-chart-box::-webkit-scrollbar-track { background: rgba(148,163,184,0.14); border-radius: 7px; }
+    .chart-3d-scroll::-webkit-scrollbar-thumb, .svg-chart-box::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #d97706, #b91c1c); border-radius: 7px; }
+    body.bo-theme .chart-3d-scroll::-webkit-scrollbar-thumb, body.bo-theme .svg-chart-box::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #2563eb, #1e3a8a); }
+
+    .modal.fs-modal-box {
+      height: 95vh; height: 95dvh;
+      max-height: 95vh; max-height: 95dvh;
+    }
+
+    @media (max-width: 768px) {
+      /* Prevent iOS Safari auto-zoom on tapping selects/inputs */
+      .filter-controls-col .filter-group select,
+      .filter-controls-col .office-search-input,
+      .rfd-field select,
+      .rfd-field input[type="text"],
+      .sv-filter-panel select,
+      .sv-filter-panel input[type="text"] {
+        font-size: 16px !important;
+      }
+      /* Ensure ALL report tables scroll horizontally smoothly with frozen name col */
+      #tablePulse, #tableDaily, #tableDetail, #viewBoMonitor table, #viewSegMonitor table {
+        width: max-content !important;
+        min-width: 100% !important;
+      }
+      #tablePulse th:first-child, #tablePulse td:first-child,
+      #tableDaily th:first-child, #tableDaily td:first-child {
+        min-width: 112px; max-width: 142px; white-space: normal; word-break: break-word;
+      }
+      /* Eliminate tall empty vertical gaps below charts on phones */
+      #lineChartContainer, #chartView7DayBox, #svTrendSvgBox {
+        min-height: 250px !important;
+        padding: 4px 2px 8px !important;
+      }
+      .chart-card, .line-chart-card { padding: 10px 9px !important; }
+      .report-bar { padding: 8px 10px !important; gap: 6px !important; }
+      .report-bar-actions { padding: 3px 4px; gap: 3px; }
+      .modal-backdrop { padding: 6px; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+      .modal { padding: 12px; max-height: 92vh; max-height: 92dvh; }
+      .modal.modal-wide, .modal.modal-analytics { max-width: 98vw; width: 98vw; }
+      .modal-head { flex-wrap: wrap; gap: 7px; }
+      .pulse-combo-cell { width: 196px; min-width: 188px; }
+      .pulse-spark-cell { width: 164px; min-width: 156px; }
+      .filter-refresh-cell { flex-wrap: wrap; justify-content: flex-start; }
+    }
+    body.mobile-view #tablePulse,
+    body.mobile-view #tableDaily,
+    body.mobile-view #tableDetail {
+      width: max-content !important;
+      min-width: 100% !important;
+    }
+    body.mobile-view #tablePulse th:first-child, body.mobile-view #tablePulse td:first-child,
+    body.mobile-view #tableDaily th:first-child, body.mobile-view #tableDaily td:first-child {
+      min-width: 112px; max-width: 142px; white-space: normal; word-break: break-word;
+    }
+    body.mobile-view #lineChartContainer,
+    body.mobile-view #chartView7DayBox,
+    body.mobile-view #svTrendSvgBox {
+      min-height: 250px !important;
+    }
+    @media (max-width: 400px) {
+      .kpi-grid, .kpi-grid.cols-8, .seg-strip-grid, .seg-strip-grid.cols-8 { gap: 5px !important; }
+      .floating-pill-bar .pill-tab-btn { font-size: 11.2px !important; padding: 4.5px 7.5px !important; }
+      .pulse-kpi-banner { gap: 6px; }
+      .pulse-stat-val { font-size: 15.5px !important; }
+    }
+
   </style>
 </head>
 <body class="portal-open">
@@ -6920,6 +7139,12 @@
           <span class="ac-pill">Configure Triggers →</span>
         </button>
 
+        <button type="button" class="admin-action-card ac-slate" id="btnAdminCompactTrim" onclick="runCompactAndTrimSheet()">
+          <div class="ac-top"><span class="ac-icon">🗜️</span><span class="ac-title">Compact &amp; Trim Sheet</span></div>
+          <div class="ac-desc">Convert history to Slim 7/11 cols, archive weeks &gt; 6 to Drive JSON &amp; trim blank grid cells.</div>
+          <span class="ac-pill">Optimize Storage →</span>
+        </button>
+
         <button type="button" class="admin-action-card" id="btnAdminSvToggle" onclick="toggleSahastraveerAdmin()">
           <div class="ac-top"><span class="ac-icon">🏆</span><span class="ac-title">Sahastraveer Drive</span></div>
           <div class="ac-desc">Show or hide the Sahastraveer Drive mini-dashboard &amp; bottom strip for all users.</div>
@@ -6949,11 +7174,11 @@
             <div class="filter-group"><label for="fOfficeSearch">3. Office Name</label><div class="office-combo" id="officeCombo"><input type="hidden" id="fOfficeName" value=""><input type="text" id="fOfficeSearch" class="office-search-input" inputmode="search" placeholder="All Offices — Type to search..." autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="officeSearchList" onfocus="openOfficeCombo()" oninput="onOfficeSearchInput()" onkeydown="onOfficeSearchKeydown(event)"><button type="button" id="fOfficeClear" class="office-clear-btn hidden" title="Show All Offices" onclick="clearOfficeSelection(event)">✕</button><span class="office-combo-arrow" onclick="toggleOfficeCombo(event)">▾</span><div id="officeSearchList" class="office-dropdown hidden" role="listbox"></div></div></div>
           </div>
           <div class="week-filters" id="weekFiltersRow">
-            <div class="filter-group"><label>4. Performance Period</label><select id="fPeriodMode" onchange="onPeriodModeChange()"><option value="live" selected>Live / Current Data</option><option value="single">Till Selected Week (Weekly Snapshot)</option><option value="range">From – To Week Comparison</option></select></div>
-            <div class="filter-group" id="wrapSingleWeek"><label>Select Week (Mon 12 PM – Mon 12 PM)</label><select id="fSingleWeek" onchange="onSingleWeekChange()" disabled><option value="">No weekly records saved yet</option></select></div>
+            <div class="filter-group"><label>4. Performance Period</label><select id="fPeriodMode" onchange="onPeriodModeChange()"><option value="live" selected>Live / Current Data</option><option value="single">Till Selected Week (Cumulative)</option><option value="standalone">Standalone Week Only (Per-Week)</option><option value="range">From – To Week Comparison</option></select></div>
+            <div class="filter-group" id="wrapSingleWeek"><label id="lblSingleWeek">Select Week (Latest 6 Weeks)</label><select id="fSingleWeek" onchange="onSingleWeekChange()" disabled><option value="">No weekly records saved yet</option></select></div>
             <div class="filter-group hidden" id="wrapFromWeek"><label>From Week (Baseline)</label><select id="fFromWeek" onchange="onRangeChange()"></select></div>
             <div class="filter-group hidden" id="wrapToWeek"><label>To Week (End Week)</label><select id="fToWeek" onchange="onRangeChange()"></select></div>
-            <div class="filter-group filter-refresh-cell"><button id="btnResetFilters" class="btn-reset-filters hidden" onclick="resetAllFilters()" title="Reset all filters to Ajmer Region (Live)">↺ Reset</button><button id="btnRefresh" class="btn-refresh-filter" onclick="manualRefresh()">↻ Refresh</button></div>
+            <div class="filter-group filter-refresh-cell"><button type="button" id="btnFilterLoadArchive" class="archive-side-key in-filter" data-arc-btn="1" onclick="toggleOlderWeeksArchive('filter')" title="Fetch older archived weeks from Google Drive for tables &amp; charts">📦 Older Weeks</button><button id="btnResetFilters" class="btn-reset-filters hidden" onclick="resetAllFilters()" title="Reset all filters to Ajmer Region (Live)">↺ Reset</button><button id="btnRefresh" class="btn-refresh-filter" onclick="manualRefresh()">↻ Refresh</button></div>
           </div>
           </div>
         </div>
@@ -7044,9 +7269,24 @@
               </div>
               <div style="padding:11px 14px 4px;">
                 <div id="pulseKpiBanner" class="pulse-kpi-banner"></div>
-                <div id="pulseTopChart" class="chart-3d-scroll"></div>
+                <div class="pulse-charts-dual">
+                  <div class="pulse-chart-pane">
+                    <div class="pulse-chart-pane-head">
+                      <span>📅 Last 7 Working Days Trend</span>
+                      <span style="font-family:'Roboto',sans-serif;font-size:10.8px;color:var(--muted);">Daily Incremental</span>
+                    </div>
+                    <div id="pulseTopChart" class="chart-3d-scroll"></div>
+                  </div>
+                  <div class="pulse-chart-pane">
+                    <div class="pulse-chart-pane-head">
+                      <span>📊 Last 4 Weeks — Per-Week Bar vs Cumulative Line</span>
+                      <span class="pulse-combo-legend"><span class="pcl-item"><span class="pcl-bar-sw"></span>Per-Week % (Bar)</span><span class="pcl-item"><span class="pcl-line-sw"></span>Cumulative % (Line)</span></span>
+                    </div>
+                    <div id="pulse4WeekComboChart" class="chart-3d-scroll"></div>
+                  </div>
+                </div>
               </div>
-              <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view 3-week growth &amp; 7-day vertical bars</div>
+              <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view 4-Week Combo Graph &amp; 7-Day Bars</div>
               <div class="table-wrap"><table id="tablePulse"><thead id="pulseHead"></thead><tbody id="pulseBody"></tbody><tfoot id="pulseFoot"></tfoot></table></div>
             </div>
           </div>
@@ -7124,6 +7364,7 @@
                   <button type="button" class="btn-act-neutral act-icon-btn act-sm" onclick="openFullScreenReport('barchart')" title="Full Screen 3D Bar Chart" aria-label="Full Screen 3D Bar Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn act-sm" id="btnBarChartSnap" onclick="captureReportPNG('barchart','btnBarChartSnap')" title="Screenshot 3D Bar Chart" aria-label="Screenshot 3D Bar Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><span class="sec-toggle-btn" id="chevBar" style="cursor:pointer;" onclick="toggleSection('barChartList','chevBar')">▾ Collapse</span>
                 </div>
               </div>
+              <div class="mobile-scroll-hint no-print">↔ Swipe chart left / right to view all divisions</div>
               <div id="barChartList" class="chart-3d-scroll"></div>
             </div>
 
@@ -7131,16 +7372,22 @@
             <div class="line-chart-card">
               <div class="chart-title">
                 <span id="lineChartHeading" style="cursor:pointer;" onclick="toggleSection('lineChartContainer','chevLine')">Week-wise Performance Line Chart (%)</span>
-                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;" class="no-print">
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;" class="no-print">
                   <div class="chart-pills" id="lineModeTogglePills">
                     <button id="btnLineModeWeekly" class="pill-chip active" onclick="setMainLineMode('weekly')">📅 Week-wise</button>
                     <button id="btnLineModeMonthly" class="pill-chip" onclick="setMainLineMode('monthly')">🗓️ Month-wise</button>
                   </div>
+                  <div class="calc-mode-pills" id="lineCalcModePills" title="Toggle between Cumulative Progress and Standalone Per-Week Added %">
+                    <button type="button" id="btnLineCalcCum" class="pill-chip active" onclick="setMainLineCalcMode('cum')">📈 Cumulative</button>
+                    <button type="button" id="btnLineCalcPerWeek" class="pill-chip" onclick="setMainLineCalcMode('perweek')">📊 Per-Week</button>
+                  </div>
+                  <button type="button" id="btnLineLoadArchive" class="archive-side-key" data-arc-btn="1" onclick="toggleOlderWeeksArchive('chart')" title="Fetch older archived weeks from Google Drive">📦 Older Weeks</button>
                   <div id="lineChartMetricPills" class="chart-pills"></div>
                   <button type="button" class="tbl-filter-trigger tf-sm no-print" id="tfBtn_linechart" data-tf-key="linechart" onclick="toggleReportFilterDrawer('linechart', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_linechart"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
                   <button type="button" class="btn-act-neutral act-icon-btn act-sm" onclick="openFullScreenReport('linechart')" title="Full Screen Line Chart" aria-label="Full Screen Line Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn act-sm" id="btnLineChartSnap" onclick="captureReportPNG('linechart','btnLineChartSnap')" title="Screenshot Line Chart" aria-label="Screenshot Line Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><span class="sec-toggle-btn" id="chevLine" style="cursor:pointer;" onclick="toggleSection('lineChartContainer','chevLine')">▾ Collapse</span>
                 </div>
               </div>
+              <div class="mobile-scroll-hint no-print">↔ Swipe chart left / right to view all weeks • Tap ⛶ for Full Screen</div>
               <div id="lineChartContainer" class="chart-3d-scroll"></div>
             </div>
 
@@ -7154,6 +7401,7 @@
                   <button type="button" class="btn-act-neutral act-icon-btn act-sm" onclick="openFullScreenReport('daily7chart')" title="Full Screen 7-Day Chart" aria-label="Full Screen 7-Day Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn act-sm" id="btn7DayChartSnap" onclick="captureReportPNG('daily7chart','btn7DayChartSnap')" title="Screenshot 7-Day Chart" aria-label="Screenshot 7-Day Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><span class="sec-toggle-btn" id="chev7Day" style="cursor:pointer;" onclick="toggleSection('chartView7DayBox','chev7Day')">▾ Collapse</span>
                 </div>
               </div>
+              <div class="mobile-scroll-hint no-print">↔ Swipe chart left / right to view all 7 working days</div>
               <div id="chartView7DayBox" class="chart-3d-scroll"></div>
             </div>
           </div>
@@ -7580,7 +7828,7 @@
     </div>
   </div>
   <div id="achieversModal" class="modal-backdrop"><div class="modal modal-analytics" id="achieversModalBox"><div class="modal-head"><div><h2 id="achieversModalTitle">100% Achievers</h2><div class="modal-sub" id="achieversModalSub">-</div></div><button class="no-print" onclick="closeModal('achieversModal')">✕ Close</button></div><div class="table-wrap" style="max-height:62vh;"><table id="tableAchieversModal"><thead><tr class="single-head" id="achieversHeadRow"></tr></thead><tbody id="achieversBody"></tbody></table></div><div class="modal-footer no-print"><button type="button" class="btn-gold act-icon-btn" id="btnAchModalSnap" onclick="captureAchieversModalPNG()" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" id="btnAchModalExcel" onclick="downloadAchieversModalExcel()" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button onclick="closeModal('achieversModal')">Close</button></div></div></div>
-  <div id="officeAnalysisModal" class="modal-backdrop top-layer"><div class="modal modal-analytics" id="officeAnalysisModalBox"><div class="modal-head"><div><h2 id="officeModalTitle">Office Performance Details</h2><div class="modal-sub" id="officeModalSub">-</div></div><div style="display:flex;gap:6px;align-items:center;" class="no-print"><button type="button" class="btn-gold act-icon-btn" id="btnOfficeModalSnap" onclick="captureOfficeModalPNG()" title="Save Screenshot (PNG)" aria-label="Save Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button onclick="closeModal('officeAnalysisModal')">✕ Close</button></div></div><div id="officeModalPerfCard" class="office-modal-pc-wrap"></div><div class="office-modal-trend-head"><span class="office-modal-trend-title">📈 Performance Trend Line Chart (%)</span><div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;"><div id="officeMetricPills" class="chart-pills"></div></div></div><div id="officeChartBox" class="svg-chart-box">Loading...</div></div></div>
+  <div id="officeAnalysisModal" class="modal-backdrop top-layer"><div class="modal modal-analytics" id="officeAnalysisModalBox"><div class="modal-head"><div><h2 id="officeModalTitle">Office Performance Details</h2><div class="modal-sub" id="officeModalSub">-</div></div><div style="display:flex;gap:6px;align-items:center;" class="no-print"><button type="button" class="btn-gold act-icon-btn" id="btnOfficeModalSnap" onclick="captureOfficeModalPNG()" title="Save Screenshot (PNG)" aria-label="Save Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button onclick="closeModal('officeAnalysisModal')">✕ Close</button></div></div><div id="officeModalPerfCard" class="office-modal-pc-wrap"></div><div class="office-modal-trend-head"><span class="office-modal-trend-title">📈 Performance Trend Chart (%)</span><div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;"><div class="calc-mode-pills" id="officeCalcModePills"><button type="button" id="btnOffCalcCum" class="pill-chip active" onclick="setOfficeCalcMode('cum')">📈 Cumulative</button><button type="button" id="btnOffCalcPerWeek" class="pill-chip" onclick="setOfficeCalcMode('perweek')">📊 Per-Week</button></div><button type="button" id="btnOfficeLoadArchive" class="archive-side-key" onclick="loadOlderWeeksForOfficeModal()" title="Fetch older archived weeks for this office from Google Drive">📦 Older Weeks</button><div id="officeMetricPills" class="chart-pills"></div></div></div><div class="mobile-scroll-hint no-print">↔ Swipe chart left / right to view all weeks</div><div id="officeChartBox" class="svg-chart-box">Loading...</div></div></div>
   <div id="loginModal" class="modal-backdrop top-layer"><div class="modal" style="max-width:340px;"><div class="modal-head"><h2>Admin Access</h2></div><div class="form-field"><label>Passcode</label><input type="password" id="passcodeInput" onkeydown="if(event.key==='Enter') submitLogin()"></div><div class="modal-footer"><button onclick="closeModal('loginModal')">Cancel</button><button class="btn-primary" onclick="submitLogin()">Unlock</button></div></div></div>
   <div id="snapshotModal" class="modal-backdrop top-layer"><div class="modal" style="max-width:440px;"><div class="modal-head"><h2>Save / Update Weekly Snapshot</h2></div><div class="form-field"><label>Select Any Date in That Week</label><input type="date" id="snapDateInput" oninput="updateSnapshotPreview()"></div><div id="snapPreview" class="preview-box">Week Label: -</div><div class="modal-footer"><button onclick="closeModal('snapshotModal')">Cancel</button><button class="btn-primary" id="btnSaveSnap" onclick="submitSnapshot()">Save Weekly Record</button></div></div></div>
   <!-- ADMIN MODAL 1: UPLOAD REVISED MASTER FILE (PO / BO) -->
@@ -7853,11 +8101,11 @@
     // PASTE YOUR PERMANENT APPS SCRIPT /exec URL BELOW
     const API_URL = 'https://script.google.com/macros/s/AKfycbwer76SBx9ZtOBIrvS2LU7DP4qt4_SkBmdD9djL_oYXCF4YwCDa68Ra0AbyROdPJ27N/exec';
     // PASTE YOUR SEPARATE HELP DESK GOOGLE SHEET APPS SCRIPT /exec URL BELOW
-    const HELP_SHEET_API_URL = '';
+    const HELP_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzPWHpONkqlaDw8851a0j4O2Egj9Ni3K4tegXg7Eu8cl8p5aIXZZcF4ASxQ-yUQQpbl/exec';
 
     (function setupApiBridge() {
       if (typeof google !== 'undefined' && google.script && google.script.run) return;
-      const GET_ACTIONS = new Set(['getInitialData','getDailyData','getAllHistory','getHistorySummary','getMonthlySummary','getWeekSnapshot','getRangeSnapshots','getOfficeHistory','getSahastraveerData']);
+      const GET_ACTIONS = new Set(['getInitialData','getDailyData','getAllHistory','getHistorySummary','getArchivedHistoryBundle','getMonthlySummary','getWeekSnapshot','getRangeSnapshots','getOfficeHistory','getSahastraveerData']);
       function fetchWithRetry(fnName, args, attempt) {
         const isGet = GET_ACTIONS.has(fnName);
         const maxRetries = isGet ? 3 : 0; // Up to 4 attempts total with progressive jittered backoff (~10–12s burst absorption)
@@ -7948,6 +8196,9 @@
     ];
 
     let poLiveRecords=[], boLiveRecords=[], poWeeks=[], boWeeks=[], poFirst100Map={}, boFirst100Map={}, poWeeklyHistory=[], boWeeklyHistory=[];
+    let poArchivedWeeks=[], boArchivedWeeks=[], poArchivedHistSummary=[], boArchivedHistSummary=[];
+    let archivedHistoryLoaded={ HOSO:false, BO:false }, showArchivedWeeks={ HOSO:false, BO:false }, archiveFetchInFlight={ HOSO:false, BO:false };
+    let mainLineCalcMode='cum', pcWeekCalcMode='cum', officeLineCalcMode='cum';
     let poHistSummary=[], boHistSummary=[], poMonthSummary=[], boMonthSummary=[], histSummaryLoaded={ HOSO:false, BO:false }, singleOfficeTrendCache={}, monthChartCumulative=true;
     let activeRecords=[], currentFilteredData=[], currentScopeText='Ajmer Region', currentPeriodText='Live Data';
     let allWeeklyHistory=[], rangeWeeksData=[], isAdmin=false, adminPasscode='', activeTab='summary', reportType='HOSO';
@@ -8006,7 +8257,16 @@
     const isDarkMode = () => document.body.classList.contains('dark-mode');
     const getSchema = () => reportType === 'BO' ? BO_SCHEMA : PO_SCHEMA;
     const getCurrentLiveRecords = () => reportType === 'BO' ? boLiveRecords : poLiveRecords;
-    const getCurrentWeeks = () => reportType === 'BO' ? boWeeks : poWeeks;
+    const getCurrentActiveWeeks = () => reportType === 'BO' ? boWeeks : poWeeks;
+    const getCurrentArchivedWeeks = () => reportType === 'BO' ? boArchivedWeeks : poArchivedWeeks;
+    const getCurrentWeeks = () => {
+      const act = getCurrentActiveWeeks();
+      if (!showArchivedWeeks[reportType]) return act;
+      const arc = getCurrentArchivedWeeks();
+      if (!arc.length) return act;
+      const seen = new Set(act.map(w => w.weekKey));
+      return arc.filter(w => !seen.has(w.weekKey)).concat(act).sort((a, b) => a.weekKey.localeCompare(b.weekKey));
+    };
     const getCurrentFirst100Map = () => reportType === 'BO' ? boFirst100Map : poFirst100Map;
     const getActiveSheetName = () => reportType === 'BO' ? 'data_BO' : 'data_PO';
     const getSelectedDiv = () => { const v = document.getElementById('fScope').value; return v === 'region' ? '' : v; };
@@ -8132,8 +8392,7 @@
       const k = String(weekKey || '').trim().slice(0, 10);
       if (k >= BASELINE_START_KEY && k <= BASELINE_END_KEY) return true;
       const l = String(weekLabel || '').trim().toLowerCase();
-      if (!l) return false;
-      return /nov[\s\-]*i\s*week\s*of\s*dec/i.test(l) || /^(i|1st)\s*week\s*of\s*dec/i.test(l) || /week\s*1\s*\(dec\s*2026\)/i.test(l);
+      return l === 'nov 2026 (complete)' || l === 'nov 2026';
     }
     function formatWeekDisplayLabel(weekKey, weekLabel) {
       if (isBaselineWeek(weekKey, weekLabel)) return BASELINE_WEEK_LABEL;
@@ -9015,28 +9274,166 @@
         fS.value = '';
         fS.disabled = true;
       } else {
-        fS.innerHTML = [...wks].reverse().map(w => `<option value="${esc(w.weekKey)}">${esc(formatWeekDisplayLabel(w.weekKey, w.weekLabel))}</option>`).join('');
-        fS.disabled = (mode !== 'single');
+        fS.innerHTML = [...wks].reverse().map(w => `<option value="${esc(w.weekKey)}">${esc(formatWeekDisplayLabel(w.weekKey, w.weekLabel))}${w.archived ? ' [Archive]' : ''}</option>`).join('');
+        fS.disabled = (mode !== 'single' && mode !== 'standalone');
         if (wks.some(w => w.weekKey === pS)) fS.value = pS;
       }
-      const asc = wks.map(w => `<option value="${esc(w.weekKey)}">${esc(formatWeekDisplayLabel(w.weekKey, w.weekLabel))}</option>`).join('');
+      const asc = wks.map(w => `<option value="${esc(w.weekKey)}">${esc(formatWeekDisplayLabel(w.weekKey, w.weekLabel))}${w.archived ? ' [Archive]' : ''}</option>`).join('');
       fF.innerHTML = fT.innerHTML = asc; fF.disabled = fT.disabled = false;
       fF.value = wks.some(w => w.weekKey===pF) ? pF : wks[0].weekKey;
       fT.value = wks.some(w => w.weekKey===pT) ? pT : wks[wks.length-1].weekKey;
     }
+    function syncArchiveSideKeyButtons() {
+      const rt = reportType;
+      const arcList = getCurrentArchivedWeeks();
+      const arcCnt = arcList.length;
+      const isShowing = Boolean(showArchivedWeeks[rt]);
+      const isBusy = Boolean(archiveFetchInFlight[rt]);
+      const lblEl = document.getElementById('lblSingleWeek');
+      if (lblEl) {
+        lblEl.textContent = isShowing && arcCnt > 0
+          ? `Select Week (All ${getCurrentWeeks().length} Weeks incl. Archive)`
+          : `Select Week (Latest 6 Weeks${arcCnt > 0 ? ' • +' + arcCnt + ' in Drive' : ''})`;
+      }
+      document.querySelectorAll('[data-arc-btn="1"]').forEach(btn => {
+        btn.disabled = isBusy;
+        btn.classList.toggle('is-loaded', isShowing && arcCnt > 0);
+        if (isBusy) {
+          btn.textContent = '⏳ Loading Drive...';
+        } else if (isShowing && arcCnt > 0) {
+          btn.textContent = `📦 All Weeks (${arcCnt} Older ON) ✕`;
+          btn.title = 'Click to switch back to Latest 6 Weeks view';
+        } else if (arcCnt > 0) {
+          btn.textContent = `📦 +${arcCnt} Older Weeks`;
+          btn.title = `Fetch ${arcCnt} older archived week(s) from Google Drive to view on chart & tables`;
+        } else {
+          btn.textContent = '📦 Older Weeks';
+          btn.title = 'Check Google Drive archive for weeks older than latest 6 weeks';
+        }
+      });
+    }
+
+    function toggleOlderWeeksArchive(sourceCtx) {
+      const rt = reportType, isBO = (rt === 'BO');
+      if (archiveFetchInFlight[rt]) return;
+      if (archivedHistoryLoaded[rt]) {
+        const arcList = getCurrentArchivedWeeks();
+        if (!arcList.length) {
+          showStatus('All saved weeks are already inside the latest 6-week window (0 older archived weeks in Drive yet).', 'info', 3500);
+          return;
+        }
+        showArchivedWeeks[rt] = !showArchivedWeeks[rt];
+        syncArchiveSideKeyButtons();
+        populateWeekDropdowns();
+        if (activeTab === 'chartview') renderMainLineChart();
+        if (activeTab === 'perfcard') renderPerfCard();
+        if (activeTab === 'pulse') renderDailyPulseReport();
+        showStatus(showArchivedWeeks[rt]
+          ? `Showing all weeks including ${arcList.length} older archived week(s) from Google Drive.`
+          : 'Switched back to Latest 6 Weeks view.', 'success', 2800);
+        return;
+      }
+      if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+      archiveFetchInFlight[rt] = true;
+      syncArchiveSideKeyButtons();
+      showStatus('Fetching older archived weeks from Google Drive...', 'info');
+      google.script.run
+        .withSuccessHandler(res => {
+          archiveFetchInFlight[rt] = false;
+          archivedHistoryLoaded[rt] = true;
+          const arcWks = (res && Array.isArray(res.archivedWeeks)) ? res.archivedWeeks : [];
+          const arcSum = (res && Array.isArray(res.archivedHistSummary)) ? res.archivedHistSummary : [];
+          if (isBO) {
+            boArchivedWeeks = arcWks;
+            boArchivedHistSummary = arcSum;
+          } else {
+            poArchivedWeeks = arcWks;
+            poArchivedHistSummary = arcSum;
+          }
+          if (res && res.archivedFirst100Packed && arcWks.length) {
+            const unpacked = unpackFirst100Map(res.archivedFirst100Packed, arcWks);
+            const targetMap = isBO ? boFirst100Map : poFirst100Map;
+            Object.keys(unpacked).forEach(oid => {
+              if (!targetMap[oid]) targetMap[oid] = unpacked[oid];
+              else {
+                Object.keys(unpacked[oid]).forEach(mk => {
+                  const cur = targetMap[oid][mk], cand = unpacked[oid][mk];
+                  if (!cur || (cand && cand.weekKey < cur.weekKey)) targetMap[oid][mk] = cand;
+                });
+              }
+            });
+          }
+          if (arcWks.length) {
+            showArchivedWeeks[rt] = true;
+            showStatus(`Loaded ${arcWks.length} older archived week(s) from Google Drive — now available on Charts & Period Table selectors!`, 'success', 4000);
+          } else {
+            showArchivedWeeks[rt] = false;
+            showStatus('All saved weeks are already inside the latest 6-week window (0 older archived weeks in Drive yet).', 'info', 3500);
+          }
+          syncArchiveSideKeyButtons();
+          populateWeekDropdowns();
+          if (activeTab === 'chartview') renderMainLineChart();
+          if (activeTab === 'perfcard') renderPerfCard();
+          if (activeTab === 'pulse') renderDailyPulseReport();
+        })
+        .withFailureHandler(e => {
+          archiveFetchInFlight[rt] = false;
+          syncArchiveSideKeyButtons();
+          showStatus('Could not fetch older weeks: ' + (e && e.message ? e.message : e), 'error', 4500);
+        })
+        .getArchivedHistoryBundle(rt);
+    }
+
+    function runCompactAndTrimSheet() {
+      if (!confirm('Optimize Google Sheet now?\n\n• Converts history_PO & history_BO to Slim 7/11 columns\n• Archives any weeks older than latest 6 into Google Drive JSON\n• Trims unused blank trailing rows & columns across all tabs\n\nZero data loss — older weeks remain fetchable via the "Older Weeks" button!')) return;
+      const btn = document.getElementById('btnAdminCompactTrim');
+      const pill = btn ? btn.querySelector('.ac-pill') : null;
+      if (btn) btn.disabled = true;
+      if (pill) pill.textContent = '⏳ Optimizing...';
+      showStatus('Compacting history tabs, archiving older weeks to Drive & trimming blank cells...', 'info');
+      google.script.run
+        .withSuccessHandler(r => {
+          if (btn) btn.disabled = false;
+          if (pill) pill.textContent = 'Optimize Storage →';
+          showStatus((r && r.message) || 'Sheet optimized!', 'success', 6000);
+          fetchLatestFromSheet(true);
+        })
+        .withFailureHandler(e => {
+          if (btn) btn.disabled = false;
+          if (pill) pill.textContent = 'Optimize Storage →';
+          showStatus('Optimization failed: ' + (e && e.message ? e.message : e), 'error');
+        })
+        .compactAndTrimSpreadsheet(adminPasscode);
+    }
+
     function onPeriodModeChange() {
       const m = document.getElementById('fPeriodMode').value, wks = getCurrentWeeks();
+      const isWeekDrop = (m === 'single' || m === 'standalone');
       document.getElementById('wrapSingleWeek').classList.toggle('hidden', m==='range');
       document.getElementById('wrapFromWeek').classList.toggle('hidden', m!=='range');
       document.getElementById('wrapToWeek').classList.toggle('hidden', m!=='range');
       const wfRow = document.getElementById('weekFiltersRow'); if (wfRow) wfRow.classList.toggle('range-mode', m==='range');
       populateWeekDropdowns();
-      document.getElementById('fSingleWeek').disabled = (m!=='single' || !wks.length);
-      document.getElementById('rangeBanner').classList.toggle('hidden', m!=='range');
+      document.getElementById('fSingleWeek').disabled = (!isWeekDrop || !wks.length);
+      document.getElementById('rangeBanner').classList.toggle('hidden', m!=='range' && m!=='standalone');
       if (m==='live') { activeRecords = getCurrentLiveRecords(); updateAdminTargetLabel(); renderAll(); }
-      else if (m==='single') onSingleWeekChange(); else onRangeChange();
+      else if (isWeekDrop) onSingleWeekChange(); else onRangeChange();
     }
-    function onSingleWeekChange(silent) { const wk = document.getElementById('fSingleWeek').value; if (!wk) { activeRecords=[]; renderAll(); return; } if (!silent) showStatus('Loading snapshot...','info'); google.script.run.withSuccessHandler(res => { activeRecords=normalizeRecords(res.records); updateAdminTargetLabel(); renderAll(); if (!silent) showStatus(''); }).withFailureHandler(e => showStatus('Error: '+e.message,'error')).getWeekSnapshot(wk, reportType); }
+    function onSingleWeekChange(silent) {
+      const wk = document.getElementById('fSingleWeek').value;
+      const isStd = (document.getElementById('fPeriodMode').value === 'standalone');
+      if (!wk) { activeRecords=[]; renderAll(); return; }
+      if (!silent) showStatus(isStd ? 'Loading standalone per-week figures...' : 'Loading weekly cumulative snapshot...', 'info');
+      google.script.run
+        .withSuccessHandler(res => {
+          activeRecords = normalizeRecords(res.records);
+          updateAdminTargetLabel();
+          renderAll();
+          if (!silent) showStatus('');
+        })
+        .withFailureHandler(e => showStatus('Error: '+e.message,'error'))
+        .getWeekSnapshot(wk, reportType, isStd);
+    }
     function onRangeChange(silent) { const f=document.getElementById('fFromWeek').value, t=document.getElementById('fToWeek').value; if (!f||!t) { rangeWeeksData=[]; renderAll(); return; } if (!silent) showStatus('Loading comparison...','info'); google.script.run.withSuccessHandler(res => { rangeWeeksData=(res.weeksData||[]).map(w => ({...w,records:normalizeRecords(w.records)})); updateAdminTargetLabel(); renderAll(); if (!silent) showStatus(''); }).withFailureHandler(e => showStatus('Error: '+e.message,'error')).getRangeSnapshots(f, t, reportType); }
 
     function setToggle(isBO) { const c = document.getElementById('reportToggle'); if (c.checked===isBO) return; c.checked=isBO; onToggleChange(); }
@@ -9249,6 +9646,15 @@
         boWeeks = consolidateBaselineWeeks(boWksRaw);
         poFirst100Map = res.packed ? unpackFirst100Map(res.poFirst100Packed, poWksRaw) : (res.poFirst100Map || {});
         boFirst100Map = res.packed ? unpackFirst100Map(res.boFirst100Packed, boWksRaw) : (res.boFirst100Map || {});
+
+        // Hydrate Solution-2 Archived Weeks Index (older than latest 6 weeks in Drive)
+        poArchivedWeeks = Array.isArray(res.poArchivedWeeks) ? res.poArchivedWeeks : [];
+        boArchivedWeeks = Array.isArray(res.boArchivedWeeks) ? res.boArchivedWeeks : [];
+        if (!fromCache) {
+          poArchivedHistSummary = []; boArchivedHistSummary = [];
+          archivedHistoryLoaded = { HOSO: false, BO: false };
+          showArchivedWeeks = { HOSO: false, BO: false };
+        }
 
         // Hydrate embedded Weekly & Monthly Line-Chart summaries directly from Main Cache (zero extra round-trip!)
         if (Array.isArray(res.poHistSummary)) { poHistSummary = res.poHistSummary; histSummaryLoaded.HOSO = true; }
@@ -10401,7 +10807,12 @@
       currentFilteredData = data;
       const selR = oid ? data[0] : null;
       currentScopeText = selR ? `${selR.poName} (${selR.division})` : (!isDiv ? 'Ajmer Region' : (sub ? `${div} → ${sub}` : `${div} (All Sub Divisions)`));
-      currentPeriodText = mode==='live' ? 'Live Data' : (mode==='single' ? (() => { const w = getCurrentWeeks().find(x=>x.weekKey===document.getElementById('fSingleWeek').value); return w ? formatWeekDisplayLabel(w.weekKey, w.weekLabel) : 'Snapshot'; })() : (rangeWeeksData.length ? `${formatWeekDisplayLabel(rangeWeeksData[0].weekKey, rangeWeeksData[0].weekLabel)} → ${formatWeekDisplayLabel(rangeWeeksData[rangeWeeksData.length-1].weekKey, rangeWeeksData[rangeWeeksData.length-1].weekLabel)}` : 'Comparison'));
+      syncArchiveSideKeyButtons();
+      currentPeriodText = mode==='live' ? 'Live Data' : ((mode==='single' || mode==='standalone') ? (() => { const w = getCurrentWeeks().find(x=>x.weekKey===document.getElementById('fSingleWeek').value); const lbl = w ? formatWeekDisplayLabel(w.weekKey, w.weekLabel) : 'Snapshot'; return mode==='standalone' ? `${lbl} (Standalone Per-Week)` : lbl; })() : (rangeWeeksData.length ? `${formatWeekDisplayLabel(rangeWeeksData[0].weekKey, rangeWeeksData[0].weekLabel)} → ${formatWeekDisplayLabel(rangeWeeksData[rangeWeeksData.length-1].weekKey, rangeWeeksData[rangeWeeksData.length-1].weekLabel)}` : 'Comparison'));
+      if (mode === 'standalone') {
+        const rb = document.getElementById('rangeBanner');
+        if (rb) { rb.classList.remove('hidden'); rb.innerHTML = `📊 <strong>Standalone Week Mode (Per-Week Only):</strong> Showing incremental achievement added exclusively during <strong>${esc(currentPeriodText.replace(' (Standalone Per-Week)', ''))}</strong>.`; }
+      }
       if (isR && rangeWeeksData.length) document.getElementById('rangeBanner').textContent = `Weekly Comparison: ${currentPeriodText}`;
 
       const repLbl = reportType==='BO' ? 'BOs (SDBU)' : 'HOs / SOs (DBU)';
@@ -11010,9 +11421,10 @@
       document.getElementById('barScrollControls').classList.toggle('hidden', items.length <= 9);
     }
 
-    function buildMultiColorLineChartSVG(pts, uid) {
+    function buildMultiColorLineChartSVG(pts, uid, opts) {
       if (!pts || !pts.length) return '<div style="padding:28px;text-align:center;color:var(--muted);">No trend data available yet.</div>';
       const dark = isDarkMode(), isMain = (uid === 'mainLine');
+      const isPerWeek = Boolean(opts && opts.perWeekMode);
       const isMonthly = isMain ? (mainLineMode === 'monthly') : (officeChartMode === 'monthly');
       const W = isMain ? Math.max(1180, pts.length * 140 + 180) : Math.max(760, pts.length * 112 + 120);
       const H = isMain ? 560 : 300;
@@ -11029,7 +11441,14 @@
       // 4) > 105%  => Professional Split-Scale (0-100% lower linear zone + golden 100% target + compressed Over-Target Zone up to 500%+)
       const maxActual = Math.max(0, ...pts.map(p => Math.max(0, Number(p.val || 0))));
       let yMode = 'broken', yLinearCap = 30, yOverMax = 100;
-      if (maxActual > 105) {
+      if (isPerWeek) {
+        yMode = 'full';
+        if (maxActual <= 5) yLinearCap = 5;
+        else if (maxActual <= 10) yLinearCap = 10;
+        else if (maxActual <= 20) yLinearCap = 20;
+        else if (maxActual <= 50) yLinearCap = Math.ceil((maxActual * 1.18) / 5) * 5;
+        else yLinearCap = Math.ceil((maxActual * 1.15) / 10) * 10;
+      } else if (maxActual > 105) {
         yMode = 'split';
         yOverMax = Math.max(200, Math.ceil((maxActual * 1.10) / 50) * 50);
       } else if (maxActual >= 90) {
@@ -11072,12 +11491,17 @@
 
       let xLabels = [], showXBreak = false;
       if (!isMonthly) {
-        const minSlots = Math.max(BASE_WEEK_SLOTS.length, pts.length);
-        for (let i = 0; i < minSlots; i++) {
-          xLabels.push(pts[i] ? shortLbl(pts[i].label) : (BASE_WEEK_SLOTS[i] || `Wk ${i + 1}`));
+        if (isPerWeek) {
+          xLabels = pts.map(p => shortLbl(p.label));
+          showXBreak = false;
+        } else {
+          const minSlots = Math.max(Math.min(6, BASE_WEEK_SLOTS.length), pts.length);
+          for (let i = 0; i < minSlots; i++) {
+            xLabels.push(pts[i] ? shortLbl(pts[i].label) : (BASE_WEEK_SLOTS[i] || `Wk ${i + 1}`));
+          }
+          const lastRaw = String(pts[pts.length - 1]?.label || '').toLowerCase();
+          showXBreak = !(pts.length >= 16 || /mar.*27|31[\.\-\/]03/.test(lastRaw));
         }
-        const lastRaw = String(pts[pts.length - 1]?.label || '').toLowerCase();
-        showXBreak = !(pts.length >= 16 || /mar.*27|31[\.\-\/]03/.test(lastRaw));
       } else {
         xLabels = pts.map(p => shortLbl(p.label));
         if (xLabels.length < 4) {
@@ -11110,9 +11534,11 @@
         const step = yLinearCap <= 30 ? 5 : 10;
         for (let v = 0; v <= yLinearCap; v += step) yTicks.push(v);
       } else if (yMode === 'full') {
-        const step = yLinearCap > 100 ? 20 : (isMain ? 10 : 25);
+        const step = isPerWeek
+          ? (yLinearCap <= 5 ? 1 : (yLinearCap <= 10 ? 2 : (yLinearCap <= 25 ? 5 : (yLinearCap <= 60 ? 10 : 20))))
+          : (yLinearCap > 100 ? 20 : (isMain ? 10 : 25));
         for (let v = 0; v <= yLinearCap; v += step) yTicks.push(v);
-        if (!yTicks.includes(100)) yTicks.push(100);
+        if (!isPerWeek && yLinearCap >= 100 && !yTicks.includes(100)) yTicks.push(100);
       } else {
         yTicks = [0, 25, 50, 75, 100];
         const midOver = Math.round((100 + yOverMax) / 2 / 25) * 25;
@@ -11216,7 +11642,7 @@
       const nodesSvg = co.map((c, idx) => {
         const isLast = (idx === co.length - 1);
         const dotCol = idx === 0 ? SEG_COLS[0] : SEG_COLS[(idx - 1) % SEG_COLS.length];
-        const pctTxt = c.val.toFixed(1) + '%';
+        const pctTxt = (isPerWeek ? '+' : '') + c.val.toFixed(1) + '%';
         const hasConn = (isBoChart && typeof c.conn === 'number');
         const connTip = hasConn ? (fmtConn(c.conn) + ' conn.') : '';
         const boxW = Math.max(isMain ? 56 : 46, pctTxt.length * (isMain ? 7.8 : 6.8) + 14);
@@ -11278,11 +11704,43 @@
       const bW = document.getElementById('btnLineModeWeekly'), bM = document.getElementById('btnLineModeMonthly');
       if (bW) bW.classList.toggle('active', mainLineMode === 'weekly');
       if (bM) bM.classList.toggle('active', mainLineMode === 'monthly');
+      const cPills = document.getElementById('lineCalcModePills');
+      if (cPills) cPills.classList.toggle('hidden', mainLineMode === 'monthly');
       renderMainLineChart();
+    }
+
+    function setMainLineCalcMode(mode) {
+      mainLineCalcMode = (mode === 'perweek') ? 'perweek' : 'cum';
+      const bC = document.getElementById('btnLineCalcCum'), bP = document.getElementById('btnLineCalcPerWeek');
+      if (bC) bC.classList.toggle('active', mainLineCalcMode === 'cum');
+      if (bP) bP.classList.toggle('active', mainLineCalcMode === 'perweek');
+      renderMainLineChart();
+    }
+
+    function computeStandaloneDiffBucket(curAgg, prevAgg, sc) {
+      if (!prevAgg) return curAgg;
+      const out = { pos: curAgg.pos || 0, anubandh: Math.max(0, (curAgg.anubandh || 0) - (prevAgg.anubandh || 0)) };
+      sc.forEach(s => {
+        out[s.key + 'Tgt'] = curAgg[s.key + 'Tgt'] || 0;
+        out[s.key + 'Ach'] = Math.max(0, (curAgg[s.key + 'Ach'] || 0) - (prevAgg[s.key + 'Ach'] || 0));
+      });
+      return out;
+    }
+
+    function getEffectiveHistSummary(isBO, forceIncludeArchived) {
+      const rt = isBO ? 'BO' : 'HOSO';
+      const act = (isBO ? boHistSummary : poHistSummary) || [];
+      const arc = (isBO ? boArchivedHistSummary : poArchivedHistSummary) || [];
+      if ((forceIncludeArchived || showArchivedWeeks[rt]) && arc.length) {
+        const seen = new Set(act.map(w => w.weekKey));
+        return arc.filter(w => !seen.has(w.weekKey)).concat(act).sort((a, b) => a.weekKey.localeCompare(b.weekKey));
+      }
+      return act.slice(-6);
     }
 
     function renderMainLineChart() {
       const sc=getSchema(), isBO=reportType==='BO', isAnu=(lineChartMetric==='anubandh'), isOverall=(lineChartMetric==='overall');
+      const isPerWeek = (mainLineMode === 'weekly' && mainLineCalcMode === 'perweek');
       const m=(isAnu || isOverall) ? null : (sc.find(x=>x.key===lineChartMetric)||sc[0]);
       const mN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
       const selOid = document.getElementById('fOfficeName').value;
@@ -11291,7 +11749,10 @@
       const metricTitle = isAnu
         ? (isSingleOffice ? '★ Anubandh Progress (Avg. of Mandatory Seg., max 100%/seg)' : '★ Anubandh Achievement')
         : (isOverall ? '📊 Overall Mandatory Segments Avg. (%)' : m.label);
-      document.getElementById('lineChartHeading').textContent = `${mainLineMode==='weekly'?'Week-wise':'Month-wise'} Line Chart — ${metricTitle} (${currentScopeText})`;
+      const calcTag = mainLineMode === 'weekly' ? (isPerWeek ? ' [Per-Week Standalone]' : ' [Cumulative]') : '';
+      const spanTag = mainLineMode === 'weekly' ? (showArchivedWeeks[reportType] ? ' • All Weeks' : ' • Latest 6 Wks') : '';
+      document.getElementById('lineChartHeading').textContent = `${mainLineMode==='weekly'?'Week-wise':'Month-wise'}${calcTag} — ${metricTitle} (${currentScopeText}${spanTag})`;
+      syncArchiveSideKeyButtons();
 
       const calcBucketBoConn = (s) => BO_SCHEMA.reduce((a, seg) => seg.isSubSegment ? a : (a + toBoConn(s[seg.key + 'Ach'] || 0, seg)), 0);
 
@@ -11340,20 +11801,34 @@
       const liveScopeStats = sumStats(currentFilteredData, false);
       const liveSumAch = getMandatorySchema(sc).reduce((a,seg)=>a+(liveScopeStats[seg.key+'Ach']||0),0);
 
+      const buildOfficeStandaloneRecord = (it, prevIt) => {
+        const out = Object.assign({}, it);
+        sc.forEach(s => {
+          const stdKey = s.key + 'Std';
+          if (typeof it[stdKey] === 'number') out[s.key + 'Ach'] = Math.max(0, it[stdKey]);
+          else out[s.key + 'Ach'] = prevIt ? Math.max(0, (it[s.key + 'Ach'] || 0) - (prevIt[s.key + 'Ach'] || 0)) : (it[s.key + 'Ach'] || 0);
+        });
+        return out;
+      };
+
       if (isSingleOffice && singleOid) {
         const cached = singleOfficeTrendCache[reportType + '::' + singleOid];
         if (cached) {
-          const ser = mainLineMode === 'weekly' ? (cached.weekly || []) : (cached.monthly || []);
-          pts = ser.map(it => makeSinglePt(mainLineMode === 'weekly' ? (it.weekLabel || formatWeekDisplayLabel(it.weekKey, it.weekLabel)) : it.monthLabel, it));
+          let ser = mainLineMode === 'weekly' ? (cached.weekly || []) : (cached.monthly || []);
+          if (mainLineMode === 'weekly' && !showArchivedWeeks[reportType]) ser = ser.slice(-6);
+          pts = ser.map((it, idx) => {
+            const lbl = mainLineMode === 'weekly' ? (it.weekLabel || formatWeekDisplayLabel(it.weekKey, it.weekLabel)) : it.monthLabel;
+            const useRec = isPerWeek ? buildOfficeStandaloneRecord(it, idx > 0 ? ser[idx - 1] : null) : it;
+            return makeSinglePt(lbl, useRec);
+          });
         }
         if (!pts.length && currentFilteredData.length) pts = [makeSinglePt('Current Live', currentFilteredData[0])];
       } else {
         const div = getSelectedDiv(), sub = document.getElementById('fSubDivision').value;
-        const sumHist = isBO ? boHistSummary : poHistSummary;
+        const sumHist = getEffectiveHistSummary(isBO, false);
         const monHist = isBO ? boMonthSummary : poMonthSummary;
         if (mainLineMode === 'monthly' && monHist.length) {
           pts = monHist.map(mo => makeBucketPt(mo.monthLabel, aggregateSummaryBuckets(mo.buckets, div, sub, sc)));
-          // If live cumulative total moved ahead of last saved month row, append current month live point!
           const lastMonPt = pts[pts.length - 1];
           if (lastMonPt && Math.abs(liveSumAch - (lastMonPt._sumAch || 0)) > 0.5) {
             const curYm = new Date().toISOString().slice(0, 7);
@@ -11365,11 +11840,23 @@
           }
         } else if (sumHist.length) {
           if (mainLineMode === 'weekly') {
-            pts = sumHist.map(w => makeBucketPt(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel), aggregateSummaryBuckets(w.buckets, div, sub, sc)));
-            // If live data moved ahead of the last saved weekly snapshot (e.g., direct sheet edit or mid-week upload), append Current Live point!
+            let prevCumAgg = null;
+            pts = sumHist.map(w => {
+              const cumAgg = aggregateSummaryBuckets(w.buckets, div, sub, sc);
+              const stdAgg = (Array.isArray(w.standaloneBuckets) && w.standaloneBuckets.length)
+                ? aggregateSummaryBuckets(w.standaloneBuckets, div, sub, sc)
+                : computeStandaloneDiffBucket(cumAgg, prevCumAgg, sc);
+              prevCumAgg = cumAgg;
+              const useAgg = isPerWeek ? stdAgg : cumAgg;
+              const pt = makeBucketPt(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel), useAgg);
+              pt._cumSumAch = getMandatorySchema(sc).reduce((a, seg) => a + (cumAgg[seg.key + 'Ach'] || 0), 0);
+              return pt;
+            });
             const lastWkPt = pts[pts.length - 1];
-            if (lastWkPt && Math.abs(liveSumAch - (lastWkPt._sumAch || 0)) > 0.5) {
-              pts.push(makeBucketPt('Current Live', liveScopeStats));
+            const lastCumSum = lastWkPt ? (lastWkPt._cumSumAch !== undefined ? lastWkPt._cumSumAch : (lastWkPt._sumAch || 0)) : 0;
+            if (lastWkPt && Math.abs(liveSumAch - lastCumSum) > 0.5) {
+              const liveUseAgg = isPerWeek ? computeStandaloneDiffBucket(liveScopeStats, prevCumAgg, sc) : liveScopeStats;
+              pts.push(makeBucketPt(isPerWeek ? 'This Week (Live)' : 'Current Live', liveUseAgg));
             }
           } else {
             const mm = {};
@@ -11400,7 +11887,7 @@
           <button type="button" class="btn-navy" style="padding:3px 10px;font-size:12px;" onclick="setLineMetric('overall')">📊 View Overall % Trend →</button>
         </div>`;
       }
-      document.getElementById('lineChartContainer').innerHTML = zeroHintHtml + buildMultiColorLineChartSVG(pts, 'mainLine');
+      document.getElementById('lineChartContainer').innerHTML = zeroHintHtml + buildMultiColorLineChartSVG(pts, 'mainLine', { perWeekMode: isPerWeek });
     }
 
     function getParentDivForSub(subName) {
@@ -11698,6 +12185,7 @@
       renderPerfCard();
     }
     function setPcTrendMetric(k) { pcTrendMetric = k; renderPerfCard(); }
+    function setPcWeekCalcMode(m) { pcWeekCalcMode = (m === 'perweek') ? 'perweek' : 'cum'; renderPerfCard(); }
     function setPcDailyMetric(k) { pcDailyMetric = k; renderPerfCard(); }
 
     function adjustPerfCardZoom(step) {
@@ -11942,17 +12430,27 @@
         return { label, val: pct(b[segM.key + 'Ach'] || 0, b[segM.key + 'Tgt'] || 0) };
       };
 
+      const pcPerWk = (pcWeekCalcMode === 'perweek');
       let weekPts = [], monthPts = [];
       if (opts.officeRec) {
         const cached = singleOfficeTrendCache[rt + '::' + opts.officeRec.officeId];
         if (cached) {
-          weekPts = (cached.weekly || []).map(it => makeSinglePt(it.weekLabel || formatWeekDisplayLabel(it.weekKey, it.weekLabel), it));
+          let wSer = cached.weekly || [];
+          if (!showArchivedWeeks[rt]) wSer = wSer.slice(-6);
+          weekPts = wSer.map((it, idx) => {
+            const useRec = pcPerWk ? (() => {
+              const prev = idx > 0 ? wSer[idx - 1] : null, out = Object.assign({}, it);
+              sc.forEach(s => { out[s.key + 'Ach'] = typeof it[s.key + 'Std'] === 'number' ? Math.max(0, it[s.key + 'Std']) : (prev ? Math.max(0, (it[s.key + 'Ach'] || 0) - (prev[s.key + 'Ach'] || 0)) : (it[s.key + 'Ach'] || 0)); });
+              return out;
+            })() : it;
+            return makeSinglePt(it.weekLabel || formatWeekDisplayLabel(it.weekKey, it.weekLabel), useRec);
+          });
           monthPts = (cached.monthly || []).map(it => makeSinglePt(it.monthLabel, it));
         }
         if (!weekPts.length) weekPts = [makeSinglePt('Current Live', opts.officeRec)];
         if (!monthPts.length) monthPts = [makeSinglePt('Current Live', opts.officeRec)];
       } else {
-        const sumHist = isBO ? boHistSummary : poHistSummary;
+        const sumHist = getEffectiveHistSummary(isBO, false);
         const monHist = isBO ? boMonthSummary : poMonthSummary;
         const divArg = opts.isRegion ? '' : (opts.div || '');
         const subArg = opts.isRegion ? '' : (opts.sub || '');
@@ -11962,7 +12460,15 @@
         const liveB = sumStats(liveList, false, sc);
 
         if (sumHist.length) {
-          weekPts = sumHist.map(w => makeBucketPt(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel), aggregateSummaryBuckets(w.buckets, divArg, subArg, sc)));
+          let prevCum = null;
+          weekPts = sumHist.map(w => {
+            const cumAgg = aggregateSummaryBuckets(w.buckets, divArg, subArg, sc);
+            const stdAgg = (Array.isArray(w.standaloneBuckets) && w.standaloneBuckets.length)
+              ? aggregateSummaryBuckets(w.standaloneBuckets, divArg, subArg, sc)
+              : computeStandaloneDiffBucket(cumAgg, prevCum, sc);
+            prevCum = cumAgg;
+            return makeBucketPt(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel), pcPerWk ? stdAgg : cumAgg);
+          });
         } else {
           weekPts = [makeBucketPt('Current Live', liveB)];
         }
@@ -12012,13 +12518,18 @@
           <div class="pc-charts-2col">
             <div class="pc-chart-box" id="pcChartWeeklyBox">
               <div class="pc-chart-box-head">
-                <span>📈 Week-wise Trend — ${esc(metricTitle)}</span>
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print">
+                <span>📈 Week-wise ${pcPerWk ? '(Per-Week)' : '(Cumulative)'} — ${esc(metricTitle)}</span>
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;" class="no-print">
+                  <div class="calc-mode-pills">
+                    <button type="button" class="pill-chip ${!pcPerWk?'active':''}" onclick="setPcWeekCalcMode('cum')">Cum.</button>
+                    <button type="button" class="pill-chip ${pcPerWk?'active':''}" onclick="setPcWeekCalcMode('perweek')">Per-Wk</button>
+                  </div>
+                  <button type="button" class="archive-side-key" data-arc-btn="1" style="height:26px;font-size:11px;padding:0 8px;" onclick="toggleOlderWeeksArchive('pc')">📦 Older Weeks</button>
                   <button type="button" class="tbl-filter-trigger tf-sm no-print" id="tfBtn_pc_weekly" data-tf-key="pc_weekly" onclick="toggleReportFilterDrawer('pc_weekly', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_pc_weekly"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
                   <button type="button" class="btn-act-neutral no-print act-icon-btn act-sm" onclick="openFullScreenReport('pc_weekly')" title="Full Screen Weekly Trend" aria-label="Full Screen Weekly Trend"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
                 </div>
               </div>
-              <div class="chart-3d-scroll">${buildPcCompactLineSVG(weekPts, false, 'wk_' + rt, '#1E40AF')}</div>
+              <div class="chart-3d-scroll">${buildPcCompactLineSVG(weekPts, false, 'wk_' + rt, pcPerWk ? '#0F766E' : '#1E40AF')}</div>
             </div>
             <div class="pc-chart-box" id="pcChartMonthlyBox">
               <div class="pc-chart-box-head">
@@ -12405,6 +12916,7 @@
       </div></div><div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer • Campaign: 01.11.2026 – 31.03.2027</span><span>Generated: ${dateStr}</span></div>`;
       applyPerfCardZoom();
       syncCompactTableDivSelects();
+      syncArchiveSideKeyButtons();
       if (typeof syncPcSubChartFullScreen === 'function') syncPcSubChartFullScreen();
     }
 
@@ -12800,20 +13312,78 @@
       document.getElementById('officeChartBox').innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-weight:700;">Loading trend chart...</div>';
       document.getElementById('officeAnalysisModal').classList.add('open');
       const ck = rt + '::' + id;
+      const syncOffArcBtn = (hObj) => {
+        const b = document.getElementById('btnOfficeLoadArchive');
+        if (!b) return;
+        const cnt = (hObj && hObj.archivedCount) || (isBO ? boArchivedWeeks.length : poArchivedWeeks.length) || 0;
+        const inc = Boolean(hObj && hObj.includesArchived);
+        b.classList.toggle('is-loaded', inc && cnt > 0);
+        b.textContent = (inc && cnt > 0) ? `📦 All Weeks (${cnt} Older ON)` : (cnt > 0 ? `📦 +${cnt} Older Weeks` : '📦 Older Weeks');
+      };
       if (singleOfficeTrendCache[ck]) {
         currentOfficeHistory = singleOfficeTrendCache[ck];
+        syncOffArcBtn(currentOfficeHistory);
         renderOfficeLineChart();
         return;
       }
-      if (typeof google==='undefined' || !google.script || !google.script.run) { currentOfficeHistory={weekly:[],monthly:[]}; renderOfficeLineChart(); return; }
+      if (typeof google==='undefined' || !google.script || !google.script.run) { currentOfficeHistory={weekly:[],monthly:[],archivedCount:0,includesArchived:false}; renderOfficeLineChart(); return; }
+      const wantArc = Boolean(showArchivedWeeks[rt]);
       google.script.run.withSuccessHandler(res => {
-        currentOfficeHistory = { weekly:(res && res.weekly) || [], monthly:(res && res.monthly) || [] };
-        singleOfficeTrendCache[ck] = { weekly:consolidateBaselineWeeks(currentOfficeHistory.weekly), monthly:currentOfficeHistory.monthly };
+        currentOfficeHistory = {
+          weekly: consolidateBaselineWeeks((res && res.weekly) || []),
+          monthly: (res && res.monthly) || [],
+          archivedCount: (res && res.archivedCount) || 0,
+          includesArchived: Boolean(res && res.includesArchived)
+        };
+        singleOfficeTrendCache[ck] = currentOfficeHistory;
+        syncOffArcBtn(currentOfficeHistory);
         if (currentOfficeRec && currentOfficeRec.officeId === id) renderOfficeLineChart();
       }).withFailureHandler(() => {
-        currentOfficeHistory = { weekly:[], monthly:[] };
+        currentOfficeHistory = { weekly:[], monthly:[], archivedCount:0, includesArchived:false };
         if (currentOfficeRec && currentOfficeRec.officeId === id) renderOfficeLineChart();
-      }).getOfficeHistory(id, rt);
+      }).getOfficeHistory(id, rt, wantArc);
+    }
+    function setOfficeCalcMode(m) {
+      officeLineCalcMode = (m === 'perweek') ? 'perweek' : 'cum';
+      document.getElementById('btnOffCalcCum')?.classList.toggle('active', officeLineCalcMode === 'cum');
+      document.getElementById('btnOffCalcPerWeek')?.classList.toggle('active', officeLineCalcMode === 'perweek');
+      renderOfficeLineChart();
+    }
+    function loadOlderWeeksForOfficeModal() {
+      if (!currentOfficeRec || typeof google==='undefined' || !google.script || !google.script.run) return;
+      const rt = currentOfficeIsBO ? 'BO' : 'HOSO', id = currentOfficeRec.officeId, ck = rt + '::' + id;
+      const b = document.getElementById('btnOfficeLoadArchive');
+      if (currentOfficeHistory && currentOfficeHistory.includesArchived) {
+        currentOfficeHistory._hideArchived = !currentOfficeHistory._hideArchived;
+        if (b) {
+          const cnt = currentOfficeHistory.archivedCount || 0;
+          b.classList.toggle('is-loaded', !currentOfficeHistory._hideArchived && cnt > 0);
+          b.textContent = (!currentOfficeHistory._hideArchived && cnt > 0) ? `📦 All Weeks (${cnt} Older ON)` : (cnt > 0 ? `📦 +${cnt} Older Weeks` : '📦 Older Weeks');
+        }
+        renderOfficeLineChart();
+        return;
+      }
+      if (b) { b.disabled = true; b.textContent = '⏳ Loading...'; }
+      google.script.run.withSuccessHandler(res => {
+        if (b) b.disabled = false;
+        currentOfficeHistory = {
+          weekly: consolidateBaselineWeeks((res && res.weekly) || []),
+          monthly: (res && res.monthly) || [],
+          archivedCount: (res && res.archivedCount) || 0,
+          includesArchived: true,
+          _hideArchived: false
+        };
+        singleOfficeTrendCache[ck] = currentOfficeHistory;
+        if (b) {
+          const cnt = currentOfficeHistory.archivedCount || 0;
+          b.classList.toggle('is-loaded', cnt > 0);
+          b.textContent = cnt > 0 ? `📦 All Weeks (${cnt} Older ON)` : '📦 Older Weeks (0)';
+        }
+        if (currentOfficeRec && currentOfficeRec.officeId === id) renderOfficeLineChart();
+      }).withFailureHandler(e => {
+        if (b) { b.disabled = false; b.textContent = '📦 Older Weeks'; }
+        showStatus('Could not load older office weeks: ' + (e && e.message ? e.message : e), 'error');
+      }).getOfficeHistory(id, rt, true);
     }
     function setOfficeChartMetric(k) {
       officeChartMetric = k;
@@ -12837,17 +13407,27 @@
     function setOfficeChartMode(m) { officeChartMode='weekly'; renderOfficeLineChart(); }
     function renderOfficeLineChart() {
       const isBO = Boolean(currentOfficeIsBO), sc = isBO ? BO_SCHEMA : PO_SCHEMA, isAnu = officeChartMetric==='anubandh', m = isAnu ? null : (sc.find(x=>x.key===officeChartMetric) || sc[0]);
+      const isPerWeek = (officeChartMode === 'weekly' && officeLineCalcMode === 'perweek');
       const calcOffPt = (label, it) => {
         if (isAnu) {
           const prog = getOfficeAnubandhProgress(it, sc);
-          return { label, ach:prog.met, val:prog.val, conn: isBO ? getBoTotalConnections(it) : null, note:`${prog.met}/${prog.total} seg. 100% • Avg. (max 100%/seg)` };
+          return { label, ach:prog.met, val:prog.val, conn: isBO ? getBoTotalConnections(it) : null, note:`${prog.met}/${prog.total} seg. 100%` };
         }
         const tUse = (isBO && m.key === 'm1') ? 100 : ((isBO && m.key === 'm2') ? 50 : (it[m.key+'Tgt'] || 0));
         return { label, ach:it[m.key+'Ach']||0, val:pct(it[m.key+'Ach']||0, tUse), conn: isBO ? getBoSegmentConnections(it, m) : null };
       };
-      const offWkSeries = officeChartMode==='weekly' ? consolidateBaselineWeeks(currentOfficeHistory.weekly||[]) : (currentOfficeHistory.monthly||[]); let ser = offWkSeries.map(it => calcOffPt(officeChartMode==='weekly'?formatWeekDisplayLabel(it.weekKey, it.weekLabel):it.monthLabel, it));
+      let offWkSeries = officeChartMode==='weekly' ? consolidateBaselineWeeks(currentOfficeHistory.weekly||[]) : (currentOfficeHistory.monthly||[]);
+      if (officeChartMode === 'weekly' && currentOfficeHistory && currentOfficeHistory._hideArchived) offWkSeries = offWkSeries.slice(-6);
+      let ser = offWkSeries.map((it, idx) => {
+        const useIt = isPerWeek ? (() => {
+          const prev = idx > 0 ? offWkSeries[idx - 1] : null, out = Object.assign({}, it);
+          sc.forEach(s => { out[s.key + 'Ach'] = typeof it[s.key + 'Std'] === 'number' ? Math.max(0, it[s.key + 'Std']) : (prev ? Math.max(0, (it[s.key + 'Ach'] || 0) - (prev[s.key + 'Ach'] || 0)) : (it[s.key + 'Ach'] || 0)); });
+          return out;
+        })() : it;
+        return calcOffPt(officeChartMode==='weekly'?formatWeekDisplayLabel(it.weekKey, it.weekLabel):it.monthLabel, useIt);
+      });
       if (!ser.length && currentOfficeRec) ser = [calcOffPt('Current Live', currentOfficeRec)];
-      document.getElementById('officeChartBox').innerHTML = buildMultiColorLineChartSVG(ser, 'offLine');
+      document.getElementById('officeChartBox').innerHTML = buildMultiColorLineChartSVG(ser, 'offLine', { perWeekMode: isPerWeek });
     }
 
     function reorderReportTabs(isBO) {
@@ -13224,7 +13804,7 @@
     }
 
     function adjustFsZoom(step) {
-      fsCurrentZoom = Math.max(70, Math.min(160, fsCurrentZoom + step * 10));
+      fsCurrentZoom = Math.max(50, Math.min(160, fsCurrentZoom + step * 10));
       document.getElementById('fsZoomVal').textContent = fsCurrentZoom + '%';
       applyFsLiveScaling();
     }
@@ -14072,47 +14652,67 @@
         .trim().slice(0, 10);
     }
 
-    function buildPulse3WeekSeries(isBO, activePill, divFilter, subFilter, liveRecs) {
+    function buildPulse4WeekSeries(isBO, activePill, divFilter, subFilter, liveRecs) {
       const sc = isBO ? BO_SCHEMA : PO_SCHEMA;
-      const sumHist = isBO ? boHistSummary : poHistSummary;
+      const sumHist = getEffectiveHistSummary(isBO, false);
       const pts = [];
-      let lastSumAch = -1;
+      let lastSumAch = -1, prevCumAgg = null;
       if (Array.isArray(sumHist) && sumHist.length) {
         sumHist.forEach(w => {
-          const agg = aggregateSummaryBuckets(w.buckets, divFilter, subFilter, sc);
-          const sAch = getMandatorySchema(sc).reduce((a, s) => a + (agg[s.key + 'Ach'] || 0), 0);
-          lastSumAch = sAch;
+          const cumAgg = aggregateSummaryBuckets(w.buckets, divFilter, subFilter, sc);
+          const stdAgg = (Array.isArray(w.standaloneBuckets) && w.standaloneBuckets.length)
+            ? aggregateSummaryBuckets(w.standaloneBuckets, divFilter, subFilter, sc)
+            : computeStandaloneDiffBucket(cumAgg, prevCumAgg, sc);
+          const cumPct = computePulseBucketPct(cumAgg, isBO, activePill);
+          const perWkPct = Math.max(0, computePulseBucketPct(stdAgg, isBO, activePill));
+          lastSumAch = getMandatorySchema(sc).reduce((a, s) => a + (cumAgg[s.key + 'Ach'] || 0), 0);
+          prevCumAgg = cumAgg;
           pts.push({
             lbl: shortPulseWeekLbl(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel)),
-            pctVal: computePulseBucketPct(agg, isBO, activePill)
+            cumPct,
+            perWkPct
           });
         });
       }
-      // Append Current Live point if live figures moved ahead of the last saved weekly snapshot
       if (liveRecs && liveRecs.length) {
         const liveAgg = sumStats(liveRecs, false, sc);
         const liveSumAch = getMandatorySchema(sc).reduce((a, s) => a + (liveAgg[s.key + 'Ach'] || 0), 0);
         if (!pts.length || Math.abs(liveSumAch - lastSumAch) > 0.5) {
-          pts.push({ lbl: 'Live', pctVal: computePulseBucketPct(liveAgg, isBO, activePill) });
+          const liveStdAgg = computeStandaloneDiffBucket(liveAgg, prevCumAgg, sc);
+          pts.push({
+            lbl: 'Live',
+            cumPct: computePulseBucketPct(liveAgg, isBO, activePill),
+            perWkPct: Math.max(0, computePulseBucketPct(liveStdAgg, isBO, activePill))
+          });
         }
       }
-      return pts.slice(-3);
+      return pts.slice(-4);
     }
 
-    function buildPulseOffice3WeekSeries(officeId, series7, isBO, activePill) {
+    function buildPulseOffice4WeekSeries(officeId, series7, isBO, activePill) {
       const rt = isBO ? 'BO' : 'HOSO';
       const sc = isBO ? BO_SCHEMA : PO_SCHEMA;
       const cached = singleOfficeTrendCache[rt + '::' + officeId];
       if (cached && Array.isArray(cached.weekly) && cached.weekly.length >= 2) {
-        return cached.weekly.slice(-3).map(it => {
+        const wList = cached.weekly.slice(-4);
+        let prevCum = null;
+        return wList.map(it => {
           const b = Object.assign({ pos: 1 }, it);
+          const cumPct = computePulseBucketPct(b, isBO, activePill);
+          const stdRec = Object.assign({ pos: 1 }, it);
+          sc.forEach(s => {
+            if (typeof it[s.key + 'Std'] === 'number') stdRec[s.key + 'Ach'] = Math.max(0, it[s.key + 'Std']);
+            else if (prevCum) stdRec[s.key + 'Ach'] = Math.max(0, (it[s.key + 'Ach'] || 0) - (prevCum[s.key + 'Ach'] || 0));
+          });
+          const perWkPct = prevCum || typeof it.m1Std === 'number' ? Math.max(0, computePulseBucketPct(stdRec, isBO, activePill)) : cumPct;
+          prevCum = it;
           return {
             lbl: shortPulseWeekLbl(it.weekLabel || formatWeekDisplayLabel(it.weekKey, it.weekLabel)),
-            pctVal: computePulseBucketPct(b, isBO, activePill)
+            cumPct,
+            perWkPct
           };
         });
       }
-      // Exact cumulative progression fallback for office rows using live cumulative minus recent daily increments
       const liveRec = (isBO ? boLiveRecords : poLiveRecords).find(r => r.officeId === officeId);
       if (!liveRec) return [];
       const curPct = computePulseBucketPct(Object.assign({ pos: 1 }, liveRec), isBO, activePill);
@@ -14125,38 +14725,149 @@
         if (activePill.key === 'comb' || activePill.key === 'par' || activePill.key === 'intl') return liveRec.m6Tgt || liveRec.m1Tgt || 0;
         return liveRec.m1Tgt || 0;
       })();
-      if (tgt <= 0) return [{ lbl: 'Live', pctVal: curPct }];
+      if (tgt <= 0) return [{ lbl: 'Live', cumPct: curPct, perWkPct: 0 }];
       const n = series7.length;
       const sumAll7 = series7.reduce((a, b) => a + b, 0);
-      const sumLast3 = series7.slice(Math.max(0, n - 3)).reduce((a, b) => a + b, 0);
-      const p7 = Math.max(0, curPct - (sumAll7 / tgt) * 100);
-      const p3 = Math.max(0, curPct - (sumLast3 / tgt) * 100);
+      const sumLast4 = series7.slice(Math.max(0, n - 4)).reduce((a, b) => a + b, 0);
+      const sumLast2 = series7.slice(Math.max(0, n - 2)).reduce((a, b) => a + b, 0);
+      const p0 = Math.max(0, curPct - (sumAll7 / tgt) * 100);
+      const p1 = Math.max(0, curPct - (sumLast4 / tgt) * 100);
+      const p2 = Math.max(0, curPct - (sumLast2 / tgt) * 100);
       return [
-        { lbl: '7d Ago', pctVal: p7 },
-        { lbl: '3d Ago', pctVal: p3 },
-        { lbl: 'Today', pctVal: curPct }
+        { lbl: 'Base', cumPct: p0, perWkPct: p0 },
+        { lbl: '4d Ago', cumPct: p1, perWkPct: Math.max(0, p1 - p0) },
+        { lbl: '2d Ago', cumPct: p2, perWkPct: Math.max(0, p2 - p1) },
+        { lbl: 'Today', cumPct: curPct, perWkPct: Math.max(0, curPct - p2) }
       ];
     }
 
-    function formatPulse3WeekCell(pts) {
+    /* Full Dual-Axis Combo Chart for Daily Pulse Top Card: Vertical Bars = Per-Week Added % | Line = Cumulative Progress % */
+    function buildPulse4WeekComboTopSVG(pts, isBO) {
+      if (!pts || !pts.length) {
+        return '<div style="padding:28px;text-align:center;color:var(--muted);font-weight:700;">Weekly snapshots will appear here once weeks are saved.</div>';
+      }
+      const dark = isDarkMode(), n = pts.length;
+      const W = 560, H = 225, pL = 46, pR = 46, pT = 30, pB = 42;
+      const cW = W - pL - pR, cH = H - pT - pB, baseY = pT + cH;
+
+      const maxCum = Math.max(10, ...pts.map(p => Number(p.cumPct || 0)));
+      const yCumCap = maxCum > 100 ? Math.ceil(maxCum / 25) * 25 : Math.min(100, Math.ceil((maxCum * 1.16) / 10) * 10);
+      const maxWk = Math.max(5, ...pts.map(p => Number(p.perWkPct || 0)));
+      const yWkCap = maxWk <= 10 ? 10 : (maxWk <= 25 ? Math.ceil((maxWk * 1.25) / 5) * 5 : Math.ceil((maxWk * 1.25) / 10) * 10);
+
+      const yCum = v => baseY - (Math.min(yCumCap, Math.max(0, v)) / Math.max(1, yCumCap)) * cH;
+      const yBar = v => baseY - (Math.min(yWkCap, Math.max(0, v)) / Math.max(1, yWkCap)) * (cH * 0.78);
+      const slotW = cW / n;
+      const barW = Math.min(48, Math.max(26, slotW * 0.44));
+      const barRgb = isBO ? '37,99,235' : '185,28,28';
+      const barStroke = isBO ? '#1d4ed8' : '#b91c1c';
+      const lineCol = '#059669';
+
+      let grid = `<rect x="${pL}" y="${pT}" width="${cW}" height="${cH}" rx="7" fill="${dark ? 'rgba(15,23,42,0.45)' : '#fffdf8'}" stroke="${dark ? '#334155' : '#e5dfd8'}"/>`;
+      [0, 0.25, 0.5, 0.75, 1].forEach(fr => {
+        const gy = baseY - fr * cH;
+        const lVal = Math.round(yCumCap * fr), rVal = Math.round(yWkCap * fr);
+        grid += `<line x1="${pL}" y1="${gy.toFixed(1)}" x2="${W - pR}" y2="${gy.toFixed(1)}" stroke="${dark ? '#334155' : '#e8e2d8'}" stroke-dasharray="3,4"/>`;
+        grid += `<text x="${pL - 6}" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" font-family="'Roboto',sans-serif" font-size="10" font-weight="700" fill="${lineCol}">${lVal}%</text>`;
+        grid += `<text x="${W - pR + 6}" y="${(gy + 3.5).toFixed(1)}" text-anchor="start" font-family="'Roboto',sans-serif" font-size="10" font-weight="700" fill="${barStroke}">+${rVal}%</text>`;
+      });
+
+      const coords = pts.map((p, i) => ({
+        ...p,
+        cx: pL + slotW * i + slotW / 2,
+        cy: yCum(p.cumPct),
+        by: yBar(p.perWkPct)
+      }));
+
+      const barsSvg = coords.map((c, i) => {
+        const bh = Math.max(3, baseY - c.by);
+        const op = (0.36 + (n > 1 ? (i / (n - 1)) * 0.42 : 0.4)).toFixed(2);
+        const bx = c.cx - barW / 2;
+        const lblY = bh >= 22 ? (c.by + 14) : (c.by - 4);
+        const lblFill = bh >= 22 ? '#ffffff' : barStroke;
+        return `<g>
+          <title>${esc(c.lbl)} — Per-Week Added: +${c.perWkPct.toFixed(1)}% | Cumulative: ${c.cumPct.toFixed(1)}%</title>
+          <rect x="${bx.toFixed(1)}" y="${c.by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="rgba(${barRgb},${op})" stroke="${barStroke}" stroke-width="1.3"/>
+          <text x="${c.cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10" font-weight="800" fill="${lblFill}">+${c.perWkPct.toFixed(1)}%</text>
+        </g>`;
+      }).join('');
+
+      const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.cx.toFixed(1)} ${c.cy.toFixed(1)}`).join(' ');
+      const nodesSvg = coords.map((c, i) => {
+        const isLast = (i === coords.length - 1);
+        const pillTxt = c.cumPct.toFixed(1) + '%';
+        const pw = Math.max(44, pillTxt.length * 6.8 + 10);
+        const py = Math.max(4, c.cy - 23);
+        return `<g>
+          ${isLast ? `<circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="8.5" fill="${lineCol}" opacity="0.22"/>` : ''}
+          <circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="${isLast ? 5.2 : 4.2}" fill="#ffffff" stroke="${lineCol}" stroke-width="2.6"/>
+          <rect x="${(c.cx - pw / 2).toFixed(1)}" y="${py.toFixed(1)}" width="${pw.toFixed(1)}" height="16.5" rx="4" fill="${dark ? '#0f172a' : '#ffffff'}" stroke="${lineCol}" stroke-width="1.3"/>
+          <text x="${c.cx.toFixed(1)}" y="${(py + 11.8).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10" font-weight="900" fill="${dark ? '#6ee7b7' : '#065f46'}">${pillTxt}</text>
+          <text x="${c.cx.toFixed(1)}" y="${(baseY + 17).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="11.5" font-weight="700" fill="${dark ? '#e2e8f0' : '#1f2937'}">${esc(c.lbl)}</text>
+          <text x="${c.cx.toFixed(1)}" y="${(baseY + 31).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="9.5" font-weight="700" fill="#64748b">Bar: +${c.perWkPct.toFixed(1)}%</text>
+        </g>`;
+      }).join('');
+
+      return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="width:100%;max-width:640px;min-width:340px;height:auto;display:block;margin:0 auto;">
+        ${grid}
+        ${barsSvg}
+        ${coords.length > 1 ? `<path d="${linePath}" fill="none" stroke="${lineCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+        ${nodesSvg}
+      </svg>`;
+    }
+
+    /* Inline 4-Week Mini Combo Graph inside EVERY Daily Pulse Table Row: Vertical Bars (Per-Week %) + Overlay Line (Cumulative %) */
+    function buildInline4WeekComboSVG(pts, isBO) {
       if (!pts || !pts.length) {
         return `<div class="pulse-w3-wrap"><span class="pulse-w3-chain">—</span></div>`;
       }
-      const fmtP = v => (Number(v || 0)).toFixed(1) + '%';
-      const firstV = pts[0].pctVal || 0;
-      const lastV = pts[pts.length - 1].pctVal || 0;
-      const netGain = lastV - firstV;
-      const lastCls = netGain > 0.05 ? 'up' : (netGain < -0.05 ? 'dn' : '');
-      const chainHtml = pts.map((p, idx) => {
-        const isLast = (idx === pts.length - 1);
-        const valSpan = isLast ? `<span class="pulse-w3-last ${lastCls}">${fmtP(p.pctVal)}</span>` : `<span>${fmtP(p.pctVal)}</span>`;
-        return (idx > 0 ? '<span class="pulse-w3-arr">→</span>' : '') + valSpan;
+      const dark = isDarkMode(), n = pts.length;
+      const W = 204, H = 56, padX = 10, padT = 13, padB = 14;
+      const plotW = W - padX * 2, plotH = H - padT - padB, baseY = padT + plotH;
+      const maxCum = Math.max(10, ...pts.map(p => Number(p.cumPct || 0)));
+      const maxWk = Math.max(4, ...pts.map(p => Number(p.perWkPct || 0)));
+      const slotW = plotW / n;
+      const barW = Math.max(14, Math.min(24, slotW * 0.50));
+      const barRgb = isBO ? '37,99,235' : '185,28,28';
+      const barStroke = isBO ? '#2563eb' : '#b91c1c';
+      const lineCol = '#059669';
+
+      const coords = pts.map((p, i) => {
+        const cx = padX + slotW * i + slotW / 2;
+        const bh = p.perWkPct > 0 ? Math.max(4, (p.perWkPct / maxWk) * (plotH * 0.78)) : 2;
+        const by = baseY - bh;
+        const cy = baseY - (Math.max(0, p.cumPct) / maxCum) * (plotH * 0.96);
+        return { ...p, cx, by, bh, cy };
+      });
+
+      const barsSvg = coords.map((c, i) => {
+        const op = (0.34 + (n > 1 ? (i / (n - 1)) * 0.44 : 0.4)).toFixed(2);
+        return `<rect x="${(c.cx - barW / 2).toFixed(1)}" y="${c.by.toFixed(1)}" width="${barW.toFixed(1)}" height="${c.bh.toFixed(1)}" rx="2.5" fill="rgba(${barRgb},${op})" stroke="${barStroke}" stroke-width="0.9"/>`;
       }).join('');
-      const lblChain = pts.map(p => p.lbl).join(' → ');
-      const gainTxt = pts.length > 1 ? ` (${netGain >= 0 ? '+' : ''}${netGain.toFixed(1)}%)` : '';
-      return `<div class="pulse-w3-wrap" title="${esc(lblChain + gainTxt)}">
-        <span class="pulse-w3-chain">${chainHtml}</span>
-        <span class="pulse-w3-sub">${esc(lblChain)}${gainTxt ? ` <strong style="color:${netGain >= 0 ? '#15803d' : '#b91c1c'};">${esc(gainTxt)}</strong>` : ''}</span>
+
+      const pathD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.cx.toFixed(1)} ${c.cy.toFixed(1)}`).join(' ');
+      const dotsSvg = coords.map((c, i) => {
+        const isLast = (i === coords.length - 1);
+        const shortL = c.lbl.replace(/Dec\s*/i, 'D').replace(/Jan\s*/i, 'J').replace(/Feb\s*/i, 'F').replace(/Mar\s*/i, 'M').replace(/Nov\s*'26/i, 'Nov').slice(0, 5);
+        return `<g>
+          <circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="${isLast ? 3.4 : 2.6}" fill="#ffffff" stroke="${lineCol}" stroke-width="1.8"/>
+          <text x="${c.cx.toFixed(1)}" y="${Math.max(9.5, c.cy - 4.2).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="8.4" font-weight="${isLast ? '900' : '700'}" fill="${dark ? '#6ee7b7' : '#065f46'}">${c.cumPct.toFixed(0)}%</text>
+          <text x="${c.cx.toFixed(1)}" y="${(H - 2).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="8.2" font-weight="${isLast ? '900' : '700'}" fill="${dark ? '#94a3b8' : '#64748b'}">${esc(shortL)}</text>
+        </g>`;
+      }).join('');
+
+      const lastPt = pts[pts.length - 1];
+      const tipTxt = pts.map(p => `${p.lbl}: Cum ${p.cumPct.toFixed(1)}% (Bar +${p.perWkPct.toFixed(1)}%)`).join(' | ');
+      const excelPlain = pts.map(p => `${p.lbl}: ${p.cumPct.toFixed(1)}% (+${p.perWkPct.toFixed(1)}%)`).join(' → ');
+
+      return `<div class="pulse-w3-wrap" title="${esc(tipTxt)}" data-excel-txt="${esc(excelPlain)}">
+        <svg class="pulse-combo-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-label="${esc(tipTxt)}">
+          <line x1="${padX}" y1="${baseY.toFixed(1)}" x2="${(W - padX).toFixed(1)}" y2="${baseY.toFixed(1)}" stroke="${dark ? '#475569' : '#cbd5e1'}" stroke-width="1.1"/>
+          ${barsSvg}
+          ${coords.length > 1 ? `<path d="${pathD}" fill="none" stroke="${lineCol}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+          ${dotsSvg}
+        </svg>
+        <div class="pulse-combo-meta"><span style="color:${lineCol};">Cum: ${lastPt.cumPct.toFixed(1)}%</span> • <span style="color:${barStroke};">Wk: +${lastPt.perWkPct.toFixed(1)}%</span></div>
       </div>`;
     }
 
@@ -14221,25 +14932,28 @@
         (!selDiv || !selSubVal || (r._subNorm || normSub(r.subDivision)) === normSub(selSubVal)) &&
         (!selOidVal || r.officeId === selOidVal)
       );
-      const totW3Pts = selOidVal
-        ? buildPulseOffice3WeekSeries(selOidVal, dayTotals.map(d => d.val), isBO, activePill)
-        : buildPulse3WeekSeries(isBO, activePill, selDiv || '', selSubVal || '', scopedLiveRecs);
+      const totW4Pts = selOidVal
+        ? buildPulseOffice4WeekSeries(selOidVal, dayTotals.map(d => d.val), isBO, activePill)
+        : buildPulse4WeekSeries(isBO, activePill, selDiv || '', selSubVal || '', scopedLiveRecs);
 
       document.getElementById('pulseReportTitle').textContent = `📊 Daily Pulse (${activePill.short}) — ${currentScopeText}`;
 
-      // Top 4 KPI boxes aligned with the 3-day progression + Last 3 Weeks Growth
+      // Top 4 KPI boxes aligned with 3-day progression + Last 4 Weeks Cumulative vs Per-Week
       const d1VsD2Badge = formatPulsePctBadge(d1Tot, d2Tot, false);
       const d0VsD1Badge = formatPulsePctBadge(d0Tot, d1Tot, true);
-      const totW3Text = totW3Pts.length ? totW3Pts.map(p => p.pctVal.toFixed(1) + '%').join(' → ') : '—';
-      const totW3Sub = totW3Pts.length ? totW3Pts.map(p => p.lbl).join(' → ') : 'Weekly trend';
+      const last4Last = totW4Pts.length ? totW4Pts[totW4Pts.length - 1] : null;
+      const totW4Main = last4Last ? `${last4Last.cumPct.toFixed(1)}% Cum.` : '—';
+      const totW4Sub = last4Last ? `Latest Wk (${last4Last.lbl}): +${last4Last.perWkPct.toFixed(1)}% • ${totW4Pts.length} Wks` : 'Last 4 weeks';
 
       document.getElementById('pulseKpiBanner').innerHTML = `
         <div class="pulse-stat-box"><div class="pulse-stat-lbl">${esc(d2Lbl)}</div><div class="pulse-stat-val">${esc(fmtMetric(d2Tot))}</div><div class="pulse-stat-sub">${scoped.length} ${isBO ? 'BOs' : 'Offices'}</div></div>
         <div class="pulse-stat-box ${d1Tot > d2Tot ? 'ps-up' : (d1Tot < d2Tot ? 'ps-dn' : '')}"><div class="pulse-stat-lbl">${esc(d1Lbl)}</div><div class="pulse-stat-val" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>${esc(fmtMetric(d1Tot))}</span>${d1VsD2Badge}</div><div class="pulse-stat-sub">vs ${esc(d2Short)}</div></div>
         <div class="pulse-stat-box ps-live"><div class="pulse-stat-lbl ps-live-lbl" style="display:flex;align-items:center;justify-content:space-between;gap:6px;"><span>${esc(d0Lbl)}</span><span class="pulse-live-pill" style="margin-top:0;font-size:9.2px;"><span class="pulse-live-dot sm"></span>${esc(d0LiveTag)}</span></div><div class="pulse-stat-val ps-live-val" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>${esc(fmtMetric(d0Tot))}</span>${d0VsD1Badge}</div><div class="pulse-stat-sub ps-live-sub">vs ${esc(d1Short)} (Still Updating)</div></div>
-        <div class="pulse-stat-box"><div class="pulse-stat-lbl">Last 3 Weeks % Growth</div><div class="pulse-stat-val" style="font-size:15.5px;color:#1e3a8a;">${esc(totW3Text)}</div><div class="pulse-stat-sub">${esc(totW3Sub)}</div></div>`;
+        <div class="pulse-stat-box"><div class="pulse-stat-lbl">Last 4 Weeks (Cum. vs Per-Wk)</div><div class="pulse-stat-val" style="font-size:16.5px;color:#065f46;">${esc(totW4Main)}</div><div class="pulse-stat-sub">${esc(totW4Sub)}</div></div>`;
 
       document.getElementById('pulseTopChart').innerHTML = build7DayAreaLineSVG(dayTotals, fmtMetric, isBO, 'pulseGradTop');
+      const p4El = document.getElementById('pulse4WeekComboChart');
+      if (p4El) p4El.innerHTML = buildPulse4WeekComboTopSVG(totW4Pts, isBO);
 
       document.getElementById('pulseHead').innerHTML = `<tr class="single-head">
         <th>${isOff ? 'Office Name' : (bySub ? 'Sub-Division Name' : 'Division Name')}</th>
@@ -14247,7 +14961,7 @@
         <th class="num">${esc(d2Lbl)}</th>
         <th class="num">${esc(d1Lbl)}<div style="font-size:10.5px;font-weight:600;opacity:0.92;">% vs ${esc(d2Short)}</div></th>
         <th class="num pulse-live-col-head">${esc(d0Lbl)}<div class="pulse-live-pill"><span class="pulse-live-dot"></span>${esc(d0LiveTag)}</div><div style="font-size:10px;font-weight:700;opacity:0.94;margin-top:2px;">% vs ${esc(d1Short)}</div></th>
-        <th class="center">Last 3 Weeks<div style="font-size:10.5px;font-weight:600;opacity:0.90;">% Growth</div></th>
+        <th class="center">Last 4 Weeks<div style="font-size:10px;font-weight:600;opacity:0.92;">Bar: Per-Wk • Line: Cum.</div></th>
         <th class="center">Last 7 Days<div style="font-size:10.5px;font-weight:600;opacity:0.90;">Vertical Bars</div></th>
       </tr>`;
 
@@ -14259,8 +14973,8 @@
           const d0V = d0Idx >= 0 ? (series[d0Idx] || 0) : 0;
           const d1V = d1Idx >= 0 ? (series[d1Idx] || 0) : 0;
           const d2V = d2Idx >= 0 ? (series[d2Idx] || 0) : 0;
-          const w3Pts = buildPulseOffice3WeekSeries(it.officeId, series, isBO, activePill);
-          return { name: it.poName, sub: getOfficeCategory(it.officeType) + ' • ' + it.officeId, officeId: it.officeId, div: it.division, d0V, d1V, d2V, series, w3Pts };
+          const w4Pts = buildPulseOffice4WeekSeries(it.officeId, series, isBO, activePill);
+          return { name: it.poName, sub: getOfficeCategory(it.officeType) + ' • ' + it.officeId, officeId: it.officeId, div: it.division, d0V, d1V, d2V, series, w4Pts };
         });
       } else {
         const grpMap = {};
@@ -14282,8 +14996,8 @@
           const grpLiveRecs = bySub
             ? livePool.filter(r => (r._subNorm || normSub(r.subDivision)) === normSub(gk) && (!fullDivName || (r._divNorm || normDiv(r.division)) === normDiv(fullDivName)))
             : livePool.filter(r => (r._divNorm || normDiv(r.division)) === normDiv(gk));
-          const w3Pts = buildPulse3WeekSeries(isBO, activePill, bySub ? fullDivName : gk, bySub ? gk : '', grpLiveRecs);
-          return { name: gk, sub: `${g.cnt} ${isBO ? 'BOs' : 'Offices'}`, fullDiv: fullDivName, div: fullDivName.replace(/\s*Division$/i, ''), d0V, d1V, d2V, series: g.series, w3Pts };
+          const w4Pts = buildPulse4WeekSeries(isBO, activePill, bySub ? fullDivName : gk, bySub ? gk : '', grpLiveRecs);
+          return { name: gk, sub: `${g.cnt} ${isBO ? 'BOs' : 'Offices'}`, fullDiv: fullDivName, div: fullDivName.replace(/\s*Division$/i, ''), d0V, d1V, d2V, series: g.series, w4Pts };
         });
       }
       rowsModel.sort((a, b) => b.d0V - a.d0V || b.d1V - a.d1V || b.d2V - a.d2V || a.name.localeCompare(b.name));
@@ -14307,7 +15021,7 @@
           <td class="num"><span class="pulse-val-d2">${esc(fmtMetric(rm.d2V))}</span></td>
           <td class="num"><div class="pulse-day-cell"><span class="pulse-val-main">${esc(fmtMetric(rm.d1V))}</span>${formatPulsePctBadge(rm.d1V, rm.d2V, false)}</div></td>
           <td class="num pulse-live-col-cell"><div class="pulse-day-cell"><span class="pulse-live-val-row"><span class="pulse-live-dot"></span><span class="pulse-live-val">${esc(fmtMetric(rm.d0V))}</span></span>${formatPulsePctBadge(rm.d0V, rm.d1V, true)}</div></td>
-          <td class="center">${formatPulse3WeekCell(rm.w3Pts)}</td>
+          <td class="pulse-combo-cell">${buildInline4WeekComboSVG(rm.w4Pts, isBO)}</td>
           <td class="pulse-spark-cell">${buildInline7DayBarSVG(rm.series, dateLabels, isBO, fmtMetric, 'r' + idx)}</td>
         </tr>`;
       }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${showDivCol ? 7 : 6}">Showing ${shown.length} of ${rowsModel.length} rows <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderDailyPulseReport()">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${rowsModel.length};renderDailyPulseReport()">Show All (${rowsModel.length})</button></td></tr>` : '');
@@ -14318,7 +15032,7 @@
         <td class="num">${esc(fmtMetric(d2Tot))}</td>
         <td class="num"><div class="pulse-day-cell"><span>${esc(fmtMetric(d1Tot))}</span>${formatPulsePctBadge(d1Tot, d2Tot, false)}</div></td>
         <td class="num pulse-live-col-cell"><div class="pulse-day-cell"><span class="pulse-live-val-row"><span class="pulse-live-dot"></span><span class="pulse-live-val">${esc(fmtMetric(d0Tot))}</span></span>${formatPulsePctBadge(d0Tot, d1Tot, true)}</div></td>
-        <td class="center">${formatPulse3WeekCell(totW3Pts)}</td>
+        <td class="pulse-combo-cell">${buildInline4WeekComboSVG(totW4Pts, isBO)}</td>
         <td class="pulse-spark-cell">${buildInline7DayBarSVG(dayTotals.map(d => d.val), dateLabels, isBO, fmtMetric, 'ft')}</td>
       </tr>`;
       applyTableSortingTo('#tablePulse'); applyDirectTableDomFilter('pulse');
@@ -14343,6 +15057,10 @@
       const tbl = document.getElementById('tablePulse'); if (!tbl) return;
       const title = document.getElementById('pulseReportTitle').textContent || 'Daily Pulse Report';
       const clone = tbl.cloneNode(true);
+      clone.querySelectorAll('.pulse-combo-cell').forEach(td => {
+        const w = td.querySelector('[data-excel-txt]');
+        td.textContent = w ? w.getAttribute('data-excel-txt') : td.textContent;
+      });
       clone.querySelectorAll('.pulse-spark-cell, th:last-child').forEach(el => el.remove());
       const isBoExp = (reportType === 'BO');
       const hdrBg = isBoExp ? '#1e3a8a' : '#7f1d1d';
@@ -14357,7 +15075,7 @@
 
     function downloadPulsePDF() {
       const title = document.getElementById('pulseReportTitle').textContent || 'Daily Pulse Report';
-      const chartHtml = document.getElementById('pulseTopChart').innerHTML;
+      const chartHtml = `<div style="display:flex;gap:10px;align-items:flex-start;">` + document.getElementById('pulseTopChart').innerHTML + (document.getElementById('pulse4WeekComboChart')?.innerHTML || '') + `</div>`;
       const tblHtml = document.getElementById('tablePulse').outerHTML;
       const w = window.open('', '_blank'); if (!w) return alert('Please allow pop-ups.');
       w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Georgia,serif;font-size:11px;margin:0;}h2{font-family:Cambria,serif;font-size:15px;color:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};margin:0 0 8px;}table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px;}th,td{border:1px solid #cbd5e1;padding:6px 8px;vertical-align:middle;}thead th{background:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};color:#fff;-webkit-print-color-adjust:exact;}thead th.pulse-live-col-head{background:${reportType==='BO'?'#162e6e':'#5c0c0c'}!important;color:#fff!important;}td.pulse-live-col-cell{background:${reportType==='BO'?'#e8f3ff':'#fdeaea'}!important;border-left:2px solid ${reportType==='BO'?'#2563eb':'#b91c1c'};border-right:2px solid ${reportType==='BO'?'#2563eb':'#b91c1c'};-webkit-print-color-adjust:exact;}td.num,th.num{text-align:right;font-family:'Roboto',sans-serif;}td.center,th.center{text-align:center;}.pulse-day-cell{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;}.pulse-pct-hi{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:bold;}.pulse-pct-hi.up{background:#dcfce7;color:#14532d;}.pulse-pct-hi.dn{background:#fee2e2;color:#991b1b;}.pulse-pct-hi.flat{background:#f1f5f9;color:#475569;}.pulse-w3-chain{font-family:'Roboto',sans-serif;font-weight:bold;font-size:10.5px;}.pulse-w3-arr{color:#d97706;}.pulse-w3-sub{font-size:9px;color:#475569;}tfoot td{font-weight:bold;background:#fef2f2;-webkit-print-color-adjust:exact;}</style></head><body><h2>${esc(title)}</h2>${chartHtml}${tblHtml}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`);
