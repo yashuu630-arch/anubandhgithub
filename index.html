@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v40-SlateSageKPITheme-DiamondLatticeTexture-15RowSmartScroll-ExecutivePerfReportCard3ChartsZoom -->
+  <!-- v41-Row1OnlySlateSage-RestoreRow2Row3Colors-SlowRichRoyalRedBlink -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -419,34 +419,32 @@
     }
     /* Disable shimmer pseudo-elements inside dense tables & leaderboards to guarantee 60fps scroll */
     table .glow-green::after, .lb-list .glow-green::after, table .glow-red::after, .lb-list .glow-red::after, table .sv-spark-fill::after { display:none !important; }
-    /* Work Pending: Executive Red Bar — Dark Crimson on Right -> Light Faded Rose on Left, Slow GPU Blink + Right-to-Left Shine */
+    /* Work Pending: Royal Crimson-Garnet Horizontal Bar — Slower (4.2s) Rich Dark <-> Light Royal Red Blink (Full Colour Intensity Retained) */
     .glow-red {
-      background:linear-gradient(90deg, #fecaca 0%, #fca5a5 22%, #ef4444 56%, #b91c1c 82%, #7f1d1d 100%);
-      box-shadow:0 0 10px rgba(185,28,28,0.48), inset 0 1px 2px rgba(255,255,255,0.34);
-      will-change:opacity;
-      animation:royalPendingSlowBlink 2.8s ease-in-out infinite;
+      background:linear-gradient(90deg, #991b1b 0%, #881337 52%, #6b0f1a 100%);
+      box-shadow:0 0 10px rgba(153,27,27,0.46), inset 0 1px 1.5px rgba(255,255,255,0.22);
     }
     .glow-red::after {
-      content:""; position:absolute; top:0; bottom:0; left:0; width:46%; border-radius:inherit; pointer-events:none;
-      background:linear-gradient(270deg, transparent 0%, rgba(255,255,255,0.16) 24%, rgba(255,241,242,0.72) 50%, rgba(255,255,255,0.16) 76%, transparent 100%);
-      will-change:transform;
-      animation:royalPendingShineRTL 3.6s linear infinite;
+      content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+      background:linear-gradient(90deg, #dc2626 0%, #b91c1c 56%, #991b1b 100%);
+      box-shadow:inset 0 1px 2px rgba(255,255,255,0.26);
+      will-change:opacity;
+      animation:royalPendingSlowBlink 4.2s ease-in-out infinite;
     }
     body.dark-mode .glow-red {
-      background:linear-gradient(90deg, rgba(254,202,202,0.72) 0%, #f87171 28%, #dc2626 62%, #991b1b 86%, #5c0f0f 100%);
-      box-shadow:0 0 12px rgba(239,68,68,0.52), inset 0 1px 2px rgba(255,255,255,0.22);
+      background:linear-gradient(90deg, #881337 0%, #7f1d1d 52%, #5c0f0f 100%);
+      box-shadow:0 0 12px rgba(220,38,38,0.48), inset 0 1px 2px rgba(255,255,255,0.18);
+    }
+    body.dark-mode .glow-red::after {
+      background:linear-gradient(90deg, #ef4444 0%, #dc2626 56%, #991b1b 100%);
     }
     @keyframes royalGlowSlowFreq {
       0% { transform:translate3d(0,0,0); }
       100% { transform:translate3d(320%,0,0); }
     }
     @keyframes royalPendingSlowBlink {
-      0%, 100% { opacity:1; }
-      50% { opacity:0.56; }
-    }
-    @keyframes royalPendingShineRTL {
-      0% { transform:translate3d(260%,0,0); }
-      100% { transform:translate3d(-160%,0,0); }
+      0%, 100% { opacity:0; }
+      50% { opacity:0.86; }
     }
 
     /* Collapsible Section Headers — Executive Satin Ribbon Boxes with Architectural Side Accents */
@@ -4535,107 +4533,6 @@
     body.mobile-view .sec-bar-done .seg-strip-title.done-t,
     body.mobile-view .sec-bar-pend .seg-strip-title.pend-t { font-size: 16.5px !important; }
 
-    /* 3. Work Done & Work Pending Cards (#doneGrid & #pendingGrid) — Related Slate-Teal/Silver-Sage Theme
-          + 3D Gauge Diamond-Lattice Texture + Larger Crisp Text WITHOUT Increasing Box Height */
-    #doneGrid .mini-stat-card.done-card:not(.dbu-pillar-card) {
-      background:
-        repeating-linear-gradient(45deg, rgba(18,78,102,0.06) 0px, rgba(18,78,102,0.06) 1px, transparent 1px, transparent 18px),
-        repeating-linear-gradient(-45deg, rgba(18,78,102,0.06) 0px, rgba(18,78,102,0.06) 1px, transparent 1px, transparent 18px),
-        linear-gradient(155deg, #E5ECE9 0%, #D3D9D4 100%) !important;
-      border: 1.5px solid #748D92 !important;
-      border-left: 4px solid #124E66 !important;
-      padding: 5px 8px !important;
-      gap: 1.5px !important;
-    }
-    #pendingGrid .mini-stat-card.pend-card:not(.dbu-pillar-card) {
-      background:
-        repeating-linear-gradient(45deg, rgba(46,57,68,0.065) 0px, rgba(46,57,68,0.065) 1px, transparent 1px, transparent 18px),
-        repeating-linear-gradient(-45deg, rgba(46,57,68,0.065) 0px, rgba(46,57,68,0.065) 1px, transparent 1px, transparent 18px),
-        linear-gradient(155deg, #E7EAE8 0%, #D3D9D4 100%) !important;
-      border: 1.5px solid #748D92 !important;
-      border-left: 4px solid #b91c1c !important;
-      padding: 5px 8px !important;
-      gap: 1.5px !important;
-    }
-    #pendingGrid .mini-stat-card.pend-cleared {
-      background:
-        repeating-linear-gradient(45deg, rgba(211,217,212,0.08) 0px, rgba(211,217,212,0.08) 1px, transparent 1px, transparent 18px),
-        repeating-linear-gradient(-45deg, rgba(211,217,212,0.08) 0px, rgba(211,217,212,0.08) 1px, transparent 1px, transparent 18px),
-        linear-gradient(155deg, #212A31 0%, #2E3944 100%) !important;
-      border-color: #748D92 !important;
-      border-left: 4px solid #10b981 !important;
-    }
-    #doneGrid .mini-stat-card.done-card.dbu-pillar-card,
-    #pendingGrid .mini-stat-card.pend-card.dbu-pillar-card {
-      border: 1.5px solid #748D92 !important;
-      border-left: 1.5px solid #748D92 !important;
-      border-top: 4px solid #124E66 !important;
-    }
-    #pendingGrid .mini-stat-card.pend-card.dbu-pillar-card {
-      border-top-color: #b91c1c !important;
-    }
-    #doneGrid .mini-stat-card.done-card .dbu-upper {
-      background:
-        repeating-linear-gradient(45deg, rgba(18,78,102,0.065) 0px, rgba(18,78,102,0.065) 1px, transparent 1px, transparent 18px),
-        repeating-linear-gradient(-45deg, rgba(18,78,102,0.065) 0px, rgba(18,78,102,0.065) 1px, transparent 1px, transparent 18px),
-        linear-gradient(180deg, #E2EAE6 0%, #D3D9D4 100%) !important;
-      padding: 6px 11px 6px !important;
-      gap: 3px !important;
-    }
-    #pendingGrid .mini-stat-card.pend-card .dbu-upper {
-      background:
-        repeating-linear-gradient(45deg, rgba(46,57,68,0.065) 0px, rgba(46,57,68,0.065) 1px, transparent 1px, transparent 18px),
-        repeating-linear-gradient(-45deg, rgba(46,57,68,0.065) 0px, rgba(46,57,68,0.065) 1px, transparent 1px, transparent 18px),
-        linear-gradient(180deg, #E5E8E7 0%, #D3D9D4 100%) !important;
-      padding: 6px 11px 6px !important;
-      gap: 3px !important;
-    }
-    #pendingGrid .mini-stat-card.pend-cleared .dbu-upper {
-      background:
-        repeating-linear-gradient(45deg, rgba(211,217,212,0.09) 0px, rgba(211,217,212,0.09) 1px, transparent 1px, transparent 18px),
-        repeating-linear-gradient(-45deg, rgba(211,217,212,0.09) 0px, rgba(211,217,212,0.09) 1px, transparent 1px, transparent 18px),
-        linear-gradient(180deg, #212A31 0%, #2E3944 100%) !important;
-      padding: 6px 11px 6px !important;
-      gap: 3px !important;
-    }
-    #doneGrid .mini-stat-card.done-card .dbu-lower,
-    #doneGrid .mini-stat-card.done-card .dbu-lower-split,
-    #pendingGrid .mini-stat-card.pend-card .dbu-lower,
-    #pendingGrid .mini-stat-card.pend-card .dbu-lower-split {
-      border-top-color: #748D92 !important;
-      background: linear-gradient(180deg, #EEF2EF 0%, #E1E6E2 100%) !important;
-      padding: 5px 11px 6px !important;
-    }
-    #doneGrid .mini-stat-card.done-card .dbu-lower-split,
-    #pendingGrid .mini-stat-card.pend-card .dbu-lower-split { padding: 0 !important; }
-    #doneGrid .mini-stat-card.done-card .dbu-sub-cell + .dbu-sub-cell,
-    #pendingGrid .mini-stat-card.pend-card .dbu-sub-cell + .dbu-sub-cell {
-      border-left-color: #748D92 !important;
-    }
-    #doneGrid .mini-stat-card.done-card .merged-pane-right,
-    #pendingGrid .mini-stat-card.pend-card .merged-pane-right {
-      border-left-color: rgba(116, 141, 146, 0.65) !important;
-      background: rgba(116, 141, 146, 0.12) !important;
-    }
-    #doneGrid .mini-stat-card.done-card .inv-t-bottom,
-    #pendingGrid .mini-stat-card.pend-card .inv-t-bottom {
-      border-top-color: rgba(116, 141, 146, 0.65) !important;
-      background: rgba(255, 255, 255, 0.25) !important;
-    }
-    #doneGrid .ms-name, #doneGrid .dbu-seg-heading { color: #124E66 !important; font-size: 13px !important; line-height: 1.12; }
-    #pendingGrid .pend-card .ms-name, #pendingGrid .pend-card .dbu-seg-heading { color: #212A31 !important; font-size: 13px !important; line-height: 1.12; }
-    #doneGrid .dbu-seg-heading, #pendingGrid .dbu-seg-heading { font-size: 16px !important; }
-    #doneGrid .ms-val { color: #065f46 !important; font-size: 15px !important; line-height: 1.12; }
-    #pendingGrid .pend-card .ms-val { color: #991b1b !important; font-size: 15px !important; line-height: 1.12; }
-    #doneGrid .dbu-hero-val, #pendingGrid .dbu-hero-val { font-size: 18.5px !important; line-height: 1.12; }
-    #doneGrid .dbu-pct-pill, #pendingGrid .dbu-pct-pill { font-size: 14.5px !important; padding: 1.5px 8px !important; }
-    #doneGrid .ms-sub, #pendingGrid .pend-card .ms-sub { color: #2E3944 !important; font-size: 10.8px !important; }
-    #doneGrid .ms-conn-pill, #pendingGrid .pend-card .ms-conn-pill {
-      background: rgba(116, 141, 146, 0.22) !important;
-      color: #212A31 !important;
-      font-size: 10.5px !important;
-    }
-
     /* ============================================================================
        UNIVERSAL >15-ROW VERTICAL SCROLL RULE (ALL REPORTS — DESKTOP & MOBILE)
        ============================================================================ */
@@ -5921,7 +5818,7 @@
     // PASTE YOUR PERMANENT APPS SCRIPT /exec URL BELOW
     const API_URL = 'https://script.google.com/macros/s/AKfycbwer76SBx9ZtOBIrvS2LU7DP4qt4_SkBmdD9djL_oYXCF4YwCDa68Ra0AbyROdPJ27N/exec';
     // PASTE YOUR SEPARATE HELP DESK GOOGLE SHEET APPS SCRIPT /exec URL BELOW
-    const HELP_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzPWHpONkqlaDw8851a0j4O2Egj9Ni3K4tegXg7Eu8cl8p5aIXZZcF4ASxQ-yUQQpbl/exec';
+    const HELP_SHEET_API_URL = '';
 
     (function setupApiBridge() {
       if (typeof google !== 'undefined' && google.script && google.script.run) return;
