@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v48-CleanExecutiveSegmentPerformanceTableInPerfCard -->
+  <!-- v50-CleanBarConnections-7DayBarConn-SmoothCollapsibleTableFilterDrawer -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5918,6 +5918,324 @@
       .pc-prog-bar-bg { width: 44px; }
     }
     body.mobile-view #perfCardCanvas table.pc-seg-tbl { width: max-content; min-width: 100%; }
+
+    /* ============================================================================
+       v49: SDBU ROW 2 & ROW 3 EXACT SAME SIZE + FULL DATA VISIBILITY (2-LINE LOWER)
+       + ZERO-LAG GPU CONTAINMENT & IDLE PAUSE FOR FLAWLESS 60FPS FLUENCY
+       ============================================================================ */
+    /* 1. Identical Card Proportions & Partition Line Across SDBU Row 2 & Row 3 */
+    #doneGrid.cols-8 .sdbu-ms-upper,
+    #doneGrid.cols-8 .mini-stat-card.merged-posb-card .inv-t-top,
+    #pendingGrid.cols-8 .sdbu-ms-upper,
+    #pendingGrid.cols-8 .mini-stat-card.merged-posb-card .inv-t-top {
+      min-height: 78px !important;
+      flex: 1 1 auto !important;
+    }
+    #doneGrid.cols-8 .sdbu-ms-upper,
+    #pendingGrid.cols-8 .sdbu-ms-upper,
+    #doneGrid.cols-8 .mini-stat-card.merged-posb-card .merged-pane,
+    #pendingGrid.cols-8 .mini-stat-card.merged-posb-card .merged-pane {
+      padding: 7px 8px 6px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      gap: 4px !important;
+    }
+    /* Crisp 2-Line Lower Zone (Identical Height in Row 2 & Row 3 — Zero Truncation!) */
+    #doneGrid.cols-8 .sdbu-ms-lower,
+    #doneGrid.cols-8 .mini-stat-card.merged-posb-card .inv-t-bottom,
+    #pendingGrid.cols-8 .sdbu-ms-lower,
+    #pendingGrid.cols-8 .mini-stat-card.merged-posb-card .inv-t-bottom {
+      flex: 0 0 auto !important;
+      min-height: 41px !important;
+      padding: 5.5px 8px 6px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      gap: 2px !important;
+    }
+    #doneGrid.cols-8 .sdbu-ms-lower-line,
+    #pendingGrid.cols-8 .sdbu-ms-lower-line {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 11.4px !important;
+      line-height: 1.24 !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: baseline !important;
+      gap: 5px !important;
+      white-space: nowrap !important;
+      min-width: 0 !important;
+    }
+    #doneGrid.cols-8 .sdbu-ms-lower-line > span:first-child,
+    #pendingGrid.cols-8 .sdbu-ms-lower-line > span:first-child {
+      font-weight: 700 !important;
+      color: #64748b !important;
+      flex-shrink: 0 !important;
+    }
+    #doneGrid.cols-8 .sdbu-ms-lower-line > strong,
+    #pendingGrid.cols-8 .sdbu-ms-lower-line > strong {
+      font-weight: 800 !important;
+      color: #111827 !important;
+      text-align: right !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+      min-width: 0 !important;
+    }
+    #pendingGrid.cols-8 .pend-cleared .sdbu-ms-lower-line > span:first-child { color: #94a3b8 !important; }
+    #pendingGrid.cols-8 .pend-cleared .sdbu-ms-lower-line > strong { color: #6ee7b7 !important; }
+    /* Keep % pill compact on a single line so Row 2 & Row 3 upper heights always align evenly */
+    #doneGrid.cols-8 .sdbu-ms-val-row,
+    #pendingGrid.cols-8 .sdbu-ms-val-row {
+      display: flex !important;
+      align-items: baseline !important;
+      justify-content: space-between !important;
+      gap: 4px !important;
+      flex-wrap: wrap !important;
+    }
+    #doneGrid.cols-8 .ms-val,
+    #pendingGrid.cols-8 .ms-val {
+      font-size: 14.8px !important;
+      font-weight: 900 !important;
+      line-height: 1.15 !important;
+      white-space: nowrap !important;
+    }
+    #doneGrid.cols-8 .sdbu-ms-pct,
+    #pendingGrid.cols-8 .sdbu-ms-pct {
+      font-size: 11px !important;
+      padding: 1px 5.5px !important;
+      white-space: nowrap !important;
+    }
+
+    /* 2. Performance & Zero-Lag 60fps Fluency Rules */
+    .kpi-card, .mini-stat-card, .table-card, .chart-card, .line-chart-card, .leaderboard-card {
+      contain: layout style;
+    }
+    #tableDetail tbody tr,
+    #viewBoMonitor table tbody tr,
+    #viewSegMonitor table tbody tr,
+    #svBoTable tbody tr,
+    #tableAchieversModal tbody tr,
+    #tablePcRankedModal tbody tr {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 42px;
+    }
+    /* Pause all background infinite animations whenever tab is hidden or page unfocused */
+    body.page-paused *, body.page-paused *::before, body.page-paused *::after,
+    .hidden *, .hidden *::before, .hidden *::after {
+      animation-play-state: paused !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ============================================================================
+       v50: SINGLE-BUTTON SMOOTH COLLAPSIBLE DETAILED FILTER DRAWER FOR REPORT TABLES
+       (Division • Sub-Division • Searchable Office Name • Quick Row Filter)
+       Emerges smoothly on click, auto-collapses on selection — zero wasted space!
+       ============================================================================ */
+    button.tbl-filter-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      font-family: 'Inter', Cambria, sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    button.tbl-filter-trigger:hover {
+      transform: translateY(-1px);
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      color: #78350f;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.22);
+    }
+    button.tbl-filter-trigger.is-open {
+      border-color: #b91c1c;
+      background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.30);
+    }
+    body.bo-theme button.tbl-filter-trigger.is-open {
+      border-color: #1e3a8a;
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.30);
+    }
+    button.tbl-filter-trigger.has-active:not(.is-open) {
+      border-color: #d97706;
+      background: linear-gradient(135deg, #fffbeb 0%, #fde68a 100%);
+      color: #78350f;
+    }
+    body.bo-theme button.tbl-filter-trigger.has-active:not(.is-open) {
+      border-color: #2563eb;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      color: #1e3a8a;
+    }
+    button.tbl-filter-trigger .tf-ic-svg {
+      width: 14px; height: 14px; flex-shrink: 0;
+    }
+    button.tbl-filter-trigger .tf-active-pill {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 10.8px;
+      font-weight: 800;
+      padding: 1px 6.5px;
+      border-radius: 999px;
+      background: rgba(185, 28, 28, 0.14);
+      color: #7f1d1d;
+      max-width: 118px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    body.bo-theme button.tbl-filter-trigger .tf-active-pill {
+      background: rgba(30, 58, 138, 0.14);
+      color: #1e3a8a;
+    }
+    button.tbl-filter-trigger.is-open .tf-active-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fef9c3;
+    }
+    button.tbl-filter-trigger .tf-chev {
+      font-size: 11px;
+      transition: transform 0.22s ease;
+    }
+    button.tbl-filter-trigger.is-open .tf-chev {
+      transform: rotate(180deg);
+    }
+
+    /* Smooth Collapsible Drawer (0px height when collapsed, glides open under .report-bar) */
+    .rfd-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(45deg, rgba(18,78,102,0.04) 0px, rgba(18,78,102,0.04) 1px, transparent 1px, transparent 18px),
+        linear-gradient(180deg, #fffdf8 0%, #f8fafc 100%);
+      border-bottom: 0 solid transparent;
+      transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, visibility 0.24s ease;
+      position: relative;
+      z-index: 25;
+    }
+    body.bo-theme .rfd-drawer {
+      background:
+        repeating-linear-gradient(45deg, rgba(30,58,138,0.04) 0px, rgba(30,58,138,0.04) 1px, transparent 1px, transparent 18px),
+        linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+    }
+    .rfd-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      border-bottom: 1.5px solid #e2b857;
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+    body.bo-theme .rfd-drawer.open {
+      border-bottom-color: #93c5fd;
+    }
+    .rfd-drawer.open.allow-overflow .rfd-drawer-inner {
+      overflow: visible;
+    }
+    .rfd-drawer-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .rfd-drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.25fr 1fr auto;
+      gap: 9px;
+      align-items: end;
+      padding: 10px 14px 12px;
+    }
+    @media (max-width: 1040px) {
+      .rfd-drawer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rfd-actions-cell { grid-column: 1 / -1; justify-content: flex-end; }
+    }
+    @media (max-width: 560px) {
+      .rfd-drawer-grid { grid-template-columns: 1fr; padding: 9px 10px 11px; }
+    }
+    body.mobile-view .rfd-drawer-grid { grid-template-columns: 1fr !important; padding: 9px 10px 11px; }
+    .rfd-field label {
+      display: block;
+      font-family: Cambria, Georgia, serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ip-red-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.25px;
+      margin-bottom: 3px;
+    }
+    body.bo-theme .rfd-field label { color: var(--ip-navy); }
+    .rfd-field select,
+    .rfd-field input[type="text"] {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6.5px 9px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .rfd-field select:focus,
+    .rfd-field input[type="text"]:focus {
+      outline: none;
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 2.5px rgba(245, 158, 11, 0.24);
+    }
+    .rfd-off-combo { position: relative; }
+    .rfd-off-combo input { padding-right: 46px !important; }
+    .rfd-off-list {
+      position: absolute;
+      left: 0; right: 0;
+      top: calc(100% + 4px);
+      z-index: 1050;
+      max-height: 220px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1.5px solid #f59e0b;
+      border-radius: 8px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+    }
+    .rfd-actions-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rfd-btn-reset {
+      height: 34px;
+      padding: 0 10px;
+      font-size: 12.2px;
+      border-radius: 7px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      box-shadow: none;
+    }
+    .rfd-btn-reset:hover { background: #f59e0b; color: #ffffff; transform: none; }
+    .rfd-btn-done {
+      height: 34px;
+      padding: 0 12px;
+      font-size: 12.2px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #1B365D, #0F1E36);
+      color: #ffffff;
+      border: 1px solid #0F1E36;
+      box-shadow: none;
+    }
+    .rfd-btn-done:hover { background: #24477A; transform: none; }
+    .capture-exporting .rfd-drawer { display: none !important; }
   </style>
 </head>
 <body class="portal-open">
@@ -6179,7 +6497,7 @@
           <!-- TAB 1: Summary + Collapsible Side-by-Side Leaderboards -->
           <div id="viewSummary">
             <div class="table-card">
-              <div class="report-bar"><span class="report-bar-title" id="summaryReportTitle">Summary Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="chart-pills rep-lvl-toggle" data-rep-lvl><button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button></div><div class="tbl-compact-filter no-print" data-tf-key="summary"><select class="tbl-div-sel main-tbl-div-sel" title="Quick filter by Division" aria-label="Filter by Division" onchange="onCompactDivChange(this.value)"><option value="region">All Div.</option></select><div class="tbl-search-wrap"><svg class="tbl-f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="tfInp_summary" class="tbl-search-inp" placeholder="Filter rows..." autocomplete="off" spellcheck="false" oninput="onReportTableFilter('summary')"><button type="button" id="tfClr_summary" class="tbl-search-clr hidden" title="Clear filter" aria-label="Clear filter" onclick="clearReportTableFilter('summary')">✕</button></div><span id="tfCnt_summary" class="tbl-filter-cnt hidden"></span></div><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('summary')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSummarySnap" onclick="captureReportPNG('summary','btnSummarySnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('summary')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('summary')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+              <div class="report-bar"><span class="report-bar-title" id="summaryReportTitle">Summary Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="chart-pills rep-lvl-toggle" data-rep-lvl><button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button></div><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_summary" data-tf-key="summary" onclick="toggleReportFilterDrawer('summary', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_summary"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('summary')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSummarySnap" onclick="captureReportPNG('summary','btnSummarySnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('summary')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('summary')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
               <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
               <div class="table-wrap"><table id="tableSummary"><thead id="summaryHead"></thead><tbody id="summaryBody"></tbody><tfoot id="summaryFoot"></tfoot></table></div>
             </div>
@@ -6210,7 +6528,7 @@
                     <button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button>
                     <button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button>
                   </div>
-                  <div class="tbl-compact-filter no-print" data-tf-key="pulse"><select class="tbl-div-sel main-tbl-div-sel" title="Quick filter by Division" aria-label="Filter by Division" onchange="onCompactDivChange(this.value)"><option value="region">All Div.</option></select><div class="tbl-search-wrap"><svg class="tbl-f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="tfInp_pulse" class="tbl-search-inp" placeholder="Filter rows..." autocomplete="off" spellcheck="false" oninput="onReportTableFilter('pulse')"><button type="button" id="tfClr_pulse" class="tbl-search-clr hidden" title="Clear filter" aria-label="Clear filter" onclick="clearReportTableFilter('pulse')">✕</button></div><span id="tfCnt_pulse" class="tbl-filter-cnt hidden"></span></div>
+                  <button type="button" class="tbl-filter-trigger no-print" id="tfBtn_pulse" data-tf-key="pulse" onclick="toggleReportFilterDrawer('pulse', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_pulse"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
                   <div class="report-bar-actions"><button type="button" class="btn-sync-ic act-icon-btn" onclick="refreshDailyMonitor(true)" title="Sync Latest Daily Data" aria-label="Sync Latest Daily Data"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('pulse')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnPulseSnap" onclick="captureReportPNG('pulse','btnPulseSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadPulseExcel()" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadPulsePDF()" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
                 </div>
               </div>
@@ -6234,7 +6552,7 @@
                     <button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button>
                     <button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button>
                   </div>
-                  <div class="tbl-compact-filter no-print" data-tf-key="daily"><select class="tbl-div-sel main-tbl-div-sel" title="Quick filter by Division" aria-label="Filter by Division" onchange="onCompactDivChange(this.value)"><option value="region">All Div.</option></select><div class="tbl-search-wrap"><svg class="tbl-f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="tfInp_daily" class="tbl-search-inp" placeholder="Filter rows..." autocomplete="off" spellcheck="false" oninput="onReportTableFilter('daily')"><button type="button" id="tfClr_daily" class="tbl-search-clr hidden" title="Clear filter" aria-label="Clear filter" onclick="clearReportTableFilter('daily')">✕</button></div><span id="tfCnt_daily" class="tbl-filter-cnt hidden"></span></div>
+                  <button type="button" class="tbl-filter-trigger no-print" id="tfBtn_daily" data-tf-key="daily" onclick="toggleReportFilterDrawer('daily', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_daily"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
                   <div class="report-bar-actions"><button type="button" class="btn-sync-ic act-icon-btn" onclick="refreshDailyMonitor(true)" title="Sync Latest Daily Data" aria-label="Sync Latest Daily Data"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('daily')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnDailySnap" onclick="captureReportPNG('daily','btnDailySnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadDailyExcel()" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadDailyPDF()" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
                 </div>
               </div>
@@ -6249,14 +6567,14 @@
 
           <!-- TAB 2: Offices Achieved -->
           <div id="viewCount" class="table-card hidden">
-            <div class="report-bar"><span class="report-bar-title" id="countReportTitle">Offices Target Achieved Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="chart-pills rep-lvl-toggle" data-rep-lvl><button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button></div><div class="tbl-compact-filter no-print" data-tf-key="count"><select class="tbl-div-sel main-tbl-div-sel" title="Quick filter by Division" aria-label="Filter by Division" onchange="onCompactDivChange(this.value)"><option value="region">All Div.</option></select><div class="tbl-search-wrap"><svg class="tbl-f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="tfInp_count" class="tbl-search-inp" placeholder="Filter rows..." autocomplete="off" spellcheck="false" oninput="onReportTableFilter('count')"><button type="button" id="tfClr_count" class="tbl-search-clr hidden" title="Clear filter" aria-label="Clear filter" onclick="clearReportTableFilter('count')">✕</button></div><span id="tfCnt_count" class="tbl-filter-cnt hidden"></span></div><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('count')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnCountSnap" onclick="captureReportPNG('count','btnCountSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('count')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('count')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+            <div class="report-bar"><span class="report-bar-title" id="countReportTitle">Offices Target Achieved Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="chart-pills rep-lvl-toggle" data-rep-lvl><button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button></div><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_count" data-tf-key="count" onclick="toggleReportFilterDrawer('count', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_count"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('count')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnCountSnap" onclick="captureReportPNG('count','btnCountSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('count')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('count')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
             <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
             <div class="table-wrap"><table id="tableCount"><thead id="countHead"></thead><tbody id="countBody"></tbody><tfoot id="countFoot"></tfoot></table></div>
           </div>
 
           <!-- TAB 3: BO Connections Slab -->
           <div id="viewConn" class="table-card hidden">
-            <div class="report-bar"><span class="report-bar-title" id="connReportTitle">BOs Connections Progress Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="chart-pills rep-lvl-toggle" data-rep-lvl><button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button></div><div class="tbl-compact-filter no-print" data-tf-key="conn"><select class="tbl-div-sel main-tbl-div-sel" title="Quick filter by Division" aria-label="Filter by Division" onchange="onCompactDivChange(this.value)"><option value="region">All Div.</option></select><div class="tbl-search-wrap"><svg class="tbl-f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="tfInp_conn" class="tbl-search-inp" placeholder="Filter rows..." autocomplete="off" spellcheck="false" oninput="onReportTableFilter('conn')"><button type="button" id="tfClr_conn" class="tbl-search-clr hidden" title="Clear filter" aria-label="Clear filter" onclick="clearReportTableFilter('conn')">✕</button></div><span id="tfCnt_conn" class="tbl-filter-cnt hidden"></span></div><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('conn')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnConnSnap" onclick="captureReportPNG('conn','btnConnSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('conn')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('conn')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+            <div class="report-bar"><span class="report-bar-title" id="connReportTitle">BOs Connections Progress Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="chart-pills rep-lvl-toggle" data-rep-lvl><button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button></div><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_conn" data-tf-key="conn" onclick="toggleReportFilterDrawer('conn', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_conn"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('conn')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnConnSnap" onclick="captureReportPNG('conn','btnConnSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('conn')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('conn')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
             <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
             <div class="table-wrap"><table id="tableConn"><thead id="connHead"></thead><tbody id="connBody"></tbody><tfoot id="connFoot"></tfoot></table></div>
           </div>
@@ -6264,7 +6582,7 @@
           <!-- TAB 4 (BOs Only): Slab Monitoring Report -->
           <div id="viewBoMonitor" class="hidden">
             <div class="table-card" id="boMonitorCaptureArea">
-              <div class="report-bar"><span class="report-bar-title" id="boMonitorTitle">📋 BOs Connection-Slab Monitoring Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="tbl-compact-filter no-print" data-tf-key="bomonitor"><select class="tbl-div-sel main-tbl-div-sel" title="Quick filter by Division" aria-label="Filter by Division" onchange="onCompactDivChange(this.value)"><option value="region">All Div.</option></select><div class="tbl-search-wrap"><svg class="tbl-f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="tfInp_bomonitor" class="tbl-search-inp" placeholder="Filter BO / Sub-Div..." autocomplete="off" spellcheck="false" oninput="onReportTableFilter('bomonitor')"><button type="button" id="tfClr_bomonitor" class="tbl-search-clr hidden" title="Clear filter" aria-label="Clear filter" onclick="clearReportTableFilter('bomonitor')">✕</button></div><span id="tfCnt_bomonitor" class="tbl-filter-cnt hidden"></span></div><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('bomonitor')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnBoMonSnap" onclick="captureBoMonitorPNG()" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadBoMonitorExcel()" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadBoMonitorPDF()" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+              <div class="report-bar"><span class="report-bar-title" id="boMonitorTitle">📋 BOs Connection-Slab Monitoring Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_bomonitor" data-tf-key="bomonitor" onclick="toggleReportFilterDrawer('bomonitor', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_bomonitor"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('bomonitor')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnBoMonSnap" onclick="captureBoMonitorPNG()" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadBoMonitorExcel()" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadBoMonitorPDF()" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
               <div style="padding:12px 14px;"><div id="boMonitorCards" class="slab-cards-grid"></div><div id="boMonitorSections"></div></div>
             </div>
           </div>
@@ -6272,14 +6590,14 @@
           <!-- TAB 4B (Both DBU & SDBU): Segment-wise Monitor Report -->
           <div id="viewSegMonitor" class="hidden">
             <div class="table-card" id="segMonitorCaptureArea">
-              <div class="report-bar"><span class="report-bar-title" id="segMonitorTitle">📑 Segment-wise Performance Monitor</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="tbl-compact-filter no-print" data-tf-key="segmonitor"><select class="tbl-div-sel main-tbl-div-sel" title="Quick filter by Division" aria-label="Filter by Division" onchange="onCompactDivChange(this.value)"><option value="region">All Div.</option></select><div class="tbl-search-wrap"><svg class="tbl-f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="tfInp_segmonitor" class="tbl-search-inp" placeholder="Filter Office / Sub-Div..." autocomplete="off" spellcheck="false" oninput="onReportTableFilter('segmonitor')"><button type="button" id="tfClr_segmonitor" class="tbl-search-clr hidden" title="Clear filter" aria-label="Clear filter" onclick="clearReportTableFilter('segmonitor')">✕</button></div><span id="tfCnt_segmonitor" class="tbl-filter-cnt hidden"></span></div><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('segmonitor')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSegMonSnap" onclick="captureSegMonitorPNG()" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadSegMonitorExcel()" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadSegMonitorPDF()" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+              <div class="report-bar"><span class="report-bar-title" id="segMonitorTitle">📑 Segment-wise Performance Monitor</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_segmonitor" data-tf-key="segmonitor" onclick="toggleReportFilterDrawer('segmonitor', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_segmonitor"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('segmonitor')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSegMonSnap" onclick="captureSegMonitorPNG()" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadSegMonitorExcel()" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadSegMonitorPDF()" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
               <div style="padding:12px 14px;"><div id="segMonitorCards" class="seg-mon-grid"></div><div id="segMonitorSections"></div></div>
             </div>
           </div>
 
           <!-- TAB 5: Detailed -->
           <div id="viewDetail" class="table-card hidden">
-            <div class="report-bar"><span class="report-bar-title" id="detailReportTitle">Detailed Offices Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="tbl-compact-filter no-print" data-tf-key="detail"><select class="tbl-div-sel main-tbl-div-sel" title="Quick filter by Division" aria-label="Filter by Division" onchange="onCompactDivChange(this.value)"><option value="region">All Div.</option></select><div class="tbl-search-wrap"><svg class="tbl-f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="tfInp_detail" class="tbl-search-inp" placeholder="Filter Office / ID..." autocomplete="off" spellcheck="false" oninput="onReportTableFilter('detail')"><button type="button" id="tfClr_detail" class="tbl-search-clr hidden" title="Clear filter" aria-label="Clear filter" onclick="clearReportTableFilter('detail')">✕</button></div><span id="tfCnt_detail" class="tbl-filter-cnt hidden"></span></div><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('detail')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnDetailSnap" onclick="captureReportPNG('detail','btnDetailSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('detail')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('detail')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+            <div class="report-bar"><span class="report-bar-title" id="detailReportTitle">Detailed Offices Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_detail" data-tf-key="detail" onclick="toggleReportFilterDrawer('detail', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_detail"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('detail')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnDetailSnap" onclick="captureReportPNG('detail','btnDetailSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('detail')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('detail')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
             <div class="table-wrap"><table id="tableDetail"><thead id="detailHead"></thead><tbody id="detailBody"></tbody></table></div>
           </div>
 
@@ -6431,14 +6749,14 @@
 
       <!-- TAB 1: Division-wise Summary -->
       <div id="svViewDiv" class="sv-table-card">
-        <div class="report-bar"><span class="report-bar-title" id="svDivTitle">Division-wise Sahastraveer Status</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="tbl-compact-filter no-print" data-tf-key="sv_div"><select class="tbl-div-sel sv-tbl-div-sel" title="Quick filter by Division" aria-label="Filter by Division" onchange="onCompactSvDivChange(this.value)"><option value="region">All Div.</option></select><div class="tbl-search-wrap"><svg class="tbl-f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="tfInp_sv_div" class="tbl-search-inp" placeholder="Filter rows..." autocomplete="off" spellcheck="false" oninput="onReportTableFilter('sv_div')"><button type="button" id="tfClr_sv_div" class="tbl-search-clr hidden" title="Clear filter" aria-label="Clear filter" onclick="clearReportTableFilter('sv_div')">✕</button></div><span id="tfCnt_sv_div" class="tbl-filter-cnt hidden"></span></div><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('sv_div')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSvDivSnap" onclick="captureSvReportPNG('div','btnSvDivSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadSvReportExcel('div')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadSvReportPDF('div')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+        <div class="report-bar"><span class="report-bar-title" id="svDivTitle">Division-wise Sahastraveer Status</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_sv_div" data-tf-key="sv_div" onclick="toggleReportFilterDrawer('sv_div', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_sv_div"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('sv_div')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSvDivSnap" onclick="captureSvReportPNG('div','btnSvDivSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadSvReportExcel('div')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadSvReportPDF('div')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
         <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
         <div class="table-wrap"><table id="svDivTable" class="sv-table sv-freeze-1"><thead id="svDivHead"></thead><tbody id="svDivBody"></tbody><tfoot id="svDivFoot"></tfoot></table></div>
       </div>
 
       <!-- TAB 2: All Sub-Divisions Report -->
       <div id="svViewSub" class="sv-table-card hidden">
-        <div class="report-bar"><span class="report-bar-title" id="svSubTitle">All Sub-Divisions Sahastraveer Status</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="tbl-compact-filter no-print" data-tf-key="sv_sub"><select class="tbl-div-sel sv-tbl-div-sel" title="Quick filter by Division" aria-label="Filter by Division" onchange="onCompactSvDivChange(this.value)"><option value="region">All Div.</option></select><div class="tbl-search-wrap"><svg class="tbl-f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="tfInp_sv_sub" class="tbl-search-inp" placeholder="Filter rows..." autocomplete="off" spellcheck="false" oninput="onReportTableFilter('sv_sub')"><button type="button" id="tfClr_sv_sub" class="tbl-search-clr hidden" title="Clear filter" aria-label="Clear filter" onclick="clearReportTableFilter('sv_sub')">✕</button></div><span id="tfCnt_sv_sub" class="tbl-filter-cnt hidden"></span></div><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('sv_sub')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSvSubSnap" onclick="captureSvReportPNG('sub','btnSvSubSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadSvReportExcel('sub')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadSvReportPDF('sub')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+        <div class="report-bar"><span class="report-bar-title" id="svSubTitle">All Sub-Divisions Sahastraveer Status</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_sv_sub" data-tf-key="sv_sub" onclick="toggleReportFilterDrawer('sv_sub', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_sv_sub"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('sv_sub')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSvSubSnap" onclick="captureSvReportPNG('sub','btnSvSubSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadSvReportExcel('sub')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadSvReportPDF('sub')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
         <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
         <div class="table-wrap"><table id="svSubTable" class="sv-table sv-freeze-1"><thead id="svSubHead"></thead><tbody id="svSubBody"></tbody><tfoot id="svSubFoot"></tfoot></table></div>
       </div>
@@ -6452,7 +6770,7 @@
               <button id="svDmLvlDiv" class="pill-chip active" onclick="setSvDateMatLevel('div')">Division-wise</button>
               <button id="svDmLvlSub" class="pill-chip" onclick="setSvDateMatLevel('sub')">Sub-Division-wise</button>
             </div>
-            <div class="tbl-compact-filter no-print" data-tf-key="sv_datemat"><select class="tbl-div-sel sv-tbl-div-sel" title="Quick filter by Division" aria-label="Filter by Division" onchange="onCompactSvDivChange(this.value)"><option value="region">All Div.</option></select><div class="tbl-search-wrap"><svg class="tbl-f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="tfInp_sv_datemat" class="tbl-search-inp" placeholder="Filter rows..." autocomplete="off" spellcheck="false" oninput="onReportTableFilter('sv_datemat')"><button type="button" id="tfClr_sv_datemat" class="tbl-search-clr hidden" title="Clear filter" aria-label="Clear filter" onclick="clearReportTableFilter('sv_datemat')">✕</button></div><span id="tfCnt_sv_datemat" class="tbl-filter-cnt hidden"></span></div>
+            <button type="button" class="tbl-filter-trigger no-print" id="tfBtn_sv_datemat" data-tf-key="sv_datemat" onclick="toggleReportFilterDrawer('sv_datemat', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_sv_datemat"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
             <div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('sv_datemat')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSvDmSnap" onclick="captureSvReportPNG('datemat','btnSvDmSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadSvReportExcel('datemat')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadSvReportPDF('datemat')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
           </div>
         </div>
@@ -6470,7 +6788,7 @@
               <button id="svBoFiltDone" class="pill-chip" onclick="setSvBoFilter('done')">★ Sahastraveer</button>
               <button id="svBoFiltPend" class="pill-chip" onclick="setSvBoFilter('pend')">⏳ Pending</button>
             </div>
-            <div class="tbl-compact-filter no-print" data-tf-key="sv_bo"><select class="tbl-div-sel sv-tbl-div-sel" title="Quick filter by Division" aria-label="Filter by Division" onchange="onCompactSvDivChange(this.value)"><option value="region">All Div.</option></select><div class="tbl-search-wrap"><svg class="tbl-f-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="tfInp_sv_bo" class="tbl-search-inp" placeholder="Filter BO / Sub-Div..." autocomplete="off" spellcheck="false" oninput="onReportTableFilter('sv_bo')"><button type="button" id="tfClr_sv_bo" class="tbl-search-clr hidden" title="Clear filter" aria-label="Clear filter" onclick="clearReportTableFilter('sv_bo')">✕</button></div><span id="tfCnt_sv_bo" class="tbl-filter-cnt hidden"></span></div>
+            <button type="button" class="tbl-filter-trigger no-print" id="tfBtn_sv_bo" data-tf-key="sv_bo" onclick="toggleReportFilterDrawer('sv_bo', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_sv_bo"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
             <div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('sv_bo')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSvBoSnap" onclick="captureSvReportPNG('bo','btnSvBoSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadSvReportExcel('bo')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadSvReportPDF('bo')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
           </div>
         </div>
@@ -6495,6 +6813,39 @@
     </div>
 
     <div class="footer-note"><span>Office of the Postmaster General, Southern Region, Ajmer • Rajasthan Postal Circle</span><span id="footerAnubandhPart" style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;"><span>•</span><span><span class="star-100">★</span> = 100% Target Achieved</span><span>•</span><span class="anubandh-seal" style="margin-left:0;">★ ANUBANDH</span> <span id="footerAnubandhNote">= ≥100% in All 3 Mandatory Segments (Total Rev., Parcel + International Mails, POSB Net)</span></span></div>
+  </div>
+
+  <!-- SINGLE SHARED SMOOTH COLLAPSIBLE DETAILED FILTER DRAWER (Docks under any Report Table on Click) -->
+  <div id="reportFilterDrawer" class="rfd-drawer no-print" role="region" aria-label="Detailed Table Filter">
+    <div class="rfd-drawer-inner">
+      <div class="rfd-drawer-grid">
+        <div class="rfd-field">
+          <label for="rfdDivSelect">1. Division</label>
+          <select id="rfdDivSelect" onchange="onRfdDivisionChange(this.value)"></select>
+        </div>
+        <div class="rfd-field">
+          <label for="rfdSubSelect">2. Sub-Division</label>
+          <select id="rfdSubSelect" onchange="onRfdSubDivisionChange(this.value)"></select>
+        </div>
+        <div class="rfd-field">
+          <label for="rfdOffSearch">3. Office Name</label>
+          <div class="rfd-off-combo" id="rfdOffCombo">
+            <input type="text" id="rfdOffSearch" inputmode="search" placeholder="All Offices — Type to search..." autocomplete="off" spellcheck="false" onfocus="openRfdOfficeList()" oninput="onRfdOfficeSearchInput()" onkeydown="onRfdOfficeKeydown(event)">
+            <button type="button" id="rfdOffClear" class="office-clear-btn hidden" title="Clear Office" onclick="clearRfdOffice(event)">✕</button>
+            <span class="office-combo-arrow" onclick="toggleRfdOfficeList(event)">▾</span>
+            <div id="rfdOffList" class="rfd-off-list hidden" role="listbox"></div>
+          </div>
+        </div>
+        <div class="rfd-field">
+          <label for="rfdRowSearch">4. Quick Row Search</label>
+          <input type="text" id="rfdRowSearch" placeholder="Type name / keyword..." autocomplete="off" spellcheck="false" oninput="onRfdRowSearchInput()" onkeydown="if(event.key==='Enter'||event.key==='Escape'){closeReportFilterDrawer();}">
+        </div>
+        <div class="rfd-actions-cell">
+          <button type="button" class="rfd-btn-reset" onclick="resetRfdFilters()" title="Reset all filters">↺ Reset</button>
+          <button type="button" class="rfd-btn-done" onclick="closeReportFilterDrawer()" title="Collapse filter panel">✓ Done</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <button id="backToTopBtn" class="no-print" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top">↑ Top</button>
@@ -6985,7 +7336,7 @@
     // PASTE YOUR PERMANENT APPS SCRIPT /exec URL BELOW
     const API_URL = 'https://script.google.com/macros/s/AKfycbwer76SBx9ZtOBIrvS2LU7DP4qt4_SkBmdD9djL_oYXCF4YwCDa68Ra0AbyROdPJ27N/exec';
     // PASTE YOUR SEPARATE HELP DESK GOOGLE SHEET APPS SCRIPT /exec URL BELOW
-    const HELP_SHEET_API_URL = '';
+    const HELP_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzPWHpONkqlaDw8851a0j4O2Egj9Ni3K4tegXg7Eu8cl8p5aIXZZcF4ASxQ-yUQQpbl/exec';
 
     (function setupApiBridge() {
       if (typeof google !== 'undefined' && google.script && google.script.run) return;
@@ -7207,6 +7558,8 @@
         out._capConnTgt = capConnTgt;
         out._capConnPct = pct(capConn, capConnTgt);
       }
+      out._optLbl = `${out.poName} (${out._cat})`;
+      out._searchStr = `${out.poName || ''} ${out.officeId || ''} ${div} ${sub} ${out._cat}`.toLowerCase();
       return out;
     }
     const normalizeRecords = (l, isBOOverride) => {
@@ -7385,7 +7738,7 @@
 
 
 
-    /* ==================== COMPACT INLINE TABLE FILTERS (EVERY REPORT TABLE) ==================== */
+    /* ==================== SMOOTH COLLAPSIBLE REPORT TABLE FILTER DRAWER (ALL 12 TABLES) ==================== */
     const reportTableFilterQueries = {};
     const DIRECT_TABLE_ID_MAP = {
       summary: 'tableSummary',
@@ -7397,57 +7750,347 @@
       sv_sub: 'svSubTable',
       sv_datemat: 'svDateMatTable'
     };
+    let activeFilterDrawerKey = '';
+    let _rfdOffOpts = [];
+    let _rfdOffHlIdx = -1;
+    let _rfdOffRaf = 0;
+    let _rfdOpenTimer = 0;
+
+    function isSvFilterKey(key) {
+      return String(key || '').startsWith('sv_');
+    }
 
     function populateCompactTableDivSelects() {
-      const divs = Object.keys(DIV_SUBDIV_MAP);
-      const opts = '<option value="region">All Div.</option>' + divs.map(d => `<option value="${esc(d)}">${esc(d.replace(/\s*Division$/i,''))}</option>`).join('');
-      document.querySelectorAll('.tbl-div-sel').forEach(sel => { sel.innerHTML = opts; });
       syncCompactTableDivSelects();
+    }
+
+    function getCompactScopeLabel(isSv) {
+      if (isSv) {
+        const oid = (document.getElementById('svOfficeId') && document.getElementById('svOfficeId').value) || '';
+        const sub = (document.getElementById('svSubDiv') && document.getElementById('svSubDiv').value) || '';
+        const div = (document.getElementById('svScope') && document.getElementById('svScope').value) || 'region';
+        if (oid) {
+          const m = svOfficeOpts.find(x => x[0] === oid);
+          return m ? m[1] : 'BO';
+        }
+        if (sub) return sub.replace(/\s*Sub Division$/i, '');
+        if (div && div !== 'region') return div.replace(/\s*Division$/i, '');
+        return '';
+      }
+      const oid = (document.getElementById('fOfficeName') && document.getElementById('fOfficeName').value) || '';
+      const sub = (document.getElementById('fSubDivision') && document.getElementById('fSubDivision').value) || '';
+      const div = (document.getElementById('fScope') && document.getElementById('fScope').value) || 'region';
+      if (oid) return (officeFilterMap.get(oid) || 'Office').replace(/\s*\([^)]*\)$/, '');
+      if (sub) return sub.replace(/\s*Sub Division$/i, '');
+      if (div && div !== 'region') return div.replace(/\s*Division$/i, '');
+      return '';
     }
 
     function syncCompactTableDivSelects() {
-      const mainVal = (document.getElementById('fScope') && document.getElementById('fScope').value) || 'region';
-      document.querySelectorAll('.main-tbl-div-sel').forEach(sel => { if (sel.value !== mainVal) sel.value = mainVal; });
-      const svVal = (document.getElementById('svScope') && document.getElementById('svScope').value) || 'region';
-      document.querySelectorAll('.sv-tbl-div-sel').forEach(sel => { if (sel.value !== svVal) sel.value = svVal; });
-    }
-
-    function onCompactDivChange(val) {
-      const fScope = document.getElementById('fScope');
-      if (fScope && fScope.value !== val) {
-        fScope.value = val;
-        onScopeChange();
-      }
-      syncCompactTableDivSelects();
-    }
-
-    function onCompactSvDivChange(val) {
-      const svScope = document.getElementById('svScope');
-      if (svScope && svScope.value !== val) {
-        svScope.value = val;
-        onSvScopeChange();
-      }
-      syncCompactTableDivSelects();
-    }
-
-    function filterOfficeListByCompactQuery(list, key) {
-      const q = (reportTableFilterQueries[key] || '').trim().toLowerCase();
-      if (!q) return list;
-      return (list || []).filter(r => {
-        const hay = `${r.poName || r.boName || ''} ${r.officeId || ''} ${r.division || ''} ${r.subDivision || ''} ${getOfficeCategory(r.officeType || '')}`.toLowerCase();
-        return hay.includes(q);
+      const mainLbl = getCompactScopeLabel(false);
+      const svLbl = getCompactScopeLabel(true);
+      document.querySelectorAll('.tbl-filter-trigger').forEach(btn => {
+        const key = btn.getAttribute('data-tf-key') || '';
+        const isSv = isSvFilterKey(key);
+        const scopeLbl = isSv ? svLbl : mainLbl;
+        const q = (reportTableFilterQueries[key] || '').trim();
+        const pill = document.getElementById('tfPill_' + key);
+        const txt = scopeLbl && q ? `${scopeLbl} • "${q}"` : (scopeLbl || (q ? `"${q}"` : ''));
+        btn.classList.toggle('has-active', Boolean(txt));
+        btn.classList.toggle('is-open', activeFilterDrawerKey === key);
+        btn.setAttribute('aria-expanded', activeFilterDrawerKey === key ? 'true' : 'false');
+        if (pill) {
+          pill.textContent = txt;
+          pill.classList.toggle('hidden', !txt);
+        }
       });
     }
 
-    function updateCompactFilterBadge(key, shownCnt, totalCnt) {
-      const q = (reportTableFilterQueries[key] || '').trim();
-      const clr = document.getElementById('tfClr_' + key);
-      const cnt = document.getElementById('tfCnt_' + key);
-      if (clr) clr.classList.toggle('hidden', !q);
-      if (cnt) {
-        if (q) { cnt.textContent = `${shownCnt}/${totalCnt}`; cnt.classList.remove('hidden'); }
-        else { cnt.classList.add('hidden'); }
+    function syncRfdDrawerFields(key) {
+      const isSv = isSvFilterKey(key);
+      const divSel = document.getElementById('rfdDivSelect');
+      const subSel = document.getElementById('rfdSubSelect');
+      const offInp = document.getElementById('rfdOffSearch');
+      const offClr = document.getElementById('rfdOffClear');
+      const rowInp = document.getElementById('rfdRowSearch');
+      if (!divSel || !subSel || !offInp) return;
+
+      const divs = Object.keys(DIV_SUBDIV_MAP);
+      const curDiv = isSv
+        ? ((document.getElementById('svScope') && document.getElementById('svScope').value) || 'region')
+        : ((document.getElementById('fScope') && document.getElementById('fScope').value) || 'region');
+      const curSub = isSv
+        ? ((document.getElementById('svSubDiv') && document.getElementById('svSubDiv').value) || '')
+        : ((document.getElementById('fSubDivision') && document.getElementById('fSubDivision').value) || '');
+      const curOid = isSv
+        ? ((document.getElementById('svOfficeId') && document.getElementById('svOfficeId').value) || '')
+        : ((document.getElementById('fOfficeName') && document.getElementById('fOfficeName').value) || '');
+
+      divSel.innerHTML = '<option value="region">Ajmer Region (All Divisions)</option>' +
+        divs.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+      divSel.value = curDiv;
+
+      // Cascading Sub-Division dropdown (shows division's sub-divisions, or ALL sub-divisions grouped by division when Region is selected!)
+      if (curDiv && curDiv !== 'region') {
+        subSel.innerHTML = '<option value="">All Sub-Divisions</option>' +
+          (DIV_SUBDIV_MAP[curDiv] || []).map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+      } else {
+        subSel.innerHTML = '<option value="">All Sub-Divisions</option>' +
+          divs.map(d => `<optgroup label="${esc(d)}">${(DIV_SUBDIV_MAP[d] || []).map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}</optgroup>`).join('');
       }
+      subSel.value = curSub;
+
+      // Sync pre-indexed Office Name options (instant zero-lag lookup!)
+      _rfdOffOpts = isSv ? svOfficeOpts : officeFilterOptions;
+      let curLbl = '';
+      if (curOid) {
+        if (isSv) { const m = svOfficeOpts.find(x => x[0] === curOid); curLbl = m ? m[1] : ''; }
+        else curLbl = officeFilterMap.get(curOid) || '';
+      }
+      offInp.placeholder = `All ${isSv ? 'BOs' : 'Offices'} (${_rfdOffOpts.length}) — Type to search...`;
+      offInp.value = curLbl;
+      if (offClr) offClr.classList.toggle('hidden', !curOid);
+      const offList = document.getElementById('rfdOffList');
+      if (offList) offList.classList.add('hidden');
+      if (rowInp) rowInp.value = reportTableFilterQueries[key] || '';
+    }
+
+    function toggleReportFilterDrawer(key, ev) {
+      if (ev) ev.stopPropagation();
+      const drawer = document.getElementById('reportFilterDrawer');
+      if (!drawer) return;
+      if (activeFilterDrawerKey === key && drawer.classList.contains('open')) {
+        closeReportFilterDrawer();
+        return;
+      }
+      const btn = document.getElementById('tfBtn_' + key);
+      const reportBar = btn ? btn.closest('.report-bar') : null;
+      if (!reportBar || !reportBar.parentNode) return;
+
+      clearTimeout(_rfdOpenTimer);
+      drawer.classList.remove('open', 'allow-overflow');
+      reportBar.parentNode.insertBefore(drawer, reportBar.nextSibling);
+      activeFilterDrawerKey = key;
+      syncRfdDrawerFields(key);
+      syncCompactTableDivSelects();
+      requestAnimationFrame(() => {
+        drawer.classList.add('open');
+        _rfdOpenTimer = setTimeout(() => {
+          if (drawer.classList.contains('open')) drawer.classList.add('allow-overflow');
+        }, 250);
+      });
+    }
+
+    function closeReportFilterDrawer() {
+      const drawer = document.getElementById('reportFilterDrawer');
+      clearTimeout(_rfdOpenTimer);
+      if (drawer) drawer.classList.remove('open', 'allow-overflow');
+      const offList = document.getElementById('rfdOffList');
+      if (offList) offList.classList.add('hidden');
+      activeFilterDrawerKey = '';
+      syncCompactTableDivSelects();
+    }
+
+    function onRfdDivisionChange(val) {
+      const key = activeFilterDrawerKey;
+      const isSv = isSvFilterKey(key);
+      if (isSv) {
+        const svSc = document.getElementById('svScope');
+        if (svSc) { svSc.value = val || 'region'; onSvScopeChange(); }
+      } else {
+        const fSc = document.getElementById('fScope');
+        if (fSc) { fSc.value = val || 'region'; onScopeChange(); }
+      }
+      setTimeout(() => closeReportFilterDrawer(), 110);
+    }
+
+    function onRfdSubDivisionChange(subVal) {
+      const key = activeFilterDrawerKey;
+      const isSv = isSvFilterKey(key);
+      if (isSv) {
+        const svSc = document.getElementById('svScope'), svSub = document.getElementById('svSubDiv');
+        if (subVal) {
+          const parentDiv = getParentDivForSub(subVal);
+          if (parentDiv && svSc && svSc.value !== parentDiv) { svSc.value = parentDiv; syncSvSubDiv(); }
+        }
+        if (svSub) { svSub.value = subVal || ''; onSvSubDivChange(); }
+      } else {
+        const fSc = document.getElementById('fScope'), fSub = document.getElementById('fSubDivision');
+        if (subVal) {
+          const parentDiv = getParentDivForSub(subVal);
+          if (parentDiv && fSc && fSc.value !== parentDiv) { fSc.value = parentDiv; syncFilterState(); }
+        }
+        if (fSub) { fSub.value = subVal || ''; onSubDivisionChange(); }
+      }
+      setTimeout(() => closeReportFilterDrawer(), 110);
+    }
+
+    function renderRfdOfficeList(query) {
+      const box = document.getElementById('rfdOffList');
+      if (!box) return;
+      const isSv = isSvFilterKey(activeFilterDrawerKey);
+      const curId = isSv
+        ? ((document.getElementById('svOfficeId') && document.getElementById('svOfficeId').value) || '')
+        : ((document.getElementById('fOfficeName') && document.getElementById('fOfficeName').value) || '');
+      const q = (query || '').trim().toLowerCase();
+      const CAP = 60, pref = [], subs = [];
+      let total = 0;
+      if (!q) {
+        total = _rfdOffOpts.length;
+        for (let i = 0; i < Math.min(CAP, _rfdOffOpts.length); i++) pref.push(_rfdOffOpts[i]);
+      } else {
+        for (let i = 0; i < _rfdOffOpts.length; i++) {
+          const o = _rfdOffOpts[i];
+          if (o[2].startsWith(q)) { total++; if (pref.length < CAP) pref.push(o); }
+          else if (o[2].indexOf(q) !== -1 || o[3].indexOf(q) !== -1) { total++; if (subs.length < CAP) subs.push(o); }
+        }
+      }
+      const cap = pref.length >= CAP ? pref : pref.concat(subs.slice(0, CAP - pref.length));
+      const parts = [];
+      if (!q) parts.push(`<div class="office-opt ${!curId?'selected':''}" data-oid=""><span>All ${isSv ? 'BOs' : 'Offices'} (${_rfdOffOpts.length})</span>${!curId?'<span>✓</span>':''}</div>`);
+      if (cap.length) {
+        for (let i = 0; i < cap.length; i++) {
+          const id = cap[i][0], lbl = cap[i][1];
+          parts.push(`<div class="office-opt ${id===curId?'selected':''} ${i===_rfdOffHlIdx?'active-hl':''}" data-oid="${esc(id)}"><span>${highlightMatch(lbl, q)}</span>${id===curId?'<span>✓</span>':''}</div>`);
+        }
+        if (total > CAP) parts.push(`<div class="office-opt-empty">Showing top ${CAP} of ${total} — keep typing</div>`);
+      } else {
+        parts.push(`<div class="office-opt-empty">No matching office for "${esc(query)}"</div>`);
+      }
+      box.innerHTML = parts.join('');
+    }
+
+    (function bindRfdOfficeDelegation() {
+      const box = document.getElementById('rfdOffList');
+      if (box && !box._delegated) {
+        box._delegated = true;
+        box.addEventListener('click', e => {
+          const item = e.target.closest('.office-opt');
+          if (item) selectRfdOffice(item.getAttribute('data-oid') || '');
+        });
+      }
+    })();
+
+    function openRfdOfficeList() {
+      const inp = document.getElementById('rfdOffSearch'), box = document.getElementById('rfdOffList');
+      const drawer = document.getElementById('reportFilterDrawer');
+      if (drawer) drawer.classList.add('allow-overflow');
+      _rfdOffHlIdx = -1;
+      const isSv = isSvFilterKey(activeFilterDrawerKey);
+      const curId = isSv ? (document.getElementById('svOfficeId')?.value || '') : (document.getElementById('fOfficeName')?.value || '');
+      const curLbl = curId ? (isSv ? ((svOfficeOpts.find(x => x[0] === curId) || [])[1] || '') : (officeFilterMap.get(curId) || '')) : '';
+      const q = (curLbl && inp.value === curLbl) ? '' : inp.value;
+      if (curLbl && inp.value === curLbl) { try { inp.select(); } catch(e){} }
+      renderRfdOfficeList(q);
+      if (box) box.classList.remove('hidden');
+    }
+
+    function toggleRfdOfficeList(e) {
+      if (e) e.stopPropagation();
+      const box = document.getElementById('rfdOffList'), inp = document.getElementById('rfdOffSearch');
+      if (box && box.classList.contains('hidden')) { inp.focus(); openRfdOfficeList(); }
+      else if (box) box.classList.add('hidden');
+    }
+
+    function onRfdOfficeSearchInput() {
+      const inp = document.getElementById('rfdOffSearch'), box = document.getElementById('rfdOffList'), clr = document.getElementById('rfdOffClear');
+      const val = inp ? inp.value : '';
+      if (clr) clr.classList.toggle('hidden', !val);
+      _rfdOffHlIdx = val.trim() ? 0 : -1;
+      if (_rfdOffRaf) cancelAnimationFrame(_rfdOffRaf);
+      _rfdOffRaf = requestAnimationFrame(() => {
+        _rfdOffRaf = 0;
+        renderRfdOfficeList(inp.value);
+        if (box) box.classList.remove('hidden');
+      });
+    }
+
+    function onRfdOfficeKeydown(e) {
+      const box = document.getElementById('rfdOffList');
+      if (!box) return;
+      if (e.key === 'Escape') { box.classList.add('hidden'); closeReportFilterDrawer(); return; }
+      const items = [...box.querySelectorAll('.office-opt')];
+      if (!items.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        _rfdOffHlIdx = Math.min(items.length - 1, _rfdOffHlIdx + 1);
+        items.forEach((el, i) => el.classList.toggle('active-hl', i === _rfdOffHlIdx));
+        if (items[_rfdOffHlIdx]) items[_rfdOffHlIdx].scrollIntoView({ block:'nearest' });
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        _rfdOffHlIdx = Math.max(0, _rfdOffHlIdx - 1);
+        items.forEach((el, i) => el.classList.toggle('active-hl', i === _rfdOffHlIdx));
+        if (items[_rfdOffHlIdx]) items[_rfdOffHlIdx].scrollIntoView({ block:'nearest' });
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const t = items[_rfdOffHlIdx >= 0 ? _rfdOffHlIdx : 0];
+        if (t) selectRfdOffice(t.getAttribute('data-oid') || '');
+      }
+    }
+
+    function selectRfdOffice(oid) {
+      const isSv = isSvFilterKey(activeFilterDrawerKey);
+      if (isSv) selectSvOffice(oid || '');
+      else selectOfficeOption(oid || '');
+      setTimeout(() => closeReportFilterDrawer(), 110);
+    }
+
+    function clearRfdOffice(e) {
+      if (e) e.stopPropagation();
+      selectRfdOffice('');
+    }
+
+    function onRfdRowSearchInput() {
+      const key = activeFilterDrawerKey;
+      if (!key) return;
+      const inp = document.getElementById('rfdRowSearch');
+      reportTableFilterQueries[key] = inp ? inp.value : '';
+      clearTimeout(_tblFilterTimers[key]);
+      const delay = DIRECT_TABLE_ID_MAP[key] ? 55 : 115;
+      _tblFilterTimers[key] = setTimeout(() => {
+        executeReportTableFilter(key);
+        syncCompactTableDivSelects();
+      }, delay);
+    }
+
+    function resetRfdFilters() {
+      const key = activeFilterDrawerKey;
+      const isSv = isSvFilterKey(key);
+      if (key) reportTableFilterQueries[key] = '';
+      if (isSv) {
+        resetSvFilters();
+      } else {
+        resetAllFilters();
+      }
+      if (key) executeReportTableFilter(key);
+      closeReportFilterDrawer();
+    }
+
+    document.addEventListener('pointerdown', e => {
+      if (!activeFilterDrawerKey) return;
+      if (e.target.closest && (e.target.closest('#reportFilterDrawer') || e.target.closest('.tbl-filter-trigger'))) return;
+      closeReportFilterDrawer();
+    });
+
+    const _tblFilterTimers = {};
+    function filterOfficeListByCompactQuery(list, key) {
+      const q = (reportTableFilterQueries[key] || '').trim().toLowerCase();
+      if (!q) return list;
+      const srcArr = list || [], out = [];
+      for (let i = 0; i < srcArr.length; i++) {
+        const r = srcArr[i];
+        let hay = r._searchStr;
+        if (!hay) {
+          hay = `${r.poName || r.boName || ''} ${r.officeId || ''} ${r.division || ''} ${r.subDivision || ''} ${r._cat || ''}`.toLowerCase();
+          r._searchStr = hay;
+        }
+        if (hay.indexOf(q) !== -1) out.push(r);
+      }
+      return out;
+    }
+
+    function updateCompactFilterBadge(key, shownCnt, totalCnt) {
+      syncCompactTableDivSelects();
     }
 
     function applyDirectTableDomFilter(key) {
@@ -7456,21 +8099,23 @@
       const tbl = document.getElementById(tblId);
       if (!tbl || !tbl.tBodies || !tbl.tBodies[0]) return;
       const q = (reportTableFilterQueries[key] || '').trim().toLowerCase();
-      const rows = [...tbl.tBodies[0].rows];
+      const rows = tbl.tBodies[0].rows;
       let shown = 0, total = 0;
-      rows.forEach(tr => {
-        if (tr.classList.contains('load-more-row')) return;
+      for (let i = 0; i < rows.length; i++) {
+        const tr = rows[i];
+        if (tr.classList.contains('load-more-row')) continue;
         total++;
-        const match = !q || (tr.textContent || '').toLowerCase().includes(q);
-        tr.style.display = match ? '' : 'none';
+        let txt = tr._lcText;
+        if (txt === undefined) { txt = (tr.textContent || '').toLowerCase(); tr._lcText = txt; }
+        const match = !q || txt.indexOf(q) !== -1;
+        const want = match ? '' : 'none';
+        if (tr.style.display !== want) tr.style.display = want;
         if (match) shown++;
-      });
+      }
       updateCompactFilterBadge(key, shown, total);
     }
 
-    function onReportTableFilter(key) {
-      const inp = document.getElementById('tfInp_' + key);
-      reportTableFilterQueries[key] = inp ? inp.value : '';
+    function executeReportTableFilter(key) {
       if (DIRECT_TABLE_ID_MAP[key]) {
         applyDirectTableDomFilter(key);
         return;
@@ -7481,19 +8126,27 @@
       else if (key === 'sv_bo') { svBoLimit = TABLE_PAGE_SIZE; renderSvBoTable(); }
     }
 
+    function onReportTableFilter(key) {
+      executeReportTableFilter(key);
+      syncCompactTableDivSelects();
+    }
+
     function clearReportTableFilter(key) {
-      const inp = document.getElementById('tfInp_' + key);
-      if (inp) inp.value = '';
-      onReportTableFilter(key);
+      reportTableFilterQueries[key] = '';
+      if (activeFilterDrawerKey === key) {
+        const inp = document.getElementById('rfdRowSearch');
+        if (inp) inp.value = '';
+      }
+      executeReportTableFilter(key);
+      syncCompactTableDivSelects();
     }
 
     function clearAllCompactTableFilters() {
-      Object.keys(reportTableFilterQueries).forEach(k => {
-        reportTableFilterQueries[k] = '';
-        const inp = document.getElementById('tfInp_' + k);
-        if (inp) inp.value = '';
-        updateCompactFilterBadge(k, 0, 0);
-      });
+      Object.keys(reportTableFilterQueries).forEach(k => { reportTableFilterQueries[k] = ''; });
+      const inp = document.getElementById('rfdRowSearch');
+      if (inp) inp.value = '';
+      closeReportFilterDrawer();
+      syncCompactTableDivSelects();
     }
 
     function initDropdowns() {
@@ -7551,15 +8204,29 @@
     }
     function onScopeChange() { syncFilterState(); clearOfficeInputsQuietly(); activeBoMonitorSlab='anubandh'; renderAll(); }
     function onSubDivisionChange() { clearOfficeInputsQuietly(); activeBoMonitorSlab='anubandh'; renderAll(); }
-    let officeFilterOptions = [];
+    let officeFilterOptions = []; // Pre-indexed tuples: [id, label, labelLower, idLower]
+    let officeFilterMap = new Map();
     let officeComboHlIndex = -1;
+    let _officeSearchRaf = 0;
+    let _officeClearTimer = 0;
+    let _officeLastRenderedKey = '';
 
     function populateOfficeFilter(list) {
       const hid = document.getElementById('fOfficeName'), inp = document.getElementById('fOfficeSearch'), clr = document.getElementById('fOfficeClear');
       const cur = hid.value, seen = new Map();
-      list.forEach(r => { if (r.officeId && !seen.has(r.officeId)) seen.set(r.officeId, `${r.poName} (${getOfficeCategory(r.officeType)})`); });
-      officeFilterOptions = [...seen.entries()].sort((a,b) => a[1].localeCompare(b[1]));
-      inp.placeholder = `All Offices (${officeFilterOptions.length}) — Type to search...`;
+      for (let i = 0; i < list.length; i++) {
+        const r = list[i];
+        if (r.officeId && !seen.has(r.officeId)) {
+          seen.set(r.officeId, r._optLbl || `${r.poName} (${r._cat || getOfficeCategory(r.officeType)})`);
+        }
+      }
+      officeFilterMap = seen;
+      const arr = [];
+      seen.forEach((lbl, id) => arr.push([id, lbl, lbl.toLowerCase(), String(id).toLowerCase()]));
+      arr.sort((a, b) => a[2] < b[2] ? -1 : (a[2] > b[2] ? 1 : 0));
+      officeFilterOptions = arr;
+      _officeLastRenderedKey = '';
+      inp.placeholder = `All Offices (${arr.length}) — Type to search...`;
       if (cur && seen.has(cur)) {
         hid.value = cur;
         if (document.activeElement !== inp) inp.value = seen.get(cur);
@@ -7573,7 +8240,8 @@
 
     function highlightMatch(text, query) {
       if (!query) return esc(text);
-      const idx = text.toLowerCase().indexOf(query.toLowerCase());
+      const qL = query.toLowerCase();
+      const idx = text.toLowerCase().indexOf(qL);
       if (idx === -1) return esc(text);
       return esc(text.slice(0, idx)) + '<mark>' + esc(text.slice(idx, idx + query.length)) + '</mark>' + esc(text.slice(idx + query.length));
     }
@@ -7581,31 +8249,72 @@
     function renderOfficeComboList(query) {
       const listEl = document.getElementById('officeSearchList'), curId = document.getElementById('fOfficeName').value;
       const q = (query || '').trim().toLowerCase();
-      const matches = q ? officeFilterOptions.filter(([, lbl]) => lbl.toLowerCase().includes(q)) : officeFilterOptions;
-      let htmlList = '';
+      const renderKey = q + '|' + curId + '|' + officeComboHlIndex + '|' + officeFilterOptions.length;
+      if (renderKey === _officeLastRenderedKey && !listEl.classList.contains('hidden')) return;
+      _officeLastRenderedKey = renderKey;
+
+      const CAP = 60;
+      const prefixMatches = [], subMatches = [];
+      let totalMatches = 0;
       if (!q) {
-        htmlList += `<div class="office-opt ${!curId ? 'selected' : ''}" data-oid="" onclick="selectOfficeOption('')"><span class="office-opt-lbl">All Offices (${officeFilterOptions.length})</span>${!curId ? '<span>✓</span>' : ''}</div>`;
+        totalMatches = officeFilterOptions.length;
+        for (let i = 0; i < Math.min(CAP, officeFilterOptions.length); i++) prefixMatches.push(officeFilterOptions[i]);
+      } else {
+        for (let i = 0; i < officeFilterOptions.length; i++) {
+          const opt = officeFilterOptions[i];
+          const lblL = opt[2];
+          if (lblL.startsWith(q)) {
+            totalMatches++;
+            if (prefixMatches.length < CAP) prefixMatches.push(opt);
+          } else if (lblL.indexOf(q) !== -1 || opt[3].indexOf(q) !== -1) {
+            totalMatches++;
+            if (subMatches.length < CAP) subMatches.push(opt);
+          }
+        }
       }
-      if (matches.length) {
-        const capMatches = matches.length > 80 ? matches.slice(0, 80) : matches;
-        htmlList += capMatches.map(([id, lbl], i) => `<div class="office-opt ${id===curId?'selected':''} ${i===officeComboHlIndex?'active-hl':''}" data-oid="${esc(id)}" onclick="selectOfficeOption('${esc(id)}')"><span class="office-opt-lbl">${highlightMatch(lbl, q)}</span>${id===curId?'<span>✓</span>':''}</div>`).join('');
-        if (matches.length > 80) {
-          htmlList += `<div class="office-opt-empty">Showing 80 of ${matches.length} offices — type office name to narrow instantly</div>`;
+      const capMatches = prefixMatches.length >= CAP
+        ? prefixMatches
+        : prefixMatches.concat(subMatches.slice(0, CAP - prefixMatches.length));
+
+      const parts = [];
+      if (!q) {
+        parts.push(`<div class="office-opt ${!curId ? 'selected' : ''}" data-oid=""><span class="office-opt-lbl">All Offices (${officeFilterOptions.length})</span>${!curId ? '<span>✓</span>' : ''}</div>`);
+      }
+      if (capMatches.length) {
+        for (let i = 0; i < capMatches.length; i++) {
+          const id = capMatches[i][0], lbl = capMatches[i][1];
+          parts.push(`<div class="office-opt ${id===curId?'selected':''} ${i===officeComboHlIndex?'active-hl':''}" data-oid="${esc(id)}"><span class="office-opt-lbl">${highlightMatch(lbl, q)}</span>${id===curId?'<span>✓</span>':''}</div>`);
+        }
+        if (totalMatches > CAP) {
+          parts.push(`<div class="office-opt-empty">Showing top ${CAP} of ${totalMatches} offices — keep typing to narrow</div>`);
         }
       } else {
-        htmlList += `<div class="office-opt-empty">No matching office found for "${esc(query)}"</div>`;
+        parts.push(`<div class="office-opt-empty">No matching office found for "${esc(query)}"</div>`);
       }
-      listEl.innerHTML = htmlList;
+      listEl.innerHTML = parts.join('');
     }
+
+    (function bindOfficeComboDelegation() {
+      const bindOne = (elId, cb) => {
+        const el = document.getElementById(elId);
+        if (!el || el._delegated) return;
+        el._delegated = true;
+        el.addEventListener('click', e => {
+          const item = e.target.closest('.office-opt');
+          if (item) cb(item.getAttribute('data-oid') || '');
+        });
+      };
+      bindOne('officeSearchList', oid => selectOfficeOption(oid));
+      bindOne('svOfficeDropdown', oid => selectSvOffice(oid));
+    })();
 
     function openOfficeCombo() {
       const inp = document.getElementById('fOfficeSearch'), listEl = document.getElementById('officeSearchList');
       const curId = document.getElementById('fOfficeName').value;
       officeComboHlIndex = -1;
-      // If an office is already selected, select text so typing immediately replaces it while still showing full list
-      const curMatch = officeFilterOptions.find(([id]) => id === curId);
-      const showQuery = (curMatch && inp.value === curMatch[1]) ? '' : inp.value;
-      if (curMatch && inp.value === curMatch[1]) { try { inp.select(); } catch(e){} }
+      const curLbl = curId ? (officeFilterMap.get(curId) || '') : '';
+      const showQuery = (curLbl && inp.value === curLbl) ? '' : inp.value;
+      if (curLbl && inp.value === curLbl) { try { inp.select(); } catch(e){} }
       renderOfficeComboList(showQuery);
       listEl.classList.remove('hidden');
       inp.setAttribute('aria-expanded', 'true');
@@ -7618,8 +8327,7 @@
       inp.setAttribute('aria-expanded', 'false');
       officeComboHlIndex = -1;
       if (syncDisplay) {
-        const curMatch = officeFilterOptions.find(([id]) => id === hid.value);
-        inp.value = curMatch ? curMatch[1] : '';
+        inp.value = hid.value ? (officeFilterMap.get(hid.value) || '') : '';
         clr.classList.toggle('hidden', !hid.value);
       }
     }
@@ -7636,12 +8344,17 @@
       const val = inp.value;
       clr.classList.toggle('hidden', !val && !hid.value);
       officeComboHlIndex = val.trim() ? 0 : -1;
-      renderOfficeComboList(val);
-      listEl.classList.remove('hidden');
-      inp.setAttribute('aria-expanded', 'true');
+      if (_officeSearchRaf) cancelAnimationFrame(_officeSearchRaf);
+      _officeSearchRaf = requestAnimationFrame(() => {
+        _officeSearchRaf = 0;
+        renderOfficeComboList(inp.value);
+        listEl.classList.remove('hidden');
+        inp.setAttribute('aria-expanded', 'true');
+      });
       if (!val.trim() && hid.value) {
         hid.value = '';
-        renderAll();
+        clearTimeout(_officeClearTimer);
+        _officeClearTimer = setTimeout(() => scheduleRenderAll(), 90);
       }
     }
 
@@ -7671,12 +8384,11 @@
     function selectOfficeOption(oid) {
       const hid = document.getElementById('fOfficeName'), inp = document.getElementById('fOfficeSearch'), clr = document.getElementById('fOfficeClear');
       hid.value = oid || '';
-      const match = officeFilterOptions.find(([id]) => id === hid.value);
-      inp.value = match ? match[1] : '';
+      inp.value = hid.value ? (officeFilterMap.get(hid.value) || '') : '';
       clr.classList.toggle('hidden', !hid.value);
       closeOfficeCombo(false);
       inp.blur();
-      renderAll();
+      scheduleRenderAll();
     }
 
     function clearOfficeSelection(e) {
@@ -7917,9 +8629,16 @@
       const poWksRaw = res.poWeeks || [];
       const boWksRaw = res.boWeeks || [];
 
-      const poSum = poRaw.reduce((a, r) => a + (r.m1Tgt || 0) + (r.m1Ach || 0) + (r.m2Ach || 0) + (r.m3Ach || 0) + (r.m4Ach || 0) + (r.m5Tgt || 0) + (r.m5Ach || 0) + (r.m6Tgt || 0) + (r.m6Ach || 0), 0);
-      const boSum = boRaw.reduce((a, r) => a + (r.m1Tgt || 0) + (r.m1Ach || 0) + (r.m2Tgt || 0) + (r.m2Ach || 0) + (r.m3Tgt || 0) + (r.m3Ach || 0) + (r.m4Tgt || 0) + (r.m4Ach || 0) + (r.m5Tgt || 0) + (r.m5Ach || 0) + (r.m6Tgt || 0) + (r.m6Ach || 0) + (r.m7Tgt || 0) + (r.m7Ach || 0) + (r.m8Tgt || 0) + (r.m8Ach || 0), 0);
-      const poTypeSig = poRaw.reduce((a, r) => a + String(r.officeType || '').length, 0);
+      let poSum = 0, poTypeSig = 0, boSum = 0;
+      for (let i = 0; i < poRaw.length; i++) {
+        const r = poRaw[i];
+        poSum += (r.m1Tgt || 0) + (r.m1Ach || 0) + (r.m2Ach || 0) + (r.m3Ach || 0) + (r.m4Ach || 0) + (r.m5Tgt || 0) + (r.m5Ach || 0) + (r.m6Tgt || 0) + (r.m6Ach || 0);
+        poTypeSig += (r.officeType ? r.officeType.length : 0);
+      }
+      for (let i = 0; i < boRaw.length; i++) {
+        const r = boRaw[i];
+        boSum += (r.m1Ach || 0) + (r.m2Ach || 0) + (r.m3Ach || 0) + (r.m4Ach || 0) + (r.m5Ach || 0) + (r.m6Ach || 0) + (r.m7Ach || 0) + (r.m8Ach || 0);
+      }
       const poMsLen = Array.isArray(res.poMonthSummary) ? res.poMonthSummary.length : 0;
       const boMsLen = Array.isArray(res.boMonthSummary) ? res.boMonthSummary.length : 0;
       const fp = `${poRaw.length}|${poSum}|${poTypeSig}|${boRaw.length}|${boSum}|${poWksRaw.length}|${boWksRaw.length}|${poMsLen}|${boMsLen}`;
@@ -8422,7 +9141,7 @@
           <div class="inv-t-top">
             <div class="merged-pane" onclick="openSegmentInfoModal('m1','done')" title="POSB Net Addition (incl. TD) — Mandatory 100 conn./accounts per BO">
               <div class="kpi-top">
-                <div class="kpi-title-row"><span class="kpi-label">POSB Net (incl. TD)</span><span class="kpi-pct-sm">${pPct.toFixed(1)}%${p100?' <span class="kpi-star-inline">★</span>':''}</span></div>
+                <div class="kpi-title-row"><span class="kpi-label">POSB Net (incl. TD)</span><span class="kpi-pct-sm">${pPct.toFixed(1)}%${p100?' <span class="kpi-star-inline">★</span>':''}</span>${fmtKpiUptoTag('boPosb')}</div>
                 <span class="kpi-icon-mini">${posb.icon}</span>
               </div>
               <div class="inv-t-val-row"><span class="kpi-value">${fmtConn(pAC)} conn.${p100?'<span class="kpi-star-wrap"><span class="star-100">★</span></span>':''}</span><span class="posb-mand-pill">Mandatory: 100c</span></div>
@@ -8439,16 +9158,16 @@
             <div class="kpi-dual">
               <div class="kpi-dual-line"><span class="kpi-dual-lbl">Tgt:</span><strong>${fmtConn(pTC)} conn. (${fmtConn(tTC)} TD desirable)</strong></div>
               <div class="kpi-dual-line"><span class="kpi-dual-lbl">Ach:</span><span>${fmt(pDisp)} accounts (${fmt(tDisp)} TD)</span></div>
-              <div class="kpi-dual-line"><span class="kpi-dual-lbl">Tgt:</span><span>${fmt(pTgt)} acc. (${fmt(tTgt)} TD) ${fmtKpiUptoTag('boPosb')}</span></div>
+              <div class="kpi-dual-line"><span class="kpi-dual-lbl">Tgt:</span><span>${fmt(pTgt)} acc. (${fmt(tTgt)} TD)</span></div>
             </div>
           </div>
         </div>`;
 
-        // Row 2: Work Done Inverted-T Card (Exact DBU Two-Tone Emerald Upper + Pearl White Lower)
+        // Row 2: Work Done Inverted-T Card (Exact Same Size & 2-Line Lower Zone as Row 3 — Full Data Visible)
         dH += `<div class="mini-stat-card done-card merged-posb-card">
           <div class="inv-t-top">
             <div class="merged-pane" onclick="openAchieversModal('m1','POSB Net Addition (incl. TD) — 100% Achievers')" title="Click to view 100% POSB achiever offices (with POSB & TD columns) & export">
-              <div class="ms-head"><span class="ms-name">POSB Net (incl. TD) ${fmtKpiUptoTag('boPosb')}</span><span class="sdbu-ms-icon">✅</span></div>
+              <div class="ms-head"><span class="ms-name">POSB Net (incl. TD)</span><span class="sdbu-ms-icon">✅</span></div>
               <div class="sdbu-ms-val-row"><span class="ms-val">${fmtConn(pAC)} conn.</span><span class="sdbu-ms-pct">${pPct.toFixed(1)}%${p100?' ★':''}</span></div>
               <div class="glow-track sm"><div class="glow-fill glow-green" style="width:${Math.min(100,pPct).toFixed(1)}%;"></div></div>
             </div>
@@ -8459,15 +9178,16 @@
             </div>
           </div>
           <div class="inv-t-bottom" onclick="openAchieversModal('m1','POSB Net Addition (incl. TD) — 100% Achievers')">
-            <div class="sdbu-ms-lower-line"><span>Tgt: ${fmtConn(pTC)}c (${fmtConn(tTC)}c TD)</span><strong>${fmt(pDisp)} acc. (${fmt(tDisp)} TD)</strong></div>
+            <div class="sdbu-ms-lower-line"><span>Ach:</span><strong>${fmt(pDisp)} acc. (${fmt(tDisp)} TD)</strong></div>
+            <div class="sdbu-ms-lower-line"><span>Tgt:</span><strong>${fmtConn(pTC)} conn. (${fmtConn(tTC)} TD)</strong></div>
           </div>
         </div>`;
 
-        // Row 3: Work Pending Inverted-T Card (Exact DBU Two-Tone Rose / Obsidian Blackout Upper + Pearl White Lower)
+        // Row 3: Work Pending Inverted-T Card (Exact Same Size & 2-Line Lower Zone as Row 2)
         pH += `<div class="mini-stat-card ${pClr?'pend-cleared':'pend-card'} merged-posb-card">
           <div class="inv-t-top">
             <div class="merged-pane" onclick="openSegmentInfoModal('m1','pending')" title="Click to view offices with most pending POSB work (with POSB & TD columns) & export">
-              <div class="ms-head"><span class="ms-name">POSB Net (incl. TD) ${fmtKpiUptoTag('boPosb')}</span><span class="sdbu-ms-icon">${pClr?'✓':'⏳'}</span></div>
+              <div class="ms-head"><span class="ms-name">POSB Net (incl. TD)</span><span class="sdbu-ms-icon">${pClr?'✓':'⏳'}</span></div>
               <div class="sdbu-ms-val-row"><span class="ms-val">${pClr ? 'Done ★' : fmtConn(pPC)+' conn.'}</span><span class="sdbu-ms-pct">${pClr?'100%':pPendP.toFixed(1)+'% left'}</span></div>
               <div class="glow-track sm"><div class="glow-fill ${pClr?'glow-green':'glow-red'}" style="width:${pClr?100:Math.min(100,pPendP).toFixed(1)}%;"></div></div>
             </div>
@@ -8478,7 +9198,8 @@
             </div>
           </div>
           <div class="inv-t-bottom" onclick="openSegmentInfoModal('m1','pending')">
-            <div class="sdbu-ms-lower-line"><span>${pClr ? 'Target Met' : 'Balance:'}</span><strong>${pClr ? '0 acc. (Cleared ★)' : `${fmt(pPend)} acc. (TD: ${fmt(tPend)})`}</strong></div>
+            <div class="sdbu-ms-lower-line"><span>${pClr ? 'Status:' : 'Pend:'}</span><strong>${pClr ? '0 acc. (Cleared ★)' : `${fmt(pPend)} acc. (${fmt(tPend)} TD)`}</strong></div>
+            <div class="sdbu-ms-lower-line"><span>${pClr ? 'Target:' : 'Tgt:'}</span><strong>${pClr ? '100% Met ★' : `${fmtConn(pTC)} conn. (${fmtConn(tTC)} TD)`}</strong></div>
           </div>
         </div>`;
       }
@@ -8515,7 +9236,8 @@
             <div class="glow-track sm"><div class="glow-fill glow-green" style="width:${Math.min(100,p).toFixed(1)}%;"></div></div>
           </div>
           <div class="sdbu-ms-lower">
-            <div class="sdbu-ms-lower-line"><span>Tgt: ${fmtConn(tC)}c</span><strong>${fmtUnitVal(achDisp,seg)}</strong></div>
+            <div class="sdbu-ms-lower-line"><span>Ach:</span><strong>${fmtUnitVal(achDisp,seg)}</strong></div>
+            <div class="sdbu-ms-lower-line"><span>Tgt:</span><strong>${fmtConn(tC)} conn.</strong></div>
           </div>
         </div>`;
 
@@ -8527,7 +9249,8 @@
             <div class="glow-track sm"><div class="glow-fill ${clr?'glow-green':'glow-red'}" style="width:${clr?100:Math.min(100,pendP).toFixed(1)}%;"></div></div>
           </div>
           <div class="sdbu-ms-lower">
-            <div class="sdbu-ms-lower-line"><span>${clr?'Target Met':'Gap:'}</span><strong>${clr ? '0 pending ★' : fmtUnitVal(pend,seg)}</strong></div>
+            <div class="sdbu-ms-lower-line"><span>${clr?'Status:':'Pend:'}</span><strong>${clr ? '0 pending ★' : fmtUnitVal(pend,seg)}</strong></div>
+            <div class="sdbu-ms-lower-line"><span>${clr?'Target:':'Tgt:'}</span><strong>${clr ? '100% Met ★' : fmtConn(tC)+' conn.'}</strong></div>
           </div>
         </div>`;
       });
@@ -8632,7 +9355,8 @@
 
         const topPending = rankedPending.slice(0, 15);
         document.getElementById('segModalTitle').textContent = `⚠️ ${seg.label} — Most Pending Work`;
-        const posbPendNote = (!isBO && seg.key === 'm5') ? ` • POSB Updated till ${fmtDateDDMMYYYY(getEffectiveSegmentDateISO('poPosb'))}` : ((isBO && (seg.key === 'm1' || seg.key === 'm2')) ? ` • POSB Updated till ${fmtDateDDMMYYYY(getEffectiveSegmentDateISO('boPosb'))}` : '');
+        const posbPendIso = (!isBO && seg.key === 'm5') ? getEffectiveSegmentDateISO('poPosb') : ((isBO && (seg.key === 'm1' || seg.key === 'm2')) ? getEffectiveSegmentDateISO('boPosb') : '');
+        const posbPendNote = posbPendIso ? ` • Up to ${fmtDateDDMMYYYY(posbPendIso)}` : '';
         document.getElementById('segModalSub').textContent = `Scope: ${currentScopeText} • ${rankedPending.length} Pending Offices (Total Pending: ${isBO ? fmtConn(pC)+'c / '+fmtUnitVal(pend, seg) : fmtUnitVal(pend, seg)})${posbPendNote}`;
 
         const isBoPosbTd = isBO && (seg.key === 'm1' || seg.key === 'm2');
@@ -8707,7 +9431,8 @@
         scope: currentScopeText, period: currentPeriodText
       };
       document.getElementById('segModalTitle').textContent = `${seg.icon} ${seg.label}${!isBO && seg.mandBadge ? ' (' + seg.mandBadge + ')' : ''}`;
-      const posbDoneNote = (!isBO && seg.key === 'm5') ? ` • POSB Updated till ${fmtDateDDMMYYYY(getEffectiveSegmentDateISO('poPosb'))}` : ((isBO && (seg.key === 'm1' || seg.key === 'm2')) ? ` • POSB Updated till ${fmtDateDDMMYYYY(getEffectiveSegmentDateISO('boPosb'))}` : '');
+      const posbDoneIso = (!isBO && seg.key === 'm5') ? getEffectiveSegmentDateISO('poPosb') : ((isBO && (seg.key === 'm1' || seg.key === 'm2')) ? getEffectiveSegmentDateISO('boPosb') : '');
+      const posbDoneNote = posbDoneIso ? ` • Up to ${fmtDateDDMMYYYY(posbDoneIso)}` : '';
       document.getElementById('segModalSub').textContent = `Scope: ${currentScopeText} (${s.pos} Offices) • Achievement: ${p.toFixed(1)}% • ★ ${metOffCnt}/${s.pos} Offices Met${posbDoneNote}`;
 
       let dbuBreakdownHtml = '';
@@ -9855,11 +10580,11 @@
         const hasConn = (isBoChart && typeof c.conn === 'number');
         let barInnerLbl = '';
         if (hasConn) {
-          const cTxt = fmtConn(c.conn) + 'c';
-          if (bH >= (isMain ? 30 : 22)) {
-            const ty = Math.min(fY - (isMain ? 9 : 6), c.y + Math.max(isMain ? 20 : 14, bH * 0.56));
-            barInnerLbl = `<text x="${c.x.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isMain ? 11.5 : 9.8}" font-weight="800" fill="${lcBarTextCol}">${esc(cTxt)}</text>`;
-          }
+          const cTxt = isMain ? (fmtConn(c.conn) + 'c') : (fmtConn(c.conn) + 'c');
+          const ty = bH >= (isMain ? 28 : 20)
+            ? Math.min(fY - (isMain ? 9 : 6), c.y + Math.max(isMain ? 19 : 13, bH * 0.56))
+            : (fY - 6);
+          barInnerLbl = `<text x="${c.x.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isMain ? 11.8 : 9.8}" font-weight="800" fill="${lcBarTextCol}" stroke="${dark ? '#0f172a' : '#ffffff'}" stroke-width="2.4" paint-order="stroke">${esc(cTxt)}</text>`;
         }
         return `<g>
           ${bH > 1 ? `<rect x="${bx.toFixed(1)}" y="${c.y.toFixed(1)}" width="${barWLc.toFixed(1)}" height="${bH.toFixed(1)}" rx="${isMain ? 6 : 4}" fill="rgba(${lcBarRgb},${fillOp})" stroke="${lcBarStroke}" stroke-opacity="${strokeOp}" stroke-width="1.2"/>` : ''}
@@ -9889,27 +10614,26 @@
         deltasSvg += `<text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isMain ? 12.5 : 10.5}" font-weight="800" fill="${diffCol}" stroke="${dark ? '#0f172a' : '#ffffff'}" stroke-width="3.2" paint-order="stroke">${diffTxt}</text>`;
       }
 
-      // Data Dots + Achievement % IN A BOX above each dot (+ Connections line for SDBU!)
+      // Data Dots + Achievement % IN A BOX above each dot (Connections written ONLY in vertical bar — zero duplication!)
       const nodeR = isMain ? 6.8 : 5.5;
       const nodesSvg = co.map((c, idx) => {
         const isLast = (idx === co.length - 1);
         const dotCol = idx === 0 ? SEG_COLS[0] : SEG_COLS[(idx - 1) % SEG_COLS.length];
         const pctTxt = c.val.toFixed(1) + '%';
         const hasConn = (isBoChart && typeof c.conn === 'number');
-        const connLine = hasConn ? (fmtConn(c.conn) + ' conn.') : '';
-        const boxW = Math.max(isMain ? (hasConn ? 76 : 54) : 46, Math.max(pctTxt.length, connLine.length) * (isMain ? 7.6 : 6.8) + 14);
-        const boxH = isMain ? (hasConn ? 36 : 22) : 18;
+        const connTip = hasConn ? (fmtConn(c.conn) + ' conn.') : '';
+        const boxW = Math.max(isMain ? 56 : 46, pctTxt.length * (isMain ? 7.8 : 6.8) + 14);
+        const boxH = isMain ? 22 : 18;
         const boxY = Math.max(padT + 3, c.y - nodeR - boxH - 6);
         const boxX = c.x - boxW / 2;
-        const subNoteTxt = c.note || connLine;
+        const cleanSubNote = (c.note && !/conn\.|\/500c/i.test(c.note)) ? c.note : '';
         return `<g>
-          <title>${esc(c.label)}: ${pctTxt}${hasConn ? ' • ' + esc(connLine) : ''}${c.note && c.note !== connLine ? ' (' + esc(c.note) + ')' : ''}</title>
+          <title>${esc(c.label)}: ${pctTxt}${hasConn ? ' • ' + esc(connTip) : ''}${cleanSubNote ? ' (' + esc(cleanSubNote) + ')' : ''}</title>
           ${isLast ? `<circle class="sv-radar-ring" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${nodeR + 2}" fill="none" stroke="${dotCol}" stroke-width="2.2"/>` : ''}
           <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${nodeR}" fill="${dotCol}" stroke="#ffffff" stroke-width="2.4"/>
           <rect x="${boxX.toFixed(1)}" y="${boxY.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" rx="5" fill="${dark ? '#1e293b' : '#ffffff'}" stroke="${dotCol}" stroke-width="1.5"/>
           <text x="${c.x.toFixed(1)}" y="${(boxY + (isMain ? 15.5 : 13.5)).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isMain ? 12.5 : 10.5}" font-weight="800" fill="${dark ? '#f8fafc' : dotCol}">${pctTxt}</text>
-          ${isMain && hasConn ? `<text x="${c.x.toFixed(1)}" y="${(boxY + 30.5).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10.8" font-weight="800" fill="${dark ? '#93c5fd' : '#1d4ed8'}">${esc(connLine)}</text>` : ''}
-          ${isMain && subNoteTxt ? `<text x="${c.x.toFixed(1)}" y="${(fY + 41).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11" font-weight="600" fill="${dark ? '#94a3b8' : '#6b7280'}">${esc(subNoteTxt.slice(0, 24))}</text>` : ''}
+          ${isMain && cleanSubNote ? `<text x="${c.x.toFixed(1)}" y="${(fY + 41).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11" font-weight="600" fill="${dark ? '#94a3b8' : '#6b7280'}">${esc(cleanSubNote.slice(0, 24))}</text>` : ''}
         </g>`;
       }).join('');
 
@@ -10848,7 +11572,7 @@
       const execStripHtml = `<div class="pc-exec-kpi-strip">
         <div class="pc-exec-tile"><div class="pc-exec-lbl">★ Anubandh Qualified</div><div class="pc-exec-val">${fmt(totAnu)} / ${fmt(totOff)}</div><div class="pc-exec-sub">${pct(totAnu, totOff).toFixed(1)}% of all offices</div></div>
         ${showDbu ? `<div class="pc-exec-tile"><div class="pc-exec-lbl">📈 DBU Total Revenue</div><div class="pc-exec-val">₹${fmt(pS.m1Ach)}</div><div class="pc-exec-sub">${dbuRevPct.toFixed(1)}% • Pend: ₹${fmt(Math.max(0, pS.m1Tgt - pS.m1Ach))}</div></div>` : ''}
-        ${showDbu ? `<div class="pc-exec-tile"><div class="pc-exec-lbl">🏦 DBU POSB Net</div><div class="pc-exec-val">${fmt(pS.m5Ach)} acc.</div><div class="pc-exec-sub">${pct(pS.m5Ach, pS.m5Tgt).toFixed(1)}% • Updated till ${esc(fmtDateDDMMYYYY(getEffectiveSegmentDateISO('poPosb')))}</div></div>` : ''}
+        ${showDbu ? `<div class="pc-exec-tile"><div class="pc-exec-lbl">🏦 DBU POSB Net</div><div class="pc-exec-val">${fmt(pS.m5Ach)} acc.</div><div class="pc-exec-sub">${pct(pS.m5Ach, pS.m5Tgt).toFixed(1)}%${getEffectiveSegmentDateISO('poPosb') ? (' • Up to ' + esc(fmtDateDDMMYYYY(getEffectiveSegmentDateISO('poPosb')))) : (' • Tgt: ' + fmt(pS.m5Tgt))}</div></div>` : ''}
         ${showSdbu ? `<div class="pc-exec-tile"><div class="pc-exec-lbl">🏘️ SDBU Connections</div><div class="pc-exec-val">${fmtConn(boTotConnAch)}c</div><div class="pc-exec-sub">${boConnPct.toFixed(1)}% • Tgt: ${fmtConn(boTotConnTgt)}c</div></div>` : ''}
         <div class="pc-exec-tile"><div class="pc-exec-lbl">📅 Last 7 Working Days</div><div class="pc-exec-val">${esc(chartsObj.fmtM(chartsObj.grand7))}</div><div class="pc-exec-sub">${chartsObj.dodPct>=0?'▲ +':'▼ '}${chartsObj.dodPct.toFixed(1)}% vs Prev Day</div></div>
       </div>`;
@@ -10936,7 +11660,7 @@
             <div class="pc-seg-group-chips">
               <span class="pc-seg-chip">${pS.pos} Offices</span>
               <span class="pc-seg-chip chip-anu">★ Anubandh: ${pS.anubandh}/${pS.pos}</span>
-              <span class="pc-seg-chip chip-posb">🏦 POSB Updated till ${esc(dbuPosbDate)}</span>
+              ${dbuPosbDate ? `<span class="pc-seg-chip chip-posb">🏦 POSB Up to ${esc(dbuPosbDate)}</span>` : ''}
             </div>
           </div>
           <div class="pc-seg-tbl-scroll">
@@ -10998,7 +11722,7 @@
             <div class="pc-seg-group-chips">
               <span class="pc-seg-chip">${bS.pos} BOs</span>
               <span class="pc-seg-chip chip-anu">★ Anubandh: ${bS.anubandh}/${bS.pos}</span>
-              <span class="pc-seg-chip chip-posb">🏦 POSB / TD Updated till ${esc(sdbuPosbDate)}</span>
+              ${sdbuPosbDate ? `<span class="pc-seg-chip chip-posb">🏦 POSB / TD Up to ${esc(sdbuPosbDate)}</span>` : ''}
             </div>
           </div>
           <div class="pc-seg-tbl-scroll">
@@ -11515,7 +12239,17 @@
       });
     }
 
+    let _renderAllRaf = 0, _tabRenderRaf = 0;
+    function scheduleRenderAll() {
+      if (_renderAllRaf) cancelAnimationFrame(_renderAllRaf);
+      _renderAllRaf = requestAnimationFrame(() => { _renderAllRaf = 0; renderAll(); });
+    }
+    document.addEventListener('visibilitychange', () => {
+      document.body.classList.toggle('page-paused', Boolean(document.hidden));
+    });
+
     function switchTab(tab) {
+      if (typeof closeReportFilterDrawer === 'function') closeReportFilterDrawer();
       activeTab = tab; const isC = tab==='perfcard', isCv = tab==='chartview';
       document.getElementById('standardReportsWrap').classList.toggle('hidden', isC);
       document.getElementById('viewPerfCard').classList.toggle('hidden', !isC);
@@ -11524,7 +12258,8 @@
       if (cvEl) cvEl.classList.toggle('hidden', !isCv);
       document.getElementById('tabChartView').classList.toggle('active', isCv);
       document.getElementById('tabPerfCard').classList.toggle('active', isC);
-      renderActiveTab();
+      if (_tabRenderRaf) cancelAnimationFrame(_tabRenderRaf);
+      _tabRenderRaf = requestAnimationFrame(() => { _tabRenderRaf = 0; renderActiveTab(); });
       const dock = document.getElementById('floatingPillDock');
       if (dock && dock.classList.contains('is-hanging')) {
         const target = isC ? document.getElementById('viewPerfCard') : document.getElementById('standardReportsWrap');
@@ -11998,12 +12733,10 @@
 
 
     /* ==================== COMPACT KPI "UP TO DATE" MICRO-BADGE HELPER ==================== */
-    const DEFAULT_POSB_UPTO_ISO = '2026-12-12';
     function getEffectiveSegmentDateISO(segDateKey) {
-      const raw = (activeWeekConfig && activeWeekConfig.segmentDates && activeWeekConfig.segmentDates[segDateKey]) ? String(activeWeekConfig.segmentDates[segDateKey]).trim().slice(0, 10) : '';
-      if (segDateKey === 'poPosb' || segDateKey === 'boPosb') {
-        return (raw && raw > DEFAULT_POSB_UPTO_ISO) ? raw : DEFAULT_POSB_UPTO_ISO;
-      }
+      const raw = (activeWeekConfig && activeWeekConfig.segmentDates && activeWeekConfig.segmentDates[segDateKey])
+        ? String(activeWeekConfig.segmentDates[segDateKey]).trim().slice(0, 10)
+        : '';
       return raw;
     }
     function fmtDateDDMMYYYY(iso) {
@@ -12014,11 +12747,7 @@
       const iso = getEffectiveSegmentDateISO(segDateKey);
       if (!iso) return '';
       const ddmmyyyy = fmtDateDDMMYYYY(iso);
-      const isPosb = (segDateKey === 'poPosb' || segDateKey === 'boPosb');
-      if (isPosb) {
-        return `<span class="kpi-upto-tag is-posb-date" title="POSB data updated till ${esc(ddmmyyyy)}">Updated till ${esc(ddmmyyyy)}</span>`;
-      }
-      return `<span class="kpi-upto-tag" title="Data updated till ${esc(ddmmyyyy)}">Up to ${esc(ddmmyyyy)}</span>`;
+      return `<span class="kpi-upto-tag" title="Uploaded up to ${esc(ddmmyyyy)}">Up to ${esc(ddmmyyyy)}</span>`;
     }
 
     /* ==================== LAZY-LOADED ROLLING 7 WORKING DAYS MONITOR ==================== */
@@ -12100,7 +12829,7 @@
         cur = new Date(cur.getTime() - 86400000);
       }
       while (slots.length < 7) slots.push({ slotIdx: slots.length, dateISO:'', dayName:'', shortDate:'Empty', isWorkingSunday:false, isHoliday:false });
-      return { slotDates: slots.map(s=>s.dateISO), slots, compiledUpToDate:'2026-12-13', holidays:{}, workingSundays:{}, segmentDates:{poPosb:'2026-12-12',boPosb:'2026-12-12',boIppb:'',boAadhar:''}, windowLabel:'Last 7 Working Days' };
+      return { slotDates: slots.map(s=>s.dateISO), slots, compiledUpToDate:'2026-12-13', holidays:{}, workingSundays:{}, segmentDates:{poPosb:'',boPosb:'',boIppb:'',boAadhar:''}, windowLabel:'Last 7 Working Days' };
     }
 
     const _ZERO_DAILY_SLOTS = [[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]];
@@ -12301,10 +13030,10 @@
     function getDailyPillList(isBO) {
       return isBO
         ? [
-            { key:'boConn', short:'🔢 Daily Conn. (PLI+RPLI+Booking)', isConn:true, isRupee:false },
-            { key:'pli',    short:'🛡️ PLI',        idx:0, isRupee:true },
-            { key:'rpli',   short:'🌾 RPLI',       idx:1, isRupee:true },
-            { key:'book',   short:'📮 PO Booking', idx:2, isRupee:true }
+            { key:'boConn', short:'🔢 Daily Conn. (PLI+RPLI+Booking)', isConn:true,  isRupee:false },
+            { key:'pli',    short:'🛡️ PLI',        idx:0, isRupee:true, perConn:500 },
+            { key:'rpli',   short:'🌾 RPLI',       idx:1, isRupee:true, perConn:500 },
+            { key:'book',   short:'📮 PO Booking', idx:2, isRupee:true, perConn:50  }
           ]
         : [
             { key:'totRev', short:'📈 Total Revenue',   isRupee:true },
@@ -12409,14 +13138,12 @@
         const strokeOp = (0.28 + frac * 0.30).toFixed(2);
         const bx = p.x - barW7 / 2;
         let connLblSvg = '';
-        if (hasConnData && typeof p.conn === 'number' && !p.isConnMetric) {
+        if (hasConnData && typeof p.conn === 'number') {
           const cTxt = isLg ? (fmtConn(p.conn) + ' conn.') : (fmtConn(p.conn) + 'c');
-          if (bH >= (isLg ? 32 : 20)) {
-            const ty = Math.min(baseY - (isLg ? 10 : 6), p.y + Math.max(isLg ? 22 : 14, bH * 0.54));
-            connLblSvg = `<text x="${p.x.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isLg ? 11.8 : 9.8}" font-weight="800" fill="${barTextCol}">${esc(cTxt)}</text>`;
-          } else {
-            connLblSvg = `<text x="${p.x.toFixed(1)}" y="${(baseY - 6).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isLg ? 11 : 9.5}" font-weight="800" fill="${barTextCol}">${esc(cTxt)}</text>`;
-          }
+          const ty = bH >= (isLg ? 32 : 20)
+            ? Math.min(baseY - (isLg ? 10 : 6), p.y + Math.max(isLg ? 22 : 14, bH * 0.54))
+            : (baseY - 6);
+          connLblSvg = `<text x="${p.x.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isLg ? 11.8 : 9.8}" font-weight="800" fill="${barTextCol}" stroke="${dark ? '#0f172a' : '#ffffff'}" stroke-width="2.4" paint-order="stroke">${esc(cTxt)}</text>`;
         }
         return `<g>
           ${bH > 1 ? `<rect x="${bx.toFixed(1)}" y="${p.y.toFixed(1)}" width="${barW7.toFixed(1)}" height="${bH.toFixed(1)}" rx="${isLg ? 6 : 4}" fill="rgba(${barBaseRgb},${fillOp})" stroke="${barStrokeCol}" stroke-opacity="${strokeOp}" stroke-width="1.2"/>` : ''}
@@ -12449,27 +13176,25 @@
       const dots = ptsExt.map((p, i) => {
         const isLast = (i === ptsExt.length - 1);
         const valStr = fmtMetric(p.val);
-        const showConnSub = Boolean(hasConnData && typeof p.conn === 'number' && !p.isConnMetric);
-        const connSubStr = showConnSub ? `${fmtConn(p.conn)} conn.` : '';
+        const connTipStr = (hasConnData && typeof p.conn === 'number') ? `${fmtConn(p.conn)} conn.` : '';
+        const showTopVal = !(hasConnData && p.isConnMetric);
         if (isLg) {
-          const boxW = Math.max(82, valStr.length * 8.2 + 20), boxH = showConnSub ? 37 : 24;
+          const boxW = Math.max(76, valStr.length * 8.2 + 20), boxH = 24;
           const boxY = Math.max(pT + 3, p.y - boxH - 12);
           return `<g>
-            <title>${esc(p.slot.shortDate)}: ${esc(valStr)}${showConnSub ? ' (' + esc(connSubStr) + ')' : ''}</title>
+            <title>${esc(p.slot.shortDate)}: ${esc(valStr)}${connTipStr && !p.isConnMetric ? ' (' + esc(connTipStr) + ')' : ''}</title>
             ${isLast ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="13" fill="${strokeCol}" opacity="0.20"/>` : ''}
             <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? 7 : 5.5}" fill="#ffffff" stroke="${strokeCol}" stroke-width="3"/>
-            <rect x="${(p.x - boxW / 2).toFixed(1)}" y="${boxY.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" rx="6" fill="${dark ? '#0f172a' : '#ffffff'}" stroke="${strokeCol}" stroke-width="1.6"/>
-            <text x="${p.x.toFixed(1)}" y="${(boxY + 15.5).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="13" font-weight="800" fill="${dark ? '#f8fafc' : '#111827'}">${esc(valStr)}</text>
-            ${showConnSub ? `<text x="${p.x.toFixed(1)}" y="${(boxY + 31).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11.2" font-weight="800" fill="${dark ? '#93c5fd' : '#1d4ed8'}">${esc(connSubStr)}</text>` : ''}
+            ${showTopVal ? `<rect x="${(p.x - boxW / 2).toFixed(1)}" y="${boxY.toFixed(1)}" width="${boxW.toFixed(1)}" height="${boxH}" rx="6" fill="${dark ? '#0f172a' : '#ffffff'}" stroke="${strokeCol}" stroke-width="1.6"/><text x="${p.x.toFixed(1)}" y="${(boxY + 16).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="13" font-weight="800" fill="${dark ? '#f8fafc' : '#111827'}">${esc(valStr)}</text>` : ''}
             <text x="${p.x.toFixed(1)}" y="${(baseY + 23).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="13.5" font-weight="800" fill="${dark ? '#e2e8f0' : '#1f2937'}">${esc(p.slot.shortDate)}</text>
             <text x="${p.x.toFixed(1)}" y="${(baseY + 41).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="700" fill="#64748b">${esc(p.slot.dayName)}${p.slot.updatedAt ? (' • Till ' + esc(p.slot.updatedAt)) : ''}</text>
           </g>`;
         }
         return `<g>
-          <title>${esc(p.slot.shortDate)}: ${esc(valStr)}${showConnSub ? ' (' + esc(connSubStr) + ')' : ''}</title>
+          <title>${esc(p.slot.shortDate)}: ${esc(valStr)}${connTipStr && !p.isConnMetric ? ' (' + esc(connTipStr) + ')' : ''}</title>
           ${isLast ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9" fill="${strokeCol}" opacity="0.22"/>` : ''}
           <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isLast ? 5.5 : 4.2}" fill="#ffffff" stroke="${strokeCol}" stroke-width="2.6"/>
-          <text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isLast ? 12.2 : 11.2}" font-weight="800" fill="${dark ? '#f8fafc' : '#111827'}">${esc(valStr)}</text>
+          ${showTopVal ? `<text x="${p.x.toFixed(1)}" y="${(p.y - 11).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="${isLast ? 12.2 : 11.2}" font-weight="800" fill="${dark ? '#f8fafc' : '#111827'}">${esc(valStr)}</text>` : ''}
           <text x="${p.x.toFixed(1)}" y="${(baseY + 18).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="12" font-weight="700" fill="${dark ? '#cbd5e1' : '#374151'}">${esc(p.slot.shortDate)}</text>
           <text x="${p.x.toFixed(1)}" y="${(baseY + 32).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10" font-weight="700" fill="#64748b">${esc(p.slot.dayName)}</text>
         </g>`;
@@ -13330,6 +14055,11 @@
       }
     }).catch(() => {});
     startLiveAutoSync();
+    (window.requestIdleCallback || (fn => setTimeout(fn, 900)))(() => {
+      if (!dailyPayloadData && typeof readDailyLocalCache === 'function') {
+        readDailyLocalCache().then(c => { if (c && !dailyPayloadData) dailyPayloadData = c; }).catch(() => {});
+      }
+    });
 
     /* ==================== SAHASTRAVEER MINI-DASHBOARD ENGINE (ZERO-LAG, LAZY-LOADED) ==================== */
     let svEnabled = true;
@@ -13525,8 +14255,11 @@
       const hid = document.getElementById('svOfficeId'), inp = document.getElementById('svOfficeSearch'), clr = document.getElementById('svOfficeClear');
       const cur = hid.value, seen = new Map();
       list.forEach(r => { if (r.officeId && !seen.has(r.officeId)) seen.set(r.officeId, r.boName); });
-      svOfficeOpts = [...seen.entries()].sort((a, b) => a[1].localeCompare(b[1]));
-      inp.placeholder = `All BOs (${svOfficeOpts.length}) — Type to search...`;
+      const arr = [];
+      seen.forEach((nm, id) => arr.push([id, nm, nm.toLowerCase(), String(id).toLowerCase()]));
+      arr.sort((a, b) => a[2] < b[2] ? -1 : (a[2] > b[2] ? 1 : 0));
+      svOfficeOpts = arr;
+      inp.placeholder = `All BOs (${arr.length}) — Type to search...`;
       if (cur && seen.has(cur)) {
         hid.value = cur;
         if (document.activeElement !== inp) inp.value = seen.get(cur);
@@ -13537,20 +14270,35 @@
         clr.classList.add('hidden');
       }
     }
+    let _svSearchRaf = 0, _svClearTimer = 0;
     function renderSvOfficeList(query) {
       const box = document.getElementById('svOfficeDropdown'), cur = document.getElementById('svOfficeId').value;
       const q = (query || '').trim().toLowerCase();
-      const matches = q ? svOfficeOpts.filter(([, nm]) => nm.toLowerCase().includes(q)) : svOfficeOpts;
-      let h = '';
-      if (!q) h += `<div class="office-opt ${!cur?'selected':''}" data-oid="" onclick="selectSvOffice('')"><span>All BOs (${svOfficeOpts.length})</span>${!cur?'<span>✓</span>':''}</div>`;
-      if (matches.length) {
-        const cap = matches.slice(0, 80);
-        h += cap.map(([id, nm], i) => `<div class="office-opt ${id===cur?'selected':''} ${i===svOfficeHlIdx?'active-hl':''}" data-oid="${esc(id)}" onclick="selectSvOffice('${esc(id)}')"><span>${highlightMatch(nm, q)}</span>${id===cur?'<span>✓</span>':''}</div>`).join('');
-        if (matches.length > 80) h += `<div class="office-opt-empty">Showing 80 of ${matches.length} BOs — type to narrow</div>`;
+      const CAP = 60, pref = [], subs = [];
+      let total = 0;
+      if (!q) {
+        total = svOfficeOpts.length;
+        for (let i = 0; i < Math.min(CAP, svOfficeOpts.length); i++) pref.push(svOfficeOpts[i]);
       } else {
-        h += `<div class="office-opt-empty">No BO matching "${esc(query)}"</div>`;
+        for (let i = 0; i < svOfficeOpts.length; i++) {
+          const o = svOfficeOpts[i];
+          if (o[2].startsWith(q)) { total++; if (pref.length < CAP) pref.push(o); }
+          else if (o[2].indexOf(q) !== -1 || o[3].indexOf(q) !== -1) { total++; if (subs.length < CAP) subs.push(o); }
+        }
       }
-      box.innerHTML = h;
+      const cap = pref.length >= CAP ? pref : pref.concat(subs.slice(0, CAP - pref.length));
+      const parts = [];
+      if (!q) parts.push(`<div class="office-opt ${!cur?'selected':''}" data-oid=""><span>All BOs (${svOfficeOpts.length})</span>${!cur?'<span>✓</span>':''}</div>`);
+      if (cap.length) {
+        for (let i = 0; i < cap.length; i++) {
+          const id = cap[i][0], nm = cap[i][1];
+          parts.push(`<div class="office-opt ${id===cur?'selected':''} ${i===svOfficeHlIdx?'active-hl':''}" data-oid="${esc(id)}"><span>${highlightMatch(nm, q)}</span>${id===cur?'<span>✓</span>':''}</div>`);
+        }
+        if (total > CAP) parts.push(`<div class="office-opt-empty">Showing top ${CAP} of ${total} BOs — keep typing</div>`);
+      } else {
+        parts.push(`<div class="office-opt-empty">No BO matching "${esc(query)}"</div>`);
+      }
+      box.innerHTML = parts.join('');
     }
     function openSvOfficeCombo() {
       const inp = document.getElementById('svOfficeSearch'), box = document.getElementById('svOfficeDropdown'), cur = document.getElementById('svOfficeId').value;
@@ -13581,9 +14329,17 @@
       const inp = document.getElementById('svOfficeSearch'), hid = document.getElementById('svOfficeId'), clr = document.getElementById('svOfficeClear');
       clr.classList.toggle('hidden', !inp.value && !hid.value);
       svOfficeHlIdx = inp.value.trim() ? 0 : -1;
-      renderSvOfficeList(inp.value);
-      document.getElementById('svOfficeDropdown').classList.remove('hidden');
-      if (!inp.value.trim() && hid.value) { hid.value = ''; renderSvAll(); }
+      if (_svSearchRaf) cancelAnimationFrame(_svSearchRaf);
+      _svSearchRaf = requestAnimationFrame(() => {
+        _svSearchRaf = 0;
+        renderSvOfficeList(inp.value);
+        document.getElementById('svOfficeDropdown').classList.remove('hidden');
+      });
+      if (!inp.value.trim() && hid.value) {
+        hid.value = '';
+        clearTimeout(_svClearTimer);
+        _svClearTimer = setTimeout(() => renderSvAll(), 90);
+      }
     }
     function onSvOfficeKeydown(e) {
       const items = [...document.querySelectorAll('#svOfficeDropdown .office-opt')];
@@ -13646,6 +14402,7 @@
     }
 
     function switchSvTab(tab) {
+      if (typeof closeReportFilterDrawer === 'function') closeReportFilterDrawer();
       svActiveTab = tab;
       const map = { div:'Div', sub:'Sub', datemat:'DateMat', bo:'Bo', trend:'Trend' };
       Object.keys(map).forEach(k => {
