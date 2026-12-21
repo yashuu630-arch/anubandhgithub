@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v56-PulseVerticalChartsSeparateFSAndTallClean4WkGraph -->
+  <!-- v57-SvBarNos-PulseFigBarsRealWks-DayNoCards-SdbuBoProgressMatrix -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6996,6 +6996,153 @@
       .pulse-kpi-banner { gap: 6px; }
       .pulse-stat-val { font-size: 15.5px !important; }
     }
+    /* ============================================================================
+       v57: SDBU ALL-BOs SEGMENT PROGRESS MATRIX (ACHIEVED + SHORTFALL/EXTRA + %)
+       GREEN BLINKING ACHIEVED CELLS & X/7 COMPLETED SUMMARY COLUMN
+       ============================================================================ */
+    #tableBoProgress { border-collapse: separate; border-spacing: 0; width: 100%; }
+    #tableBoProgress thead tr.single-head th:nth-child(2) {
+      position: sticky; left: 0; z-index: 5;
+      box-shadow: 3px 0 6px -2px rgba(0,0,0,0.28);
+    }
+    #tableBoProgress tbody td:nth-child(2) {
+      position: sticky; left: 0; z-index: 2;
+      background: #ffffff;
+      box-shadow: 3px 0 6px -2px rgba(0,0,0,0.14);
+    }
+    #tableBoProgress tbody tr:nth-child(even) td:nth-child(2) { background: #faf8f5; }
+    #tableBoProgress tbody tr:hover td:nth-child(2) { background: #fffbeb; }
+    body.dark-mode #tableBoProgress tbody td:nth-child(2) { background: #0f172a; box-shadow: 3px 0 8px -2px rgba(0,0,0,0.55); }
+    body.dark-mode #tableBoProgress tbody tr:nth-child(even) td:nth-child(2) { background: #162033; }
+    body.dark-mode #tableBoProgress tbody tr:hover td:nth-child(2) { background: #273549; }
+    @media (max-width: 768px) {
+      #tableBoProgress { width: max-content !important; min-width: 100% !important; }
+      #tableBoProgress td:nth-child(2) { min-width: 120px; max-width: 152px; white-space: normal; word-break: break-word; }
+    }
+    body.mobile-view #tableBoProgress { width: max-content !important; min-width: 100% !important; }
+    body.mobile-view #tableBoProgress td:nth-child(2) { min-width: 120px; max-width: 152px; white-space: normal; word-break: break-word; }
+
+    #tableBoProgress tbody td.bp-seg-cell {
+      text-align: center !important;
+      vertical-align: middle;
+      padding: 6px 7px !important;
+      min-width: 112px;
+      line-height: 1.28;
+    }
+    .bp-cell-main {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .bp-shortfall {
+      font-size: 12px;
+      font-weight: 800;
+      color: #b91c1c;
+      margin-left: 2px;
+    }
+    body.dark-mode .bp-shortfall { color: #fca5a5; }
+    .bp-extra {
+      font-size: 12px;
+      font-weight: 900;
+      color: #047857;
+      margin-left: 2px;
+    }
+    body.dark-mode .bp-extra { color: #6ee7b7; }
+    .bp-star {
+      color: #d97706;
+      font-size: 14px;
+      margin-left: 2px;
+      text-shadow: 0 0 4px rgba(245, 158, 11, 0.55);
+    }
+    .bp-cell-pct {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 11.8px;
+      font-weight: 800;
+      margin-top: 2px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .bp-cell-pct.pct-low { color: #b91c1c; }
+    .bp-cell-pct.pct-mid { color: #c2410c; }
+    .bp-cell-pct.pct-good { color: #a16207; }
+    .bp-cell-pct.pct-ok { color: #065f46; }
+    body.dark-mode .bp-cell-pct.pct-low { color: #f87171; }
+    body.dark-mode .bp-cell-pct.pct-mid { color: #fb923c; }
+    body.dark-mode .bp-cell-pct.pct-good { color: #fde047; }
+    body.dark-mode .bp-cell-pct.pct-ok { color: #6ee7b7; }
+
+    /* Achieved >= 100% Segment Cell: Highlighted Emerald Green + Gentle Blinking Glow */
+    #tableBoProgress tbody td.bp-cell-done {
+      position: relative;
+      background: #dcfce7 !important;
+      border-bottom: 1px solid #4ade80 !important;
+      border-right: 1px solid #4ade80 !important;
+      box-shadow: inset 0 0 0 1.5px rgba(22, 163, 74, 0.45);
+      animation: bpCellBlink 1.75s ease-in-out infinite;
+    }
+    #tableBoProgress tbody td.bp-cell-done .bp-cell-main { color: #064e3b !important; }
+    body.dark-mode #tableBoProgress tbody td.bp-cell-done {
+      background: rgba(22, 163, 74, 0.30) !important;
+      box-shadow: inset 0 0 0 1.5px rgba(74, 222, 128, 0.58);
+      animation: bpCellBlinkDark 1.75s ease-in-out infinite;
+    }
+    body.dark-mode #tableBoProgress tbody td.bp-cell-done .bp-cell-main { color: #d1fae5 !important; }
+    @keyframes bpCellBlink {
+      0%, 100% { background-color: #dcfce7; box-shadow: inset 0 0 0 1.5px rgba(22, 163, 74, 0.40); }
+      50%      { background-color: #86efac; box-shadow: inset 0 0 0 2px #15803d, 0 0 10px rgba(34, 197, 94, 0.45); }
+    }
+    @keyframes bpCellBlinkDark {
+      0%, 100% { background-color: rgba(22, 163, 74, 0.24); box-shadow: inset 0 0 0 1.5px rgba(74, 222, 128, 0.42); }
+      50%      { background-color: rgba(34, 197, 94, 0.52); box-shadow: inset 0 0 0 2px #4ade80; }
+    }
+    .capture-exporting #tableBoProgress tbody td.bp-cell-done { animation: none !important; }
+    @media print { #tableBoProgress tbody td.bp-cell-done { animation: none !important; } }
+
+    .bp-comp-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 12.8px;
+      font-weight: 900;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .bp-comp-0 { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .bp-comp-part { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .bp-comp-high { background: #dcfce7; color: #15803d; border: 1.5px solid #4ade80; }
+    .bp-comp-all {
+      background: linear-gradient(135deg, #065f46, #15803d);
+      color: #fef08a;
+      border: 1.5px solid #fbbf24;
+      box-shadow: 0 2px 8px rgba(21, 128, 61, 0.34);
+    }
+    .bp-quick-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px dashed var(--border);
+    }
+    .bp-legend-note {
+      font-family: 'Roboto', sans-serif;
+      font-size: 11.8px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    th.bp-des-head {
+      background: linear-gradient(180deg, #475569, #334155) !important;
+      color: #fde68a !important;
+    }
 
   </style>
 </head>
@@ -7252,6 +7399,7 @@
             <button id="tabCount" class="pill-tab-btn tab-btn" onclick="switchTab('count')">★ Offices Achieved</button>
             <button id="tabConn" class="pill-tab-btn tab-btn hidden" onclick="switchTab('conn')">🔢 Connections Slab</button>
             <button id="tabBoMonitor" class="pill-tab-btn tab-btn hidden" onclick="switchTab('bomonitor')">📊 Slab Monitor</button>
+            <button id="tabBoProgress" class="pill-tab-btn tab-btn hidden" onclick="switchTab('boprogress')">🎯 BO Progress</button>
             <button id="tabSegMonitor" class="pill-tab-btn tab-btn" onclick="switchTab('segmonitor')">📑 Segment Monitor</button>
             <button id="tabDetail" class="pill-tab-btn tab-btn" onclick="switchTab('detail')">📄 Detailed</button>
             <button id="tabChartView" class="pill-tab-btn tab-btn" onclick="switchTab('chartview')">📈 Chart View</button>
@@ -7319,7 +7467,7 @@
                     <div class="pulse-chart-pane-head">
                       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                         <span id="pulse4WkTitle">📊 Last 4 Weeks — Per-Week Bar vs Cumulative Line</span>
-                        <span class="pulse-combo-legend"><span class="pcl-item"><span class="pcl-bar-sw"></span>Per-Week % (Bar)</span><span class="pcl-item"><span class="pcl-line-sw"></span>Cumulative % (Line)</span></span>
+                        <span class="pulse-combo-legend"><span class="pcl-item"><span class="pcl-bar-sw"></span>Per-Week Figures (Bar)</span><span class="pcl-item"><span class="pcl-line-sw"></span>Cumulative % (Line)</span></span>
                       </div>
                       <div class="pulse-pane-ctrls no-print">
                         <div id="pulse4WkSegPills" class="chart-pills"></div>
@@ -7398,6 +7546,23 @@
               <div class="report-bar"><span class="report-bar-title" id="boMonitorTitle">📋 BOs Connection-Slab Monitoring Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_bomonitor" data-tf-key="bomonitor" onclick="toggleReportFilterDrawer('bomonitor', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_bomonitor"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('bomonitor')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnBoMonSnap" onclick="captureBoMonitorPNG()" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadBoMonitorExcel()" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadBoMonitorPDF()" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
               <div style="padding:12px 14px;"><div id="boMonitorCards" class="slab-cards-grid"></div><div id="boMonitorSections"></div></div>
             </div>
+          </div>
+
+          <!-- TAB 4C (BOs Only): All BOs Segment-wise Progress Matrix (Achieved, Shortfall/Extra, % & X/7 Completed) -->
+          <div id="viewBoProgress" class="table-card hidden">
+            <div class="report-bar">
+              <span class="report-bar-title" id="boProgressTitle">🎯 BO Segment-wise Progress Matrix — Ajmer Region</span>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print">
+                <button type="button" class="tbl-filter-trigger no-print" id="tfBtn_boprogress" data-tf-key="boprogress" onclick="toggleReportFilterDrawer('boprogress', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_boprogress"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
+                <div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('boprogress')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnBoProgSnap" onclick="captureReportPNG('boprogress','btnBoProgSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('boprogress')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('boprogress')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
+              </div>
+            </div>
+            <div class="bp-quick-bar no-print">
+              <div id="boProgressQuickPills" class="chart-pills"></div>
+              <span class="bp-legend-note">🟢 Blinking Green = 100% Target Achieved (Target ★ +Extra) • (-Shortfall) = Remaining Connections • Last Col = Out of 7 Mandatory Segments</span>
+            </div>
+            <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all segments &amp; X/7 Completed</div>
+            <div class="table-wrap"><table id="tableBoProgress"><thead id="boProgressHead"></thead><tbody id="boProgressBody"></tbody></table></div>
           </div>
 
           <!-- TAB 4B (Both DBU & SDBU): Segment-wise Monitor Report -->
@@ -8164,7 +8329,7 @@
     // PASTE YOUR PERMANENT APPS SCRIPT /exec URL BELOW
     const API_URL = 'https://script.google.com/macros/s/AKfycbwer76SBx9ZtOBIrvS2LU7DP4qt4_SkBmdD9djL_oYXCF4YwCDa68Ra0AbyROdPJ27N/exec';
     // PASTE YOUR SEPARATE HELP DESK GOOGLE SHEET APPS SCRIPT /exec URL BELOW
-    const HELP_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzPWHpONkqlaDw8851a0j4O2Egj9Ni3K4tegXg7Eu8cl8p5aIXZZcF4ASxQ-yUQQpbl/exec';
+    const HELP_SHEET_API_URL = '';
 
     (function setupApiBridge() {
       if (typeof google !== 'undefined' && google.script && google.script.run) return;
@@ -8585,6 +8750,7 @@
       daily: 'tableDaily',
       count: 'tableCount',
       conn: 'tableConn',
+      boprogress: 'tableBoProgress',
       sv_div: 'svDivTable',
       sv_sub: 'svSubTable',
       sv_datemat: 'svDateMatTable'
@@ -9562,6 +9728,7 @@
       document.getElementById('cardBtnBO').classList.toggle('active-bo', isBO);
       document.getElementById('tabConn').classList.toggle('hidden', !isBO);
       document.getElementById('tabBoMonitor').classList.toggle('hidden', !isBO);
+      document.getElementById('tabBoProgress').classList.toggle('hidden', !isBO);
       document.getElementById('tabDetail').classList.toggle('hidden', isBO);
       reorderReportTabs(isBO);
       resetDashboardToDefaultState();
@@ -9717,6 +9884,7 @@
           poArchivedHistSummary = []; boArchivedHistSummary = [];
           archivedHistoryLoaded = { HOSO: false, BO: false };
           showArchivedWeeks = { HOSO: false, BO: false };
+          pulseLast4WeeksByOffice = { HOSO: null, BO: null };
         }
 
         // Hydrate embedded Weekly & Monthly Line-Chart summaries directly from Main Cache (zero extra round-trip!)
@@ -10812,6 +10980,7 @@
       else if (activeTab === 'count') { renderCountReport(c.data, c.s, c.isDiv, c.div, c.sub, allSubs); }
       else if (activeTab === 'conn' && reportType === 'BO') { renderConnSlabReport(c.data, c.isDiv, c.div, c.sub, allSubs); }
       else if (activeTab === 'bomonitor' && reportType === 'BO') { renderBoMonitorReport(c.data); }
+      else if (activeTab === 'boprogress' && reportType === 'BO') { renderBoProgressMatrix(c.data); }
       else if (activeTab === 'segmonitor') { renderSegMonitorReport(c.data); }
       else if (activeTab === 'detail') { renderDetail(c.data, c.isR); }
       else if (activeTab === 'chartview') { renderMain3DCylinderChart(c.isOff ? c.data : c.grp, c.isDiv, c.isOff); ensureChartHistoryLoaded(); ensureDailyLoadedAndRender(); }
@@ -10918,6 +11087,121 @@
     }
     function toggleSlabBlock() {}
     function setAllSlabsCollapsed() { renderBoMonitorReport(currentFilteredData); }
+
+    let boProgressQuickFilter = 'all';
+    function setBoProgressQuickFilter(mode) {
+      boProgressQuickFilter = mode || 'all';
+      tableRowLimits['bo_prog_rows'] = TABLE_PAGE_SIZE;
+      if (cachedRenderCtx) renderBoProgressMatrix(cachedRenderCtx.data);
+    }
+
+    function renderBoProgressMatrix(data) {
+      const pool = data || [];
+      const mandSegs = BO_SCHEMA.filter(s => !s.isSubSegment); // 7 Mandatory Segments
+      const totalMand = mandSegs.length; // 7
+
+      // Enrich each BO with segment completion count (out of 7 mandatory) & total connections
+      const enriched = pool.map(r => {
+        let metCnt = 0;
+        const segInfo = {};
+        BO_SCHEMA.forEach(s => {
+          const tgtRaw = (s.key === 'm1') ? 100 : ((s.key === 'm2') ? 50 : (r[s.key + 'Tgt'] || 0));
+          const achRaw = r[s.key + 'Ach'] || 0;
+          const tgtConn = tgtRaw > 0 ? toBoConn(tgtRaw, s) : s.connections;
+          const achConn = getBoSegmentConnections(r, s);
+          const p = pct(achRaw, tgtRaw);
+          const isMet = (tgtConn > 0 && achConn >= tgtConn) || (tgtRaw > 0 && achRaw >= tgtRaw);
+          if (!s.isSubSegment && isMet) metCnt++;
+          segInfo[s.key] = { tgtRaw, achRaw, tgtConn, achConn, p, isMet };
+        });
+        return { r, metCnt, totConn: getBoTotalConnections(r), segInfo };
+      });
+
+      const anuCnt = enriched.filter(x => x.metCnt >= totalMand).length;
+      const anyDoneCnt = enriched.filter(x => x.metCnt >= 1).length;
+      const zeroDoneCnt = enriched.filter(x => x.metCnt === 0).length;
+
+      const pillsEl = document.getElementById('boProgressQuickPills');
+      if (pillsEl) {
+        pillsEl.innerHTML = [
+          { k:'all',  lbl:`All BOs (${fmt(enriched.length)})` },
+          { k:'anu',  lbl:`★ ${totalMand}/${totalMand} Anubandh (${fmt(anuCnt)})` },
+          { k:'some', lbl:`✅ ≥1 Seg. 100% (${fmt(anyDoneCnt)})` },
+          { k:'zero', lbl:`⏳ 0/${totalMand} Pending (${fmt(zeroDoneCnt)})` }
+        ].map(p => `<button type="button" class="pill-chip ${boProgressQuickFilter === p.k ? 'active' : ''}" onclick="setBoProgressQuickFilter('${p.k}')">${esc(p.lbl)}</button>`).join('');
+      }
+
+      let filtered = enriched;
+      if (boProgressQuickFilter === 'anu') filtered = enriched.filter(x => x.metCnt >= totalMand);
+      else if (boProgressQuickFilter === 'some') filtered = enriched.filter(x => x.metCnt >= 1);
+      else if (boProgressQuickFilter === 'zero') filtered = enriched.filter(x => x.metCnt === 0);
+
+      filtered.sort((a, b) => b.metCnt - a.metCnt || b.totConn - a.totConn || a.r.poName.localeCompare(b.r.poName));
+
+      document.getElementById('boProgressTitle').textContent = `🎯 BO Segment-wise Progress Matrix — ${currentScopeText} (${fmt(filtered.length)} BOs)`;
+
+      const selDiv = getSelectedDiv();
+      const selSub = document.getElementById('fSubDivision').value;
+      const showDiv = !selDiv;
+      const showSub = !selSub;
+
+      document.getElementById('boProgressHead').innerHTML = `<tr class="single-head">
+        <th class="center">#</th>
+        <th>BO Name</th>
+        ${showDiv ? '<th>Division</th>' : ''}
+        ${showSub ? '<th>Sub-Division</th>' : ''}
+        ${BO_SCHEMA.map(s => `<th class="center ${s.isSubSegment ? 'bp-des-head' : ''}">${esc(s.short)}<div style="font-size:10px;font-weight:600;opacity:0.90;">Tgt: ${s.connections}c${s.isSubSegment ? ' (Des.)' : ''}</div></th>`).join('')}
+        <th class="center anubandh-col-head">Completed<div style="font-size:10px;font-weight:600;opacity:0.92;">(Out of ${totalMand})</div></th>
+      </tr>`;
+
+      const limKey = 'bo_prog_rows', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
+      const shown = filtered.length > lim ? filtered.slice(0, lim) : filtered;
+      const rem = filtered.length - shown.length;
+      const colSpan = 3 + (showDiv ? 1 : 0) + (showSub ? 1 : 0) + BO_SCHEMA.length;
+
+      document.getElementById('boProgressBody').innerHTML = shown.map((item, idx) => {
+        const r = item.r;
+        const cells = BO_SCHEMA.map(s => {
+          const si = item.segInfo[s.key];
+          const pctCls = si.p >= 100 ? 'pct-ok' : (si.p >= 70 ? 'pct-good' : (si.p >= 35 ? 'pct-mid' : 'pct-low'));
+          const tip = s.isRupee
+            ? `${s.label}: ₹${fmt(si.achRaw)} / ₹${fmt(si.tgtRaw)} (${si.achConn}/${si.tgtConn} Conn., ${si.p.toFixed(1)}%)`
+            : `${s.label}: ${fmt(si.achConn)} / ${fmt(si.tgtConn)} Conn. (${si.p.toFixed(1)}%)`;
+          if (si.isMet) {
+            const extra = Math.max(0, si.achConn - si.tgtConn);
+            const mainHtml = `${fmt(si.tgtConn)}<span class="bp-star">★</span>${extra > 0 ? `<span class="bp-extra">(+${fmt(extra)})</span>` : ''}`;
+            return `<td class="bp-seg-cell bp-cell-done" data-sort="${si.p.toFixed(2)}" title="${esc(tip)}">
+              <div class="bp-cell-main">${mainHtml}</div>
+              <div class="bp-cell-pct ${pctCls}">${si.p.toFixed(1)}%</div>
+            </td>`;
+          } else {
+            const shortfall = Math.max(0, si.tgtConn - si.achConn);
+            return `<td class="bp-seg-cell" data-sort="${si.p.toFixed(2)}" title="${esc(tip)}">
+              <div class="bp-cell-main">${fmt(si.achConn)} <span class="bp-shortfall">(-${fmt(shortfall)})</span></div>
+              <div class="bp-cell-pct ${pctCls}">${si.p.toFixed(1)}%</div>
+            </td>`;
+          }
+        }).join('');
+
+        const compCls = item.metCnt >= totalMand ? 'bp-comp-all' : (item.metCnt >= 4 ? 'bp-comp-high' : (item.metCnt >= 1 ? 'bp-comp-part' : 'bp-comp-0'));
+        const compLbl = item.metCnt >= totalMand ? `★ ${item.metCnt}/${totalMand} Completed` : `${item.metCnt}/${totalMand} Completed`;
+
+        return `<tr>
+          <td class="center">${idx + 1}</td>
+          <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a><div style="font-size:11px;color:var(--muted);">${esc(r.officeId)} • ${fmt(item.totConn)}c</div></td>
+          ${showDiv ? `<td>${esc(r.division.replace(/\s*Division$/i, ''))}</td>` : ''}
+          ${showSub ? `<td>${esc(r.subDivision)}</td>` : ''}
+          ${cells}
+          <td class="center" data-sort="${item.metCnt}"><span class="bp-comp-badge ${compCls}">${compLbl}</span></td>
+        </tr>`;
+      }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${colSpan}">Showing ${shown.length} of ${fmt(filtered.length)} BOs <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderBoProgressMatrix(cachedRenderCtx.data)">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${filtered.length};renderBoProgressMatrix(cachedRenderCtx.data)">Show All (${fmt(filtered.length)})</button></td></tr>` : '');
+
+      if (!shown.length) {
+        document.getElementById('boProgressBody').innerHTML = `<tr><td colspan="${colSpan}" class="center" style="padding:20px;color:var(--muted);">No BOs match the current filter.</td></tr>`;
+      }
+      applyTableCompactFilter('boprogress');
+      refreshTableAutoScroll();
+    }
 
     function renderBoMonitorReport(data) {
       const scopedList = filterOfficeListByCompactQuery(data || [], 'bomonitor');
@@ -11091,6 +11375,7 @@
         daily7chart: { el: document.getElementById('chartView7DayCard'), prefix:'Last7Days_Progress_Chart', label:'Last 7 Working Days Chart' },
         count: { el: document.getElementById('viewCount'), prefix:'Offices_Achieved', label:'Offices Achieved Report' },
         conn: { el: document.getElementById('viewConn'), prefix:'Connections_Slab', label:'Connections Slab Report' },
+        boprogress: { el: document.getElementById('viewBoProgress'), prefix:'BO_Segment_Progress', label:'BO Segment Progress Matrix' },
         detail: { el: document.getElementById('viewDetail'), prefix:'Detailed_Report', label:'Detailed Report' },
         barchart: { el: document.querySelector('#viewChartView .bar-chart-section'), prefix:'3D_Performance_Chart', label:'3D Performance Chart' },
         linechart: { el: document.querySelector('#viewChartView .line-chart-card'), prefix:'Trend_Line_Chart', label:'Performance Line Chart' }
@@ -13347,7 +13632,11 @@
         tableRowLimits['detail_all'] = currentFilteredData.length;
         renderDetail(currentFilteredData, document.getElementById('fPeriodMode').value === 'range');
       }
-      const id = t==='summary'?'tableSummary':(t==='count'?'tableCount':(t==='conn'?'tableConn':'tableDetail'));
+      if (t === 'boprogress' && currentFilteredData.length > (tableRowLimits['bo_prog_rows'] || TABLE_PAGE_SIZE)) {
+        tableRowLimits['bo_prog_rows'] = currentFilteredData.length;
+        renderBoProgressMatrix(currentFilteredData);
+      }
+      const id = t==='summary'?'tableSummary':(t==='count'?'tableCount':(t==='conn'?'tableConn':(t==='boprogress'?'tableBoProgress':'tableDetail')));
       const c = document.getElementById(id).cloneNode(true);
       c.querySelectorAll('.admin-col, .load-more-row').forEach(e=>e.remove());
       return c;
@@ -13500,7 +13789,7 @@
       const dock = document.querySelector('#floatingPillDock .floating-pill-bar');
       if (!dock) return;
       const orderIds = isBO
-        ? ['tabSummary', 'tabPulse', 'tabDaily', 'tabConn', 'tabBoMonitor', 'tabSegMonitor', 'tabCount', 'tabChartView', 'tabPerfCard']
+        ? ['tabSummary', 'tabPulse', 'tabDaily', 'tabBoProgress', 'tabConn', 'tabBoMonitor', 'tabSegMonitor', 'tabCount', 'tabChartView', 'tabPerfCard']
         : ['tabSummary', 'tabPulse', 'tabDaily', 'tabCount', 'tabSegMonitor', 'tabChartView', 'tabDetail', 'tabPerfCard'];
       orderIds.forEach(id => {
         const el = document.getElementById(id);
@@ -13523,7 +13812,7 @@
       activeTab = tab; const isC = tab==='perfcard', isCv = tab==='chartview';
       document.getElementById('standardReportsWrap').classList.toggle('hidden', isC);
       document.getElementById('viewPerfCard').classList.toggle('hidden', !isC);
-      ['Summary','Pulse','Daily','Count','Conn','BoMonitor','SegMonitor','Detail'].forEach(n => { const k = n.toLowerCase(); document.getElementById('view'+n).classList.toggle('hidden', isCv || tab!==k); document.getElementById('tab'+n).classList.toggle('active', tab===k); });
+      ['Summary','Pulse','Daily','Count','Conn','BoMonitor','BoProgress','SegMonitor','Detail'].forEach(n => { const k = n.toLowerCase(); document.getElementById('view'+n).classList.toggle('hidden', isCv || tab!==k); document.getElementById('tab'+n).classList.toggle('active', tab===k); });
       const cvEl = document.getElementById('viewChartView');
       if (cvEl) cvEl.classList.toggle('hidden', !isCv);
       document.getElementById('tabChartView').classList.toggle('active', isCv);
@@ -13638,6 +13927,7 @@
         count:      { el: document.getElementById('viewCount'), titleEl: 'countReportTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
         conn:       { el: document.getElementById('viewConn'), titleEl: 'connReportTitle', allowStream: false, sub: () => `SDBU (BOs) • ${currentScopeText} • ${currentPeriodText}` },
         bomonitor:  { el: document.getElementById('boMonitorCaptureArea'), titleEl: 'boMonitorTitle', allowStream: false, sub: () => `SDBU (BOs) • ${currentScopeText} • ${currentPeriodText}` },
+        boprogress: { el: document.getElementById('viewBoProgress'), titleEl: 'boProgressTitle', allowStream: false, sub: () => `SDBU (BOs) • ${currentScopeText} • ${currentPeriodText}` },
         segmonitor: { el: document.getElementById('segMonitorCaptureArea'), titleEl: 'segMonitorTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
         detail:     { el: document.getElementById('viewDetail'), titleEl: 'detailReportTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
         barchart:   { el: document.querySelector('#viewChartView .bar-chart-section'), titleEl: 'barChartHeading', allowStream: true, isChart: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
@@ -14304,26 +14594,10 @@
         ? `<div class="preview-box" style="margin:0 0 8px;font-size:12.5px;">ℹ️ Split sheets not initialized yet. Enter Admin Mode and click <strong>⚡ Setup Split Sheets</strong>.</div>`
         : `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:7px;font-size:12px;color:var(--muted);font-weight:700;"><span>📦 Compiled Baseline Up To: <strong style="color:var(--text);">${esc(wkCfg.compiledUpToDate || '2026-12-13')}</strong> • Showing Last ${chronoSlots.length} Working Days (Oldest → Today)</span><span>${isBO ? 'Daily Streams: PLI, RPLI & PO Booking (POSB/TD/IPPB/Aadhar updated period-wise)' : 'Daily Streams: Domestic, Parcel & Int. Mails (POSB updated period-wise)'}</span></div>`;
 
-      // Identify the live/present working-day slot (Slot 1 = newest working day, e.g., 21.12.2026)
+      // Identify the live/present working-day slot (Slot 1 = newest working day) — cards removed since Bar Chart below shows compiled daily figures!
       const liveDaySlotObj = chronoSlots.slice().reverse().find(sl => !sl.isHoliday) || null;
       const liveDaySlotIdx = liveDaySlotObj ? liveDaySlotObj.slotIdx : -1;
-
-      const stripCards = chronoSlots.map(sl => {
-        const val = slotTotals[sl.slotIdx] || 0;
-        const isTodaySlot = (sl.slotIdx === liveDaySlotIdx && !sl.isHoliday);
-        const cls = sl.isHoliday ? 'dc-holiday' : (isTodaySlot ? 'dc-today-live' : (sl.isWorkingSunday ? 'dc-sun-work' : (val > 0 ? 'dc-active' : 'dc-empty')));
-        const tagHtml = sl.isHoliday
-          ? 'HOLIDAY'
-          : (isTodaySlot
-              ? `<span class="pulse-live-dot sm"></span>UPDATING`
-              : (sl.isWorkingSunday ? '★ WORK SUN' : (val > 0 ? 'DONE' : 'AWAITING')));
-        return `<div class="daily-day-card ${cls}">
-          <div class="ddc-top"><span>${esc(sl.dayName)} • ${esc(sl.shortDate)}</span><span class="ddc-tag">${tagHtml}</span></div>
-          <div class="ddc-val">${sl.isHoliday ? '—' : fmtMetric(val)}</div>
-          <div class="ddc-sub">${sl.isHoliday ? 'Marked Holiday' : (sl.updatedAt ? ('Updating • Till ' + esc(sl.updatedAt)) : (isTodaySlot ? 'Live • Updating' : ('Day ' + (sl.slotIdx + 1))))}</div>
-        </div>`;
-      }).join('');
-      document.getElementById('dailyWeekBanner').innerHTML = splitNotice + `<div class="daily-7-grid" style="grid-template-columns:repeat(${Math.max(1, Math.min(7, chronoSlots.length))},minmax(0,1fr));">${stripCards}</div>`;
+      document.getElementById('dailyWeekBanner').innerHTML = splitNotice;
 
       // 2. Compact Day-wise Bar Trend SVG (Oldest -> Today)
       const nBars = Math.max(1, chronoSlots.length);
@@ -14721,6 +14995,100 @@
         .trim().slice(0, 10);
     }
 
+    let pulseLast4WeeksByOffice = { HOSO: null, BO: null };
+    let pulseLast4WeeksLoading = { HOSO: false, BO: false };
+    let pulseSingleOfficeFetching = {};
+
+    function computePulseBucketVal(bucket, isBO, activePill) {
+      if (!bucket) return 0;
+      if (isBO) {
+        if (activePill.key === 'boConn') {
+          return Math.round((bucket.m3Ach || 0) / 500) + Math.round((bucket.m4Ach || 0) / 500) + Math.round((bucket.m5Ach || 0) / 50);
+        }
+        const mKey = activePill.key === 'pli' ? 'm3' : (activePill.key === 'rpli' ? 'm4' : 'm5');
+        return Number(bucket[mKey + 'Ach'] || 0);
+      }
+      if (activePill.key === 'totRev') return Number(bucket.m1Ach || 0);
+      if (activePill.key === 'comb')   return Number(bucket.m6Ach || 0);
+      if (activePill.key === 'dom')    return Number(bucket.m2Ach || 0);
+      if (activePill.key === 'par')    return Number(bucket.m3Ach || 0);
+      if (activePill.key === 'intl')   return Number(bucket.m4Ach || 0);
+      return Number(bucket.m1Ach || 0);
+    }
+
+    function fmtPulseCompactFig(v, activePill) {
+      const n = Math.max(0, Number(v || 0));
+      if (activePill && activePill.isConn) {
+        if (n >= 10000) return (n / 1000).toFixed(1) + 'kc';
+        if (n >= 1000) return (n / 1000).toFixed(1) + 'kc';
+        return Math.round(n) + 'c';
+      }
+      const pfx = (activePill && activePill.isRupee) ? '₹' : '';
+      if (n >= 10000000) return pfx + (n / 10000000).toFixed(2) + 'Cr';
+      if (n >= 100000)   return pfx + (n / 100000).toFixed(1) + 'L';
+      if (n >= 1000)     return pfx + (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'k';
+      return pfx + fmt(n);
+    }
+
+    function getPulseReference4WeekLabels(isBO) {
+      const sumHist = getEffectiveHistSummary(isBO, false);
+      if (Array.isArray(sumHist) && sumHist.length) {
+        return sumHist.slice(-4).map(w => shortPulseWeekLbl(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel)));
+      }
+      return ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+    }
+
+    function ensurePulseOfficeWeeklyData(isBO, selOidVal) {
+      const rt = isBO ? 'BO' : 'HOSO';
+      if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+      // 1. If a specific office is chosen, fetch its exact weekly history immediately
+      if (selOidVal) {
+        const ck = rt + '::' + selOidVal;
+        if (!singleOfficeTrendCache[ck] && !pulseSingleOfficeFetching[ck]) {
+          pulseSingleOfficeFetching[ck] = true;
+          google.script.run
+            .withSuccessHandler(res => {
+              pulseSingleOfficeFetching[ck] = false;
+              singleOfficeTrendCache[ck] = {
+                weekly: consolidateBaselineWeeks((res && res.weekly) || []),
+                monthly: (res && res.monthly) || [],
+                archivedCount: (res && res.archivedCount) || 0,
+                includesArchived: Boolean(res && res.includesArchived)
+              };
+              if (activeTab === 'pulse') renderDailyPulseReport();
+            })
+            .withFailureHandler(() => { pulseSingleOfficeFetching[ck] = false; })
+            .getOfficeHistory(selOidVal, rt, false);
+        }
+        return;
+      }
+      // 2. When viewing office-level rows (Sub-Division selected), lazily fetch last 5 weekly snapshots ONCE for exact 4-week per-office deltas!
+      if (pulseLast4WeeksByOffice[rt] || pulseLast4WeeksLoading[rt]) return;
+      const wks = getCurrentWeeks();
+      if (!wks || wks.length < 2) return;
+      const tail = wks.slice(-5);
+      pulseLast4WeeksLoading[rt] = true;
+      google.script.run
+        .withSuccessHandler(res => {
+          pulseLast4WeeksLoading[rt] = false;
+          const weeksData = (res && Array.isArray(res.weeksData)) ? res.weeksData : [];
+          const byId = {};
+          weeksData.forEach(w => {
+            const wLbl = shortPulseWeekLbl(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel));
+            (w.records || []).forEach(rec => {
+              const id = String(rec.officeId || '').trim();
+              if (!id) return;
+              if (!byId[id]) byId[id] = [];
+              byId[id].push(Object.assign({ weekKey: w.weekKey, weekLabel: wLbl }, rec));
+            });
+          });
+          pulseLast4WeeksByOffice[rt] = byId;
+          if (activeTab === 'pulse') renderDailyPulseReport();
+        })
+        .withFailureHandler(() => { pulseLast4WeeksLoading[rt] = false; })
+        .getRangeSnapshots(tail[0].weekKey, tail[tail.length - 1].weekKey, rt);
+    }
+
     function buildPulse4WeekSeries(isBO, activePill, divFilter, subFilter, liveRecs) {
       const sc = isBO ? BO_SCHEMA : PO_SCHEMA;
       const sumHist = getEffectiveHistSummary(isBO, false);
@@ -14733,13 +15101,13 @@
             ? aggregateSummaryBuckets(w.standaloneBuckets, divFilter, subFilter, sc)
             : computeStandaloneDiffBucket(cumAgg, prevCumAgg, sc);
           const cumPct = computePulseBucketPct(cumAgg, isBO, activePill);
-          const perWkPct = Math.max(0, computePulseBucketPct(stdAgg, isBO, activePill));
+          const perWkVal = Math.max(0, computePulseBucketVal(stdAgg, isBO, activePill));
           lastSumAch = getMandatorySchema(sc).reduce((a, s) => a + (cumAgg[s.key + 'Ach'] || 0), 0);
           prevCumAgg = cumAgg;
           pts.push({
             lbl: shortPulseWeekLbl(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel)),
             cumPct,
-            perWkPct
+            perWkVal
           });
         });
       }
@@ -14751,7 +15119,7 @@
           pts.push({
             lbl: 'Live',
             cumPct: computePulseBucketPct(liveAgg, isBO, activePill),
-            perWkPct: Math.max(0, computePulseBucketPct(liveStdAgg, isBO, activePill))
+            perWkVal: Math.max(0, computePulseBucketVal(liveStdAgg, isBO, activePill))
           });
         }
       }
@@ -14762,10 +15130,14 @@
       const rt = isBO ? 'BO' : 'HOSO';
       const sc = isBO ? BO_SCHEMA : PO_SCHEMA;
       const cached = singleOfficeTrendCache[rt + '::' + officeId];
-      if (cached && Array.isArray(cached.weekly) && cached.weekly.length >= 2) {
-        const wList = cached.weekly.slice(-4);
+      const bulkArr = (pulseLast4WeeksByOffice[rt] && pulseLast4WeeksByOffice[rt][officeId]) ? pulseLast4WeeksByOffice[rt][officeId] : null;
+      const rawWeekly = (cached && Array.isArray(cached.weekly) && cached.weekly.length >= 1) ? cached.weekly : bulkArr;
+      const liveRec = (isBO ? boLiveRecords : poLiveRecords).find(r => r.officeId === officeId);
+
+      if (rawWeekly && rawWeekly.length >= 1) {
+        const seq = rawWeekly.slice(-5); // keep 1 prior week for exact standalone delta on the 1st of last 4 weeks!
         let prevCum = null;
-        return wList.map(it => {
+        const allPts = seq.map(it => {
           const b = Object.assign({ pos: 1 }, it);
           const cumPct = computePulseBucketPct(b, isBO, activePill);
           const stdRec = Object.assign({ pos: 1 }, it);
@@ -14773,61 +15145,73 @@
             if (typeof it[s.key + 'Std'] === 'number') stdRec[s.key + 'Ach'] = Math.max(0, it[s.key + 'Std']);
             else if (prevCum) stdRec[s.key + 'Ach'] = Math.max(0, (it[s.key + 'Ach'] || 0) - (prevCum[s.key + 'Ach'] || 0));
           });
-          const perWkPct = prevCum || typeof it.m1Std === 'number' ? Math.max(0, computePulseBucketPct(stdRec, isBO, activePill)) : cumPct;
+          const perWkVal = Math.max(0, computePulseBucketVal(stdRec, isBO, activePill));
           prevCum = it;
           return {
             lbl: shortPulseWeekLbl(it.weekLabel || formatWeekDisplayLabel(it.weekKey, it.weekLabel)),
             cumPct,
-            perWkPct
+            perWkVal
           };
         });
-      }
-      const liveRec = (isBO ? boLiveRecords : poLiveRecords).find(r => r.officeId === officeId);
-      if (!liveRec) return [];
-      const curPct = computePulseBucketPct(Object.assign({ pos: 1 }, liveRec), isBO, activePill);
-      const tgt = (() => {
-        if (isBO) {
-          if (activePill.key === 'boConn') return 300;
-          const mk = activePill.key === 'pli' ? 'm3' : (activePill.key === 'rpli' ? 'm4' : 'm5');
-          return liveRec[mk + 'Tgt'] || 0;
+        // Append Live if office's current live figure moved ahead of last saved weekly snapshot
+        if (liveRec && prevCum) {
+          const liveB = Object.assign({ pos: 1 }, liveRec);
+          const liveVal = computePulseBucketVal(liveB, isBO, activePill);
+          const prevVal = computePulseBucketVal(Object.assign({ pos: 1 }, prevCum), isBO, activePill);
+          if (Math.abs(liveVal - prevVal) > 0.5) {
+            allPts.push({
+              lbl: 'Live',
+              cumPct: computePulseBucketPct(liveB, isBO, activePill),
+              perWkVal: Math.max(0, liveVal - prevVal)
+            });
+          }
         }
-        if (activePill.key === 'comb' || activePill.key === 'par' || activePill.key === 'intl') return liveRec.m6Tgt || liveRec.m1Tgt || 0;
-        return liveRec.m1Tgt || 0;
-      })();
-      if (tgt <= 0) return [{ lbl: 'Live', cumPct: curPct, perWkPct: 0 }];
-      const n = series7.length;
-      const sumAll7 = series7.reduce((a, b) => a + b, 0);
-      const sumLast4 = series7.slice(Math.max(0, n - 4)).reduce((a, b) => a + b, 0);
-      const sumLast2 = series7.slice(Math.max(0, n - 2)).reduce((a, b) => a + b, 0);
-      const p0 = Math.max(0, curPct - (sumAll7 / tgt) * 100);
-      const p1 = Math.max(0, curPct - (sumLast4 / tgt) * 100);
-      const p2 = Math.max(0, curPct - (sumLast2 / tgt) * 100);
-      return [
-        { lbl: 'Base', cumPct: p0, perWkPct: p0 },
-        { lbl: '4d Ago', cumPct: p1, perWkPct: Math.max(0, p1 - p0) },
-        { lbl: '2d Ago', cumPct: p2, perWkPct: Math.max(0, p2 - p1) },
-        { lbl: 'Today', cumPct: curPct, perWkPct: Math.max(0, curPct - p2) }
-      ];
+        return allPts.slice(-4);
+      }
+
+      // Clean fallback while real weekly snapshots are loading (ALWAYS uses actual Week labels / Week 1..4 — NEVER Base/4d Ago/2d Ago/Today!)
+      if (!liveRec) return [];
+      const liveB = Object.assign({ pos: 1 }, liveRec);
+      const curPct = computePulseBucketPct(liveB, isBO, activePill);
+      const curVal = computePulseBucketVal(liveB, isBO, activePill);
+      const refLabels = getPulseReference4WeekLabels(isBO);
+      const nW = Math.max(1, refLabels.length);
+      if (nW === 1) return [{ lbl: refLabels[0] || 'Week 1', cumPct: curPct, perWkVal: curVal }];
+      const last7Sum = (series7 || []).reduce((a, b) => a + Math.max(0, Number(b || 0)), 0);
+      const priorVal = Math.max(0, curVal - last7Sum);
+      const perPrior = priorVal / Math.max(1, nW - 1);
+      const tgtVal = curPct > 0 ? (curVal / (curPct / 100)) : 0;
+      let run = 0;
+      return refLabels.map((lbl, idx) => {
+        const isLast = (idx === nW - 1);
+        const wkV = isLast ? last7Sum : perPrior;
+        run += wkV;
+        const cP = isLast ? curPct : (tgtVal > 0 ? (run / tgtVal) * 100 : 0);
+        return { lbl: lbl || ('Week ' + (idx + 1)), cumPct: cP, perWkVal: Math.max(0, wkV) };
+      });
     }
 
-    /* Full-Width Dual-Axis Combo Chart for Daily Pulse Vertical Card: Vertical Bars = Per-Week Added % | Line = Cumulative Progress % */
-    function buildPulse4WeekComboTopSVG(pts, isBO) {
+    /* Full-Width Dual-Axis Combo Chart for Daily Pulse Vertical Card:
+       Vertical Bars = Per-Week FIGURES (₹ or Connections) | Overlay Line = Cumulative Progress %
+       With generous headroom & collision-free pill placement so line NEVER cuts figures! */
+    function buildPulse4WeekComboTopSVG(pts, isBO, activePill, fmtMetric) {
       if (!pts || !pts.length) {
         return '<div style="padding:28px;text-align:center;color:var(--muted);font-weight:700;">Weekly snapshots will appear here once weeks are saved.</div>';
       }
       const dark = isDarkMode(), n = pts.length;
-      const W = 940, H = 250, pL = 56, pR = 56, pT = 34, pB = 46;
+      const W = 940, H = 290, pL = 56, pR = 72, pT = 46, pB = 50;
       const cW = W - pL - pR, cH = H - pT - pB, baseY = pT + cH;
 
       const maxCum = Math.max(10, ...pts.map(p => Number(p.cumPct || 0)));
-      const yCumCap = maxCum > 100 ? Math.ceil(maxCum / 25) * 25 : Math.min(100, Math.ceil((maxCum * 1.16) / 10) * 10);
-      const maxWk = Math.max(5, ...pts.map(p => Number(p.perWkPct || 0)));
-      const yWkCap = maxWk <= 10 ? 10 : (maxWk <= 25 ? Math.ceil((maxWk * 1.25) / 5) * 5 : Math.ceil((maxWk * 1.25) / 10) * 10);
+      const yCumCap = maxCum > 100 ? Math.ceil(maxCum / 25) * 25 : Math.min(100, Math.ceil((maxCum * 1.18) / 10) * 10);
+      const maxWkVal = Math.max(1, ...pts.map(p => Number(p.perWkVal || 0)));
+      const yWkCap = maxWkVal * 1.25;
 
-      const yCum = v => baseY - (Math.min(yCumCap, Math.max(0, v)) / Math.max(1, yCumCap)) * cH;
-      const yBar = v => baseY - (Math.min(yWkCap, Math.max(0, v)) / Math.max(1, yWkCap)) * (cH * 0.78);
+      const yCum = v => baseY - (Math.min(yCumCap, Math.max(0, v)) / Math.max(1, yCumCap)) * (cH * 0.94);
+      // Keep bars in the lower 62% of plot height so cumulative line & bar figures stay clearly separated!
+      const yBar = v => baseY - (Math.min(yWkCap, Math.max(0, v)) / Math.max(1, yWkCap)) * (cH * 0.62);
       const slotW = cW / n;
-      const barW = Math.min(72, Math.max(36, slotW * 0.36));
+      const barW = Math.min(82, Math.max(46, slotW * 0.40));
       const barRgb = isBO ? '37,99,235' : '185,28,28';
       const barStroke = isBO ? '#1d4ed8' : '#b91c1c';
       const lineCol = '#059669';
@@ -14835,29 +15219,34 @@
       let grid = `<rect x="${pL}" y="${pT}" width="${cW}" height="${cH}" rx="8" fill="${dark ? 'rgba(15,23,42,0.45)' : '#fffdf8'}" stroke="${dark ? '#334155' : '#e5dfd8'}"/>`;
       [0, 0.25, 0.5, 0.75, 1].forEach(fr => {
         const gy = baseY - fr * cH;
-        const lVal = Math.round(yCumCap * fr), rVal = Math.round(yWkCap * fr);
+        const lVal = Math.round(yCumCap * fr);
+        const rVal = (yWkCap / 0.62) * fr * 0.62;
         grid += `<line x1="${pL}" y1="${gy.toFixed(1)}" x2="${W - pR}" y2="${gy.toFixed(1)}" stroke="${dark ? '#334155' : '#e8e2d8'}" stroke-dasharray="4,4"/>`;
         grid += `<text x="${pL - 8}" y="${(gy + 4).toFixed(1)}" text-anchor="end" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="700" fill="${lineCol}">${lVal}%</text>`;
-        grid += `<text x="${W - pR + 8}" y="${(gy + 4).toFixed(1)}" text-anchor="start" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="700" fill="${barStroke}">+${rVal}%</text>`;
+        grid += `<text x="${W - pR + 8}" y="${(gy + 4).toFixed(1)}" text-anchor="start" font-family="'Roboto',sans-serif" font-size="11" font-weight="700" fill="${barStroke}">${esc(fmtPulseCompactFig(rVal, activePill))}</text>`;
       });
 
       const coords = pts.map((p, i) => ({
         ...p,
         cx: pL + slotW * i + slotW / 2,
         cy: yCum(p.cumPct),
-        by: yBar(p.perWkPct)
+        by: yBar(p.perWkVal)
       }));
 
       const barsSvg = coords.map((c, i) => {
-        const bh = Math.max(4, baseY - c.by);
+        const bh = Math.max(6, baseY - c.by);
         const op = (0.36 + (n > 1 ? (i / (n - 1)) * 0.42 : 0.4)).toFixed(2);
         const bx = c.cx - barW / 2;
-        const lblY = bh >= 26 ? (c.by + 17) : (c.by - 5);
-        const lblFill = bh >= 26 ? '#ffffff' : barStroke;
+        const figFull = fmtMetric ? fmtMetric(c.perWkVal) : fmtPulseCompactFig(c.perWkVal, activePill);
+        const figShort = fmtPulseCompactFig(c.perWkVal, activePill);
+        // Anchor per-week figure cleanly near the bottom inside the bar (or right on bar base) so line above never cuts it!
+        const lblY = bh >= 24 ? (baseY - 7) : (baseY - bh - 5);
+        const lblFill = bh >= 24 ? '#ffffff' : barStroke;
+        const lblStroke = bh >= 24 ? 'rgba(15,23,42,0.55)' : (dark ? '#0f172a' : '#ffffff');
         return `<g>
-          <title>${esc(c.lbl)} — Per-Week Added: +${c.perWkPct.toFixed(1)}% | Cumulative: ${c.cumPct.toFixed(1)}%</title>
+          <title>${esc(c.lbl)} — Per-Week: ${esc(figFull)} | Cumulative: ${c.cumPct.toFixed(1)}%</title>
           <rect x="${bx.toFixed(1)}" y="${c.by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="rgba(${barRgb},${op})" stroke="${barStroke}" stroke-width="1.4"/>
-          <text x="${c.cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="800" fill="${lblFill}">+${c.perWkPct.toFixed(1)}%</text>
+          <text x="${c.cx.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="900" fill="${lblFill}" stroke="${lblStroke}" stroke-width="2.4" paint-order="stroke">${esc(figShort)}</text>
         </g>`;
       }).join('');
 
@@ -14865,15 +15254,19 @@
       const nodesSvg = coords.map((c, i) => {
         const isLast = (i === coords.length - 1);
         const pillTxt = c.cumPct.toFixed(1) + '%';
-        const pw = Math.max(54, pillTxt.length * 7.5 + 14);
-        const py = Math.max(4, c.cy - 27);
+        const figFull = fmtMetric ? fmtMetric(c.perWkVal) : fmtPulseCompactFig(c.perWkVal, activePill);
+        const pw = Math.max(56, pillTxt.length * 7.6 + 14);
+        // Collision-free Y placement for cumulative % pill: always stays cleanly above both the dot AND bar label!
+        let py = c.cy - 28;
+        if (py + 19 > baseY - 22) py = Math.min(py, baseY - 42);
+        py = Math.max(6, py);
         return `<g>
           ${isLast ? `<circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="10.5" fill="${lineCol}" opacity="0.22"/>` : ''}
           <circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="${isLast ? 6.2 : 5}" fill="#ffffff" stroke="${lineCol}" stroke-width="3"/>
-          <rect x="${(c.cx - pw / 2).toFixed(1)}" y="${py.toFixed(1)}" width="${pw.toFixed(1)}" height="19" rx="5" fill="${dark ? '#0f172a' : '#ffffff'}" stroke="${lineCol}" stroke-width="1.5"/>
-          <text x="${c.cx.toFixed(1)}" y="${(py + 13.5).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="900" fill="${dark ? '#6ee7b7' : '#065f46'}">${pillTxt}</text>
+          <rect x="${(c.cx - pw / 2).toFixed(1)}" y="${py.toFixed(1)}" width="${pw.toFixed(1)}" height="19.5" rx="5" fill="${dark ? '#0f172a' : '#ffffff'}" stroke="${lineCol}" stroke-width="1.6"/>
+          <text x="${c.cx.toFixed(1)}" y="${(py + 13.8).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="900" fill="${dark ? '#6ee7b7' : '#065f46'}">${pillTxt}</text>
           <text x="${c.cx.toFixed(1)}" y="${(baseY + 20).toFixed(1)}" text-anchor="middle" font-family="Cambria,serif" font-size="13" font-weight="800" fill="${dark ? '#e2e8f0' : '#1f2937'}">${esc(c.lbl)}</text>
-          <text x="${c.cx.toFixed(1)}" y="${(baseY + 35).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10.8" font-weight="700" fill="#64748b">Per-Week: +${c.perWkPct.toFixed(1)}%</text>
+          <text x="${c.cx.toFixed(1)}" y="${(baseY + 36).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="10.8" font-weight="700" fill="#64748b">Bar: ${esc(figFull)}</text>
         </g>`;
       }).join('');
 
@@ -14885,61 +15278,65 @@
       </svg>`;
     }
 
-    /* Tall, Spacious Inline 4-Week Combo Graph inside EVERY Daily Pulse Row (Graph-Only — No Bottom Cum/Wk Text!) */
-    function buildInline4WeekComboSVG(pts, isBO) {
+    /* Tall, Collision-Free Inline 4-Week Combo Graph inside EVERY Daily Pulse Row:
+       Vertical Bars = Per-Week FIGURES (anchored cleanly at bar base) | Line = Cumulative % (cleanly above dot, never cut!) */
+    function buildInline4WeekComboSVG(pts, isBO, activePill, fmtMetric) {
       if (!pts || !pts.length) {
         return `<div class="pulse-w3-wrap"><span class="pulse-w3-chain">—</span></div>`;
       }
       const dark = isDarkMode(), n = pts.length;
-      const W = 228, H = 82, padX = 12, padT = 16, padB = 16;
+      const W = 240, H = 88, padX = 12, padT = 20, padB = 16;
       const plotW = W - padX * 2, plotH = H - padT - padB, baseY = padT + plotH;
       const maxCum = Math.max(10, ...pts.map(p => Number(p.cumPct || 0)));
-      const maxWk = Math.max(4, ...pts.map(p => Number(p.perWkPct || 0)));
+      const maxWkVal = Math.max(1, ...pts.map(p => Number(p.perWkVal || 0)));
       const slotW = plotW / n;
-      const barW = Math.max(18, Math.min(30, slotW * 0.56));
+      const barW = Math.max(24, Math.min(36, slotW * 0.64));
       const barRgb = isBO ? '37,99,235' : '185,28,28';
       const barStroke = isBO ? '#2563eb' : '#b91c1c';
       const lineCol = '#059669';
 
       const coords = pts.map((p, i) => {
         const cx = padX + slotW * i + slotW / 2;
-        const bh = p.perWkPct > 0 ? Math.max(5, (p.perWkPct / maxWk) * (plotH * 0.78)) : 2.5;
+        const bh = p.perWkVal > 0 ? Math.max(6, (p.perWkVal / maxWkVal) * (plotH * 0.58)) : 3;
         const by = baseY - bh;
-        const cy = baseY - (Math.max(0, p.cumPct) / maxCum) * (plotH * 0.96);
+        // Map cumulative line nicely into upper zone (offset slightly above baseline so bar base figure is never cut!)
+        const cy = baseY - 12 - (Math.max(0, p.cumPct) / maxCum) * Math.max(12, plotH - 14);
         return { ...p, cx, by, bh, cy };
       });
 
       const barsSvg = coords.map((c, i) => {
         const op = (0.34 + (n > 1 ? (i / (n - 1)) * 0.44 : 0.4)).toFixed(2);
-        const showInBar = c.bh >= 15 && c.perWkPct >= 0.1;
-        const inBarY = Math.min(baseY - 3.5, c.by + c.bh / 2 + 3.2);
-        const wkTxt = '+' + (c.perWkPct >= 10 ? c.perWkPct.toFixed(0) : c.perWkPct.toFixed(1)) + '%';
+        const figTxt = fmtPulseCompactFig(c.perWkVal, activePill);
+        const barTxtY = baseY - 3.5;
+        const barTxtFill = c.bh >= 14 ? '#ffffff' : (dark ? '#fecaca' : barStroke);
+        const barTxtStroke = c.bh >= 14 ? 'rgba(15,23,42,0.62)' : (dark ? '#0f172a' : '#ffffff');
         return `<g>
           <rect x="${(c.cx - barW / 2).toFixed(1)}" y="${c.by.toFixed(1)}" width="${barW.toFixed(1)}" height="${c.bh.toFixed(1)}" rx="3" fill="rgba(${barRgb},${op})" stroke="${barStroke}" stroke-width="1"/>
-          ${showInBar ? `<text x="${c.cx.toFixed(1)}" y="${inBarY.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="8.2" font-weight="800" fill="#ffffff" stroke="rgba(15,23,42,0.45)" stroke-width="1.4" paint-order="stroke">${wkTxt}</text>` : ''}
+          <text x="${c.cx.toFixed(1)}" y="${barTxtY.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="8.2" font-weight="800" fill="${barTxtFill}" stroke="${barTxtStroke}" stroke-width="2" paint-order="stroke">${esc(figTxt)}</text>
         </g>`;
       }).join('');
 
       const pathD = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.cx.toFixed(1)} ${c.cy.toFixed(1)}`).join(' ');
       const dotsSvg = coords.map((c, i) => {
         const isLast = (i === coords.length - 1);
-        const shortL = c.lbl.replace(/Dec\s*/i, 'D').replace(/Jan\s*/i, 'J').replace(/Feb\s*/i, 'F').replace(/Mar\s*/i, 'M').replace(/Nov\s*'26/i, 'Nov').slice(0, 6);
+        const shortL = c.lbl.replace(/Dec\s*/i, 'D').replace(/Jan\s*/i, 'J').replace(/Feb\s*/i, 'F').replace(/Mar\s*/i, 'M').replace(/Nov\s*'26/i, 'Nov').replace(/Week\s*/i, 'Wk').slice(0, 6);
         const cumTxt = (c.cumPct >= 100 ? c.cumPct.toFixed(0) : c.cumPct.toFixed(1)) + '%';
+        const pctY = Math.max(11.5, c.cy - 6.5);
         return `<g>
-          <circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="${isLast ? 4.1 : 3.2}" fill="#ffffff" stroke="${lineCol}" stroke-width="2.1"/>
-          <text x="${c.cx.toFixed(1)}" y="${Math.max(11, c.cy - 5.5).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="9.5" font-weight="${isLast ? '900' : '800'}" fill="${dark ? '#6ee7b7' : '#065f46'}" stroke="${dark ? '#0f172a' : '#ffffff'}" stroke-width="2.4" paint-order="stroke">${cumTxt}</text>
-          <text x="${c.cx.toFixed(1)}" y="${(H - 3).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="9" font-weight="${isLast ? '900' : '700'}" fill="${dark ? '#cbd5e1' : '#475569'}">${esc(shortL)}</text>
+          <circle cx="${c.cx.toFixed(1)}" cy="${c.cy.toFixed(1)}" r="${isLast ? 3.8 : 3}" fill="#ffffff" stroke="${lineCol}" stroke-width="2"/>
+          <text x="${c.cx.toFixed(1)}" y="${pctY.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="9.2" font-weight="${isLast ? '900' : '800'}" fill="${dark ? '#6ee7b7' : '#065f46'}" stroke="${dark ? '#0f172a' : '#ffffff'}" stroke-width="2.8" paint-order="stroke">${cumTxt}</text>
+          <text x="${c.cx.toFixed(1)}" y="${(H - 3).toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="8.8" font-weight="${isLast ? '900' : '700'}" fill="${dark ? '#cbd5e1' : '#475569'}">${esc(shortL)}</text>
         </g>`;
       }).join('');
 
-      const tipTxt = pts.map(p => `${p.lbl}: Cum ${p.cumPct.toFixed(1)}% (Bar +${p.perWkPct.toFixed(1)}%)`).join(' | ');
-      const excelPlain = pts.map(p => `${p.lbl}: ${p.cumPct.toFixed(1)}% (+${p.perWkPct.toFixed(1)}%)`).join(' → ');
+      const tipTxt = pts.map(p => `${p.lbl}: Per-Wk ${fmtMetric ? fmtMetric(p.perWkVal) : fmtPulseCompactFig(p.perWkVal, activePill)} | Cum ${p.cumPct.toFixed(1)}%`).join(' | ');
+      const excelPlain = pts.map(p => `${p.lbl}: ${fmtMetric ? fmtMetric(p.perWkVal) : fmtPulseCompactFig(p.perWkVal, activePill)} (${p.cumPct.toFixed(1)}%)`).join(' → ');
 
       return `<div class="pulse-w3-wrap" title="${esc(tipTxt)}" data-excel-txt="${esc(excelPlain)}">
         <svg class="pulse-combo-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-label="${esc(tipTxt)}">
           <line x1="${padX}" y1="${baseY.toFixed(1)}" x2="${(W - padX).toFixed(1)}" y2="${baseY.toFixed(1)}" stroke="${dark ? '#475569' : '#cbd5e1'}" stroke-width="1.2"/>
           ${barsSvg}
-          ${coords.length > 1 ? `<path d="${pathD}" fill="none" stroke="${lineCol}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+          ${coords.length > 1 ? `<path d="${pathD}" fill="none" stroke="${lineCol}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
           ${dotsSvg}
         </svg>
       </div>`;
@@ -15011,6 +15408,7 @@
         (!selDiv || !selSubVal || (r._subNorm || normSub(r.subDivision)) === normSub(selSubVal)) &&
         (!selOidVal || r.officeId === selOidVal)
       );
+      if (isOff || selOidVal) ensurePulseOfficeWeeklyData(isBO, selOidVal);
       const totW4Pts = selOidVal
         ? buildPulseOffice4WeekSeries(selOidVal, dayTotals.map(d => d.val), isBO, activePill)
         : buildPulse4WeekSeries(isBO, activePill, selDiv || '', selSubVal || '', scopedLiveRecs);
@@ -15028,7 +15426,7 @@
       const d0VsD1Badge = formatPulsePctBadge(d0Tot, d1Tot, true);
       const last4Last = totW4Pts.length ? totW4Pts[totW4Pts.length - 1] : null;
       const totW4Main = last4Last ? `${last4Last.cumPct.toFixed(1)}% Cum.` : '—';
-      const totW4Sub = last4Last ? `Latest Wk (${last4Last.lbl}): +${last4Last.perWkPct.toFixed(1)}% • ${totW4Pts.length} Wks` : 'Last 4 weeks';
+      const totW4Sub = last4Last ? `Latest (${last4Last.lbl}): ${fmtMetric(last4Last.perWkVal)} • ${totW4Pts.length} Wks` : 'Last 4 weeks';
 
       document.getElementById('pulseKpiBanner').innerHTML = `
         <div class="pulse-stat-box"><div class="pulse-stat-lbl">${esc(d2Lbl)}</div><div class="pulse-stat-val">${esc(fmtMetric(d2Tot))}</div><div class="pulse-stat-sub">${scoped.length} ${isBO ? 'BOs' : 'Offices'}</div></div>
@@ -15038,7 +15436,7 @@
 
       document.getElementById('pulseTopChart').innerHTML = build7DayAreaLineSVG(dayTotals, fmtMetric, isBO, 'pulseGradTop');
       const p4El = document.getElementById('pulse4WeekComboChart');
-      if (p4El) p4El.innerHTML = buildPulse4WeekComboTopSVG(totW4Pts, isBO);
+      if (p4El) p4El.innerHTML = buildPulse4WeekComboTopSVG(totW4Pts, isBO, activePill, fmtMetric);
 
       document.getElementById('pulseHead').innerHTML = `<tr class="single-head">
         <th>${isOff ? 'Office Name' : (bySub ? 'Sub-Division Name' : 'Division Name')}</th>
@@ -15046,7 +15444,7 @@
         <th class="num">${esc(d2Lbl)}</th>
         <th class="num">${esc(d1Lbl)}<div style="font-size:10.5px;font-weight:600;opacity:0.92;">% vs ${esc(d2Short)}</div></th>
         <th class="num pulse-live-col-head">${esc(d0Lbl)}<div class="pulse-live-pill"><span class="pulse-live-dot"></span>${esc(d0LiveTag)}</div><div style="font-size:10px;font-weight:700;opacity:0.94;margin-top:2px;">% vs ${esc(d1Short)}</div></th>
-        <th class="center">Last 4 Weeks<div style="font-size:10px;font-weight:600;opacity:0.92;">Bar: Per-Wk • Line: Cum.</div></th>
+        <th class="center">Last 4 Weeks<div style="font-size:10px;font-weight:600;opacity:0.92;">Bar: Figures • Line: Cum. %</div></th>
         <th class="center">Last 7 Days<div style="font-size:10.5px;font-weight:600;opacity:0.90;">Vertical Bars</div></th>
       </tr>`;
 
@@ -15106,7 +15504,7 @@
           <td class="num"><span class="pulse-val-d2">${esc(fmtMetric(rm.d2V))}</span></td>
           <td class="num"><div class="pulse-day-cell"><span class="pulse-val-main">${esc(fmtMetric(rm.d1V))}</span>${formatPulsePctBadge(rm.d1V, rm.d2V, false)}</div></td>
           <td class="num pulse-live-col-cell"><div class="pulse-day-cell"><span class="pulse-live-val-row"><span class="pulse-live-dot"></span><span class="pulse-live-val">${esc(fmtMetric(rm.d0V))}</span></span>${formatPulsePctBadge(rm.d0V, rm.d1V, true)}</div></td>
-          <td class="pulse-combo-cell">${buildInline4WeekComboSVG(rm.w4Pts, isBO)}</td>
+          <td class="pulse-combo-cell">${buildInline4WeekComboSVG(rm.w4Pts, isBO, activePill, fmtMetric)}</td>
           <td class="pulse-spark-cell">${buildInline7DayBarSVG(rm.series, dateLabels, isBO, fmtMetric, 'r' + idx)}</td>
         </tr>`;
       }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${showDivCol ? 7 : 6}">Showing ${shown.length} of ${rowsModel.length} rows <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderDailyPulseReport()">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${rowsModel.length};renderDailyPulseReport()">Show All (${rowsModel.length})</button></td></tr>` : '');
@@ -15117,7 +15515,7 @@
         <td class="num">${esc(fmtMetric(d2Tot))}</td>
         <td class="num"><div class="pulse-day-cell"><span>${esc(fmtMetric(d1Tot))}</span>${formatPulsePctBadge(d1Tot, d2Tot, false)}</div></td>
         <td class="num pulse-live-col-cell"><div class="pulse-day-cell"><span class="pulse-live-val-row"><span class="pulse-live-dot"></span><span class="pulse-live-val">${esc(fmtMetric(d0Tot))}</span></span>${formatPulsePctBadge(d0Tot, d1Tot, true)}</div></td>
-        <td class="pulse-combo-cell">${buildInline4WeekComboSVG(totW4Pts, isBO)}</td>
+        <td class="pulse-combo-cell">${buildInline4WeekComboSVG(totW4Pts, isBO, activePill, fmtMetric)}</td>
         <td class="pulse-spark-cell">${buildInline7DayBarSVG(dayTotals.map(d => d.val), dateLabels, isBO, fmtMetric, 'ft')}</td>
       </tr>`;
       applyTableSortingTo('#tablePulse'); applyDirectTableDomFilter('pulse');
@@ -16699,16 +17097,26 @@
         deltasSvg += `<text x="${mx.toFixed(1)}" y="${my.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="12" font-weight="800" fill="${diffCol}" stroke="${dark ? '#1f0d12' : '#fff8f3'}" stroke-width="3.2" paint-order="stroke">${diffTxt}</text>`;
       }
 
-      // Light Progressive-Intensity Vertical Bars in Sahastraveer Chart
+      // Light Progressive-Intensity Vertical Bars in Sahastraveer Chart + Crisp BO Count Directly ON Each Vertical Bar!
       const svXStep = nSlots > 1 ? (pW / (nSlots - 1)) : 60;
-      const svBarW = Math.min(36, Math.max(18, svXStep * 0.44));
+      const svBarW = Math.min(44, Math.max(24, svXStep * 0.50));
       const svBarsSvg = co.map((c, idx) => {
         const bH = Math.max(0, fY - c.y);
         if (bH <= 1) return '';
         const frac = co.length > 1 ? (idx / (co.length - 1)) : 1;
-        const fillOp = (0.12 + frac * 0.22).toFixed(2);
-        const strokeOp = (0.26 + frac * 0.28).toFixed(2);
-        return `<rect x="${(c.x - svBarW / 2).toFixed(1)}" y="${c.y.toFixed(1)}" width="${svBarW.toFixed(1)}" height="${bH.toFixed(1)}" rx="5" fill="rgba(159,18,57,${fillOp})" stroke="#fb7185" stroke-opacity="${strokeOp}" stroke-width="1.1"/>`;
+        const fillOp = (0.16 + frac * 0.26).toFixed(2);
+        const strokeOp = (0.34 + frac * 0.30).toFixed(2);
+        const barLbl = isAmountMode ? ('₹' + fmt(c.val)) : fmt(c.val);
+        // Position BO count cleanly inside the lower-middle of the vertical bar (away from top dot & line)
+        const txtY = bH >= 26
+          ? Math.min(fY - 8, Math.max(c.y + 18, fY - bH * 0.38))
+          : (fY - Math.max(5, bH / 2 - 3));
+        const txtFill = dark ? '#fef08a' : '#7f1d1d';
+        const txtStroke = dark ? '#1f0d12' : '#ffffff';
+        return `<g>
+          <rect x="${(c.x - svBarW / 2).toFixed(1)}" y="${c.y.toFixed(1)}" width="${svBarW.toFixed(1)}" height="${bH.toFixed(1)}" rx="5" fill="rgba(159,18,57,${fillOp})" stroke="#e11d48" stroke-opacity="${strokeOp}" stroke-width="1.2"/>
+          <text x="${c.x.toFixed(1)}" y="${txtY.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="11.5" font-weight="900" fill="${txtFill}" stroke="${txtStroke}" stroke-width="2.6" paint-order="stroke">${esc(barLbl)}</text>
+        </g>`;
       }).join('');
 
       // Data Dots + Dual-Line Box Above Dot: Daily New shows No. of Offices (BOs) prominently + %; Cumulative shows % + BOs!
