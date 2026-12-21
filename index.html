@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v63-DbuOfficeTypeFilter-BpcExclAnubandh395-DbuTeamAllReportsAndPerfCard -->
+  <!-- v64-PulseUnifiedSeg-RobustAllScreenshots-BlackBarText-CenterHeaders-A4StrategyCard-FastSyncZoom -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7488,6 +7488,322 @@
     body.dark-mode .count-off-pend { background: rgba(234, 88, 12, 0.20); color: #fdba74; border-color: #c2410c; }
     .capture-exporting .report-drill-back-bar { display: none !important; }
 
+    /* ============================================================================
+       v64: UNIVERSAL CENTER-ALIGNED COLUMN HEADERS (ALL REPORTS, BODY UNTOUCHED)
+       + SINGLE-A4-PAGE EXECUTIVE STRATEGY BRIEF CARD (DIVISION / DBU / SDBU)
+       ============================================================================ */
+    table thead th,
+    table thead tr.grp-row th,
+    table thead tr.sub-row th,
+    table thead tr.single-head th,
+    table thead th.num,
+    table thead th.center,
+    #standardReportsWrap thead th,
+    #standardReportsWrap thead th.num,
+    #standardReportsWrap thead th.center,
+    #perfCardCanvas table thead th,
+    #perfCardCanvas table.pc-seg-tbl thead th,
+    #perfCardCanvas table.pc-seg-tbl thead th.num,
+    #perfCardCanvas table.pc-seg-tbl thead th.center,
+    #sahastraveerSection table.sv-table thead th,
+    #sahastraveerSection table.sv-table thead th.sv-c,
+    #sahastraveerSection table.sv-table thead th.sv-r,
+    #svDetailModal table.sv-table thead th,
+    #svDetailModal table.sv-table thead th.sv-c,
+    #svDetailModal table.sv-table thead th.sv-r,
+    #pcRankedOfficesModal thead th,
+    .pend-top-table-wrap th,
+    .pend-top-table-wrap th.num,
+    #strategyCardSheet table thead th {
+      text-align: center !important;
+      vertical-align: middle !important;
+    }
+    thead th.sortable-th {
+      padding-left: 16px !important;
+      padding-right: 18px !important;
+    }
+
+    /* Strategy Card Capsule Button Accent */
+    .floating-pill-bar .pill-tab-btn.tab-strategy-special.active {
+      background: linear-gradient(135deg, #0f766e, #115e59) !important;
+      color: #ffffff !important;
+      border-color: #99f6e4 !important;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.42) !important;
+    }
+
+    /* Strategy Card Controls Panel */
+    #viewStrategy .st-controls-panel {
+      background:
+        repeating-linear-gradient(45deg, rgba(15,118,110,0.045) 0px, rgba(15,118,110,0.045) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(15,118,110,0.045) 0px, rgba(15,118,110,0.045) 1px, transparent 1px, transparent 20px),
+        linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
+      border: 1.5px solid #99f6e4;
+      border-top: 4px solid #0f766e;
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(15, 30, 54, 0.08);
+    }
+    .st-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1.1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    @media (max-width: 980px) { .st-controls-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .st-controls-grid { grid-template-columns: 1fr; } }
+    body.mobile-view .st-controls-grid { grid-template-columns: 1fr !important; }
+    #viewStrategy .st-controls-panel label {
+      display: block; font-family: Cambria, Georgia, serif; font-size: 12px; font-weight: 800;
+      color: #115e59; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px;
+    }
+    #viewStrategy .st-controls-panel select {
+      width: 100%; font-family: inherit; font-size: 14px; font-weight: 600;
+      padding: 7px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px;
+      background: #ffffff; color: #0f172a;
+    }
+    .st-action-btns { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    /* Single A4 Paper Stage & Executive Sheet (210mm x 297mm proportions) */
+    .st-a4-stage {
+      width: 100%;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      display: flex;
+      justify-content: center;
+    }
+    #strategyCardSheet {
+      width: 100%;
+      max-width: 820px;
+      min-height: 1090px;
+      background: #ffffff;
+      color: #111827;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+      padding: 20px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      font-family: 'Bookman Old Style', Bookman, Georgia, serif;
+      line-height: 1.44;
+    }
+    .st-sheet-top-bar {
+      height: 4px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #ff9933 33.3%, #e2e8f0 33.3%, #e2e8f0 66.6%, #138808 66.6%);
+      margin-bottom: 6px;
+    }
+    .st-memo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 15px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f1e36 0%, #1b365d 60%, #7f1d1d 100%);
+      border-bottom: 3px solid #d4af37;
+      color: #ffffff;
+    }
+    .st-memo-head.st-head-sdbu {
+      background: linear-gradient(135deg, #0f1e36 0%, #1d4ed8 65%, #0f766e 100%);
+    }
+    .st-memo-kicker {
+      font-family: Cambria, Georgia, serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #fde68a;
+    }
+    .st-memo-title {
+      font-family: Cambria, Georgia, serif;
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+    .st-memo-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      color: #e2e8f0;
+      margin-top: 3px;
+    }
+    .st-memo-badge-col {
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .st-memo-pill {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(254, 240, 138, 0.18);
+      border: 1px solid #fde047;
+      color: #fef9c3;
+      white-space: nowrap;
+    }
+    .st-memo-date {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 10.5px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    /* Compact 4-Metric Readiness Pulse Row */
+    .st-pulse-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 640px) { .st-pulse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .st-pulse-box {
+      border-radius: 7px;
+      padding: 7px 9px;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #1b365d;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .st-pulse-box.sp-anu  { border-top-color: #15803d; background: #f0fdf4; border-color: #bbf7d0; }
+    .st-pulse-box.sp-near { border-top-color: #d97706; background: #fffbeb; border-color: #fde68a; }
+    .st-pulse-box.sp-mid  { border-top-color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+    .st-pulse-box.sp-zero { border-top-color: #b91c1c; background: #fef2f2; border-color: #fecaca; }
+    .st-pulse-lbl { font-family: Cambria, Georgia, serif; font-size: 11px; font-weight: 800; color: #334155; text-transform: uppercase; letter-spacing: 0.2px; }
+    .st-pulse-val { font-family: 'Roboto', sans-serif !important; font-size: 18px; font-weight: 900; color: #0f172a; line-height: 1.15; margin-top: 1px; }
+    .st-pulse-box.sp-anu .st-pulse-val  { color: #15803d; }
+    .st-pulse-box.sp-near .st-pulse-val { color: #b45309; }
+    .st-pulse-box.sp-zero .st-pulse-val { color: #b91c1c; }
+    .st-pulse-sub { font-family: 'Roboto', sans-serif !important; font-size: 10.5px; color: #475569; font-weight: 600; }
+
+    /* Narrative Strategy Sections (Paragraph-First Design) */
+    .st-sec {
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #1b365d;
+      border-radius: 7px;
+      padding: 9px 13px;
+      background: #ffffff;
+    }
+    .st-sec.sec-done   { border-left-color: #15803d; background: linear-gradient(180deg, #ffffff 0%, #f7fef9 100%); }
+    .st-sec.sec-focus  { border-left-color: #b91c1c; background: linear-gradient(180deg, #ffffff 0%, #fffafa 100%); }
+    .st-sec.sec-near   { border-left-color: #d97706; background: linear-gradient(180deg, #ffffff 0%, #fffdf5 100%); }
+    .st-sec.sec-zero   { border-left-color: #991b1b; background: linear-gradient(180deg, #ffffff 0%, #fff7f7 100%); }
+    .st-sec.sec-plan   { border-left-color: #0f766e; background: linear-gradient(180deg, #ffffff 0%, #f5fdfa 100%); }
+    .st-sec-title {
+      font-family: Cambria, Georgia, serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f1e36;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .st-sec.sec-done .st-sec-title  { color: #14532d; }
+    .st-sec.sec-focus .st-sec-title { color: #991b1b; }
+    .st-sec.sec-near .st-sec-title  { color: #92400e; }
+    .st-sec.sec-zero .st-sec-title  { color: #7f1d1d; }
+    .st-sec.sec-plan .st-sec-title  { color: #115e59; }
+    .st-para {
+      font-family: 'Bookman Old Style', Bookman, Georgia, serif;
+      font-size: 12.8px;
+      color: #1f2937;
+      line-height: 1.48;
+      text-align: justify;
+      margin: 0;
+    }
+    .st-para + .st-para { margin-top: 5px; }
+    .st-para strong { color: #0f172a; }
+
+    /* Ultra-Compact Inline Segment Snapshot Strip inside Section 2 */
+    .st-seg-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .st-seg-chip {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 11.2px;
+      font-weight: 700;
+      padding: 2.5px 8px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+    .st-seg-chip.ok  { background: #dcfce7; border-color: #86efac; color: #14532d; }
+    .st-seg-chip.mid { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+    .st-seg-chip.low { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+    /* Compact Priority Callout List for Near-to-Anubandh & Zero Offices */
+    .st-callout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 10px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    @media (max-width: 620px) { .st-callout-grid { grid-template-columns: 1fr; } }
+    .st-callout-item {
+      font-family: 'Inter', 'Roboto', sans-serif;
+      font-size: 11.4px;
+      line-height: 1.32;
+      padding: 4px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .st-callout-name { font-weight: 800; color: #0f172a; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .st-callout-gap  { font-family: 'Roboto', sans-serif !important; font-size: 10.8px; font-weight: 700; color: #b45309; white-space: nowrap; flex-shrink: 0; }
+    .st-sec.sec-zero .st-callout-gap { color: #b91c1c; }
+
+    .st-roadmap-list {
+      margin: 5px 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .st-roadmap-list li {
+      font-family: 'Bookman Old Style', Bookman, Georgia, serif;
+      font-size: 12.5px;
+      color: #1f2937;
+      line-height: 1.42;
+      text-align: justify;
+    }
+    .st-sheet-footer {
+      border-top: 1.5px solid #cbd5e1;
+      padding-top: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 10.8px;
+      font-weight: 700;
+      color: #475569;
+    }
+
   </style>
 </head>
 <body class="portal-open">
@@ -7755,6 +8071,7 @@
             <button id="tabDetail" class="pill-tab-btn tab-btn" onclick="switchTab('detail')">📄 Detailed</button>
             <button id="tabChartView" class="pill-tab-btn tab-btn" onclick="switchTab('chartview')">📈 Chart View</button>
             <button id="tabPerfCard" class="pill-tab-btn tab-btn tab-card-special" onclick="switchTab('perfcard')">🏆 Performance Card</button>
+            <button id="tabStrategy" class="pill-tab-btn tab-btn tab-strategy-special" onclick="switchTab('strategy')">🧭 Strategy Card</button>
           </div>
         </div>
 
@@ -7805,7 +8122,6 @@
                     <div class="pulse-chart-pane-head">
                       <span id="pulse7DayTitle">📅 Last 7 Working Days Trend</span>
                       <div class="pulse-pane-ctrls no-print">
-                        <div id="pulse7DaySegPills" class="chart-pills"></div>
                         <button type="button" class="tbl-filter-trigger tf-sm no-print" id="tfBtn_pulse_7day" data-tf-key="pulse_7day" onclick="toggleReportFilterDrawer('pulse_7day', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_pulse_7day"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
                         <div class="report-bar-actions"><button type="button" class="btn-sync-ic act-icon-btn act-sm" onclick="refreshDailyMonitor(true)" title="Sync Latest Daily Data" aria-label="Sync Latest Daily Data"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button><button type="button" class="btn-act-neutral act-icon-btn act-sm" onclick="openFullScreenReport('pulse_7day')" title="Full Screen 7-Day Trend Chart" aria-label="Full Screen 7-Day Trend Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn act-sm" id="btnPulse7DaySnap" onclick="captureReportPNG('pulse_7day','btnPulse7DaySnap')" title="Screenshot 7-Day Chart (PNG)" aria-label="Screenshot 7-Day Chart (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-pdf act-icon-btn act-sm" onclick="downloadPulseChartPDF('pulse_7day')" title="Print / Save 7-Day Chart PDF" aria-label="Print / Save 7-Day Chart PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
                       </div>
@@ -7822,7 +8138,6 @@
                         <span class="pulse-combo-legend"><span class="pcl-item"><span class="pcl-bar-sw"></span>Per-Week Figures (Bar)</span><span class="pcl-item"><span class="pcl-line-sw"></span>Cumulative % (Line)</span></span>
                       </div>
                       <div class="pulse-pane-ctrls no-print">
-                        <div id="pulse4WkSegPills" class="chart-pills"></div>
                         <button type="button" class="archive-side-key" data-arc-btn="1" style="height:28px;font-size:11.5px;padding:0 9px;" onclick="toggleOlderWeeksArchive('pulse')" title="Fetch older archived weeks from Google Drive">📦 Older Weeks</button>
                         <button type="button" class="tbl-filter-trigger tf-sm no-print" id="tfBtn_pulse_4wk" data-tf-key="pulse_4wk" onclick="toggleReportFilterDrawer('pulse_4wk', event)" title="Filter by Division, Sub-Division or Office Name" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_pulse_4wk"></span><span class="tf-chev" aria-hidden="true">▾</span></button>
                         <div class="report-bar-actions"><button type="button" class="btn-sync-ic act-icon-btn act-sm" onclick="refreshDailyMonitor(true)" title="Sync Latest Daily Data" aria-label="Sync Latest Daily Data"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button><button type="button" class="btn-act-neutral act-icon-btn act-sm" onclick="openFullScreenReport('pulse_4wk')" title="Full Screen 4-Week Combo Chart" aria-label="Full Screen 4-Week Combo Chart"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn act-sm" id="btnPulse4WkSnap" onclick="captureReportPNG('pulse_4wk','btnPulse4WkSnap')" title="Screenshot 4-Week Combo Chart (PNG)" aria-label="Screenshot 4-Week Combo Chart (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-pdf act-icon-btn act-sm" onclick="downloadPulseChartPDF('pulse_4wk')" title="Print / Save 4-Week Chart PDF" aria-label="Print / Save 4-Week Chart PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
@@ -8015,6 +8330,37 @@
             </div>
           </div>
           <div id="perfCardZoomStage"><div id="perfCardCanvas"></div></div>
+        </div>
+        <!-- TAB: Single-A4 Executive Action Strategy Brief (Division / DBU Team / SDBU Sub-Division wise) -->
+        <div id="viewStrategy" class="hidden">
+          <div class="st-controls-panel no-print">
+            <div class="st-controls-grid">
+              <div class="filter-group">
+                <label for="stStream">1. Stream (DBU / SDBU)</label>
+                <select id="stStream" onchange="onStrategyStreamChange()">
+                  <option value="HOSO">🏛️ DBU (HOs / SOs — 3 Mandatory Segments)</option>
+                  <option value="BO">🏘️ SDBU (BOs — 7 Mandatory / 500 Conn.)</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="stDivision">2. Region / Division</label>
+                <select id="stDivision" onchange="onStrategyDivisionChange()"></select>
+              </div>
+              <div class="filter-group">
+                <label id="lblStSub" for="stSubDivision">3. DBU Team (Optional)</label>
+                <select id="stSubDivision" onchange="renderStrategyCard()" disabled></select>
+              </div>
+              <div class="st-action-btns">
+                <button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('strategy')" title="Full Screen A4 Strategy Card" aria-label="Full Screen A4 Strategy Card"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+                <button type="button" class="btn-gold act-icon-btn" id="btnStrategySnap" onclick="captureStrategyCardPNG()" title="Screenshot Single A4 Strategy Card (PNG)" aria-label="Screenshot Single A4 Strategy Card (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+                <button type="button" class="btn-pdf" onclick="printStrategyCardA4()" title="Print / Save Single A4 Paper PDF">📄 Print / Save A4 PDF</button>
+                <button type="button" class="btn-wa" onclick="copyStrategyWhatsApp()" title="Copy Executive Strategy Brief for WhatsApp">💬 Copy Brief</button>
+              </div>
+            </div>
+          </div>
+          <div class="st-a4-stage">
+            <div id="strategyCardSheet"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -9697,7 +10043,9 @@
       document.getElementById('fScope').innerHTML = '<option value="region" selected>Ajmer Region</option>' + divs.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
       document.getElementById('recDivision').innerHTML = divs.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
       document.getElementById('pcDivision').innerHTML = '<option value="region" selected>Ajmer Region (All 9 Divisions)</option>' + divs.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
-      populatePcSubDivisions(); populateModalSubDivisions(); populateCompactTableDivSelects(); syncFilterState(); renderChartFilterPills();
+      const stDivEl = document.getElementById('stDivision');
+      if (stDivEl) stDivEl.innerHTML = '<option value="region" selected>Ajmer Region (All 9 Divisions)</option>' + divs.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+      populatePcSubDivisions(); populateStrategySubDivisions(); populateModalSubDivisions(); populateCompactTableDivSelects(); syncFilterState(); renderChartFilterPills();
     }
     function renderChartFilterPills() {
       const sc = getTargetSchema();
@@ -10398,7 +10746,8 @@
       for (let i = 0; i < poRaw.length; i++) {
         const r = poRaw[i];
         poSum += (r.m1Tgt || 0) + (r.m1Ach || 0) + (r.m2Ach || 0) + (r.m3Ach || 0) + (r.m4Ach || 0) + (r.m5Tgt || 0) + (r.m5Ach || 0) + (r.m6Tgt || 0) + (r.m6Ach || 0);
-        poTypeSig += (r.officeType ? r.officeType.length : 0);
+        const otStr = String(r.officeType || ''), subStr = String(r.subDivision || '');
+        poTypeSig += (otStr.charCodeAt(0) || 0) * 7 + (otStr.charCodeAt(1) || 0) * 3 + (otStr.charCodeAt(2) || 0) + subStr.length * 11 + (subStr.charCodeAt(0) || 0);
       }
       for (let i = 0; i < boRaw.length; i++) {
         const r = boRaw[i];
@@ -10462,14 +10811,20 @@
 
     function manualRefresh() {
       const b = document.getElementById('btnRefresh');
-      b.disabled = true; b.textContent = '↻ Refreshing...';
+      if (b) { b.disabled = true; b.textContent = '↻ Refreshing...'; }
       dailyPayloadData = null;
-      fetchLatestFromSheet(true, () => {
-        b.disabled = false; b.textContent = '↻ Refresh';
-        if (activeTab === 'daily' || activeTab === 'pulse' || activeTab === 'chartview' || activeTab === 'perfcard') {
-          refreshDailyMonitor(true);
+      dailyLoading = false;
+      const needDaily = (activeTab === 'daily' || activeTab === 'pulse' || activeTab === 'chartview' || activeTab === 'perfcard');
+      let pending = needDaily ? 2 : 1;
+      const onPartDone = () => {
+        pending--;
+        if (pending <= 0) {
+          if (b) { b.disabled = false; b.textContent = '↻ Refresh'; }
+          if (activeTab === 'strategy') renderStrategyCard();
         }
-      });
+      };
+      fetchLatestFromSheet(true, onPartDone);
+      if (needDaily) refreshDailyMonitor(true, onPartDone);
     }
 
     function updateSyncPill(text, tip) {
@@ -11526,6 +11881,7 @@
       if (!cachedRenderCtx) return;
       const c = cachedRenderCtx;
       if (activeTab === 'perfcard') { populatePcOfficeDropdown(); ensurePerfCardAssetsAndRender(); return; }
+      if (activeTab === 'strategy') { renderStrategyCard(); return; }
       if (tabRenderState[activeTab]) return;
       const allSubs = (!c.isDiv && reportGroupLevel === 'sub');
       if (activeTab === 'summary') { renderSummary(c.isOff ? c.data : c.grp, c.s, c.isDiv, c.isR, c.isOff, allSubs); renderLeaderboard(c.data); }
@@ -11998,7 +12354,8 @@
         boprogress: { el: document.getElementById('viewBoProgress'), prefix:'BO_Segment_Progress', label:'BO Segment Progress Matrix' },
         detail: { el: document.getElementById('viewDetail'), prefix:'Detailed_Report', label:'Detailed Report' },
         barchart: { el: document.querySelector('#viewChartView .bar-chart-section'), prefix:'3D_Performance_Chart', label:'3D Performance Chart' },
-        linechart: { el: document.querySelector('#viewChartView .line-chart-card'), prefix:'Trend_Line_Chart', label:'Performance Line Chart' }
+        linechart: { el: document.querySelector('#viewChartView .line-chart-card'), prefix:'Trend_Line_Chart', label:'Performance Line Chart' },
+        strategy: { el: document.getElementById('strategyCardSheet'), prefix:'Anubandh_Strategy_A4', label:'A4 Action Strategy Card' }
       };
       const cfg = targetMap[reportKind];
       if (!cfg || !cfg.el) return;
@@ -12026,6 +12383,22 @@
           renderDetail(cachedRenderCtx.data, cachedRenderCtx.isR);
           await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
         }
+      } else if ((reportKind === 'pulse' || reportKind === 'pulse_table') && dailyPayloadData) {
+        const curLim = tableRowLimits['pulse_rows'] || TABLE_PAGE_SIZE;
+        if (curLim < PNG_MAX_AUTO_ROWS) {
+          restoreLim = { key: 'pulse_rows', prev: curLim, kind: 'pulse', capped: false };
+          tableRowLimits['pulse_rows'] = PNG_MAX_AUTO_ROWS;
+          renderDailyPulseReport();
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
+      } else if (reportKind === 'daily' && dailyPayloadData) {
+        const curLim = tableRowLimits['daily_rows'] || TABLE_PAGE_SIZE;
+        if (curLim < PNG_MAX_AUTO_ROWS) {
+          restoreLim = { key: 'daily_rows', prev: curLim, kind: 'daily', capped: false };
+          tableRowLimits['daily_rows'] = PNG_MAX_AUTO_ROWS;
+          renderDailyMonitor();
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
       }
       try {
         const canvas = await captureElementFullCanvas(targetEl, { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' });
@@ -12039,6 +12412,8 @@
         tableRowLimits[restoreLim.key] = restoreLim.prev;
         if (restoreLim.kind === 'boprogress' && cachedRenderCtx) renderBoProgressMatrix(cachedRenderCtx.data);
         else if (restoreLim.kind === 'detail' && cachedRenderCtx) renderDetail(cachedRenderCtx.data, cachedRenderCtx.isR);
+        else if (restoreLim.kind === 'pulse') renderDailyPulseReport();
+        else if (restoreLim.kind === 'daily') renderDailyMonitor();
       }
       if (btn) { btn.disabled=false; btn.innerHTML = orig; }
     }
@@ -13773,6 +14148,336 @@
       return `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • ${esc(oCat)} Executive Performance Report Card (${isBO?'SDBU':'DBU'})</div><div class="pc-banner-title">${esc(rec.poName)} ${formatOfficeTypeBadge(rec.officeType)} ${isAnu?'<span class="anubandh-seal">★ ANUBANDH</span>':(isBpc?'<span class="otype-tag otype-bpc" style="margin-left:6px;vertical-align:middle;">Excluded from Anubandh</span>':'')}</div><div class="pc-banner-sub">Office ID: ${esc(rec.officeId)} • ${esc(rec.division)} → ${esc(pcOffUnitLbl)} • ${dateStr}</div></div><div class="pc-office-pills">${pcOffPillsHtml}</div></div><div class="pc-body"><div class="pc-metric-grid ${!isBO?'dbu-pc-3col':''}">${tilesHtml}</div>${chartsBlock}</div>${includeFooter ? `<div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer • Campaign: 01.11.2026 – 31.03.2027</span><span>Generated: ${dateStr}</span></div>` : ''}`;
     }
 
+    /* ==================== EXECUTIVE SINGLE-A4 ACTION STRATEGY BRIEF (DIVISION / DBU / SDBU) ==================== */
+    let _strategyLastBriefText = '';
+    let _strategyUserCustomized = false;
+
+    function syncStrategySelectorsWithDashboard() {
+      const stStr = document.getElementById('stStream');
+      const stDiv = document.getElementById('stDivision');
+      const stSub = document.getElementById('stSubDivision');
+      if (!stStr || !stDiv) return;
+      if (!_strategyUserCustomized) {
+        stStr.value = (reportType === 'BO') ? 'BO' : 'HOSO';
+        const mainDiv = getSelectedDiv();
+        stDiv.value = (mainDiv && [...stDiv.options].some(o => o.value === mainDiv)) ? mainDiv : 'region';
+        populateStrategySubDivisions();
+        const mainSub = document.getElementById('fSubDivision')?.value || '';
+        if (mainSub && stSub && [...stSub.options].some(o => o.value === mainSub)) stSub.value = mainSub;
+      } else {
+        populateStrategySubDivisions();
+      }
+    }
+
+    function populateStrategySubDivisions() {
+      const isBO = (document.getElementById('stStream')?.value === 'BO');
+      const div = document.getElementById('stDivision')?.value || 'region';
+      const subEl = document.getElementById('stSubDivision');
+      const lblEl = document.getElementById('lblStSub');
+      if (!subEl) return;
+      const unitSing = isBO ? 'Sub-Division' : 'DBU Team';
+      const unitPlur = isBO ? 'Sub-Divisions' : 'DBU Teams';
+      if (lblEl) lblEl.textContent = `3. ${unitSing} (Optional)`;
+      const prev = subEl.value;
+      if (div === 'region') {
+        subEl.innerHTML = `<option value="">All ${unitPlur} (Ajmer Region)</option>`;
+        subEl.disabled = true;
+      } else {
+        subEl.disabled = false;
+        const mapRef = getActiveSubMap(isBO);
+        const opts = mapRef[div] || [];
+        subEl.innerHTML = `<option value="">All ${unitPlur} (${opts.length})</option>` + opts.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+        if (prev && opts.includes(prev)) subEl.value = prev;
+      }
+    }
+
+    function onStrategyStreamChange() {
+      _strategyUserCustomized = true;
+      populateStrategySubDivisions();
+      renderStrategyCard();
+    }
+
+    function onStrategyDivisionChange() {
+      _strategyUserCustomized = true;
+      populateStrategySubDivisions();
+      renderStrategyCard();
+    }
+
+    function fmtStrategySegGap(r, seg, isBO) {
+      const t = (isBO && seg.key === 'm1') ? 100 : (r[seg.key + 'Tgt'] || 0);
+      const a = r[seg.key + 'Ach'] || 0;
+      const gap = Math.max(0, t - a);
+      if (gap <= 0) return '';
+      if (seg.isRupee) return `${seg.short}: ₹${fmt(gap)}`;
+      return `${seg.short}: ${fmt(gap)}`;
+    }
+
+    function renderStrategyCard() {
+      const sheet = document.getElementById('strategyCardSheet');
+      if (!sheet) return;
+      const isBO = (document.getElementById('stStream')?.value === 'BO');
+      const div = document.getElementById('stDivision')?.value || 'region';
+      const isRegion = (div === 'region');
+      const sub = isRegion ? '' : (document.getElementById('stSubDivision')?.value || '');
+      const sc = isBO ? BO_SCHEMA : PO_SCHEMA;
+      const mandSc = getMandatorySchema(sc);
+      const totalMand = mandSc.length;
+
+      const pool = (isBO ? boLiveRecords : poLiveRecords).filter(r =>
+        (isRegion || normDiv(r.division) === normDiv(div)) &&
+        (isRegion || !sub || normSub(r.subDivision) === normSub(sub))
+      );
+
+      // Eligible offices for Anubandh badge (DBU excludes BPC from Anubandh count, while BPC revenue stays in scope totals)
+      const bpcPool = isBO ? [] : pool.filter(r => isBpcOffice(r));
+      const eligible = isBO ? pool : pool.filter(r => !isBpcOffice(r));
+      const totStats = sumStats(pool, false, sc);
+      const dateStr = new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+      const scopeTitle = isRegion ? 'Ajmer Region (All 9 Divisions)' : (sub ? `${sub} (${div.replace(/\s*Division$/i,'')})` : div);
+      const roleHead = isRegion ? 'Regional Review (PMG Office)' : (sub ? (isBO ? 'SDI / ASP (Sub-Division Head)' : 'DBU Team Lead / Postmaster') : 'Divisional Head (SSPO / SPO)');
+
+      // Classify every eligible office into 4 operational tiers
+      const analyzed = eligible.map(r => {
+        const metSegs = [];
+        const pendSegs = [];
+        mandSc.forEach(s => {
+          if (isSegmentAchieved(r, s.key)) metSegs.push(s);
+          else pendSegs.push(s);
+        });
+        const met = metSegs.length;
+        const avgPct = getOfficeCappedAvgPct(r, sc);
+        const totConn = isBO ? getBoTotalConnections(r) : 0;
+        const totalAchRaw = mandSc.reduce((acc, s) => acc + (r[s.key + 'Ach'] || 0), 0);
+        const isAnu = (met >= totalMand);
+        // Near-to-Anubandh criteria: DBU = 2/3 met OR (1/3 met & avg >= 68%); SDBU = >=5/7 met OR >=360/500 connections
+        const isNear = !isAnu && (isBO ? (met >= 5 || totConn >= 360) : (met >= 2 || (met === 1 && avgPct >= 68)));
+        // Zero / Non-Starter criteria: DBU = 0/3 met & (totalAchRaw === 0 || avgPct < 10); SDBU = 0/7 met & totConn < 25
+        const isZero = !isAnu && !isNear && (isBO ? (met === 0 && totConn < 25) : (met === 0 && (totalAchRaw <= 0 || avgPct < 10)));
+        return { r, met, pendSegs, avgPct, totConn, totalAchRaw, isAnu, isNear, isZero };
+      });
+
+      const anuList  = analyzed.filter(x => x.isAnu);
+      const nearList = analyzed.filter(x => x.isNear).sort((a, b) => b.met - a.met || (isBO ? b.totConn - a.totConn : b.avgPct - a.avgPct) || a.r.poName.localeCompare(b.r.poName));
+      const zeroList = analyzed.filter(x => x.isZero).sort((a, b) => (isBO ? a.totConn - b.totConn : a.avgPct - b.avgPct) || a.r.poName.localeCompare(b.r.poName));
+      const midList  = analyzed.filter(x => !x.isAnu && !x.isNear && !x.isZero);
+
+      const totalElig = eligible.length;
+      const anuPct = pct(anuList.length, totalElig);
+      const nearPct = pct(nearList.length, totalElig);
+      const zeroPct = pct(zeroList.length, totalElig);
+
+      // Rank mandatory segments from strongest to weakest
+      const segPerf = mandSc.map(s => {
+        const tgt = totStats[s.key + 'Tgt'] || 0;
+        const ach = totStats[s.key + 'Ach'] || 0;
+        const p = pct(ach, tgt);
+        const metCnt = totStats[s.key + 'Cnt'] || 0;
+        const pendCnt = Math.max(0, totalElig - metCnt);
+        const nearBlkCnt = nearList.filter(x => x.pendSegs.some(ps => ps.key === s.key)).length;
+        return { s, tgt, ach, pend: Math.max(0, tgt - ach), p, metCnt, pendCnt, nearBlkCnt };
+      });
+      const segByPctDesc = [...segPerf].sort((a, b) => b.p - a.p);
+      const segByPctAsc  = [...segPerf].sort((a, b) => a.p - b.p);
+      const bestSeg = segByPctDesc[0];
+      const secondBest = segByPctDesc[1];
+      const worstSeg = segByPctAsc[0];
+      const secondWorst = segByPctAsc[1];
+      const topBlocker = [...segPerf].sort((a, b) => b.nearBlkCnt - a.nearBlkCnt || a.p - b.p)[0];
+
+      // Group comparison (Top performing Division or DBU Team / Sub-Division inside current scope)
+      let topUnitNote = '';
+      if (!sub) {
+        const grpMap = {};
+        pool.forEach(r => {
+          const k = isRegion ? r.division : r.subDivision;
+          if (!grpMap[k]) grpMap[k] = [];
+          grpMap[k].push(r);
+        });
+        const grpArr = Object.keys(grpMap).map(k => {
+          const b = sumStats(grpMap[k], false, sc);
+          return { name: k, avg: getBucketAvgPct(b, sc), anu: b.anubandh, den: isBO ? b.pos : b.anuPos };
+        }).sort((a, b) => b.avg - a.avg || b.anu - a.anu);
+        if (grpArr.length > 1) {
+          const topG = grpArr[0], lowG = grpArr[grpArr.length - 1];
+          topUnitNote = ` Within this scope, <strong>${esc(topG.name)}</strong> leads the pace at <strong>${topG.avg.toFixed(1)}%</strong> overall (${topG.anu}/${topG.den} Anubandh), whereas <strong>${esc(lowG.name)}</strong> (${lowG.avg.toFixed(1)}%, ${lowG.anu}/${lowG.den} Anubandh) requires immediate handholding and closer supervisory follow-up.`;
+        }
+      }
+
+      const bpcNarrative = (!isBO && bpcPool.length > 0)
+        ? ` Additionally, <strong>${bpcPool.length} BPC unit${bpcPool.length > 1 ? 's' : ''}</strong> contributed <strong>₹${fmt(bpcPool.reduce((a, r) => a + (r.m1Ach || 0), 0))}</strong> to the ${isRegion ? 'Regional' : (sub ? 'DBU Team' : 'Divisional')} Total Revenue pool (excluded from the ${totalElig}-office Anubandh denominator).`
+        : '';
+
+      // Section 1 Narrative: Where Work Is Done
+      const overallAvgPct = getBucketAvgPct(totStats, sc);
+      const sec1Para = `As of <strong>${dateStr}</strong>, <strong>${esc(scopeTitle)}</strong> under <strong>${isBO ? 'SDBU (BOs)' : 'DBU (HOs / SOs)'}</strong> has achieved an overall mandatory segment average of <strong>${overallAvgPct.toFixed(1)}%</strong>, with <strong>${anuList.length} out of ${totalElig} eligible offices (${anuPct.toFixed(1)}%)</strong> already earning the prestigious <strong>★ Anubandh Badge</strong>. Momentum is strongest in <strong>${esc(bestSeg.s.label)}</strong> at <strong>${bestSeg.p.toFixed(1)}%</strong> (${fmtVal(bestSeg.ach, bestSeg.s)} achieved; <strong>${bestSeg.metCnt}/${totalElig}</strong> offices at 100%)${secondBest ? `, followed by <strong>${esc(secondBest.s.label)}</strong> at <strong>${secondBest.p.toFixed(1)}%</strong> (${secondBest.metCnt}/${totalElig} offices at 100%)` : ''}.${topUnitNote}${bpcNarrative}`;
+
+      // Section 2 Narrative: Special Focus & Core Bottlenecks
+      const sec2Para = `The single biggest bottleneck preventing under-working offices from qualifying for the Anubandh Badge is <strong>${esc(worstSeg.s.label)}</strong>, which currently stands at <strong>${worstSeg.p.toFixed(1)}%</strong> with a pending balance of <strong>${fmtVal(worstSeg.pend, worstSeg.s)}</strong> and <strong>${worstSeg.pendCnt} offices</strong> yet to cross 100%.${secondWorst && secondWorst.s.key !== worstSeg.s.key ? ` The second major pressure area is <strong>${esc(secondWorst.s.label)}</strong> at <strong>${secondWorst.p.toFixed(1)}%</strong> (${secondWorst.pendCnt} offices pending; gap of <strong>${fmtVal(secondWorst.pend, secondWorst.s)}</strong>).` : ''} ${isBO ? 'Since a BO must reach 100% across all 7 mandatory segments (500 connections) to earn the Anubandh Badge, closing these lagging segments must take priority over further over-achievement in already-completed heads.' : 'Because an HO/SO earns the Anubandh Badge only on achieving ≥100% in all 3 mandatory pillars simultaneously, daily review must shift from surplus heads directly onto these deficit pillars.'}`;
+
+      // Section 3 Narrative: Fast-Track Near-to-Anubandh (Quick Wins)
+      const nearShow = nearList.slice(0, 8);
+      const sec3Para = nearList.length > 0
+        ? `A high-impact pool of <strong>${nearList.length} offices (${nearPct.toFixed(1)}%)</strong> is standing right at the doorstep of the Anubandh Badge${isBO ? ' (5–6 of 7 mandatory segments met or ≥360/500 connections)' : ' (2 of 3 mandatory segments already met, or 1/3 met with ≥68% overall progress)'}. Among these near-Anubandh offices, <strong>${esc(topBlocker.s.label)}</strong> is the primary finishing hurdle blocking <strong>${topBlocker.nearBlkCnt} office${topBlocker.nearBlkCnt === 1 ? '' : 's'}</strong>. Converting this priority batch within the next <strong>7–15 days</strong> via targeted daily micro-targets and focused customer mobilization will lift ${isRegion ? 'Ajmer Region' : esc(sub || div)} from <strong>${anuList.length}</strong> to <strong>${anuList.length + nearList.length} Anubandh offices (${pct(anuList.length + nearList.length, totalElig).toFixed(1)}%)</strong> at the earliest.`
+        : (anuList.length === totalElig && totalElig > 0
+            ? `Outstanding performance! All <strong>${totalElig} eligible offices</strong> in <strong>${esc(scopeTitle)}</strong> have already achieved the <strong>★ Anubandh Badge</strong>. Focus now shifts to sustaining service quality and supporting neighboring units.`
+            : `Currently no offices sit in the final doorstep band (${isBO ? '5–6/7 segments' : '2/3 segments'}). Immediate strategy is to push the top <strong>${Math.min(10, midList.length)}</strong> mid-progress offices across their first ${isBO ? '4–5' : '2'} segments rapidly so a strong Quick-Win pipeline builds up this week.`);
+
+      const nearCalloutsHtml = nearShow.length ? `<div class="st-callout-grid">${nearShow.map(x => {
+        const gaps = x.pendSegs.slice(0, 2).map(ps => fmtStrategySegGap(x.r, ps, isBO)).filter(Boolean).join(' • ');
+        const tag = isBO ? `${x.met}/7 (${fmtConn(x.totConn)}c)` : `${x.met}/3`;
+        return `<div class="st-callout-item"><span class="st-callout-name" title="${esc(x.r.poName)} (${esc(x.r.subDivision)})">${esc(x.r.poName)} <span style="color:#64748b;font-weight:600;">[${tag}]</span></span><span class="st-callout-gap">Needs ${esc(gaps || 'final push')}</span></div>`;
+      }).join('')}</div>${nearList.length > nearShow.length ? `<div style="font-family:'Roboto',sans-serif;font-size:10.5px;color:#92400e;font-weight:700;margin-top:4px;">+ ${nearList.length - nearShow.length} additional near-Anubandh offices ready for conversion (see Office Progress tab).</div>` : ''}` : '';
+
+      // Section 4 Narrative: Immediate Activation of Non-Working / Zero-Progress Offices
+      const zeroShow = zeroList.slice(0, 8);
+      const sec4Para = zeroList.length > 0
+        ? `Urgent supervisory intervention is needed for <strong>${zeroList.length} zero / non-starter office${zeroList.length === 1 ? '' : 's'} (${zeroPct.toFixed(1)}%)</strong> ${isBO ? 'having under 25 connections and 0/7 segments achieved' : 'having 0/3 segments achieved and negligible (<10%) or nil progress'}. These units are currently dragging down overall ${isRegion ? 'regional' : 'unit'} achievement and risk falling permanently behind schedule. Starting tomorrow morning, the <strong>${roleHead}</strong> must initiate <strong>one-on-one morning verification calls</strong>, verify CBS/Darpan/CSI login or staffing bottlenecks on the ground, and enforce a mandatory <strong>7-day starter quota</strong> (${isBO ? 'minimum 25 connections across POSB, IPPB & PO Booking within 7 days' : 'daily counter booking in Mails/Parcel plus minimum 2 net POSB additions per working day'}) to ensure zero inactive offices remain by next week.`
+        : `Encouraging discipline across the ground force: <strong>zero completely inactive / non-starter offices</strong> remain in <strong>${esc(scopeTitle)}</strong>. Every office has commenced measurable progress; supervisory focus should now remain firmly on accelerating the <strong>${midList.length} mid-progress offices</strong> and closing the <strong>${nearList.length} Quick-Win offices</strong>.`;
+
+      const zeroCalloutsHtml = zeroShow.length ? `<div class="st-callout-grid">${zeroShow.map(x => {
+        const subShort = isRegion ? x.r.division.replace(/\s*Division$/i, '') : fmtSubShort(x.r.subDivision);
+        const statTxt = isBO ? `${fmtConn(x.totConn)}/500c (0/7)` : `${x.avgPct.toFixed(1)}% (0/3)`;
+        return `<div class="st-callout-item"><span class="st-callout-name" title="${esc(x.r.poName)}">${esc(x.r.poName)} <span style="color:#64748b;font-weight:600;">(${esc(subShort)})</span></span><span class="st-callout-gap">${esc(statTxt)}</span></div>`;
+      }).join('')}</div>${zeroList.length > zeroShow.length ? `<div style="font-family:'Roboto',sans-serif;font-size:10.5px;color:#991b1b;font-weight:700;margin-top:4px;">+ ${zeroList.length - zeroShow.length} more inactive offices requiring immediate activation today.</div>` : ''}` : '';
+
+      // Section 5: 3 Crisp Strategic Directives
+      const dir1 = nearList.length > 0
+        ? `<strong>1. 7-Day Quick-Win Conversion Drive:</strong> Assign dedicated daily follow-up to the <strong>${nearList.length} near-Anubandh offices</strong>—focusing strictly on their remaining 1–2 deficit segments (primarily <strong>${esc(topBlocker.s.label)}</strong>)—to unlock immediate ★ Anubandh badges and boost team morale.`
+        : `<strong>1. Build the Quick-Win Pipeline:</strong> Push the top <strong>${Math.min(10, midList.length)}</strong> mid-progress offices to cross 100% in <strong>${esc(bestSeg.s.label)}</strong> and <strong>${esc(worstSeg.s.label)}</strong> this week so they enter the final doorstep band.`;
+      const dir2 = zeroList.length > 0
+        ? `<strong>2. Zero-Tolerance Non-Starter Activation:</strong> Conduct direct physical/telephonic verification of all <strong>${zeroList.length} non-working offices</strong> within 48 hours, resolve technical/login hurdles immediately, and track daily starter output via the <em>Daily Pulse</em> tab until every office records active daily progress.`
+        : `<strong>2. Sustain 100% Office Participation:</strong> Maintain daily morning pulse monitoring so no active office slips into zero-output days, keeping all <strong>${midList.length}</strong> mid-progress units steadily advancing.`;
+      const dir3 = `<strong>3. Focused Campaign on Lagging Segment (${esc(worstSeg.s.short)}):</strong> Dedicate two special campaign days this week specifically to <strong>${esc(worstSeg.s.label)}</strong> (currently ${worstSeg.p.toFixed(1)}%, gap of ${fmtVal(worstSeg.pend, worstSeg.s)})${secondWorst && secondWorst.s.key !== worstSeg.s.key ? ` alongside <strong>${esc(secondWorst.s.label)}</strong> (${secondWorst.p.toFixed(1)}%)` : ''}, reviewing office-level shortfalls every evening against the <em>Office Progress</em> matrix.`;
+
+      // Compact Segment Health Strip
+      const segStripHtml = segPerf.map(sp => {
+        const cls = sp.p >= 100 ? 'ok' : (sp.p >= 50 ? 'mid' : 'low');
+        return `<span class="st-seg-chip ${cls}">${sp.s.icon} ${esc(sp.s.short)}: ${sp.p.toFixed(1)}% (${sp.metCnt}/${totalElig})</span>`;
+      }).join('');
+
+      sheet.innerHTML = `
+        <div>
+          <div class="st-sheet-top-bar"></div>
+          <div class="st-memo-head ${isBO ? 'st-head-sdbu' : ''}">
+            <div>
+              <div class="st-memo-kicker">India Post • Office of the Postmaster General, Southern Region, Ajmer</div>
+              <div class="st-memo-title">Anubandh Action Strategy Brief — ${esc(scopeTitle)}</div>
+              <div class="st-memo-sub">Stream: <strong>${isBO ? 'SDBU (Branch Post Offices)' : 'DBU (Head & Sub Post Offices)'}</strong> • Review Focus: <strong>${esc(roleHead)}</strong> • Eligible Offices: <strong>${fmt(totalElig)}</strong>${bpcPool.length ? ` (+${bpcPool.length} BPC)` : ''}</div>
+            </div>
+            <div class="st-memo-badge-col">
+              <span class="st-memo-pill">SINGLE-PAGE A4 BRIEF</span>
+              <span class="st-memo-date">As on ${dateStr}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="st-pulse-grid">
+          <div class="st-pulse-box sp-anu"><div class="st-pulse-lbl">★ Anubandh Achieved</div><div class="st-pulse-val">${fmt(anuList.length)} / ${fmt(totalElig)}</div><div class="st-pulse-sub">${anuPct.toFixed(1)}% Qualified</div></div>
+          <div class="st-pulse-box sp-near"><div class="st-pulse-lbl">🔥 Near Anubandh</div><div class="st-pulse-val">${fmt(nearList.length)}</div><div class="st-pulse-sub">Fast-Track Quick Wins</div></div>
+          <div class="st-pulse-box sp-mid"><div class="st-pulse-lbl">⚡ Mid-Progress</div><div class="st-pulse-val">${fmt(midList.length)}</div><div class="st-pulse-sub">Segment Acceleration</div></div>
+          <div class="st-pulse-box sp-zero"><div class="st-pulse-lbl">🚨 Zero / Non-Starters</div><div class="st-pulse-val">${fmt(zeroList.length)}</div><div class="st-pulse-sub">Start Immediately</div></div>
+        </div>
+
+        <div class="st-sec sec-done">
+          <div class="st-sec-title"><span>1. Executive Snapshot — Areas Where Work Is Done</span><span>Overall Avg: ${overallAvgPct.toFixed(1)}%</span></div>
+          <p class="st-para">${sec1Para}</p>
+        </div>
+
+        <div class="st-sec sec-focus">
+          <div class="st-sec-title"><span>2. Priority Focus Areas &amp; Primary Bottleneck Analysis</span><span>Key Gap: ${esc(worstSeg.s.short)} (${worstSeg.p.toFixed(1)}%)</span></div>
+          <p class="st-para">${sec2Para}</p>
+          <div class="st-seg-pills">${segStripHtml}</div>
+        </div>
+
+        <div class="st-sec sec-near">
+          <div class="st-sec-title"><span>3. Fast-Track Strategy — Converting Near-to-Anubandh Offices Early</span><span>${fmt(nearList.length)} Quick-Win Offices</span></div>
+          <p class="st-para">${sec3Para}</p>
+          ${nearCalloutsHtml}
+        </div>
+
+        <div class="st-sec sec-zero">
+          <div class="st-sec-title"><span>4. Immediate Activation Plan — Zero / Non-Working Offices</span><span>${fmt(zeroList.length)} Offices Need Start</span></div>
+          <p class="st-para">${sec4Para}</p>
+          ${zeroCalloutsHtml}
+        </div>
+
+        <div class="st-sec sec-plan">
+          <div class="st-sec-title"><span>5. 15-Day Execution Roadmap for ${esc(roleHead)}</span><span>Target: Early Anubandh Badge</span></div>
+          <ul class="st-roadmap-list">
+            <li>${dir1}</li>
+            <li>${dir2}</li>
+            <li>${dir3}</li>
+          </ul>
+        </div>
+
+        <div class="st-sheet-footer">
+          <span>Anubandh Campaign (01.11.2026 – 31.03.2027) • Southern Region, Ajmer</span>
+          <span>Live Strategy Brief • ${dateStr}</span>
+        </div>`;
+
+      // Prepare crisp plain-text WhatsApp Executive Brief
+      const nearNames = nearShow.slice(0, 5).map(x => `• ${x.r.poName} (${isBO ? x.met+'/7' : x.met+'/3'}): Needs ${x.pendSegs.slice(0,2).map(ps => fmtStrategySegGap(x.r, ps, isBO)).filter(Boolean).join(', ')}`).join('\n');
+      const zeroNames = zeroShow.slice(0, 5).map(x => `• ${x.r.poName} (${isBO ? fmtConn(x.totConn)+'c' : x.avgPct.toFixed(1)+'%'})`).join('\n');
+      _strategyLastBriefText = `*ANUBANDH ACTION STRATEGY BRIEF — ${scopeTitle}* (${isBO ? 'SDBU / BOs' : 'DBU / HOs-SOs'})\nDate: ${dateStr}\n\n*1. Readiness Summary:*\n★ Anubandh Achieved: ${anuList.length}/${totalElig} (${anuPct.toFixed(1)}%)\n🔥 Near Anubandh (Quick Wins): ${nearList.length}\n⚡ Mid-Progress: ${midList.length}\n🚨 Non-Starters (Immediate Start): ${zeroList.length}\n\n*2. Strength vs Bottleneck:*\n✅ Strongest: ${bestSeg.s.label} (${bestSeg.p.toFixed(1)}%)\n🎯 Main Focus Needed: ${worstSeg.s.label} (${worstSeg.p.toFixed(1)}% — ${worstSeg.pendCnt} off. pending)\n\n*3. Fast-Track Near-to-Anubandh Offices (${nearList.length}):*\n${nearNames || '• Push top mid-progress offices across deficit segments.'}\n\n*4. Immediate Activation — Non-Starters (${zeroList.length}):*\n${zeroNames || '• Zero completely inactive offices — sustain daily momentum!'}\n\n_Office of the PMG, Southern Region, Ajmer_`;
+    }
+
+    async function captureStrategyCardPNG() {
+      if (typeof html2canvas === 'undefined') return alert('Screenshot library loading...');
+      const sheet = document.getElementById('strategyCardSheet');
+      if (!sheet) return;
+      const btn = document.getElementById('btnStrategySnap'), orig = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.innerHTML = IC_SPIN_SVG; }
+      try {
+        const canvas = await captureElementFullCanvas(sheet, { backgroundColor: '#ffffff', minWidth: 820 });
+        const st = document.getElementById('stStream')?.value === 'BO' ? 'SDBU' : 'DBU';
+        const d = document.getElementById('stDivision')?.value || 'Ajmer_Region';
+        const s = document.getElementById('stSubDivision')?.value || '';
+        const fn = `Anubandh_Strategy_A4_${st}_${(s || d).replace(/[^a-zA-Z0-9]+/g, '_')}.png`;
+        downloadCanvasPng(canvas, fn);
+        showStatus('Single-Page A4 Strategy Card HD Screenshot saved!', 'success', 3200);
+      } catch (e) {
+        showStatus('Screenshot failed: ' + e.message, 'error');
+      }
+      if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+    }
+
+    function printStrategyCardA4() {
+      const sheet = document.getElementById('strategyCardSheet');
+      if (!sheet || !sheet.innerHTML.trim()) return;
+      const w = window.open('', '_blank', 'width=900,height=1120');
+      if (!w) { window.print(); return; }
+      const st = document.getElementById('stStream')?.value === 'BO' ? 'SDBU' : 'DBU';
+      const d = document.getElementById('stDivision')?.value || 'Ajmer Region';
+      const s = document.getElementById('stSubDivision')?.value || '';
+      const title = `Anubandh Strategy Brief (${st}) — ${s || d}`;
+      const styleTag = document.querySelector('head style');
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+        <style>${styleTag ? styleTag.innerHTML : ''}
+          @page { size: A4 portrait; margin: 7mm; }
+          html, body { margin: 0 !important; padding: 0 !important; background: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+          #strategyCardSheet { width: 100% !important; max-width: 100% !important; min-height: auto !important; border: none !important; box-shadow: none !important; padding: 4px 6px !important; gap: 8px !important; }
+          .st-para, .st-roadmap-list li { font-size: 11.4px !important; line-height: 1.38 !important; }
+          .st-sec { padding: 7px 11px !important; page-break-inside: avoid; }
+          .st-pulse-val { font-size: 16px !important; }
+        </style></head><body><div id="strategyCardSheet">${sheet.innerHTML}</div></body></html>`);
+      w.document.close();
+      setTimeout(() => { w.focus(); w.print(); }, 450);
+    }
+
+    function copyStrategyWhatsApp() {
+      if (!_strategyLastBriefText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(_strategyLastBriefText).then(() => {
+          showStatus('WhatsApp Strategy Brief copied to clipboard!', 'success', 2600);
+        }).catch(() => {
+          prompt('Copy Strategy Brief:', _strategyLastBriefText);
+        });
+      } else {
+        prompt('Copy Strategy Brief:', _strategyLastBriefText);
+      }
+    }
+
     function renderPerfCard() {
       const _pcCvCheck = document.getElementById('perfCardCanvas');
       const _rfdEl = document.getElementById('reportFilterDrawer');
@@ -14312,34 +15017,128 @@
         else { downloadCanvasPng(canvas,fn); btn.disabled=false; btn.innerHTML = orig; }
       } catch(e) { btn.disabled=false; btn.innerHTML = orig; }
     }
+    function resolveCssVarsInSvgStr(svgText) {
+      if (!svgText || !svgText.includes('var(')) return svgText;
+      const cs = getComputedStyle(document.body);
+      return svgText.replace(/var\((--[a-zA-Z0-9_-]+)(?:,\s*([^)]+))?\)/g, (m, vName, fallback) => {
+        const val = (cs.getPropertyValue(vName) || '').trim();
+        return val || (fallback ? fallback.trim() : '#111827');
+      });
+    }
+
+    async function rasterizeCloneSvgs(cloneRoot, liveRoot) {
+      const cloneSvgs = Array.from(cloneRoot.querySelectorAll('svg'));
+      if (!cloneSvgs.length) return;
+      const liveSvgs = liveRoot ? Array.from(liveRoot.querySelectorAll('svg')) : [];
+      const serializer = new XMLSerializer();
+
+      await Promise.all(cloneSvgs.map(async (svg, idx) => {
+        try {
+          if (svg.closest('.no-print')) return;
+          const vb = svg.viewBox && svg.viewBox.baseVal;
+          const vbW = (vb && vb.width > 0) ? vb.width : 0;
+          const vbH = (vb && vb.height > 0) ? vb.height : 0;
+          const attrW = parseFloat(svg.getAttribute('width')) || 0;
+          const attrH = parseFloat(svg.getAttribute('height')) || 0;
+          const liveRect = (liveSvgs[idx] && liveSvgs[idx].getBoundingClientRect) ? liveSvgs[idx].getBoundingClientRect() : null;
+          const cloneRect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null;
+
+          // Determine true full unclipped pixel size (never shrink wide charts!)
+          let w = 0, h = 0;
+          if (vbW >= 240 && vbH > 0) {
+            w = Math.ceil(Math.max(vbW, (liveRect && liveRect.width > vbW) ? liveRect.width : 0));
+            h = Math.ceil(w * (vbH / vbW));
+          } else {
+            w = Math.ceil(Math.max(vbW, attrW, (liveRect ? liveRect.width : 0), (cloneRect ? cloneRect.width : 0)));
+            h = Math.ceil(Math.max(vbH, attrH, (liveRect ? liveRect.height : 0), (cloneRect ? cloneRect.height : 0)));
+          }
+          if (w < 24 || h < 18) return;
+
+          // Prepare self-contained SVG clone with resolved CSS variables & explicit dimensions
+          const workSvg = svg.cloneNode(true);
+          workSvg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+          workSvg.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
+          workSvg.setAttribute('width', String(w));
+          workSvg.setAttribute('height', String(h));
+          if (!workSvg.getAttribute('viewBox') && vbW > 0 && vbH > 0) {
+            workSvg.setAttribute('viewBox', `0 0 ${vbW} ${vbH}`);
+          }
+          workSvg.style.width = w + 'px';
+          workSvg.style.height = h + 'px';
+          workSvg.style.maxWidth = 'none';
+          workSvg.style.overflow = 'visible';
+
+          let rawXml = serializer.serializeToString(workSvg);
+          rawXml = resolveCssVarsInSvgStr(rawXml);
+
+          const blob = new Blob([rawXml], { type: 'image/svg+xml;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          try {
+            const img = await new Promise((resolve, reject) => {
+              const im = new Image();
+              im.onload = () => resolve(im);
+              im.onerror = reject;
+              im.src = url;
+            });
+            const dpr = (w > 1800 || h > 1400) ? 1.5 : 2;
+            const cvs = document.createElement('canvas');
+            cvs.width = Math.max(1, Math.round(w * dpr));
+            cvs.height = Math.max(1, Math.round(h * dpr));
+            const ctx2 = cvs.getContext('2d');
+            if (ctx2) {
+              ctx2.scale(dpr, dpr);
+              ctx2.drawImage(img, 0, 0, w, h);
+              const pngImg = document.createElement('img');
+              pngImg.src = cvs.toDataURL('image/png');
+              pngImg.width = w;
+              pngImg.height = h;
+              pngImg.setAttribute('data-svg-raster', '1');
+              pngImg.style.cssText = `display:block;width:${w}px;min-width:${w}px;max-width:none;height:${h}px;margin:0 auto;`;
+              if (svg.parentNode) svg.parentNode.replaceChild(pngImg, svg);
+            }
+          } finally {
+            URL.revokeObjectURL(url);
+          }
+        } catch (err) {
+          const vb = svg.viewBox && svg.viewBox.baseVal;
+          if (vb && vb.width >= 240 && vb.height > 0) {
+            svg.setAttribute('width', String(Math.ceil(vb.width)));
+            svg.setAttribute('height', String(Math.ceil(vb.height)));
+            svg.style.width = Math.ceil(vb.width) + 'px';
+            svg.style.height = Math.ceil(vb.height) + 'px';
+          }
+        }
+      }));
+    }
+
     async function captureElementFullCanvas(targetEl, opts) {
       opts = opts || {};
       const expandVertical = (opts.expandVertical !== false);
       const bgColor = opts.backgroundColor || (isDarkMode() ? '#0f172a' : '#ffffff');
 
-      // Measure true natural width from live element + all wide inner tables & SVGs
+      // Measure true natural unclipped width from live element + all wide inner tables & SVGs
       let desiredW = Math.ceil(Math.max(targetEl.offsetWidth || 0, targetEl.scrollWidth || 0, opts.minWidth || 0));
       targetEl.querySelectorAll('table').forEach(t => {
-        desiredW = Math.max(desiredW, Math.ceil(t.scrollWidth + 28));
+        desiredW = Math.max(desiredW, Math.ceil(t.scrollWidth + 36));
       });
       targetEl.querySelectorAll('svg').forEach(svg => {
         const vb = svg.viewBox && svg.viewBox.baseVal;
         const vbW = (vb && vb.width) ? vb.width : (parseFloat(svg.getAttribute('width')) || 0);
-        if (vbW >= 260) desiredW = Math.max(desiredW, Math.ceil(vbW + 44));
+        if (vbW >= 240) desiredW = Math.max(desiredW, Math.ceil(vbW + 52));
         const sw = svg.scrollWidth || 0;
-        if (sw >= 260) desiredW = Math.max(desiredW, Math.ceil(sw + 44));
+        if (sw >= 240) desiredW = Math.max(desiredW, Math.ceil(sw + 52));
       });
-      targetEl.querySelectorAll('.table-wrap, .chart-3d-scroll, .svg-chart-box, .pend-top-table-wrap').forEach(wEl => {
-        desiredW = Math.max(desiredW, Math.ceil(wEl.scrollWidth + 32));
+      targetEl.querySelectorAll('.table-wrap, .chart-3d-scroll, .svg-chart-box, .pend-top-table-wrap, .pc-seg-tbl-scroll, .pulse-chart-pane, .pulse-table-subcard').forEach(wEl => {
+        desiredW = Math.max(desiredW, Math.ceil(wEl.scrollWidth + 36));
       });
 
-      // Build an off-screen clone hidden behind #dashBgLayer (zero screen flicker, full unclipped layout)
+      // Build an off-screen clone isolated at (0,0) behind #dashBgLayer (zero screen flicker, full unclipped layout)
       const host = document.createElement('div');
       host.setAttribute('data-capture-host', '1');
-      host.style.cssText = 'position:absolute;left:0;top:0;z-index:-50;pointer-events:none;overflow:visible;width:max-content;max-width:none;height:auto;margin:0;padding:0;';
+      host.style.cssText = 'position:absolute;left:0;top:0;z-index:-999;pointer-events:none;overflow:visible;width:max-content;max-width:none;height:auto;margin:0;padding:0;background:transparent;';
 
-      // Preserve parent ID/class context so scoped CSS (e.g. #standardReportsWrap, #sahastraveerSection, #viewBoProgress) applies identically
-      const ctxIds = ['standardReportsWrap', 'sahastraveerSection', 'svDetailModal', 'groupDetailModal', 'viewSummary', 'viewPulse', 'viewDaily', 'viewCount', 'viewConn', 'viewBoMonitor', 'viewBoProgress', 'viewSegMonitor', 'viewDetail', 'viewChartView'];
+      // Preserve parent ID context so scoped CSS applies identically
+      const ctxIds = ['standardReportsWrap', 'sahastraveerSection', 'svDetailModal', 'groupDetailModal', 'viewSummary', 'viewPulse', 'viewDaily', 'viewCount', 'viewConn', 'viewBoMonitor', 'viewBoProgress', 'viewSegMonitor', 'viewDetail', 'viewChartView', 'viewPerfCard', 'viewStrategy'];
       let mountPoint = host;
       ctxIds.forEach(cid => {
         const anc = targetEl.closest('#' + cid);
@@ -14355,10 +15154,13 @@
       const clone = targetEl.cloneNode(true);
       clone.classList.remove('hidden', 'fs-live-active');
       clone.classList.add('capture-exporting');
-      clone.querySelectorAll('.no-print, .load-more-row').forEach(n => n.remove());
+      clone.querySelectorAll('.no-print, .load-more-row, .rfd-drawer').forEach(n => n.remove());
 
+      // Reset any active full-screen/card zoom transforms on the clone so screenshots are always crisp 100% HD!
       clone.style.setProperty('position', 'static', 'important');
       clone.style.setProperty('margin', '0', 'important');
+      clone.style.setProperty('zoom', '1', 'important');
+      clone.style.setProperty('transform', 'none', 'important');
       clone.style.setProperty('box-sizing', 'border-box', 'important');
       clone.style.setProperty('width', desiredW + 'px', 'important');
       clone.style.setProperty('min-width', desiredW + 'px', 'important');
@@ -14369,14 +15171,23 @@
         clone.style.setProperty('height', 'auto', 'important');
       }
 
-      // Un-clip ALL inner scroll/overflow containers (using !important & removing .has-vscroll/.fs-live-active) so complete tables are captured!
-      clone.querySelectorAll('.table-wrap, .has-vscroll, .fs-live-active, .fs-report-body, .chart-3d-scroll, .svg-chart-box, .lb-scroll-box, .pend-top-table-wrap, .table-card, .sv-table-card, .chart-card, .line-chart-card, .slab-group-block, .modal').forEach(el => {
+      // Un-clip ALL inner scroll/overflow/chart/card containers so ZERO chart or table pixels are ever cropped!
+      const unclipSel = [
+        '.table-wrap', '.has-vscroll', '.no-vscroll', '.fs-live-active', '.fs-report-body',
+        '.chart-3d-scroll', '.svg-chart-box', '.lb-scroll-box', '.pend-top-table-wrap',
+        '.table-card', '.sv-table-card', '.chart-card', '.line-chart-card', '.slab-group-block',
+        '.modal', '.pulse-chart-pane', '.pulse-table-subcard', '.pulse-charts-dual',
+        '.pc-chart-box', '.pc-seg-group-card', '.pc-seg-tbl-scroll', '.pc-charts-suite',
+        '.office-modal-pc-wrap', '#perfCardCanvas', '#perfCardZoomStage', '#strategyCardSheet', '.st-a4-stage', '#lbDualWrap'
+      ].join(', ');
+      clone.querySelectorAll(unclipSel).forEach(el => {
         el.classList.remove('has-vscroll', 'fs-live-active');
         el.style.setProperty('overflow', 'visible', 'important');
         el.style.setProperty('overflow-x', 'visible', 'important');
         el.style.setProperty('overflow-y', 'visible', 'important');
         el.style.setProperty('max-width', 'none', 'important');
-        el.style.setProperty('width', 'auto', 'important');
+        el.style.setProperty('zoom', '1', 'important');
+        el.style.setProperty('transform', 'none', 'important');
         if (expandVertical) {
           el.style.setProperty('max-height', 'none', 'important');
           el.style.setProperty('height', 'auto', 'important');
@@ -14385,44 +15196,36 @@
         el.scrollTop = 0;
       });
 
-      // Expand wide tables & fix chart SVGs to explicit pixel dimensions matching their viewBox
+      // Expand wide tables cleanly & clear any temporary Full-Screen zoom inline fontSize
       clone.querySelectorAll('table').forEach(t => {
+        t.style.fontSize = '';
         t.style.width = '100%';
         t.style.minWidth = 'max-content';
-      });
-      clone.querySelectorAll('svg').forEach(svg => {
-        const vb = svg.viewBox && svg.viewBox.baseVal;
-        const vbW = (vb && vb.width) ? vb.width : (parseFloat(svg.getAttribute('width')) || 0);
-        const vbH = (vb && vb.height) ? vb.height : (parseFloat(svg.getAttribute('height')) || 0);
-        if (vbW >= 260 && vbH > 0) {
-          const pw = Math.ceil(vbW), ph = Math.ceil(vbH);
-          svg.setAttribute('width', String(pw));
-          svg.setAttribute('height', String(ph));
-          svg.style.width = pw + 'px';
-          svg.style.minWidth = pw + 'px';
-          svg.style.maxWidth = 'none';
-          svg.style.height = ph + 'px';
-          svg.style.display = 'block';
-          svg.style.margin = '0 auto';
-        }
       });
 
       mountPoint.appendChild(clone);
       document.body.appendChild(host);
 
       try {
-        // Re-measure true laid-out dimensions after expansion
+        // Rasterize ALL inline SVGs (Daily Pulse 7-day, 4-week combo, sparklines, 3D cylinders, line charts, gauges) via browser native engine!
+        await rasterizeCloneSvgs(clone, targetEl);
+
+        // Allow 1 layout frame after image replacement so heights & widths settle accurately
+        await new Promise(r => requestAnimationFrame(r));
+
+        // Re-measure true laid-out dimensions after SVG rasterization & unclipping
         let finalW = Math.ceil(Math.max(clone.scrollWidth, clone.offsetWidth, desiredW));
-        clone.querySelectorAll('table, svg').forEach(el => {
+        clone.querySelectorAll('table, img[data-svg-raster="1"], svg').forEach(el => {
           const r = el.getBoundingClientRect();
           const sw = Math.max(el.scrollWidth || 0, Math.ceil(r.width || 0));
-          if (sw + 28 > finalW) finalW = Math.ceil(sw + 28);
+          if (sw + 32 > finalW) finalW = Math.ceil(sw + 32);
         });
-        clone.style.width = finalW + 'px';
-        clone.style.minWidth = finalW + 'px';
+        clone.style.setProperty('width', finalW + 'px', 'important');
+        clone.style.setProperty('min-width', finalW + 'px', 'important');
+        await new Promise(r => requestAnimationFrame(r));
         const finalH = Math.ceil(Math.max(clone.scrollHeight, clone.offsetHeight));
 
-        // Smart HD scale: crisp 2x for normal tables, gracefully adapts for very tall full-table captures without producing blank PNGs!
+        // Smart HD scale: crisp 2x for normal reports, gracefully adapts for ultra-tall tables without blank PNGs
         const isMobCap = isMobileDevice();
         const maxDim = isMobCap ? 10000 : 24000;
         const maxPixels = isMobCap ? 15500000 : 42000000;
@@ -14438,24 +15241,32 @@
           backgroundColor: bgColor,
           width: finalW,
           height: finalH,
-          windowWidth: Math.max(finalW + 100, window.innerWidth),
-          windowHeight: Math.max(finalH + 100, window.innerHeight),
+          windowWidth: Math.max(finalW + 120, window.innerWidth),
+          windowHeight: Math.max(finalH + 120, window.innerHeight),
           x: 0,
           y: 0,
           scrollX: 0,
           scrollY: 0,
           onclone: (clonedDoc) => {
             clonedDoc.documentElement.style.overflow = 'visible';
+            clonedDoc.documentElement.scrollTop = 0;
+            clonedDoc.documentElement.scrollLeft = 0;
             clonedDoc.body.style.overflow = 'visible';
             clonedDoc.body.style.overflowX = 'visible';
             clonedDoc.body.style.width = (finalW + 120) + 'px';
             clonedDoc.body.style.maxWidth = 'none';
             clonedDoc.body.style.margin = '0';
             clonedDoc.body.style.padding = '0';
+            clonedDoc.body.style.background = bgColor;
+            clonedDoc.body.scrollTop = 0;
+            clonedDoc.body.scrollLeft = 0;
             const cHost = clonedDoc.querySelector('[data-capture-host="1"]');
             if (cHost) {
+              Array.from(clonedDoc.body.children).forEach(ch => {
+                if (ch !== cHost) ch.style.display = 'none';
+              });
               cHost.style.zIndex = '99999';
-              cHost.style.position = 'absolute';
+              cHost.style.position = 'relative';
               cHost.style.left = '0px';
               cHost.style.top = '0px';
             }
@@ -14630,8 +15441,8 @@
       const dock = document.querySelector('#floatingPillDock .floating-pill-bar');
       if (!dock) return;
       const orderIds = isBO
-        ? ['tabSummary', 'tabPulse', 'tabDaily', 'tabBoProgress', 'tabConn', 'tabBoMonitor', 'tabSegMonitor', 'tabCount', 'tabChartView', 'tabPerfCard']
-        : ['tabSummary', 'tabPulse', 'tabDaily', 'tabBoProgress', 'tabCount', 'tabSegMonitor', 'tabChartView', 'tabDetail', 'tabPerfCard'];
+        ? ['tabSummary', 'tabPulse', 'tabDaily', 'tabBoProgress', 'tabConn', 'tabBoMonitor', 'tabSegMonitor', 'tabCount', 'tabChartView', 'tabPerfCard', 'tabStrategy']
+        : ['tabSummary', 'tabPulse', 'tabDaily', 'tabBoProgress', 'tabCount', 'tabSegMonitor', 'tabChartView', 'tabDetail', 'tabPerfCard', 'tabStrategy'];
       orderIds.forEach(id => {
         const el = document.getElementById(id);
         if (el) dock.appendChild(el);
@@ -14650,21 +15461,26 @@
     function switchTab(tab) {
       if (fsLivePortal) closeFullScreenReport();
       if (typeof closeReportFilterDrawer === 'function') closeReportFilterDrawer(true);
-      activeTab = tab; const isC = tab==='perfcard', isCv = tab==='chartview';
-      document.getElementById('standardReportsWrap').classList.toggle('hidden', isC);
+      activeTab = tab; const isC = tab==='perfcard', isSt = tab==='strategy', isCv = tab==='chartview';
+      document.getElementById('standardReportsWrap').classList.toggle('hidden', isC || isSt);
       document.getElementById('viewPerfCard').classList.toggle('hidden', !isC);
+      const stEl = document.getElementById('viewStrategy');
+      if (stEl) stEl.classList.toggle('hidden', !isSt);
       ['Summary','Pulse','Daily','Count','Conn','BoMonitor','BoProgress','SegMonitor','Detail'].forEach(n => { const k = n.toLowerCase(); document.getElementById('view'+n).classList.toggle('hidden', isCv || tab!==k); document.getElementById('tab'+n).classList.toggle('active', tab===k); });
       const cvEl = document.getElementById('viewChartView');
       if (cvEl) cvEl.classList.toggle('hidden', !isCv);
       document.getElementById('tabChartView').classList.toggle('active', isCv);
       document.getElementById('tabPerfCard').classList.toggle('active', isC);
+      const tSt = document.getElementById('tabStrategy');
+      if (tSt) tSt.classList.toggle('active', isSt);
       if (isC) populatePcSubDivisions();
+      if (isSt) syncStrategySelectorsWithDashboard();
       syncReportDrillBackBars();
       if (_tabRenderRaf) cancelAnimationFrame(_tabRenderRaf);
       _tabRenderRaf = requestAnimationFrame(() => { _tabRenderRaf = 0; renderActiveTab(); });
       const dock = document.getElementById('floatingPillDock');
       if (dock && dock.classList.contains('is-hanging')) {
-        const target = isC ? document.getElementById('viewPerfCard') : document.getElementById('standardReportsWrap');
+        const target = isC ? document.getElementById('viewPerfCard') : (isSt ? document.getElementById('viewStrategy') : document.getElementById('standardReportsWrap'));
         if (target) {
           const y = target.getBoundingClientRect().top + window.scrollY - (dock.offsetHeight + 18);
           if (window.scrollY > y + 20) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
@@ -14776,6 +15592,7 @@
         barchart:   { el: document.querySelector('#viewChartView .bar-chart-section'), titleEl: 'barChartHeading', allowStream: true, isChart: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
         linechart:  { el: document.querySelector('#viewChartView .line-chart-card'), titleEl: 'lineChartHeading', allowStream: true, isChart: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
         perfcard:   { el: document.getElementById('viewPerfCard'), titleEl: null, titleText: 'Executive Performance Report Card', allowStream: false, sub: () => `${document.getElementById('pcDivision')?.value === 'region' ? 'Ajmer Region' : (document.getElementById('pcSubDivision')?.value || document.getElementById('pcDivision')?.value || currentScopeText)} • ${currentPeriodText}` },
+        strategy:   { el: document.getElementById('strategyCardSheet'), titleEl: null, titleText: 'Anubandh Single-Page A4 Action Strategy Brief', allowStream: false, sub: () => { const st = document.getElementById('stStream')?.value === 'BO' ? 'SDBU (BOs)' : 'DBU (HOs / SOs)'; const d = document.getElementById('stDivision')?.value || 'region'; const s = document.getElementById('stSubDivision')?.value || ''; return `${st} • ${d === 'region' ? 'Ajmer Region (All 9 Divisions)' : (s ? d + ' → ' + s : d)}`; } },
         pc_7day:    { el: document.getElementById('pcChart7DayBox'), titleEl: null, titleText: 'Last 7 Working Days Progress Chart', allowStream: false, isChart: true, isPcSub: true, pcBoxId: 'pcChart7DayBox', sub: () => `Performance Report Card • ${getCompactScopeLabel('pc') || 'Ajmer Region'} • ${currentPeriodText}` },
         pc_weekly:  { el: document.getElementById('pcChartWeeklyBox'), titleEl: null, titleText: 'Week-wise Performance Trend Chart', allowStream: false, isChart: true, isPcSub: true, pcBoxId: 'pcChartWeeklyBox', sub: () => `Performance Report Card • ${getCompactScopeLabel('pc') || 'Ajmer Region'} • ${currentPeriodText}` },
         pc_monthly: { el: document.getElementById('pcChartMonthlyBox'), titleEl: null, titleText: 'Month-wise Performance Trend Chart', allowStream: false, isChart: true, isPcSub: true, pcBoxId: 'pcChartMonthlyBox', sub: () => `Performance Report Card • ${getCompactScopeLabel('pc') || 'Ajmer Region'} • ${currentPeriodText}` },
@@ -14794,6 +15611,15 @@
       if (_fsMutObs) { _fsMutObs.disconnect(); _fsMutObs = null; }
       if (body) {
         body.querySelectorAll('table').forEach(t => { t.style.fontSize = ''; });
+        ['perfCardCanvas', 'strategyCardSheet', 'lbDualWrap'].forEach(zid => {
+          const zel = document.getElementById(zid);
+          if (zel && body.contains(zel)) {
+            zel.style.zoom = '';
+            zel.style.transform = '';
+            zel.style.width = '';
+            zel.style.transformOrigin = '';
+          }
+        });
         body.querySelectorAll('svg[data-fs-sized="1"]').forEach(s => {
           s.style.width = s.dataset.origW || '';
           s.style.minWidth = s.dataset.origMinW || '';
@@ -14824,6 +15650,27 @@
       fsLivePortal = null;
     }
 
+    function applyBoxZoom(el, zoomPct) {
+      if (!el) return;
+      const z = zoomPct / 100;
+      if (zoomPct === 100) {
+        el.style.zoom = '';
+        el.style.transform = '';
+        el.style.width = '';
+        el.style.transformOrigin = '';
+      } else if ('zoom' in el.style && !/firefox/i.test(navigator.userAgent)) {
+        el.style.transform = '';
+        el.style.width = '';
+        el.style.transformOrigin = '';
+        el.style.zoom = z.toFixed(2);
+      } else {
+        el.style.zoom = '';
+        el.style.transformOrigin = 'top left';
+        el.style.transform = `scale(${z.toFixed(2)})`;
+        el.style.width = `${(100 / z).toFixed(1)}%`;
+      }
+    }
+
     function applyFsLiveScaling() {
       const body = document.getElementById('fsReportBody');
       if (!body || !fsLivePortal) return;
@@ -14831,12 +15678,15 @@
       const z = fsCurrentZoom / 100;
 
       if (fsCurrentSourceKey === 'perfcard') {
-        const cv = document.getElementById('perfCardCanvas');
-        if (cv) {
-          if (fsCurrentZoom === 100) { cv.style.zoom = ''; cv.style.transform = ''; cv.style.width = ''; }
-          else if ('zoom' in cv.style && !/firefox/i.test(navigator.userAgent)) { cv.style.transform = ''; cv.style.width = ''; cv.style.zoom = z.toFixed(2); }
-          else { cv.style.zoom = ''; cv.style.transformOrigin = 'top left'; cv.style.transform = `scale(${z.toFixed(2)})`; cv.style.width = `${(100 / z).toFixed(1)}%`; }
-        }
+        applyBoxZoom(document.getElementById('perfCardCanvas'), fsCurrentZoom);
+        return;
+      }
+      if (fsCurrentSourceKey === 'strategy') {
+        applyBoxZoom(document.getElementById('strategyCardSheet'), fsCurrentZoom);
+        return;
+      }
+      if (fsCurrentSourceKey === 'lb') {
+        applyBoxZoom(document.getElementById('lbDualWrap'), fsCurrentZoom);
         return;
       }
 
@@ -14845,7 +15695,7 @@
           t.style.fontSize = fsCurrentZoom === 100 ? '' : (16.5 * z).toFixed(1) + 'px';
         });
       }
-      if (isChartFs) {
+      if (isChartFs || fsCurrentSourceKey === 'pulse' || fsCurrentSourceKey === 'daily') {
         body.querySelectorAll('.chart-3d-scroll svg').forEach(svg => {
           if (!svg.dataset.fsSized) {
             svg.dataset.origW = svg.style.width || '';
@@ -15024,6 +15874,22 @@
           renderDetail(cachedRenderCtx.data, cachedRenderCtx.isR);
           await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
         }
+      } else if ((fsCurrentSourceKey === 'pulse' || fsCurrentSourceKey === 'pulse_table') && dailyPayloadData) {
+        const curLim = tableRowLimits['pulse_rows'] || TABLE_PAGE_SIZE;
+        if (curLim < PNG_MAX_AUTO_ROWS) {
+          restoreLim = { key: 'pulse_rows', prev: curLim, kind: 'pulse' };
+          tableRowLimits['pulse_rows'] = PNG_MAX_AUTO_ROWS;
+          renderDailyPulseReport();
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
+      } else if (fsCurrentSourceKey === 'daily' && dailyPayloadData) {
+        const curLim = tableRowLimits['daily_rows'] || TABLE_PAGE_SIZE;
+        if (curLim < PNG_MAX_AUTO_ROWS) {
+          restoreLim = { key: 'daily_rows', prev: curLim, kind: 'daily' };
+          tableRowLimits['daily_rows'] = PNG_MAX_AUTO_ROWS;
+          renderDailyMonitor();
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
       }
       try {
         const canvas = await captureElementFullCanvas(targetEl, { backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff' });
@@ -15036,6 +15902,8 @@
         tableRowLimits[restoreLim.key] = restoreLim.prev;
         if (restoreLim.kind === 'boprogress' && cachedRenderCtx) renderBoProgressMatrix(cachedRenderCtx.data);
         else if (restoreLim.kind === 'detail' && cachedRenderCtx) renderDetail(cachedRenderCtx.data, cachedRenderCtx.isR);
+        else if (restoreLim.kind === 'pulse') renderDailyPulseReport();
+        else if (restoreLim.kind === 'daily') renderDailyMonitor();
       }
       if (btn) { btn.disabled = false; btn.innerHTML = orig; }
     }
@@ -15301,12 +16169,13 @@
       });
     }
 
-    function refreshDailyMonitor(forceFresh) {
-      if (dailyLoading) return;
-      if (typeof google === 'undefined' || !google.script || !google.script.run) { renderDailyMonitor(); return; }
+    function refreshDailyMonitor(forceFresh, doneCb) {
+      if (dailyLoading && !forceFresh) { if (doneCb) doneCb(); return; }
+      if (typeof google === 'undefined' || !google.script || !google.script.run) { renderDailyMonitor(); if (doneCb) doneCb(); return; }
       dailyLoading = true;
       if (!dailyPayloadData) {
-        document.getElementById('dailyWeekBanner').innerHTML = '<div style="padding:14px;text-align:center;color:var(--muted);font-weight:700;">Loading rolling 7 working days data...</div>';
+        const dwb = document.getElementById('dailyWeekBanner');
+        if (dwb) dwb.innerHTML = '<div style="padding:14px;text-align:center;color:var(--muted);font-weight:700;">Loading rolling 7 working days data...</div>';
       }
       google.script.run
         .withSuccessHandler(res => {
@@ -15319,12 +16188,15 @@
           }
           renderAllDailyConsumers();
           if (forceFresh) showStatus('Rolling 7 working days refreshed!', 'success', 2500);
+          if (doneCb) doneCb();
         })
         .withFailureHandler(e => {
           dailyLoading = false;
           if (!dailyPayloadData) {
-            document.getElementById('dailyWeekBanner').innerHTML = `<div style="padding:14px;text-align:center;color:var(--red);font-weight:700;">Could not load day-wise data: ${esc(e && e.message ? e.message : 'Server busy')}</div>`;
+            const dwb = document.getElementById('dailyWeekBanner');
+            if (dwb) dwb.innerHTML = `<div style="padding:14px;text-align:center;color:var(--red);font-weight:700;">Could not load day-wise data: ${esc(e && e.message ? e.message : 'Server busy')}</div>`;
           }
+          if (doneCb) doneCb();
         })
         .getDailyData(Boolean(forceFresh));
     }
@@ -16104,8 +16976,8 @@
         const figShort = fmtPulseCompactFig(c.perWkVal, activePill);
         // Anchor per-week figure cleanly near the bottom inside the bar (or right on bar base) so line above never cuts it!
         const lblY = bh >= 24 ? (baseY - 7) : (baseY - bh - 5);
-        const lblFill = bh >= 24 ? '#ffffff' : barStroke;
-        const lblStroke = bh >= 24 ? 'rgba(15,23,42,0.55)' : (dark ? '#0f172a' : '#ffffff');
+        const lblFill = dark ? '#f8fafc' : '#000000';
+        const lblStroke = dark ? '#0f172a' : 'rgba(255,255,255,0.92)';
         return `<g>
           <title>${esc(c.lbl)} — Per-Week: ${esc(figFull)} | Cumulative: ${c.cumPct.toFixed(1)}%</title>
           <rect x="${bx.toFixed(1)}" y="${c.by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="rgba(${barRgb},${op})" stroke="${barStroke}" stroke-width="1.4"/>
@@ -16171,11 +17043,11 @@
         const op = (0.34 + (n > 1 ? (i / (n - 1)) * 0.44 : 0.4)).toFixed(2);
         const figTxt = fmtPulseCompactFig(c.perWkVal, activePill);
         const barTxtY = baseY - 3.5;
-        const barTxtFill = c.bh >= 14 ? '#ffffff' : (dark ? '#fecaca' : barStroke);
-        const barTxtStroke = c.bh >= 14 ? 'rgba(15,23,42,0.62)' : (dark ? '#0f172a' : '#ffffff');
+        const barTxtFill = dark ? '#f8fafc' : '#000000';
+        const barTxtStroke = dark ? '#0f172a' : 'rgba(255,255,255,0.94)';
         return `<g>
           <rect x="${(c.cx - barW / 2).toFixed(1)}" y="${c.by.toFixed(1)}" width="${barW.toFixed(1)}" height="${c.bh.toFixed(1)}" rx="3" fill="rgba(${barRgb},${op})" stroke="${barStroke}" stroke-width="1"/>
-          <text x="${c.cx.toFixed(1)}" y="${barTxtY.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="8.2" font-weight="800" fill="${barTxtFill}" stroke="${barTxtStroke}" stroke-width="2" paint-order="stroke">${esc(figTxt)}</text>
+          <text x="${c.cx.toFixed(1)}" y="${barTxtY.toFixed(1)}" text-anchor="middle" font-family="'Roboto',sans-serif" font-size="8.6" font-weight="900" fill="${barTxtFill}" stroke="${barTxtStroke}" stroke-width="2.4" paint-order="stroke">${esc(figTxt)}</text>
         </g>`;
       }).join('');
 
@@ -16384,7 +17256,7 @@
       const pillsHtml = pillList.map(p =>
         `<button class="pill-chip ${p.key === dailyMetricKey ? 'active' : ''}" onclick="setDailyMetricKey('${p.key}')">${esc(p.short)}</button>`
       ).join('');
-      ['pulseSegPills', 'pulse7DaySegPills', 'pulse4WkSegPills', 'pulseTableSegPills'].forEach(pid => {
+      ['pulseSegPills', 'pulseTableSegPills'].forEach(pid => {
         const el = document.getElementById(pid);
         if (el) el.innerHTML = pillsHtml;
       });
