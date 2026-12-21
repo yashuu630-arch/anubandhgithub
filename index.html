@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v58-BoAndDbuProgressBigNumsSortCleanSubDiv -->
+  <!-- v60-DbuDivDirectOffices-InlineBackToPreviousView -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7164,6 +7164,324 @@
       background: linear-gradient(180deg, #475569, #334155) !important;
       color: #fde68a !important;
     }
+    /* ============================================================================
+       v59: DBU/SDBU OFFICE PROGRESS ALIGNMENT, UNIVERSAL REPORT VISIBILITY,
+       FULL UNCLIPPED SCREENSHOTS, SINGLE FULL-SCREEN HEADING & CLEAN PERIOD FILTER
+       ============================================================================ */
+
+    /* 1A. Clean Column Alignment & Widths for DBU Office Progress & SDBU BO Progress */
+    #tableBoProgress thead tr.single-head th {
+      max-width: none !important;
+      white-space: normal;
+      vertical-align: middle;
+    }
+    #tableBoProgress.bp-dbu-mode {
+      table-layout: fixed;
+      width: 100%;
+    }
+    #tableBoProgress th.bp-col-idx,
+    #tableBoProgress td.bp-col-idx {
+      width: 52px;
+      min-width: 46px;
+      max-width: 58px;
+      text-align: center !important;
+    }
+    #tableBoProgress.bp-dbu-mode th.bp-col-name,
+    #tableBoProgress.bp-dbu-mode td.bp-col-name {
+      width: 22%;
+      min-width: 185px;
+      max-width: 260px;
+      white-space: normal;
+      word-break: break-word;
+    }
+    #tableBoProgress.bp-sdbu-mode th.bp-col-name,
+    #tableBoProgress.bp-sdbu-mode td.bp-col-name {
+      width: 195px;
+      min-width: 165px;
+      max-width: 225px;
+      white-space: normal;
+      word-break: break-word;
+    }
+    #tableBoProgress th.bp-col-div,
+    #tableBoProgress td.bp-col-div {
+      width: 118px;
+      min-width: 104px;
+      max-width: 140px;
+      white-space: normal;
+    }
+    #tableBoProgress th.bp-col-sub,
+    #tableBoProgress td.bp-col-sub {
+      width: 145px;
+      min-width: 118px;
+      max-width: 175px;
+      white-space: normal;
+    }
+    #tableBoProgress.bp-dbu-mode th.bp-col-seg,
+    #tableBoProgress.bp-dbu-mode td.bp-col-seg {
+      width: 17.5%;
+      min-width: 168px;
+    }
+    #tableBoProgress.bp-sdbu-mode th.bp-col-seg,
+    #tableBoProgress.bp-sdbu-mode td.bp-col-seg {
+      min-width: 122px;
+    }
+    #tableBoProgress th.bp-col-comp,
+    #tableBoProgress td.bp-col-comp {
+      width: 146px;
+      min-width: 132px;
+      max-width: 165px;
+      text-align: center !important;
+    }
+    .bp-office-cell-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+    }
+    .bp-office-cell-inner .po-link {
+      min-width: 0;
+      flex: 1;
+      line-height: 1.25;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .bp-office-cell-inner .otype-tag {
+      flex-shrink: 0;
+    }
+    @media (max-width: 960px) {
+      #tableBoProgress.bp-dbu-mode {
+        table-layout: auto;
+        width: max-content;
+        min-width: 100%;
+      }
+      #tableBoProgress.bp-dbu-mode th.bp-col-name,
+      #tableBoProgress.bp-dbu-mode td.bp-col-name {
+        width: 185px;
+        min-width: 155px;
+        max-width: 205px;
+      }
+    }
+
+    /* 1B. Universal Report Table Visibility & Header Readability Polish */
+    #standardReportsWrap thead tr.single-head th,
+    #standardReportsWrap thead tr.sub-row th,
+    #standardReportsWrap thead tr.grp-row th {
+      max-width: none;
+      line-height: 1.24;
+      vertical-align: middle;
+    }
+    #standardReportsWrap tbody td {
+      vertical-align: middle;
+    }
+    #viewBoMonitor table th:first-child,
+    #viewBoMonitor table td:first-child,
+    #viewSegMonitor table th:first-child,
+    #viewSegMonitor table td:first-child {
+      width: 48px;
+      min-width: 44px;
+      text-align: center;
+    }
+    #viewBoMonitor table td:nth-child(2),
+    #viewSegMonitor table td:nth-child(2),
+    #tableDetail tbody td:first-child {
+      min-width: 168px;
+      max-width: 245px;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    /* 3. Unclipped Full-Table Screenshots — Override !important Scroll Heights Safely */
+    .capture-exporting,
+    .capture-exporting .table-wrap,
+    .capture-exporting .table-wrap.has-vscroll,
+    .capture-exporting .table-wrap.no-vscroll,
+    .capture-exporting .fs-live-active,
+    .capture-exporting .fs-live-active .table-wrap,
+    .capture-exporting .fs-report-body,
+    .capture-exporting .lb-scroll-box,
+    .capture-exporting .chart-3d-scroll,
+    .capture-exporting .svg-chart-box,
+    .capture-exporting .pend-top-table-wrap,
+    .capture-exporting .modal.fs-modal-box {
+      max-height: none !important;
+      height: auto !important;
+      overflow: visible !important;
+      overflow-x: visible !important;
+      overflow-y: visible !important;
+      max-width: none !important;
+    }
+    .capture-exporting tbody tr {
+      content-visibility: visible !important;
+      contain: none !important;
+    }
+    .capture-exporting .load-more-row {
+      display: none !important;
+    }
+
+    /* 4. Single Clean Heading in Full Screen — Hide Duplicate Inner Bar Title While Keeping All Controls Live */
+    #fsReportBody > .fs-live-active > .report-bar > .report-bar-title,
+    #fsReportBody > .fs-live-active > .chart-title > span:first-child,
+    #fsReportBody > .fs-live-active > .lb-toolbar > .lb-toolbar-title,
+    #fsReportBody > .fs-live-active > .pulse-chart-pane-head > span:first-child,
+    #fsReportBody > .fs-live-active > .pulse-chart-pane-head > div:first-child > span:first-child,
+    #fsReportBody > .fs-live-active > .pc-chart-box-head > span:first-child {
+      display: none !important;
+    }
+    #fsReportBody > .fs-live-active > .report-bar,
+    #fsReportBody > .fs-live-active > .chart-title,
+    #fsReportBody > .fs-live-active > .lb-toolbar,
+    #fsReportBody > .fs-live-active > .pc-chart-box-head {
+      justify-content: flex-end;
+    }
+    #fsReportBody > .fs-live-active > .pulse-chart-pane-head {
+      justify-content: space-between;
+    }
+
+    /* 5. Clean Collapsible Performance Period Filter Grid (Live Mode vs Single Week vs Range) */
+    .week-filters.live-mode {
+      grid-template-columns: minmax(250px, 1.35fr) auto !important;
+      align-items: end;
+    }
+    .week-filters.single-week-mode {
+      grid-template-columns: 1fr 1fr auto !important;
+      align-items: end;
+    }
+    .week-filters.range-mode {
+      grid-template-columns: 1fr 1fr 1fr auto !important;
+      align-items: end;
+    }
+    @media (max-width: 720px) {
+      .week-filters.live-mode,
+      .week-filters.single-week-mode,
+      .week-filters.range-mode {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    /* ============================================================================
+       v60: INLINE DRILL-DOWN "GO TO PREVIOUS VIEW" BAR INSIDE REPORT TABLES
+       ============================================================================ */
+    .report-drill-back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6.5px 14px;
+      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 55%, #fff7ed 100%);
+      border-bottom: 1.5px solid #f59e0b;
+    }
+    body.bo-theme .report-drill-back-bar {
+      background: linear-gradient(90deg, #eff6ff 0%, #dbeafe 55%, #f0f9ff 100%);
+      border-bottom-color: #60a5fa;
+    }
+    body.dark-mode .report-drill-back-bar {
+      background: linear-gradient(90deg, rgba(69, 26, 3, 0.72), rgba(30, 41, 59, 0.88));
+      border-bottom-color: #d97706;
+    }
+    body.bo-theme.dark-mode .report-drill-back-bar {
+      background: linear-gradient(90deg, rgba(23, 37, 84, 0.78), rgba(15, 23, 42, 0.90));
+      border-bottom-color: #38bdf8;
+    }
+    .drill-back-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+    .btn-drill-prev {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4.5px 12px !important;
+      border-radius: 999px !important;
+      font-family: 'Inter', Cambria, sans-serif !important;
+      font-size: 12.8px !important;
+      font-weight: 800 !important;
+      background: linear-gradient(135deg, #991b1b, #7f1d1d) !important;
+      color: #fef9c3 !important;
+      border: 1.5px solid #fbbf24 !important;
+      box-shadow: 0 2px 7px rgba(127, 29, 29, 0.25) !important;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn-drill-prev:hover {
+      transform: translateX(-2px) !important;
+      filter: brightness(1.08);
+    }
+    body.bo-theme .btn-drill-prev {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a) !important;
+      color: #ffffff !important;
+      border-color: #93c5fd !important;
+      box-shadow: 0 2px 7px rgba(30, 58, 138, 0.28) !important;
+    }
+    .btn-drill-root {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px !important;
+      border-radius: 999px !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      background: rgba(255, 255, 255, 0.86) !important;
+      color: #78350f !important;
+      border: 1px solid #d97706 !important;
+      box-shadow: none !important;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-drill-root:hover {
+      background: #f59e0b !important;
+      color: #ffffff !important;
+      transform: none !important;
+    }
+    body.bo-theme .btn-drill-root {
+      color: #1e3a8a !important;
+      border-color: #3b82f6 !important;
+    }
+    body.bo-theme .btn-drill-root:hover {
+      background: #2563eb !important;
+      color: #ffffff !important;
+    }
+    .drill-crumb-trail {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-family: 'Inter', Cambria, sans-serif;
+      font-size: 12.8px;
+      font-weight: 700;
+      color: #451a03;
+    }
+    body.bo-theme .drill-crumb-trail { color: #1e3a8a; }
+    body.dark-mode .drill-crumb-trail { color: #fde68a; }
+    .drill-crumb-sep { color: #d97706; font-weight: 900; }
+    .drill-crumb-cur {
+      padding: 1.5px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(180, 83, 9, 0.30);
+    }
+    body.bo-theme .drill-crumb-cur { border-color: rgba(37, 99, 235, 0.30); }
+    body.dark-mode .drill-crumb-cur { background: rgba(15, 23, 42, 0.65); border-color: rgba(251, 191, 36, 0.35); }
+    .count-off-met {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 8px; border-radius: 6px;
+      background: #dcfce7; color: #15803d; border: 1px solid #86efac;
+      font-family: 'Roboto', sans-serif !important; font-size: 13.5px; font-weight: 800; white-space: nowrap;
+    }
+    .count-off-pend {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 8px; border-radius: 6px;
+      background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa;
+      font-family: 'Roboto', sans-serif !important; font-size: 13.5px; font-weight: 700; white-space: nowrap;
+    }
+    body.dark-mode .count-off-met { background: rgba(22, 163, 74, 0.25); color: #86efac; border-color: #22c55e; }
+    body.dark-mode .count-off-pend { background: rgba(234, 88, 12, 0.20); color: #fdba74; border-color: #c2410c; }
+    .capture-exporting .report-drill-back-bar { display: none !important; }
 
   </style>
 </head>
@@ -7374,12 +7692,12 @@
             <div class="filter-group"><label>2. Sub-Division Name</label><select id="fSubDivision" onchange="onSubDivisionChange()" disabled><option value="">All Sub Divisions</option></select></div>
             <div class="filter-group"><label for="fOfficeSearch">3. Office Name</label><div class="office-combo" id="officeCombo"><input type="hidden" id="fOfficeName" value=""><input type="text" id="fOfficeSearch" class="office-search-input" inputmode="search" placeholder="All Offices — Type to search..." autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="officeSearchList" onfocus="openOfficeCombo()" oninput="onOfficeSearchInput()" onkeydown="onOfficeSearchKeydown(event)"><button type="button" id="fOfficeClear" class="office-clear-btn hidden" title="Show All Offices" onclick="clearOfficeSelection(event)">✕</button><span class="office-combo-arrow" onclick="toggleOfficeCombo(event)">▾</span><div id="officeSearchList" class="office-dropdown hidden" role="listbox"></div></div></div>
           </div>
-          <div class="week-filters" id="weekFiltersRow">
-            <div class="filter-group"><label>4. Performance Period</label><select id="fPeriodMode" onchange="onPeriodModeChange()"><option value="live" selected>Live / Current Data</option><option value="single">Till Selected Week (Cumulative)</option><option value="standalone">Standalone Week Only (Per-Week)</option><option value="range">From – To Week Comparison</option></select></div>
-            <div class="filter-group" id="wrapSingleWeek"><label id="lblSingleWeek">Select Week (Latest 6 Weeks)</label><select id="fSingleWeek" onchange="onSingleWeekChange()" disabled><option value="">No weekly records saved yet</option></select></div>
+          <div class="week-filters live-mode" id="weekFiltersRow">
+            <div class="filter-group"><label>4. Performance Period</label><select id="fPeriodMode" onchange="onPeriodModeChange()"><option value="live" selected>Live / Current Data</option><option value="single">Till Selected Week (Cumulative)</option><option value="standalone">Standalone Week Only (Per-Week)</option><option value="range">From – To Week Comparison</option><option value="__load_archive__" id="optPeriodLoadArchive">📦 Load Older Archived Weeks (Drive)</option></select></div>
+            <div class="filter-group hidden" id="wrapSingleWeek"><label id="lblSingleWeek">Select Week (Latest 6 Weeks)</label><select id="fSingleWeek" onchange="onSingleWeekChange()" disabled><option value="">No weekly records saved yet</option></select></div>
             <div class="filter-group hidden" id="wrapFromWeek"><label>From Week (Baseline)</label><select id="fFromWeek" onchange="onRangeChange()"></select></div>
             <div class="filter-group hidden" id="wrapToWeek"><label>To Week (End Week)</label><select id="fToWeek" onchange="onRangeChange()"></select></div>
-            <div class="filter-group filter-refresh-cell"><button type="button" id="btnFilterLoadArchive" class="archive-side-key in-filter" data-arc-btn="1" onclick="toggleOlderWeeksArchive('filter')" title="Fetch older archived weeks from Google Drive for tables &amp; charts">📦 Older Weeks</button><button id="btnResetFilters" class="btn-reset-filters hidden" onclick="resetAllFilters()" title="Reset all filters to Ajmer Region (Live)">↺ Reset</button><button id="btnRefresh" class="btn-refresh-filter" onclick="manualRefresh()">↻ Refresh</button></div>
+            <div class="filter-group filter-refresh-cell"><button id="btnResetFilters" class="btn-reset-filters hidden" onclick="resetAllFilters()" title="Reset all filters to Ajmer Region (Live)">↺ Reset</button><button id="btnRefresh" class="btn-refresh-filter" onclick="manualRefresh()">↻ Refresh</button></div>
           </div>
           </div>
         </div>
@@ -7434,6 +7752,7 @@
           <div id="viewSummary">
             <div class="table-card">
               <div class="report-bar"><span class="report-bar-title" id="summaryReportTitle">Summary Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="chart-pills rep-lvl-toggle" data-rep-lvl><button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button></div><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_summary" data-tf-key="summary" onclick="toggleReportFilterDrawer('summary', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_summary"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('summary')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSummarySnap" onclick="captureReportPNG('summary','btnSummarySnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('summary')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('summary')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+              <div class="report-drill-back-bar hidden no-print" data-drill-bar="1"></div>
               <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
               <div class="table-wrap"><table id="tableSummary"><thead id="summaryHead"></thead><tbody id="summaryBody"></tbody><tfoot id="summaryFoot"></tfoot></table></div>
             </div>
@@ -7516,6 +7835,7 @@
                       <div class="report-bar-actions"><button type="button" class="btn-sync-ic act-icon-btn" onclick="refreshDailyMonitor(true)" title="Sync Latest Daily Data" aria-label="Sync Latest Daily Data"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></button><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('pulse_table')" title="Full Screen Daily Pulse Table" aria-label="Full Screen Daily Pulse Table"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnPulseTableSnap" onclick="captureReportPNG('pulse_table','btnPulseTableSnap')" title="Screenshot Table (PNG)" aria-label="Screenshot Table (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadPulseExcel()" title="Download Table Excel" aria-label="Download Table Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadPulsePDF('table')" title="Print / Save Table PDF" aria-label="Print / Save Table PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
                     </div>
                   </div>
+                  <div class="report-drill-back-bar hidden no-print" data-drill-bar="1"></div>
                   <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view 4-Week Combo Graph &amp; 7-Day Bars</div>
                   <div class="table-wrap"><table id="tablePulse"><thead id="pulseHead"></thead><tbody id="pulseBody"></tbody><tfoot id="pulseFoot"></tfoot></table></div>
                 </div>
@@ -7542,6 +7862,7 @@
                 <div id="dailyWeekBanner" class="daily-week-strip"></div>
                 <div id="dailyMiniChart" class="chart-3d-scroll" style="margin-top:8px;"></div>
               </div>
+              <div class="report-drill-back-bar hidden no-print" data-drill-bar="1"></div>
               <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all days (Mon – Sun)</div>
               <div class="table-wrap"><table id="tableDaily"><thead id="dailyHead"></thead><tbody id="dailyBody"></tbody><tfoot id="dailyFoot"></tfoot></table></div>
             </div>
@@ -7550,6 +7871,7 @@
           <!-- TAB 2: Offices Achieved -->
           <div id="viewCount" class="table-card hidden">
             <div class="report-bar"><span class="report-bar-title" id="countReportTitle">Offices Target Achieved Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="chart-pills rep-lvl-toggle" data-rep-lvl><button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button></div><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_count" data-tf-key="count" onclick="toggleReportFilterDrawer('count', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_count"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('count')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnCountSnap" onclick="captureReportPNG('count','btnCountSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('count')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('count')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+            <div class="report-drill-back-bar hidden no-print" data-drill-bar="1"></div>
             <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
             <div class="table-wrap"><table id="tableCount"><thead id="countHead"></thead><tbody id="countBody"></tbody><tfoot id="countFoot"></tfoot></table></div>
           </div>
@@ -7557,6 +7879,7 @@
           <!-- TAB 3: BO Connections Slab -->
           <div id="viewConn" class="table-card hidden">
             <div class="report-bar"><span class="report-bar-title" id="connReportTitle">BOs Connections Progress Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><div class="chart-pills rep-lvl-toggle" data-rep-lvl><button class="pill-chip active" data-lvl="div" onclick="setReportGroupLevel('div')">🏛️ Division-wise</button><button class="pill-chip" data-lvl="sub" onclick="setReportGroupLevel('sub')">📍 Sub-Division-wise</button></div><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_conn" data-tf-key="conn" onclick="toggleReportFilterDrawer('conn', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_conn"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('conn')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnConnSnap" onclick="captureReportPNG('conn','btnConnSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('conn')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('conn')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+            <div class="report-drill-back-bar hidden no-print" data-drill-bar="1"></div>
             <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
             <div class="table-wrap"><table id="tableConn"><thead id="connHead"></thead><tbody id="connBody"></tbody><tfoot id="connFoot"></tfoot></table></div>
           </div>
@@ -7565,6 +7888,7 @@
           <div id="viewBoMonitor" class="hidden">
             <div class="table-card" id="boMonitorCaptureArea">
               <div class="report-bar"><span class="report-bar-title" id="boMonitorTitle">📋 BOs Connection-Slab Monitoring Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_bomonitor" data-tf-key="bomonitor" onclick="toggleReportFilterDrawer('bomonitor', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_bomonitor"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('bomonitor')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnBoMonSnap" onclick="captureBoMonitorPNG()" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadBoMonitorExcel()" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadBoMonitorPDF()" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+              <div class="report-drill-back-bar hidden no-print" data-drill-bar="1"></div>
               <div style="padding:12px 14px;"><div id="boMonitorCards" class="slab-cards-grid"></div><div id="boMonitorSections"></div></div>
             </div>
           </div>
@@ -7578,6 +7902,7 @@
                 <div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('boprogress')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnBoProgSnap" onclick="captureReportPNG('boprogress','btnBoProgSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('boprogress')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('boprogress')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
               </div>
             </div>
+            <div class="report-drill-back-bar hidden no-print" data-drill-bar="1"></div>
             <div class="bp-quick-bar no-print">
               <div id="boProgressQuickPills" class="chart-pills"></div>
             </div>
@@ -7589,6 +7914,7 @@
           <div id="viewSegMonitor" class="hidden">
             <div class="table-card" id="segMonitorCaptureArea">
               <div class="report-bar"><span class="report-bar-title" id="segMonitorTitle">📑 Segment-wise Performance Monitor</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_segmonitor" data-tf-key="segmonitor" onclick="toggleReportFilterDrawer('segmonitor', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_segmonitor"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('segmonitor')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSegMonSnap" onclick="captureSegMonitorPNG()" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadSegMonitorExcel()" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadSegMonitorPDF()" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+              <div class="report-drill-back-bar hidden no-print" data-drill-bar="1"></div>
               <div style="padding:12px 14px;"><div id="segMonitorCards" class="seg-mon-grid"></div><div id="segMonitorSections"></div></div>
             </div>
           </div>
@@ -7596,6 +7922,7 @@
           <!-- TAB 5: Detailed -->
           <div id="viewDetail" class="table-card hidden">
             <div class="report-bar"><span class="report-bar-title" id="detailReportTitle">Detailed Offices Report</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_detail" data-tf-key="detail" onclick="toggleReportFilterDrawer('detail', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_detail"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('detail')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnDetailSnap" onclick="captureReportPNG('detail','btnDetailSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadReportExcel('detail')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadReportPDF('detail')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+            <div class="report-drill-back-bar hidden no-print" data-drill-bar="1"></div>
             <div class="table-wrap"><table id="tableDetail"><thead id="detailHead"></thead><tbody id="detailBody"></tbody></table></div>
           </div>
 
@@ -7766,6 +8093,7 @@
       <!-- TAB 2: All Sub-Divisions Report -->
       <div id="svViewSub" class="sv-table-card hidden">
         <div class="report-bar"><span class="report-bar-title" id="svSubTitle">All Sub-Divisions Sahastraveer Status</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_sv_sub" data-tf-key="sv_sub" onclick="toggleReportFilterDrawer('sv_sub', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_sv_sub"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('sv_sub')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSvSubSnap" onclick="captureSvReportPNG('sub','btnSvSubSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadSvReportExcel('sub')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadSvReportPDF('sub')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
+        <div class="report-drill-back-bar hidden no-print" data-sv-drill-bar="1"></div>
         <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
         <div class="table-wrap"><table id="svSubTable" class="sv-table sv-freeze-1"><thead id="svSubHead"></thead><tbody id="svSubBody"></tbody><tfoot id="svSubFoot"></tfoot></table></div>
       </div>
@@ -7801,6 +8129,7 @@
             <div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('sv_bo')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSvBoSnap" onclick="captureSvReportPNG('bo','btnSvBoSnap')" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadSvReportExcel('bo')" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadSvReportPDF('bo')" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div>
           </div>
         </div>
+        <div class="report-drill-back-bar hidden no-print" data-sv-drill-bar="1"></div>
         <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
         <div class="table-wrap"><table id="svBoTable" class="sv-table sv-freeze-2"><thead id="svBoHead"></thead><tbody id="svBoBody"></tbody><tfoot id="svBoFoot"></tfoot></table></div>
       </div>
@@ -7875,10 +8204,6 @@
           <div class="modal-sub" id="fsModalSub">Ajmer Region</div>
         </div>
         <div class="fs-toolbar no-print">
-          <div id="fsStreamSwitch" class="fs-stream-switch hidden" title="Switch DBU (HOs/SOs) / SDBU (BOs) directly in Full Screen">
-            <button type="button" id="fsStreamDBU" class="fs-stream-btn" onclick="switchStreamInFullScreen(false)">🏛️ DBU</button>
-            <button type="button" id="fsStreamSDBU" class="fs-stream-btn" onclick="switchStreamInFullScreen(true)">🏘️ SDBU</button>
-          </div>
           <div class="fs-zoom-group" title="Adjust Zoom / Font Size">
             <button type="button" class="btn-act-neutral" onclick="adjustFsZoom(-1)">A-</button>
             <span id="fsZoomVal">100%</span>
@@ -9294,6 +9619,7 @@
       btn.classList.toggle('hidden', !dirty);
     }
     function resetAllFilters() {
+      reportDrillHistory = [];
       document.getElementById('fScope').value = 'region';
       syncFilterState();
       clearOfficeInputsQuietly();
@@ -9545,6 +9871,13 @@
           ? `Select Week (All ${getCurrentWeeks().length} Weeks incl. Archive)`
           : `Select Week (Latest 6 Weeks${arcCnt > 0 ? ' • +' + arcCnt + ' in Drive' : ''})`;
       }
+      const optArc = document.getElementById('optPeriodLoadArchive');
+      if (optArc) {
+        if (isBusy) optArc.textContent = '⏳ Loading Older Archived Weeks (Drive)...';
+        else if (isShowing && arcCnt > 0) optArc.textContent = `📦 Hide ${arcCnt} Older Archived Weeks (Latest 6 Only)`;
+        else if (arcCnt > 0) optArc.textContent = `📦 Load +${arcCnt} Older Archived Weeks (Drive)`;
+        else optArc.textContent = '📦 Load Older Archived Weeks (Drive)';
+      }
       document.querySelectorAll('[data-arc-btn="1"]').forEach(btn => {
         btn.disabled = isBusy;
         btn.classList.toggle('is-loaded', isShowing && arcCnt > 0);
@@ -9615,13 +9948,20 @@
           }
           if (arcWks.length) {
             showArchivedWeeks[rt] = true;
-            showStatus(`Loaded ${arcWks.length} older archived week(s) from Google Drive — now available on Charts & Period Table selectors!`, 'success', 4000);
+            showStatus(`Loaded ${arcWks.length} older archived week(s) from Google Drive — now available in Performance Period & Charts!`, 'success', 4000);
           } else {
             showArchivedWeeks[rt] = false;
             showStatus('All saved weeks are already inside the latest 6-week window (0 older archived weeks in Drive yet).', 'info', 3500);
           }
           syncArchiveSideKeyButtons();
           populateWeekDropdowns();
+          if (sourceCtx === 'period_select' && arcWks.length) {
+            const pmEl = document.getElementById('fPeriodMode');
+            if (pmEl && pmEl.value === 'live') {
+              pmEl.value = 'single';
+              onPeriodModeChange();
+            }
+          }
           if (activeTab === 'chartview') renderMainLineChart();
           if (activeTab === 'perfcard') renderPerfCard();
           if (activeTab === 'pulse') renderDailyPulseReport();
@@ -9656,17 +9996,42 @@
         .compactAndTrimSpreadsheet(adminPasscode);
     }
 
+    let lastValidPeriodMode = 'live';
     function onPeriodModeChange() {
-      const m = document.getElementById('fPeriodMode').value, wks = getCurrentWeeks();
+      const sel = document.getElementById('fPeriodMode');
+      const m = sel.value;
+      if (m === '__load_archive__') {
+        const prev = lastValidPeriodMode || 'live';
+        // If already loaded & toggling ON from live, open 'single' week selector immediately; otherwise restore previous mode and fetch
+        const rt = reportType;
+        if (archivedHistoryLoaded[rt] && getCurrentArchivedWeeks().length > 0 && !showArchivedWeeks[rt] && prev === 'live') {
+          toggleOlderWeeksArchive('period_select');
+          sel.value = 'single';
+          lastValidPeriodMode = 'single';
+          onPeriodModeChange();
+          return;
+        }
+        sel.value = prev;
+        toggleOlderWeeksArchive('period_select');
+        return;
+      }
+      lastValidPeriodMode = m;
+      const wks = getCurrentWeeks();
+      const isLive = (m === 'live');
       const isWeekDrop = (m === 'single' || m === 'standalone');
-      document.getElementById('wrapSingleWeek').classList.toggle('hidden', m==='range');
-      document.getElementById('wrapFromWeek').classList.toggle('hidden', m!=='range');
-      document.getElementById('wrapToWeek').classList.toggle('hidden', m!=='range');
-      const wfRow = document.getElementById('weekFiltersRow'); if (wfRow) wfRow.classList.toggle('range-mode', m==='range');
+      document.getElementById('wrapSingleWeek').classList.toggle('hidden', !isWeekDrop);
+      document.getElementById('wrapFromWeek').classList.toggle('hidden', m !== 'range');
+      document.getElementById('wrapToWeek').classList.toggle('hidden', m !== 'range');
+      const wfRow = document.getElementById('weekFiltersRow');
+      if (wfRow) {
+        wfRow.classList.toggle('live-mode', isLive);
+        wfRow.classList.toggle('single-week-mode', isWeekDrop);
+        wfRow.classList.toggle('range-mode', m === 'range');
+      }
       populateWeekDropdowns();
       document.getElementById('fSingleWeek').disabled = (!isWeekDrop || !wks.length);
-      document.getElementById('rangeBanner').classList.toggle('hidden', m!=='range' && m!=='standalone');
-      if (m==='live') { activeRecords = getCurrentLiveRecords(); updateAdminTargetLabel(); renderAll(); }
+      document.getElementById('rangeBanner').classList.toggle('hidden', m !== 'range' && m !== 'standalone');
+      if (isLive) { activeRecords = getCurrentLiveRecords(); updateAdminTargetLabel(); renderAll(); }
       else if (isWeekDrop) onSingleWeekChange(); else onRangeChange();
     }
     function onSingleWeekChange(silent) {
@@ -9688,20 +10053,25 @@
 
     function setToggle(isBO) { const c = document.getElementById('reportToggle'); if (c.checked===isBO) return; c.checked=isBO; onToggleChange(); }
     function resetDashboardToDefaultState() {
+      reportDrillHistory = [];
       // 1. Reset Region / Division / Sub-Division / Office filters
       document.getElementById('fScope').value = 'region';
       syncFilterState();
       clearOfficeInputsQuietly();
 
-      // 2. Reset Performance Period to Live / Current Data
+      // 2. Reset Performance Period to Live / Current Data (Select Week collapsed in Live mode)
       const fPeriod = document.getElementById('fPeriodMode');
       fPeriod.value = 'live';
+      lastValidPeriodMode = 'live';
       rangeWeeksData = [];
-      document.getElementById('wrapSingleWeek').classList.remove('hidden');
+      document.getElementById('wrapSingleWeek').classList.add('hidden');
       document.getElementById('wrapFromWeek').classList.add('hidden');
       document.getElementById('wrapToWeek').classList.add('hidden');
       const wfRow = document.getElementById('weekFiltersRow');
-      if (wfRow) wfRow.classList.remove('range-mode');
+      if (wfRow) {
+        wfRow.classList.add('live-mode');
+        wfRow.classList.remove('single-week-mode', 'range-mode');
+      }
       document.getElementById('fSingleWeek').disabled = true;
       document.getElementById('rangeBanner').classList.add('hidden');
 
@@ -11060,7 +11430,7 @@
       const oid = document.getElementById('fOfficeName').value, data = oid ? scopeData.filter(r => r.officeId===oid) : scopeData;
       currentFilteredData = data;
       const selR = oid ? data[0] : null;
-      currentScopeText = selR ? `${selR.poName} (${selR.division})` : (!isDiv ? 'Ajmer Region' : (sub ? `${div} → ${sub}` : `${div} (All Sub Divisions)`));
+      currentScopeText = selR ? `${selR.poName} (${selR.division})` : (!isDiv ? 'Ajmer Region' : (sub ? `${div} → ${sub}` : (reportType !== 'BO' ? `${div} (All Offices)` : `${div} (All Sub Divisions)`)));
       syncArchiveSideKeyButtons();
       currentPeriodText = mode==='live' ? 'Live Data' : ((mode==='single' || mode==='standalone') ? (() => { const w = getCurrentWeeks().find(x=>x.weekKey===document.getElementById('fSingleWeek').value); const lbl = w ? formatWeekDisplayLabel(w.weekKey, w.weekLabel) : 'Snapshot'; return mode==='standalone' ? `${lbl} (Standalone Per-Week)` : lbl; })() : (rangeWeeksData.length ? `${formatWeekDisplayLabel(rangeWeeksData[0].weekKey, rangeWeeksData[0].weekLabel)} → ${formatWeekDisplayLabel(rangeWeeksData[rangeWeeksData.length-1].weekKey, rangeWeeksData[rangeWeeksData.length-1].weekLabel)}` : 'Comparison'));
       if (mode === 'standalone') {
@@ -11079,8 +11449,9 @@
       document.getElementById('detailReportTitle').textContent = `Detailed Report — ${repLbl} (${currentScopeText})`;
 
       syncReportGroupLevelPills();
+      syncReportDrillBackBars();
       const allSubs = (!isDiv && reportGroupLevel === 'sub');
-      const isOff = (isDiv && Boolean(sub)) || Boolean(oid);
+      const isOff = (reportType !== 'BO') ? (isDiv || Boolean(oid)) : ((isDiv && Boolean(sub)) || Boolean(oid));
       const agg = computeScopeAggregatesSinglePass(data, isDiv, div, isR);
       const s = agg.total;
       const grp = isOff ? null : ((isDiv || allSubs) ? agg.subMap : agg.divMap);
@@ -11093,6 +11464,7 @@
 
     /* BO SLAB MONITORING REPORT (NO "ALL SLABS" TAB, NO EXPAND/COLLAPSE ALL — CLEAN SINGLE ACTIVE SLAB) */
     function openBoMonitorForGroup(groupName, isSub) {
+      pushReportDrillState();
       if (!isSub) { const cD = canonicalDiv(groupName); if (DIV_SUBDIV_MAP[cD]) { document.getElementById('fScope').value=cD; syncFilterState(); document.getElementById('fSubDivision').value=''; } }
       else {
         let pD = getSelectedDiv() || Object.keys(DIV_SUBDIV_MAP).find(d => DIV_SUBDIV_MAP[d].some(s => normSub(s)===normSub(groupName))) || '';
@@ -11181,13 +11553,19 @@
       const showDiv = !selDiv;
       const showSub = !selSub;
 
+      const bpTbl = document.getElementById('tableBoProgress');
+      if (bpTbl) {
+        bpTbl.classList.toggle('bp-dbu-mode', !isBO);
+        bpTbl.classList.toggle('bp-sdbu-mode', isBO);
+      }
+
       document.getElementById('boProgressHead').innerHTML = `<tr class="single-head">
-        <th class="center">#</th>
-        <th>${isBO ? 'BO Name' : 'Office Name'}</th>
-        ${showDiv ? '<th>Division</th>' : ''}
-        ${showSub ? '<th>Sub-Division</th>' : ''}
-        ${displaySegs.map(s => `<th class="center ${s.isSubSegment ? 'bp-des-head' : ''}">${esc(s.short)}${isBO ? `<div style="font-size:10.5px;font-weight:600;opacity:0.90;">Tgt: ${s.connections}c${s.isSubSegment ? ' (Des.)' : ''}</div>` : `<div style="font-size:10.5px;font-weight:600;opacity:0.90;">${s.isRupee ? 'Ach. / Shortfall (₹)' : 'Ach. / Shortfall'}</div>`}</th>`).join('')}
-        <th class="center anubandh-col-head">Completed<div style="font-size:10.5px;font-weight:600;opacity:0.92;">(Out of ${totalMand})</div></th>
+        <th class="center bp-col-idx">#</th>
+        <th class="bp-col-name">${isBO ? 'BO Name' : 'Office Name'}</th>
+        ${showDiv ? '<th class="bp-col-div">Division</th>' : ''}
+        ${showSub ? '<th class="bp-col-sub">Sub-Division</th>' : ''}
+        ${displaySegs.map(s => `<th class="center bp-col-seg ${s.isSubSegment ? 'bp-des-head' : ''}">${esc(s.short)}${isBO ? `<div style="font-size:10.5px;font-weight:600;opacity:0.90;">Tgt: ${s.connections}c${s.isSubSegment ? ' (Des.)' : ''}</div>` : `<div style="font-size:10.5px;font-weight:600;opacity:0.90;">${s.isRupee ? 'Ach. / Shortfall (₹)' : 'Ach. / Shortfall'}</div>`}</th>`).join('')}
+        <th class="center bp-col-comp anubandh-col-head">Completed<div style="font-size:10.5px;font-weight:600;opacity:0.92;">(Out of ${totalMand})</div></th>
       </tr>`;
 
       const limKey = 'bo_prog_rows', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
@@ -11247,17 +11625,17 @@
           ? `★ ${item.metCnt}/${totalMand}<span class="bp-comp-txt">Completed</span>`
           : `${item.metCnt}/${totalMand}<span class="bp-comp-txt">Completed</span>`;
 
-        const nameSubHtml = isBO
-          ? `<div class="bp-conn-sub">${fmt(item.totConn)} Conn.</div>`
-          : ` ${formatOfficeTypeBadge(r.officeType)}`;
+        const nameCellInner = isBO
+          ? `<a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a><div class="bp-conn-sub">${fmt(item.totConn)} Conn.</div>`
+          : `<div class="bp-office-cell-inner"><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${formatOfficeTypeBadge(r.officeType)}</div>`;
 
         return `<tr>
-          <td class="center bp-num-idx" data-sort="${idx + 1}">${idx + 1}</td>
-          <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${nameSubHtml}</td>
-          ${showDiv ? `<td>${esc(r.division.replace(/\s*Division$/i, ''))}</td>` : ''}
-          ${showSub ? `<td>${esc(fmtSubShort(r.subDivision))}</td>` : ''}
-          ${cells}
-          <td class="center" data-sort="${item.metCnt}"><span class="bp-comp-badge ${compCls}">${compHtml}</span></td>
+          <td class="center bp-num-idx bp-col-idx" data-sort="${idx + 1}">${idx + 1}</td>
+          <td class="bp-col-name">${nameCellInner}</td>
+          ${showDiv ? `<td class="bp-col-div">${esc(r.division.replace(/\s*Division$/i, ''))}</td>` : ''}
+          ${showSub ? `<td class="bp-col-sub">${esc(fmtSubShort(r.subDivision))}</td>` : ''}
+          ${cells.replace(/class="bp-seg-cell/g, 'class="bp-seg-cell bp-col-seg')}
+          <td class="center bp-col-comp" data-sort="${item.metCnt}"><span class="bp-comp-badge ${compCls}">${compHtml}</span></td>
         </tr>`;
       }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${colSpan}">Showing ${shown.length} of ${fmt(filtered.length)} ${unitLbl} <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderBoProgressMatrix(cachedRenderCtx.data)">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${filtered.length};renderBoProgressMatrix(cachedRenderCtx.data)">Show All (${fmt(filtered.length)})</button></td></tr>` : '');
 
@@ -11450,11 +11828,41 @@
       const targetEl = cfg.el;
       const btn = btnId ? document.getElementById(btnId) : null, orig = btn ? btn.innerHTML : '';
       if (btn) { btn.disabled=true; btn.innerHTML = IC_SPIN_SVG; }
+      // Temporarily expand windowed tables so complete report table is captured (up to 450 rows for single-PNG safety)
+      let restoreLim = null;
+      const PNG_MAX_AUTO_ROWS = 450;
+      if (reportKind === 'boprogress' && cachedRenderCtx && currentFilteredData.length) {
+        const curLim = tableRowLimits['bo_prog_rows'] || TABLE_PAGE_SIZE;
+        const targetLim = Math.min(currentFilteredData.length, PNG_MAX_AUTO_ROWS);
+        if (curLim < targetLim) {
+          restoreLim = { key: 'bo_prog_rows', prev: curLim, kind: 'boprogress', capped: currentFilteredData.length > PNG_MAX_AUTO_ROWS };
+          tableRowLimits['bo_prog_rows'] = targetLim;
+          renderBoProgressMatrix(cachedRenderCtx.data);
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
+      } else if (reportKind === 'detail' && cachedRenderCtx && currentFilteredData.length) {
+        const curLim = tableRowLimits['detail_all'] || TABLE_PAGE_SIZE;
+        const targetLim = Math.min(currentFilteredData.length, PNG_MAX_AUTO_ROWS);
+        if (curLim < targetLim) {
+          restoreLim = { key: 'detail_all', prev: curLim, kind: 'detail', capped: currentFilteredData.length > PNG_MAX_AUTO_ROWS };
+          tableRowLimits['detail_all'] = targetLim;
+          renderDetail(cachedRenderCtx.data, cachedRenderCtx.isR);
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
+      }
       try {
         const canvas = await captureElementFullCanvas(targetEl, { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' });
-        downloadCanvasPng(canvas, `${cfg.prefix}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
-        showStatus(`${cfg.label} HD Screenshot saved!`, 'success', 3000);
+        const prefix = (reportKind === 'boprogress' && reportType !== 'BO') ? 'DBU_Office_Progress' : cfg.prefix;
+        downloadCanvasPng(canvas, `${prefix}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
+        showStatus(restoreLim && restoreLim.capped
+          ? `${cfg.label} Screenshot saved (first ${PNG_MAX_AUTO_ROWS} rows — filter by Division/Sub-Division or use Excel/PDF for all ${fmt(currentFilteredData.length)} rows).`
+          : `${cfg.label} Complete HD Screenshot saved!`, 'success', 3500);
       } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
+      if (restoreLim) {
+        tableRowLimits[restoreLim.key] = restoreLim.prev;
+        if (restoreLim.kind === 'boprogress' && cachedRenderCtx) renderBoProgressMatrix(cachedRenderCtx.data);
+        else if (restoreLim.kind === 'detail' && cachedRenderCtx) renderDetail(cachedRenderCtx.data, cachedRenderCtx.isR);
+      }
       if (btn) { btn.disabled=false; btn.innerHTML = orig; }
     }
     function downloadBoMonitorExcel() { tableRowLimits['bo_anubandh']=99999; CONN_SLABS.forEach(s => tableRowLimits['bo_'+s.key] = 99999); setAllSlabsCollapsed(false); const c = document.getElementById('boMonitorSections').innerHTML, html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;margin-bottom:14px;}th{background:#1e3a8a;color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}.slab-group-head{font-weight:bold;font-size:13pt;background:#fef3c7;padding:6px;margin-top:10px;}</style></head><body><h2>BOs Connection-Slab Monitoring Report — ${esc(currentScopeText)}</h2><p>Period: ${esc(currentPeriodText)}</p>${c}</body></html>`; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff'+html], { type:'application/vnd.ms-excel;charset=utf-8;' })); a.download = `BO_Slab_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.xls`; a.click(); }
@@ -12365,33 +12773,63 @@
 
     function renderSummary(src, t, isDiv, isR, isOff, forceAllSubs) {
       const sc = getSchema(), u = reportType === 'BO' ? 'BOs' : 'POs';
+      const selSub = document.getElementById('fSubDivision').value, selOid = document.getElementById('fOfficeName').value;
       const bySub = isDiv || Boolean(forceAllSubs), showDivCol = (!isOff && !isDiv && Boolean(forceAllSubs));
+      const showSubCol = Boolean(isOff && isDiv && !selSub && !selOid);
       const fmtSumCell = (obj, s) => {
         const v = isR ? (obj[s.key+'Gain'] || 0) : (obj[s.key+'Ach'] || 0);
         if (s.achOnly) return isR ? `<span class="${v>=0?'delta-pos':'delta-neg'}">${fmtSigned(v)}</span>` : `<strong>${fmt(v)}</strong>`;
         return inlineValPct(v, pct(obj[s.key+'Ach'] || 0, obj[s.key+'Tgt'] || 0), isR);
       };
-      document.getElementById('summaryHead').innerHTML = `<tr class="single-head"><th>${isOff ? 'Post Office Name' : (bySub ? 'Sub-Division Name' : 'Division Name')}</th>${showDivCol ? '<th>Division</th>' : ''}<th class="num">${isOff ? 'Type' : u}</th>${sc.map(s => `<th class="num ${s.achOnly?'comp-col-head':''}">${esc(isR?s.short+' Gain':s.label+' Ach.')}</th>`).join('')}</tr>`;
+      document.getElementById('summaryHead').innerHTML = `<tr class="single-head"><th>${isOff ? 'Post Office Name' : (bySub ? 'Sub-Division Name' : 'Division Name')}</th>${showDivCol ? '<th>Division</th>' : ''}${showSubCol ? '<th>Sub-Division</th>' : ''}<th class="num">${isOff ? 'Type' : u}</th>${sc.map(s => `<th class="num ${s.achOnly?'comp-col-head':''}">${esc(isR?s.short+' Gain':s.label+' Ach.')}</th>`).join('')}</tr>`;
       document.getElementById('summaryBody').innerHTML = isOff
-        ? ((src||[]).map(r => `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td>${sc.map(s => `<td class="num ${s.achOnly?'comp-col-cell':''}">${fmtSumCell(r,s)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${sc.length+2}" class="center">No offices found.</td></tr>`)
+        ? ((src||[]).map(r => `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td>${showSubCol ? `<td>${esc(fmtSubShort(r.subDivision))}</td>` : ''}<td class="center">${formatOfficeTypeBadge(r.officeType)}</td>${sc.map(s => `<td class="num ${s.achOnly?'comp-col-cell':''}">${fmtSumCell(r,s)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${sc.length+(showSubCol?3:2)}" class="center">No offices found.</td></tr>`)
         : Object.keys(src).map(k => {
             const m = src[k], fn = `openGroupDetailModal('${esc(k)}',${bySub})`;
             const divNm = showDivCol ? (m._div || getParentDivForSub(k)).replace(/\s*Division$/i, '') : '';
             return `<tr><td><a href="javascript:void(0)" class="drill-link" onclick="${fn}">${esc(k)}</a></td>${showDivCol ? `<td>${esc(divNm)}</td>` : ''}<td class="num">${m.pos}</td>${sc.map(s => `<td class="num ${s.achOnly?'comp-col-cell':''}">${m.pos?fmtSumCell(m,s):'-'}</td>`).join('')}</tr>`;
           }).join('');
-      document.getElementById('summaryFoot').innerHTML = `<tr><td>Total</td>${showDivCol ? '<td>All 9 Div.</td>' : ''}<td class="${isOff?'center':'num'}">${t.pos}</td>${sc.map(s => `<td class="num ${s.achOnly?'comp-col-cell':''}">${t.pos?fmtSumCell(t,s):'-'}</td>`).join('')}</tr>`;
+      document.getElementById('summaryFoot').innerHTML = `<tr><td>Total</td>${showDivCol ? '<td>All 9 Div.</td>' : ''}${showSubCol ? '<td>All Sub-Divs</td>' : ''}<td class="${isOff?'center':'num'}">${t.pos}</td>${sc.map(s => `<td class="num ${s.achOnly?'comp-col-cell':''}">${t.pos?fmtSumCell(t,s):'-'}</td>`).join('')}</tr>`;
       applyTableSortingTo('#tableSummary'); applyDirectTableDomFilter('summary');
     }
 
     function renderCountReport(data, t, isDiv, selD, selS, forceAllSubs) {
-      const sc=getSchema(), tsc=getTargetSchema(sc), u=reportType==='BO'?'BOs':'POs', map={};
+      const sc=getSchema(), tsc=getTargetSchema(sc), u=reportType==='BO'?'BOs':'POs';
+      const selOid = document.getElementById('fOfficeName').value;
+      const cell = (c, tot, g, isS, k, l) => !tot ? '-' : (c===0 ? `<span style="color:var(--muted)">0</span> <span class="badge bg-dred">(0.0%)</span>` : `<a href="javascript:void(0)" class="ach-num-star" onclick="openCountDetailModal('${esc(g)}',${isS},'${k}','${esc(l)}')"><span>${c}</span><span class="ach-star-icon">★</span></a> <span class="badge ${badgeClass(pct(c,tot))}">(${pct(c,tot).toFixed(1)}%)</span>`);
+
+      // DBU Only: Selecting any Division (or Office) directly shows ALL OFFICES under that Division!
+      if (reportType !== 'BO' && (isDiv || Boolean(selOid))) {
+        const mandSegs = getMandatorySchema(sc), totalMand = mandSegs.length;
+        const showSubCol = Boolean(isDiv && !selS && !selOid);
+        const rows = (data || []).map(r => {
+          let met = 0;
+          mandSegs.forEach(s => { if (isSegmentAchieved(r, s.key)) met++; });
+          return { r, met, isAnu: met >= totalMand, avg: getOfficeCappedAvgPct(r, sc) };
+        }).sort((a, b) => b.met - a.met || b.avg - a.avg || a.r.poName.localeCompare(b.r.poName));
+
+        document.getElementById('countHead').innerHTML = `<tr class="single-head"><th>Office Name</th>${showSubCol ? '<th>Sub-Division</th>' : ''}<th class="center">Type</th>${tsc.map(s => `<th class="center">${esc(s.short)} Status (%)</th>`).join('')}<th class="center anubandh-col-head">★ Anubandh Status</th></tr>`;
+        document.getElementById('countBody').innerHTML = rows.length ? rows.map(({ r, met, isAnu }) => {
+          const segCells = tsc.map(s => {
+            const p = pct(r[s.key+'Ach'] || 0, r[s.key+'Tgt'] || 0);
+            const ok = isSegmentAchieved(r, s.key);
+            return `<td class="center" data-sort="${p.toFixed(2)}"><span class="${ok ? 'count-off-met' : 'count-off-pend'}">${ok ? '★ ' : ''}${p.toFixed(1)}%</span></td>`;
+          }).join('');
+          const anuCls = isAnu ? 'bp-comp-all' : (met >= 1 ? 'bp-comp-part' : 'bp-comp-0');
+          return `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td>${showSubCol ? `<td>${esc(fmtSubShort(r.subDivision))}</td>` : ''}<td class="center">${formatOfficeTypeBadge(r.officeType)}</td>${segCells}<td class="center anubandh-col-cell" data-sort="${met}"><span class="bp-comp-badge ${anuCls}">${isAnu ? '★ Anubandh' : (met + '/' + totalMand + ' Met')}</span></td></tr>`;
+        }).join('') : `<tr><td colspan="${tsc.length + (showSubCol ? 4 : 3)}" class="center">No offices found.</td></tr>`;
+        document.getElementById('countFoot').innerHTML = `<tr><td>Total Achieved</td>${showSubCol ? '<td>All Sub-Divs</td>' : ''}<td class="center">${t.pos} POs</td>${tsc.map(s => `<td class="center">${cell(t[s.key+'Cnt'], t.pos, '__ALL__', false, s.key, s.label)}</td>`).join('')}<td class="center anubandh-col-cell">${cell(t.anubandh, t.pos, '__ALL__', false, 'all', 'Anubandh Offices')}</td></tr>`;
+        applyTableSortingTo('#tableCount'); applyDirectTableDomFilter('count');
+        return;
+      }
+
+      const map={};
       const bySub = isDiv || Boolean(forceAllSubs), showDivCol = (!isDiv && Boolean(forceAllSubs));
       const keys = !bySub
         ? Object.keys(DIV_SUBDIV_MAP)
         : (isDiv ? (selS ? [selS] : (DIV_SUBDIV_MAP[selD]||[])) : Object.keys(DIV_SUBDIV_MAP).flatMap(d => DIV_SUBDIV_MAP[d]||[]));
       keys.forEach(k => map[k]=emptyBucket(sc));
       data.forEach(r => { const k=(bySub?r.subDivision:r.division)||'Unassigned'; if (!map[k]) map[k]=emptyBucket(sc); const m=map[k]; m.pos++; if (bySub && !m._div) m._div=r.division; tsc.forEach(s => { if (isSegmentAchieved(r,s.key)) m[s.key+'Cnt']++; }); if (isAllCategories100(r,sc)) m.anubandh++; });
-      const cell = (c, tot, g, isS, k, l) => !tot ? '-' : (c===0 ? `<span style="color:var(--muted)">0</span> <span class="badge bg-dred">(0.0%)</span>` : `<a href="javascript:void(0)" class="ach-num-star" onclick="openCountDetailModal('${esc(g)}',${isS},'${k}','${esc(l)}')"><span>${c}</span><span class="ach-star-icon">★</span></a> <span class="badge ${badgeClass(pct(c,tot))}">(${pct(c,tot).toFixed(1)}%)</span>`);
       document.getElementById('countHead').innerHTML = `<tr class="single-head"><th>${bySub?'Sub-Division Name':'Division Name'}</th>${showDivCol?'<th>Division</th>':''}<th class="num">Total ${u}</th>${tsc.map(s => `<th class="num">${esc(s.short)}${s.isSubSegment?' (Des.)':''} Achieved (%)</th>`).join('')}<th class="num anubandh-col-head">★ Anubandh (%)</th></tr>`;
       document.getElementById('countBody').innerHTML = Object.keys(map).map(k => { const m=map[k], divNm=showDivCol?(m._div||getParentDivForSub(k)).replace(/\s*Division$/i,''):''; return `<tr><td><a href="javascript:void(0)" class="drill-link" onclick="openGroupDetailModal('${esc(k)}',${bySub})">${esc(k)}</a></td>${showDivCol?`<td>${esc(divNm)}</td>`:''}<td class="num"><strong>${m.pos}</strong></td>${tsc.map(s => `<td class="num">${cell(m[s.key+'Cnt'],m.pos,k,bySub,s.key,s.label)}</td>`).join('')}<td class="num anubandh-col-cell">${cell(m.anubandh,m.pos,k,bySub,'all','Anubandh Offices')}</td></tr>`; }).join('');
       document.getElementById('countFoot').innerHTML = `<tr><td>Total</td>${showDivCol?'<td>All 9 Div.</td>':''}<td class="num">${t.pos}</td>${tsc.map(s => `<td class="num">${cell(t[s.key+'Cnt'],t.pos,'__ALL__',bySub,s.key,s.label)}</td>`).join('')}<td class="num anubandh-col-cell">${cell(t.anubandh,t.pos,'__ALL__',bySub,'all','Anubandh Offices')}</td></tr>`;
@@ -13565,8 +14003,8 @@
       host.setAttribute('data-capture-host', '1');
       host.style.cssText = 'position:absolute;left:0;top:0;z-index:-50;pointer-events:none;overflow:visible;width:max-content;max-width:none;height:auto;margin:0;padding:0;';
 
-      // Preserve parent ID/class context so scoped CSS (e.g. #sahastraveerSection, #svDetailModal, #viewSummary) applies identically
-      const ctxIds = ['sahastraveerSection', 'svDetailModal', 'groupDetailModal', 'viewSummary', 'viewCount', 'viewConn', 'viewBoMonitor', 'viewSegMonitor', 'viewChartView'];
+      // Preserve parent ID/class context so scoped CSS (e.g. #standardReportsWrap, #sahastraveerSection, #viewBoProgress) applies identically
+      const ctxIds = ['standardReportsWrap', 'sahastraveerSection', 'svDetailModal', 'groupDetailModal', 'viewSummary', 'viewPulse', 'viewDaily', 'viewCount', 'viewConn', 'viewBoMonitor', 'viewBoProgress', 'viewSegMonitor', 'viewDetail', 'viewChartView'];
       let mountPoint = host;
       ctxIds.forEach(cid => {
         const anc = targetEl.closest('#' + cid);
@@ -13580,32 +14018,33 @@
       });
 
       const clone = targetEl.cloneNode(true);
-      clone.classList.remove('hidden');
+      clone.classList.remove('hidden', 'fs-live-active');
       clone.classList.add('capture-exporting');
-      clone.querySelectorAll('.no-print').forEach(n => n.remove());
+      clone.querySelectorAll('.no-print, .load-more-row').forEach(n => n.remove());
 
-      clone.style.position = 'static';
-      clone.style.margin = '0';
-      clone.style.boxSizing = 'border-box';
-      clone.style.width = desiredW + 'px';
-      clone.style.minWidth = desiredW + 'px';
-      clone.style.maxWidth = 'none';
-      clone.style.overflow = 'visible';
+      clone.style.setProperty('position', 'static', 'important');
+      clone.style.setProperty('margin', '0', 'important');
+      clone.style.setProperty('box-sizing', 'border-box', 'important');
+      clone.style.setProperty('width', desiredW + 'px', 'important');
+      clone.style.setProperty('min-width', desiredW + 'px', 'important');
+      clone.style.setProperty('max-width', 'none', 'important');
+      clone.style.setProperty('overflow', 'visible', 'important');
       if (expandVertical) {
-        clone.style.maxHeight = 'none';
-        clone.style.height = 'auto';
+        clone.style.setProperty('max-height', 'none', 'important');
+        clone.style.setProperty('height', 'auto', 'important');
       }
 
-      // Un-clip all inner scroll/overflow containers so complete charts & tables are captured
-      clone.querySelectorAll('.table-wrap, .chart-3d-scroll, .svg-chart-box, .lb-scroll-box, .pend-top-table-wrap, .table-card, .sv-table-card, .chart-card, .line-chart-card, .slab-group-block, .modal').forEach(el => {
-        el.style.overflow = 'visible';
-        el.style.overflowX = 'visible';
-        el.style.overflowY = 'visible';
-        el.style.maxWidth = 'none';
-        el.style.width = 'auto';
+      // Un-clip ALL inner scroll/overflow containers (using !important & removing .has-vscroll/.fs-live-active) so complete tables are captured!
+      clone.querySelectorAll('.table-wrap, .has-vscroll, .fs-live-active, .fs-report-body, .chart-3d-scroll, .svg-chart-box, .lb-scroll-box, .pend-top-table-wrap, .table-card, .sv-table-card, .chart-card, .line-chart-card, .slab-group-block, .modal').forEach(el => {
+        el.classList.remove('has-vscroll', 'fs-live-active');
+        el.style.setProperty('overflow', 'visible', 'important');
+        el.style.setProperty('overflow-x', 'visible', 'important');
+        el.style.setProperty('overflow-y', 'visible', 'important');
+        el.style.setProperty('max-width', 'none', 'important');
+        el.style.setProperty('width', 'auto', 'important');
         if (expandVertical) {
-          el.style.maxHeight = 'none';
-          el.style.height = 'auto';
+          el.style.setProperty('max-height', 'none', 'important');
+          el.style.setProperty('height', 'auto', 'important');
         }
         el.scrollLeft = 0;
         el.scrollTop = 0;
@@ -13648,12 +14087,14 @@
         clone.style.minWidth = finalW + 'px';
         const finalH = Math.ceil(Math.max(clone.scrollHeight, clone.offsetHeight));
 
-        // Mobile-safe HD scale (prevents blank PNGs on iOS/Android >16MP canvas cap)
-        const maxPixels = 15500000;
+        // Smart HD scale: crisp 2x for normal tables, gracefully adapts for very tall full-table captures without producing blank PNGs!
+        const isMobCap = isMobileDevice();
+        const maxDim = isMobCap ? 10000 : 24000;
+        const maxPixels = isMobCap ? 15500000 : 42000000;
         let scale = 2;
-        if (finalW * scale > 7600 || finalH * scale > 7600 || (finalW * finalH * scale * scale) > maxPixels) {
-          scale = Math.min(2, 7600 / Math.max(1, finalW, finalH), Math.sqrt(maxPixels / Math.max(1, finalW * finalH)));
-          scale = Math.max(1, Math.floor(scale * 10) / 10);
+        if (finalW * scale > maxDim || finalH * scale > maxDim || (finalW * finalH * scale * scale) > maxPixels) {
+          scale = Math.min(2, maxDim / Math.max(1, finalW, finalH), Math.sqrt(maxPixels / Math.max(1, finalW * finalH)));
+          scale = Math.max(0.75, Math.floor(scale * 20) / 20);
         }
 
         return await html2canvas(clone, {
@@ -13882,6 +14323,7 @@
       if (cvEl) cvEl.classList.toggle('hidden', !isCv);
       document.getElementById('tabChartView').classList.toggle('active', isCv);
       document.getElementById('tabPerfCard').classList.toggle('active', isC);
+      syncReportDrillBackBars();
       if (_tabRenderRaf) cancelAnimationFrame(_tabRenderRaf);
       _tabRenderRaf = requestAnimationFrame(() => { _tabRenderRaf = 0; renderActiveTab(); });
       const dock = document.getElementById('floatingPillDock');
@@ -14104,14 +14546,6 @@
       const subNode = document.getElementById('fsModalSub');
       if (titleNode) titleNode.textContent = fsCurrentTitle;
       if (subNode) subNode.textContent = cfg.sub ? cfg.sub() : '';
-      const swBox = document.getElementById('fsStreamSwitch');
-      if (swBox) {
-        swBox.classList.toggle('hidden', !cfg.allowStream);
-        if (cfg.allowStream) {
-          document.getElementById('fsStreamDBU')?.classList.toggle('active-dbu', reportType !== 'BO');
-          document.getElementById('fsStreamSDBU')?.classList.toggle('active-sdbu', reportType === 'BO');
-        }
-      }
       applyFsLiveScaling();
     }
 
@@ -14145,12 +14579,6 @@
       fsLivePortal.el = freshBox;
       fsLivePortal.anchor = bAnc;
       syncFullScreenHeaderAndScaling();
-    }
-
-    function switchStreamInFullScreen(toBO) {
-      if ((reportType === 'BO') === Boolean(toBO)) return;
-      setToggle(Boolean(toBO));
-      setTimeout(() => syncFullScreenHeaderAndScaling(), 60);
     }
 
     function openFullScreenReport(kind) {
@@ -14236,16 +14664,42 @@
     async function captureFullScreenPNG() {
       if (typeof html2canvas === 'undefined') return alert('Screenshot library loading...');
       const btn = document.getElementById('btnFsSnap'), orig = btn ? btn.innerHTML : '';
-      const box = document.getElementById('fsModalBox');
-      if (!box) return;
+      const targetEl = (fsLivePortal && fsLivePortal.el) ? fsLivePortal.el : document.getElementById('fsModalBox');
+      if (!targetEl) return;
       closeReportFilterDrawer(true);
       if (btn) { btn.disabled = true; btn.innerHTML = IC_SPIN_SVG; }
+      let restoreLim = null;
+      const PNG_MAX_AUTO_ROWS = 450;
+      if (fsCurrentSourceKey === 'boprogress' && cachedRenderCtx && currentFilteredData.length) {
+        const curLim = tableRowLimits['bo_prog_rows'] || TABLE_PAGE_SIZE;
+        const targetLim = Math.min(currentFilteredData.length, PNG_MAX_AUTO_ROWS);
+        if (curLim < targetLim) {
+          restoreLim = { key: 'bo_prog_rows', prev: curLim, kind: 'boprogress' };
+          tableRowLimits['bo_prog_rows'] = targetLim;
+          renderBoProgressMatrix(cachedRenderCtx.data);
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
+      } else if (fsCurrentSourceKey === 'detail' && cachedRenderCtx && currentFilteredData.length) {
+        const curLim = tableRowLimits['detail_all'] || TABLE_PAGE_SIZE;
+        const targetLim = Math.min(currentFilteredData.length, PNG_MAX_AUTO_ROWS);
+        if (curLim < targetLim) {
+          restoreLim = { key: 'detail_all', prev: curLim, kind: 'detail' };
+          tableRowLimits['detail_all'] = targetLim;
+          renderDetail(cachedRenderCtx.data, cachedRenderCtx.isR);
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }
+      }
       try {
-        const canvas = await captureElementFullCanvas(box, { backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff' });
+        const canvas = await captureElementFullCanvas(targetEl, { backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff' });
         downloadCanvasPng(canvas, `FullScreen_${fsCurrentTitle.replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 56)}.png`);
-        showStatus('Full-Screen HD Screenshot saved!', 'success', 3000);
+        showStatus('Full-Screen Complete HD Screenshot saved!', 'success', 3000);
       } catch (e) {
         showStatus('Screenshot failed: ' + e.message, 'error');
+      }
+      if (restoreLim) {
+        tableRowLimits[restoreLim.key] = restoreLim.prev;
+        if (restoreLim.kind === 'boprogress' && cachedRenderCtx) renderBoProgressMatrix(cachedRenderCtx.data);
+        else if (restoreLim.kind === 'detail' && cachedRenderCtx) renderDetail(cachedRenderCtx.data, cachedRenderCtx.isR);
       }
       if (btn) { btn.disabled = false; btn.innerHTML = orig; }
     }
@@ -14622,9 +15076,10 @@
       const selDiv = getSelectedDiv(), dN = selDiv ? normDiv(selDiv) : '';
       const selSub = document.getElementById('fSubDivision').value, sN = selSub ? normSub(selSub) : '';
       const selOid = document.getElementById('fOfficeName').value;
-      const isDiv = Boolean(selDiv), isOff = (isDiv && Boolean(selSub)) || Boolean(selOid);
+      const isDiv = Boolean(selDiv), isOff = (!isBO) ? (isDiv || Boolean(selOid)) : ((isDiv && Boolean(selSub)) || Boolean(selOid));
       const allSubs = (!isDiv && reportGroupLevel === 'sub');
       const bySub = isDiv || allSubs, showDivCol = (!isOff && !isDiv && allSubs);
+      const showSubCol = Boolean(isOff && isDiv && !selSub && !selOid);
 
       const getSlotVal = (rowArr, slotIdx) => {
         const mat = rowArr[6];
@@ -14691,7 +15146,7 @@
           : '';
         return `<th class="num ${sl.isHoliday ? 'daily-hol-head' : (isLiveCol ? 'daily-today-head' : '')}">${esc(sl.shortDate)}<div style="font-size:10.5px;font-weight:600;opacity:0.9;">${esc(sl.dayName)}${sl.isHoliday ? ' (Hol.)' : (sl.isWorkingSunday ? ' ★' : '')}</div>${liveSub}</th>`;
       }).join('');
-      document.getElementById('dailyHead').innerHTML = `<tr class="single-head"><th>${isOff ? 'Office Name' : (bySub ? 'Sub-Division Name' : 'Division Name')}</th>${showDivCol ? '<th>Division</th>' : ''}<th class="num">${isOff ? 'Type' : (isBO ? 'BOs' : 'POs')}</th>${headDays}<th class="num anubandh-col-head">7-Day Total</th><th class="num">Daily Avg.</th></tr>`;
+      document.getElementById('dailyHead').innerHTML = `<tr class="single-head"><th>${isOff ? 'Office Name' : (bySub ? 'Sub-Division Name' : 'Division Name')}</th>${showDivCol ? '<th>Division</th>' : ''}${showSubCol ? '<th>Sub-Division</th>' : ''}<th class="num">${isOff ? 'Type' : (isBO ? 'BOs' : 'POs')}</th>${headDays}<th class="num anubandh-col-head">7-Day Total</th><th class="num">Daily Avg.</th></tr>`;
 
       const renderDailyCell = (sl, val) => {
         if (sl.isHoliday) return `<td class="center daily-hol-cell">Hol.</td>`;
@@ -14713,8 +15168,8 @@
         const limKey = 'daily_off', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
         const shown = sortedOff.length > lim ? sortedOff.slice(0, lim) : sortedOff;
         const rem = sortedOff.length - shown.length;
-        bodyHtml = shown.map(it => `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(it.officeId)}')">${esc(it.poName)}</a></td><td class="center">${formatOfficeTypeBadge(it.officeType)}</td>${chronoSlots.map(sl => renderDailyCell(sl, it.valsBySlot[sl.slotIdx])).join('')}<td class="num anubandh-col-cell"><strong>${fmtMetric(it.tot)}</strong></td><td class="num">${fmtMetric(it.tot / activeDayCnt)}</td></tr>`).join('')
-          + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${chronoSlots.length + 4}">Showing ${shown.length} of ${sortedOff.length} offices <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderDailyMonitor()">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${sortedOff.length};renderDailyMonitor()">Show All (${sortedOff.length})</button></td></tr>` : '');
+        bodyHtml = shown.map(it => `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(it.officeId)}')">${esc(it.poName)}</a></td>${showSubCol ? `<td>${esc(fmtSubShort(it.subDivision))}</td>` : ''}<td class="center">${formatOfficeTypeBadge(it.officeType)}</td>${chronoSlots.map(sl => renderDailyCell(sl, it.valsBySlot[sl.slotIdx])).join('')}<td class="num anubandh-col-cell"><strong>${fmtMetric(it.tot)}</strong></td><td class="num">${fmtMetric(it.tot / activeDayCnt)}</td></tr>`).join('')
+          + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${chronoSlots.length + (showSubCol ? 5 : 4)}">Showing ${shown.length} of ${sortedOff.length} offices <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderDailyMonitor()">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${sortedOff.length};renderDailyMonitor()">Show All (${sortedOff.length})</button></td></tr>` : '');
       } else {
         const grpMap = {};
         const initKeys = !bySub ? Object.keys(DIV_SUBDIV_MAP) : (isDiv ? (DIV_SUBDIV_MAP[selDiv] || []) : Object.keys(DIV_SUBDIV_MAP).flatMap(d => DIV_SUBDIV_MAP[d] || []));
@@ -14729,14 +15184,18 @@
         bodyHtml = Object.keys(grpMap).map(gk => {
           const g = grpMap[gk];
           const tot = chronoSlots.reduce((a, sl) => a + (sl.isHoliday ? 0 : g.slots[sl.slotIdx]), 0);
-          const divNm = showDivCol ? (g.div || getParentDivForSub(gk)).replace(/\s*Division$/i, '') : '';
-          return `<tr><td><strong>${esc(gk)}</strong></td>${showDivCol ? `<td>${esc(divNm)}</td>` : ''}<td class="num">${g.cnt}</td>${chronoSlots.map(sl => renderDailyCell(sl, g.slots[sl.slotIdx])).join('')}<td class="num anubandh-col-cell"><strong>${fmtMetric(tot)}</strong></td><td class="num">${fmtMetric(tot / activeDayCnt)}</td></tr>`;
+          const fullDivNm = g.div || getParentDivForSub(gk);
+          const divNm = showDivCol ? fullDivNm.replace(/\s*Division$/i, '') : '';
+          const drillAttr = !bySub
+            ? `onclick="drillDownToDivision('${esc(gk)}')"`
+            : `onclick="drillDownToSubDivision('${esc(fullDivNm)}','${esc(gk)}')"`;
+          return `<tr><td><a href="javascript:void(0)" class="drill-link" ${drillAttr}>${esc(gk)}</a></td>${showDivCol ? `<td>${esc(divNm)}</td>` : ''}<td class="num">${g.cnt}</td>${chronoSlots.map(sl => renderDailyCell(sl, g.slots[sl.slotIdx])).join('')}<td class="num anubandh-col-cell"><strong>${fmtMetric(tot)}</strong></td><td class="num">${fmtMetric(tot / activeDayCnt)}</td></tr>`;
         }).join('');
       }
       document.getElementById('dailyBody').innerHTML = bodyHtml || `<tr><td colspan="${chronoSlots.length + 5}" class="center" style="padding:16px;color:var(--muted);">No daily figures entered yet for the rolling 7 working days.</td></tr>`;
 
       const grandTot = chronoSlots.reduce((a, sl) => a + (sl.isHoliday ? 0 : (slotTotals[sl.slotIdx] || 0)), 0);
-      document.getElementById('dailyFoot').innerHTML = `<tr><td>Total</td>${showDivCol ? '<td>All 9 Div.</td>' : ''}<td class="${isOff ? 'center' : 'num'}">${scoped.length}</td>${chronoSlots.map(sl => {
+      document.getElementById('dailyFoot').innerHTML = `<tr><td>Total</td>${showDivCol ? '<td>All 9 Div.</td>' : ''}${showSubCol ? '<td>All Sub-Divs</td>' : ''}<td class="${isOff ? 'center' : 'num'}">${scoped.length}</td>${chronoSlots.map(sl => {
         if (sl.isHoliday) return `<td class="center daily-hol-cell">Hol.</td>`;
         const isLiveCol = (sl.slotIdx === liveDaySlotIdx);
         return isLiveCol
@@ -14796,7 +15255,7 @@
       const selDiv = getSelectedDiv(), dN = selDiv ? normDiv(selDiv) : '';
       const selSub = document.getElementById('fSubDivision').value, sN = selSub ? normSub(selSub) : '';
       const selOid = document.getElementById('fOfficeName').value;
-      const isDiv = Boolean(selDiv), isOff = (isDiv && Boolean(selSub)) || Boolean(selOid);
+      const isDiv = Boolean(selDiv), isOff = (!isBO) ? (isDiv || Boolean(selOid)) : ((isDiv && Boolean(selSub)) || Boolean(selOid));
       const allSubs = (!isDiv && reportGroupLevel === 'sub');
       const bySub = isDiv || allSubs, showDivCol = (!isOff && !isDiv && allSubs);
 
@@ -15407,10 +15866,159 @@
       </div>`;
     }
 
+    let reportDrillHistory = [];
+
+    function captureCurrentDrillState() {
+      const scope = document.getElementById('fScope') ? document.getElementById('fScope').value : 'region';
+      const sub = document.getElementById('fSubDivision') ? document.getElementById('fSubDivision').value : '';
+      const oid = document.getElementById('fOfficeName') ? document.getElementById('fOfficeName').value : '';
+      const lvl = reportGroupLevel || 'div';
+      const tab = activeTab || 'summary';
+      let label = 'Ajmer Region';
+      if (oid) {
+        label = (document.getElementById('fOfficeSearch') && document.getElementById('fOfficeSearch').value) || 'Selected Office';
+      } else if (scope && scope !== 'region') {
+        label = sub ? fmtSubShort(sub) : scope.replace(/\s*Division$/i, ' Div.');
+      } else {
+        label = (lvl === 'sub') ? 'Ajmer Region (Sub-Divisions)' : 'Ajmer Region (Divisions)';
+      }
+      return { scope, sub, oid, groupLevel: lvl, tab, label };
+    }
+
+    function pushReportDrillState() {
+      const st = captureCurrentDrillState();
+      const top = reportDrillHistory.length ? reportDrillHistory[reportDrillHistory.length - 1] : null;
+      if (top && top.scope === st.scope && top.sub === st.sub && top.oid === st.oid && top.tab === st.tab && top.groupLevel === st.groupLevel) return;
+      reportDrillHistory.push(st);
+      if (reportDrillHistory.length > 10) reportDrillHistory.shift();
+    }
+
+    function restoreDrillStateObj(st) {
+      if (!st) return;
+      const fSc = document.getElementById('fScope');
+      const fSub = document.getElementById('fSubDivision');
+      if (fSc && [...fSc.options].some(o => o.value === st.scope)) {
+        fSc.value = st.scope;
+      } else if (fSc) {
+        fSc.value = 'region';
+      }
+      syncFilterState();
+      if (fSub) {
+        fSub.value = (st.scope !== 'region' && st.sub && [...fSub.options].some(o => o.value === st.sub)) ? st.sub : '';
+      }
+      if (!st.oid) {
+        clearOfficeInputsQuietly();
+      } else {
+        const hid = document.getElementById('fOfficeName');
+        if (hid) hid.value = st.oid;
+      }
+      reportGroupLevel = (st.groupLevel === 'sub') ? 'sub' : 'div';
+      syncReportGroupLevelPills();
+      activeBoMonitorSlab = 'anubandh';
+      if (st.tab && st.tab !== activeTab) {
+        activeTab = st.tab;
+        const isC = activeTab === 'perfcard', isCv = activeTab === 'chartview';
+        document.getElementById('standardReportsWrap').classList.toggle('hidden', isC);
+        document.getElementById('viewPerfCard').classList.toggle('hidden', !isC);
+        ['Summary','Pulse','Daily','Count','Conn','BoMonitor','BoProgress','SegMonitor','Detail'].forEach(n => {
+          const k = n.toLowerCase();
+          const vEl = document.getElementById('view' + n), tEl = document.getElementById('tab' + n);
+          if (vEl) vEl.classList.toggle('hidden', isCv || activeTab !== k);
+          if (tEl) tEl.classList.toggle('active', activeTab === k);
+        });
+        const cvEl = document.getElementById('viewChartView');
+        if (cvEl) cvEl.classList.toggle('hidden', !isCv);
+        document.getElementById('tabChartView')?.classList.toggle('active', isCv);
+        document.getElementById('tabPerfCard')?.classList.toggle('active', isC);
+      }
+      renderAll();
+    }
+
+    function goBackPreviousReportView() {
+      if (reportDrillHistory.length > 0) {
+        const prev = reportDrillHistory.pop();
+        restoreDrillStateObj(prev);
+        return;
+      }
+      // Smart one-level step-up even when user filtered via main filter box or Filter Drawer
+      const div = getSelectedDiv();
+      const sub = document.getElementById('fSubDivision') ? document.getElementById('fSubDivision').value : '';
+      const oid = document.getElementById('fOfficeName') ? document.getElementById('fOfficeName').value : '';
+      if (oid) {
+        clearOfficeInputsQuietly();
+        renderAll();
+      } else if (div && sub) {
+        document.getElementById('fSubDivision').value = '';
+        clearOfficeInputsQuietly();
+        renderAll();
+      } else if (div) {
+        document.getElementById('fScope').value = 'region';
+        syncFilterState();
+        clearOfficeInputsQuietly();
+        renderAll();
+      }
+    }
+
+    function goBackToRegionRootView() {
+      reportDrillHistory = [];
+      const fSc = document.getElementById('fScope');
+      if (fSc) fSc.value = 'region';
+      syncFilterState();
+      clearOfficeInputsQuietly();
+      renderAll();
+    }
+
+    function syncReportDrillBackBars() {
+      const div = getSelectedDiv();
+      const sub = document.getElementById('fSubDivision') ? document.getElementById('fSubDivision').value : '';
+      const oid = document.getElementById('fOfficeName') ? document.getElementById('fOfficeName').value : '';
+      const hasHist = reportDrillHistory.length > 0;
+      const hasScope = Boolean(div || sub || oid);
+      const show = hasHist || hasScope;
+
+      let backLbl = 'Previous View';
+      if (hasHist) {
+        const prev = reportDrillHistory[reportDrillHistory.length - 1];
+        backLbl = (prev.tab && prev.tab !== activeTab)
+          ? `Previous View (${prev.label})`
+          : `Back to ${prev.label}`;
+      } else if (oid) {
+        backLbl = `Back to ${sub ? fmtSubShort(sub) : (div ? div.replace(/\s*Division$/i, ' Div.') : 'Ajmer Region')}`;
+      } else if (div && sub) {
+        backLbl = `Back to ${div.replace(/\s*Division$/i, ' Div.')}`;
+      } else if (div) {
+        backLbl = 'Back to Ajmer Region';
+      }
+
+      const crumbs = ['Ajmer Region'];
+      if (div) crumbs.push(div.replace(/\s*Division$/i, ' Div.'));
+      if (sub) crumbs.push(fmtSubShort(sub));
+      if (oid) {
+        const oNm = (document.getElementById('fOfficeSearch') && document.getElementById('fOfficeSearch').value) || 'Office';
+        crumbs.push(oNm);
+      }
+      const crumbHtml = crumbs.map((c, idx) =>
+        idx === crumbs.length - 1
+          ? `<span class="drill-crumb-cur">${esc(c)}</span>`
+          : `<span>${esc(c)}</span><span class="drill-crumb-sep">›</span>`
+      ).join('');
+      const showRootBtn = (crumbs.length >= 3) || (hasHist && hasScope && reportDrillHistory[reportDrillHistory.length - 1].scope !== 'region');
+
+      const barInner = show
+        ? `<div class="drill-back-left"><button type="button" class="btn-drill-prev" onclick="goBackPreviousReportView()">← ${esc(backLbl)}</button><span class="drill-crumb-trail">${crumbHtml}</span></div>${showRootBtn ? `<button type="button" class="btn-drill-root" onclick="goBackToRegionRootView()">↺ Ajmer Region</button>` : ''}`
+        : '';
+
+      document.querySelectorAll('[data-drill-bar="1"]').forEach(bar => {
+        bar.classList.toggle('hidden', !show);
+        bar.innerHTML = barInner;
+      });
+    }
+
     function drillDownToDivision(divName) {
       const sel = document.getElementById('fScope');
       if (!sel || !divName) return;
       if ([...sel.options].some(o => o.value === divName)) {
+        pushReportDrillState();
         sel.value = divName;
         onScopeChange();
       }
@@ -15419,6 +16027,7 @@
       const fSc = document.getElementById('fScope'), fSub = document.getElementById('fSubDivision');
       if (!fSc || !fSub || !subName) return;
       const parentDiv = divName || getParentDivForSub(subName);
+      pushReportDrillState();
       if (parentDiv && [...fSc.options].some(o => o.value === parentDiv)) {
         fSc.value = parentDiv;
         syncFilterState();
@@ -15522,7 +16131,7 @@
           const d1V = d1Idx >= 0 ? (series[d1Idx] || 0) : 0;
           const d2V = d2Idx >= 0 ? (series[d2Idx] || 0) : 0;
           const w4Pts = buildPulseOffice4WeekSeries(it.officeId, series, isBO, activePill);
-          return { name: it.poName, sub: getOfficeCategory(it.officeType) + ' • ' + it.officeId, officeId: it.officeId, div: it.division, d0V, d1V, d2V, series, w4Pts };
+          return { name: it.poName, sub: getOfficeCategory(it.officeType) + ' • ' + fmtSubShort(it.subDivision), officeId: it.officeId, div: it.division, d0V, d1V, d2V, series, w4Pts };
         });
       } else {
         const grpMap = {};
@@ -16688,6 +17297,7 @@
       document.getElementById('svScopeSummary').textContent = `Scope: ${svScopeText} (${svFiltered.length} BOs) • Target: ₹1,000+ Booking per BO`;
       document.getElementById('btnSvReset').classList.toggle('hidden', !isDiv && !sub && !oid);
 
+      syncSvDrillBackBars();
       renderSvGaugeAndKpis();
       renderSvActiveTab();
     }
@@ -16851,7 +17461,16 @@
       applyTableSortingTo('#svDivTable');
     }
 
+    let svDrillHistory = [];
     function drillSvToDivision(divName) {
+      svDrillHistory.push({
+        scope: document.getElementById('svScope').value || 'region',
+        sub: document.getElementById('svSubDiv').value || '',
+        oid: document.getElementById('svOfficeId').value || '',
+        tab: svActiveTab || 'div',
+        label: (svActiveTab === 'div') ? 'Division-wise (Ajmer Region)' : svScopeText
+      });
+      if (svDrillHistory.length > 8) svDrillHistory.shift();
       document.getElementById('svScope').value = divName;
       syncSvSubDiv();
       document.getElementById('svOfficeId').value = '';
@@ -16859,6 +17478,54 @@
       document.getElementById('svOfficeClear').classList.add('hidden');
       renderSvAll();
       switchSvTab('sub');
+    }
+    function goBackSvPreviousView() {
+      if (svDrillHistory.length > 0) {
+        const prev = svDrillHistory.pop();
+        document.getElementById('svScope').value = prev.scope || 'region';
+        syncSvSubDiv();
+        document.getElementById('svSubDiv').value = prev.sub || '';
+        document.getElementById('svOfficeId').value = prev.oid || '';
+        if (!prev.oid) {
+          document.getElementById('svOfficeSearch').value = '';
+          document.getElementById('svOfficeClear').classList.add('hidden');
+        }
+        renderSvAll();
+        if (prev.tab) switchSvTab(prev.tab);
+        return;
+      }
+      const div = document.getElementById('svScope').value || 'region';
+      const sub = document.getElementById('svSubDiv').value || '';
+      const oid = document.getElementById('svOfficeId').value || '';
+      if (oid) {
+        document.getElementById('svOfficeId').value = '';
+        document.getElementById('svOfficeSearch').value = '';
+        document.getElementById('svOfficeClear').classList.add('hidden');
+      } else if (sub) {
+        document.getElementById('svSubDiv').value = '';
+      } else if (div !== 'region') {
+        document.getElementById('svScope').value = 'region';
+        syncSvSubDiv();
+      }
+      renderSvAll();
+    }
+    function syncSvDrillBackBars() {
+      const div = document.getElementById('svScope') ? (document.getElementById('svScope').value || 'region') : 'region';
+      const isDiv = div !== 'region';
+      const sub = isDiv && document.getElementById('svSubDiv') ? (document.getElementById('svSubDiv').value || '') : '';
+      const oid = document.getElementById('svOfficeId') ? (document.getElementById('svOfficeId').value || '') : '';
+      const hasHist = svDrillHistory.length > 0;
+      const show = hasHist || isDiv || Boolean(sub) || Boolean(oid);
+      const backLbl = hasHist
+        ? `Back to ${svDrillHistory[svDrillHistory.length - 1].label}`
+        : (oid ? `Back to ${sub ? fmtSubShort(sub) : (isDiv ? div.replace(/\s*Division$/i,' Div.') : 'Ajmer Region')}` : (sub ? `Back to ${div.replace(/\s*Division$/i,' Div.')}` : 'Back to Ajmer Region'));
+      const html = show
+        ? `<div class="drill-back-left"><button type="button" class="btn-drill-prev" onclick="goBackSvPreviousView()">← ${esc(backLbl)}</button><span class="drill-crumb-trail"><span class="drill-crumb-cur">${esc(svScopeText)}</span></span></div>`
+        : '';
+      document.querySelectorAll('[data-sv-drill-bar="1"]').forEach(b => {
+        b.classList.toggle('hidden', !show);
+        b.innerHTML = html;
+      });
     }
 
     function renderSvSubTable() {
