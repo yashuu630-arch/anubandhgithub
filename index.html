@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v57-SvBarNos-PulseFigBarsRealWks-DayNoCards-SdbuBoProgressMatrix -->
+  <!-- v58-BoAndDbuProgressBigNumsSortCleanSubDiv -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7022,44 +7022,52 @@
     body.mobile-view #tableBoProgress { width: max-content !important; min-width: 100% !important; }
     body.mobile-view #tableBoProgress td:nth-child(2) { min-width: 120px; max-width: 152px; white-space: normal; word-break: break-word; }
 
+    #tableBoProgress tbody td.bp-num-idx {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 16.5px !important;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
     #tableBoProgress tbody td.bp-seg-cell {
       text-align: center !important;
       vertical-align: middle;
-      padding: 6px 7px !important;
-      min-width: 112px;
+      padding: 7px 9px !important;
+      min-width: 126px;
       line-height: 1.28;
     }
     .bp-cell-main {
       font-family: 'Roboto', sans-serif !important;
-      font-size: 13.5px;
-      font-weight: 800;
+      font-size: 17px !important;
+      font-weight: 900;
       color: var(--text);
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
     .bp-shortfall {
-      font-size: 12px;
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 14.8px !important;
       font-weight: 800;
       color: #b91c1c;
-      margin-left: 2px;
+      margin-left: 3px;
     }
     body.dark-mode .bp-shortfall { color: #fca5a5; }
     .bp-extra {
-      font-size: 12px;
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 14.8px !important;
       font-weight: 900;
       color: #047857;
-      margin-left: 2px;
+      margin-left: 3px;
     }
     body.dark-mode .bp-extra { color: #6ee7b7; }
     .bp-star {
       color: #d97706;
-      font-size: 14px;
+      font-size: 17px;
       margin-left: 2px;
       text-shadow: 0 0 4px rgba(245, 158, 11, 0.55);
     }
     .bp-cell-pct {
       font-family: 'Roboto', sans-serif !important;
-      font-size: 11.8px;
+      font-size: 14.8px !important;
       font-weight: 800;
       margin-top: 2px;
       white-space: nowrap;
@@ -7106,12 +7114,25 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-family: 'Roboto', sans-serif !important;
-      font-size: 12.8px;
+      font-size: 15px !important;
       font-weight: 900;
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .bp-comp-badge .bp-comp-txt {
+      font-size: 12px;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+    .bp-conn-sub {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 1px;
       font-variant-numeric: tabular-nums;
     }
     .bp-comp-0 { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
@@ -7399,7 +7420,7 @@
             <button id="tabCount" class="pill-tab-btn tab-btn" onclick="switchTab('count')">★ Offices Achieved</button>
             <button id="tabConn" class="pill-tab-btn tab-btn hidden" onclick="switchTab('conn')">🔢 Connections Slab</button>
             <button id="tabBoMonitor" class="pill-tab-btn tab-btn hidden" onclick="switchTab('bomonitor')">📊 Slab Monitor</button>
-            <button id="tabBoProgress" class="pill-tab-btn tab-btn hidden" onclick="switchTab('boprogress')">🎯 BO Progress</button>
+            <button id="tabBoProgress" class="pill-tab-btn tab-btn" onclick="switchTab('boprogress')">🎯 Office Progress</button>
             <button id="tabSegMonitor" class="pill-tab-btn tab-btn" onclick="switchTab('segmonitor')">📑 Segment Monitor</button>
             <button id="tabDetail" class="pill-tab-btn tab-btn" onclick="switchTab('detail')">📄 Detailed</button>
             <button id="tabChartView" class="pill-tab-btn tab-btn" onclick="switchTab('chartview')">📈 Chart View</button>
@@ -7559,7 +7580,6 @@
             </div>
             <div class="bp-quick-bar no-print">
               <div id="boProgressQuickPills" class="chart-pills"></div>
-              <span class="bp-legend-note">🟢 Blinking Green = 100% Target Achieved (Target ★ +Extra) • (-Shortfall) = Remaining Connections • Last Col = Out of 7 Mandatory Segments</span>
             </div>
             <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all segments &amp; X/7 Completed</div>
             <div class="table-wrap"><table id="tableBoProgress"><thead id="boProgressHead"></thead><tbody id="boProgressBody"></tbody></table></div>
@@ -8500,6 +8520,7 @@
     const getSelectedDiv = () => { const v = document.getElementById('fScope').value; return v === 'region' ? '' : v; };
     const normDiv = s => String(s||'').toLowerCase().replace(/\bdivision\b/g,'').replace(/\s+/g,' ').trim();
     const normSub = s => { const c = String(s||'').toLowerCase().replace(/\bsub[\s-]*division\b/g,'').replace(/\s+/g,' ').trim(); return c === 'ajmer north' ? 'ajmer' : c; };
+    const fmtSubShort = s => String(s || '').replace(/\s*Sub[\s-]*Division\b.*$/i, '').replace(/\s*Sub[\s-]*Div\.?$/i, '').replace(/\s+/g, ' ').trim();
     const _CANON_DIV_MAP = new Map();
     const _CANON_SUB_MAP = new Map();
     Object.keys(DIV_SUBDIV_MAP).forEach(d => {
@@ -9728,7 +9749,8 @@
       document.getElementById('cardBtnBO').classList.toggle('active-bo', isBO);
       document.getElementById('tabConn').classList.toggle('hidden', !isBO);
       document.getElementById('tabBoMonitor').classList.toggle('hidden', !isBO);
-      document.getElementById('tabBoProgress').classList.toggle('hidden', !isBO);
+      const tabBp = document.getElementById('tabBoProgress');
+      if (tabBp) { tabBp.classList.remove('hidden'); tabBp.textContent = isBO ? '🎯 BO Progress' : '🎯 Office Progress'; }
       document.getElementById('tabDetail').classList.toggle('hidden', isBO);
       reorderReportTabs(isBO);
       resetDashboardToDefaultState();
@@ -10732,7 +10754,7 @@
       if (!st || !st.rows) return;
       const { seg, parentSeg, isR, rows, scope, period } = st;
       const thHtml = `<th>#</th><th>Office ID</th><th>PO Name</th><th>Type</th><th>Division</th><th>Sub-Division</th><th>${esc(seg.label)} ${isR?'Gain':'Achieved'}</th><th>${esc(parentSeg.label)} Achieved</th><th>% Share of ${esc(parentSeg.short)}</th>`;
-      const trHtml = rows.length ? rows.map((it, idx) => `<tr><td>${idx+1}</td><td>${esc(it.r.officeId)}</td><td>${esc(it.r.poName)}</td><td>${esc(getOfficeCategory(it.r.officeType))}</td><td>${esc(it.r.division)}</td><td>${esc(it.r.subDivision)}</td><td><b>${Math.round(it.rA)}</b></td><td>${Math.round(it.rParentA)}</td><td>${it.rSh.toFixed(1)}%</td></tr>`).join('') : `<tr><td colspan="9">No offices found.</td></tr>`;
+      const trHtml = rows.length ? rows.map((it, idx) => `<tr><td>${idx+1}</td><td>${esc(it.r.officeId)}</td><td>${esc(it.r.poName)}</td><td>${esc(getOfficeCategory(it.r.officeType))}</td><td>${esc(it.r.division)}</td><td>${esc(fmtSubShort(it.r.subDivision))}</td><td><b>${Math.round(it.rA)}</b></td><td>${Math.round(it.rParentA)}</td><td>${it.rSh.toFixed(1)}%</td></tr>`).join('') : `<tr><td colspan="9">No offices found.</td></tr>`;
       const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:#7f1d1d;color:#fff;border:1px solid #999;padding:5px;text-align:left;}td{border:1px solid #ccc;padding:4px 6px;}</style></head><body><h2>${esc(seg.label)} — Component Achievement (${esc(scope)})</h2><p>Dashboard: DBU (HOs/SOs) | Period: ${esc(period)} | Total Offices: ${rows.length} (Sorted Highest → Lowest)</p><table><thead><tr>${thHtml}</tr></thead><tbody>${trHtml}</tbody></table></body></html>`;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['﻿' + htmlDoc], { type:'application/vnd.ms-excel;charset=utf-8;' }));
@@ -10772,7 +10794,7 @@
         const extraCells = (!isBO && seg.key === 'm1')
           ? `<td>${Math.round(r.m2Ach||0)}</td><td>${Math.round(r.m3Ach||0)}</td><td>${Math.round(r.m4Ach||0)}</td>`
           : ((!isBO && seg.key === 'm6') ? `<td>${Math.round(r.m3Ach||0)}</td><td>${Math.round(r.m4Ach||0)}</td>` : '');
-        return `<tr><td>${idx+1}</td><td>${esc(r.officeId)}</td><td>${esc(r.poName)}</td>${isBO?'':`<td>${esc(getOfficeCategory(r.officeType))}</td>`}<td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td><td>${Math.round(t)}</td><td><b>${Math.round(a)}</b></td><td>${Math.round(pend)}</td><td>${p.toFixed(1)}%</td>${extraCells}</tr>`;
+        return `<tr><td>${idx+1}</td><td>${esc(r.officeId)}</td><td>${esc(r.poName)}</td>${isBO?'':`<td>${esc(getOfficeCategory(r.officeType))}</td>`}<td>${esc(r.division)}</td><td>${esc(fmtSubShort(r.subDivision))}</td><td>${Math.round(t)}</td><td><b>${Math.round(a)}</b></td><td>${Math.round(pend)}</td><td>${p.toFixed(1)}%</td>${extraCells}</tr>`;
       }).join('');
       const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:${hdrBg};color:#fff;border:1px solid #999;padding:5px;text-align:left;}td{border:1px solid #ccc;padding:4px 6px;}</style></head><body><h2>${esc(seg.label)} — Full Report (${esc(scope)})</h2><p>Dashboard: ${isBO?'SDBU (BOs)':'DBU (HOs/SOs)'} | Period: ${esc(period)} | Total Offices: ${sorted.length}</p><table><thead><tr>${thHtml}</tr></thead><tbody>${trHtml}</tbody></table></body></html>`;
       const a = document.createElement('a');
@@ -10815,7 +10837,7 @@
           const pT = it.r.m1Tgt || 0, pA = isR ? (it.r.m1Gain || 0) : (it.r.m1Ach || 0), pP = Math.max(0, pT - pA);
           const tT = it.r.m2Tgt || 0, tA = isR ? (it.r.m2Gain || 0) : (it.r.m2Ach || 0), tP = Math.max(0, tT - tA);
           return `<tr>
-            <td>${idx + 1}</td><td>${esc(it.r.officeId)}</td><td>${esc(it.r.poName)}</td><td>${esc(it.r.division)}</td><td>${esc(it.r.subDivision)}</td>
+            <td>${idx + 1}</td><td>${esc(it.r.officeId)}</td><td>${esc(it.r.poName)}</td><td>${esc(it.r.division)}</td><td>${esc(fmtSubShort(it.r.subDivision))}</td>
             <td>${Math.round(pT)}</td><td>${Math.round(pA)}</td><td><b>${Math.round(pP)}</b></td><td>${pct(it.r.m1Ach||0, pT).toFixed(1)}%</td>
             <td>${Math.round(tT)}</td><td>${Math.round(tA)}</td><td><b>${Math.round(tP)}</b></td><td>${pct(it.r.m2Ach||0, tT).toFixed(1)}%</td>
           </tr>`;
@@ -10825,7 +10847,7 @@
           <td>${esc(it.r.officeId)}</td>
           <td>${esc(it.r.poName)}</td>
           <td>${esc(it.r.division)}</td>
-          <td>${esc(it.r.subDivision)}</td>
+          <td>${esc(fmtSubShort(it.r.subDivision))}</td>
           <td>${Math.round(it.rTgt)}</td>
           <td>${Math.round(it.rAch)}</td>
           <td><b>${Math.round(it.rPend)}</b></td>
@@ -10840,7 +10862,7 @@
           <td>${esc(it.r.poName)}</td>
           <td>${esc(getOfficeCategory(it.r.officeType))}</td>
           <td>${esc(it.r.division)}</td>
-          <td>${esc(it.r.subDivision)}</td>
+          <td>${esc(fmtSubShort(it.r.subDivision))}</td>
           <td>${Math.round(it.rTgt)}</td>
           <td>${Math.round(it.rAch)}</td>
           <td><b>${Math.round(it.rPend)}</b></td>
@@ -10980,7 +11002,7 @@
       else if (activeTab === 'count') { renderCountReport(c.data, c.s, c.isDiv, c.div, c.sub, allSubs); }
       else if (activeTab === 'conn' && reportType === 'BO') { renderConnSlabReport(c.data, c.isDiv, c.div, c.sub, allSubs); }
       else if (activeTab === 'bomonitor' && reportType === 'BO') { renderBoMonitorReport(c.data); }
-      else if (activeTab === 'boprogress' && reportType === 'BO') { renderBoProgressMatrix(c.data); }
+      else if (activeTab === 'boprogress') { renderBoProgressMatrix(c.data); }
       else if (activeTab === 'segmonitor') { renderSegMonitorReport(c.data); }
       else if (activeTab === 'detail') { renderDetail(c.data, c.isR); }
       else if (activeTab === 'chartview') { renderMain3DCylinderChart(c.isOff ? c.data : c.grp, c.isDiv, c.isOff); ensureChartHistoryLoaded(); ensureDailyLoadedAndRender(); }
@@ -11096,25 +11118,37 @@
     }
 
     function renderBoProgressMatrix(data) {
+      const isBO = (reportType === 'BO');
       const pool = data || [];
-      const mandSegs = BO_SCHEMA.filter(s => !s.isSubSegment); // 7 Mandatory Segments
-      const totalMand = mandSegs.length; // 7
+      const unitLbl = isBO ? 'BOs' : 'Offices';
+      const displaySegs = isBO ? BO_SCHEMA : PO_SCHEMA.filter(s => !s.achOnly); // SDBU: 8 cols (7 Mand + TD Des.) | DBU: 3 Mandatory Segments
+      const mandSegs = displaySegs.filter(s => !s.isSubSegment);
+      const totalMand = mandSegs.length; // 7 for SDBU, 3 for DBU
 
-      // Enrich each BO with segment completion count (out of 7 mandatory) & total connections
       const enriched = pool.map(r => {
-        let metCnt = 0;
+        let metCnt = 0, pctSum = 0;
         const segInfo = {};
-        BO_SCHEMA.forEach(s => {
-          const tgtRaw = (s.key === 'm1') ? 100 : ((s.key === 'm2') ? 50 : (r[s.key + 'Tgt'] || 0));
-          const achRaw = r[s.key + 'Ach'] || 0;
-          const tgtConn = tgtRaw > 0 ? toBoConn(tgtRaw, s) : s.connections;
-          const achConn = getBoSegmentConnections(r, s);
-          const p = pct(achRaw, tgtRaw);
-          const isMet = (tgtConn > 0 && achConn >= tgtConn) || (tgtRaw > 0 && achRaw >= tgtRaw);
-          if (!s.isSubSegment && isMet) metCnt++;
-          segInfo[s.key] = { tgtRaw, achRaw, tgtConn, achConn, p, isMet };
+        displaySegs.forEach(s => {
+          if (isBO) {
+            const tgtRaw = (s.key === 'm1') ? 100 : ((s.key === 'm2') ? 50 : (r[s.key + 'Tgt'] || 0));
+            const achRaw = r[s.key + 'Ach'] || 0;
+            const tgtConn = tgtRaw > 0 ? toBoConn(tgtRaw, s) : s.connections;
+            const achConn = getBoSegmentConnections(r, s);
+            const p = pct(achRaw, tgtRaw);
+            const isMet = (tgtConn > 0 && achConn >= tgtConn) || (tgtRaw > 0 && achRaw >= tgtRaw);
+            if (!s.isSubSegment) { if (isMet) metCnt++; pctSum += Math.min(100, p); }
+            segInfo[s.key] = { tgtRaw, achRaw, tgtConn, achConn, p, isMet };
+          } else {
+            const tgtRaw = r[s.key + 'Tgt'] || 0;
+            const achRaw = r[s.key + 'Ach'] || 0;
+            const p = pct(achRaw, tgtRaw);
+            const isMet = (tgtRaw > 0 && achRaw >= tgtRaw);
+            if (!s.isSubSegment) { if (isMet) metCnt++; pctSum += Math.min(100, p); }
+            segInfo[s.key] = { tgtRaw, achRaw, p, isMet };
+          }
         });
-        return { r, metCnt, totConn: getBoTotalConnections(r), segInfo };
+        const avgPct = totalMand > 0 ? (pctSum / totalMand) : 0;
+        return { r, metCnt, totConn: isBO ? getBoTotalConnections(r) : 0, avgPct, segInfo };
       });
 
       const anuCnt = enriched.filter(x => x.metCnt >= totalMand).length;
@@ -11124,7 +11158,7 @@
       const pillsEl = document.getElementById('boProgressQuickPills');
       if (pillsEl) {
         pillsEl.innerHTML = [
-          { k:'all',  lbl:`All BOs (${fmt(enriched.length)})` },
+          { k:'all',  lbl:`All ${unitLbl} (${fmt(enriched.length)})` },
           { k:'anu',  lbl:`★ ${totalMand}/${totalMand} Anubandh (${fmt(anuCnt)})` },
           { k:'some', lbl:`✅ ≥1 Seg. 100% (${fmt(anyDoneCnt)})` },
           { k:'zero', lbl:`⏳ 0/${totalMand} Pending (${fmt(zeroDoneCnt)})` }
@@ -11136,9 +11170,11 @@
       else if (boProgressQuickFilter === 'some') filtered = enriched.filter(x => x.metCnt >= 1);
       else if (boProgressQuickFilter === 'zero') filtered = enriched.filter(x => x.metCnt === 0);
 
-      filtered.sort((a, b) => b.metCnt - a.metCnt || b.totConn - a.totConn || a.r.poName.localeCompare(b.r.poName));
+      filtered.sort((a, b) => b.metCnt - a.metCnt || (isBO ? (b.totConn - a.totConn) : (b.avgPct - a.avgPct)) || a.r.poName.localeCompare(b.r.poName));
 
-      document.getElementById('boProgressTitle').textContent = `🎯 BO Segment-wise Progress Matrix — ${currentScopeText} (${fmt(filtered.length)} BOs)`;
+      document.getElementById('boProgressTitle').textContent = isBO
+        ? `🎯 BO Segment-wise Progress Report — ${currentScopeText} (${fmt(filtered.length)} BOs)`
+        : `🎯 DBU Office Segment-wise Progress Report — ${currentScopeText} (${fmt(filtered.length)} Offices)`;
 
       const selDiv = getSelectedDiv();
       const selSub = document.getElementById('fSubDivision').value;
@@ -11147,60 +11183,89 @@
 
       document.getElementById('boProgressHead').innerHTML = `<tr class="single-head">
         <th class="center">#</th>
-        <th>BO Name</th>
+        <th>${isBO ? 'BO Name' : 'Office Name'}</th>
         ${showDiv ? '<th>Division</th>' : ''}
         ${showSub ? '<th>Sub-Division</th>' : ''}
-        ${BO_SCHEMA.map(s => `<th class="center ${s.isSubSegment ? 'bp-des-head' : ''}">${esc(s.short)}<div style="font-size:10px;font-weight:600;opacity:0.90;">Tgt: ${s.connections}c${s.isSubSegment ? ' (Des.)' : ''}</div></th>`).join('')}
-        <th class="center anubandh-col-head">Completed<div style="font-size:10px;font-weight:600;opacity:0.92;">(Out of ${totalMand})</div></th>
+        ${displaySegs.map(s => `<th class="center ${s.isSubSegment ? 'bp-des-head' : ''}">${esc(s.short)}${isBO ? `<div style="font-size:10.5px;font-weight:600;opacity:0.90;">Tgt: ${s.connections}c${s.isSubSegment ? ' (Des.)' : ''}</div>` : `<div style="font-size:10.5px;font-weight:600;opacity:0.90;">${s.isRupee ? 'Ach. / Shortfall (₹)' : 'Ach. / Shortfall'}</div>`}</th>`).join('')}
+        <th class="center anubandh-col-head">Completed<div style="font-size:10.5px;font-weight:600;opacity:0.92;">(Out of ${totalMand})</div></th>
       </tr>`;
 
       const limKey = 'bo_prog_rows', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
       const shown = filtered.length > lim ? filtered.slice(0, lim) : filtered;
       const rem = filtered.length - shown.length;
-      const colSpan = 3 + (showDiv ? 1 : 0) + (showSub ? 1 : 0) + BO_SCHEMA.length;
+      const colSpan = 3 + (showDiv ? 1 : 0) + (showSub ? 1 : 0) + displaySegs.length;
+
+      const fmtDbuFig = (v, isRupee) => isRupee ? ('₹' + fmt(v)) : fmt(v);
 
       document.getElementById('boProgressBody').innerHTML = shown.map((item, idx) => {
         const r = item.r;
-        const cells = BO_SCHEMA.map(s => {
+        const cells = displaySegs.map(s => {
           const si = item.segInfo[s.key];
           const pctCls = si.p >= 100 ? 'pct-ok' : (si.p >= 70 ? 'pct-good' : (si.p >= 35 ? 'pct-mid' : 'pct-low'));
-          const tip = s.isRupee
-            ? `${s.label}: ₹${fmt(si.achRaw)} / ₹${fmt(si.tgtRaw)} (${si.achConn}/${si.tgtConn} Conn., ${si.p.toFixed(1)}%)`
-            : `${s.label}: ${fmt(si.achConn)} / ${fmt(si.tgtConn)} Conn. (${si.p.toFixed(1)}%)`;
-          if (si.isMet) {
-            const extra = Math.max(0, si.achConn - si.tgtConn);
-            const mainHtml = `${fmt(si.tgtConn)}<span class="bp-star">★</span>${extra > 0 ? `<span class="bp-extra">(+${fmt(extra)})</span>` : ''}`;
-            return `<td class="bp-seg-cell bp-cell-done" data-sort="${si.p.toFixed(2)}" title="${esc(tip)}">
-              <div class="bp-cell-main">${mainHtml}</div>
-              <div class="bp-cell-pct ${pctCls}">${si.p.toFixed(1)}%</div>
-            </td>`;
+          if (isBO) {
+            const tip = s.isRupee
+              ? `${s.label}: ₹${fmt(si.achRaw)} / ₹${fmt(si.tgtRaw)} (${si.achConn}/${si.tgtConn} Conn., ${si.p.toFixed(1)}%)`
+              : `${s.label}: ${fmt(si.achConn)} / ${fmt(si.tgtConn)} Conn. (${si.p.toFixed(1)}%)`;
+            if (si.isMet) {
+              const extra = Math.max(0, si.achConn - si.tgtConn);
+              const mainHtml = `${fmt(si.tgtConn)}<span class="bp-star">★</span>${extra > 0 ? `<span class="bp-extra">(+${fmt(extra)})</span>` : ''}`;
+              return `<td class="bp-seg-cell bp-cell-done" data-sort="${si.p.toFixed(2)}" title="${esc(tip)}">
+                <div class="bp-cell-main">${mainHtml}</div>
+                <div class="bp-cell-pct ${pctCls}">${si.p.toFixed(1)}%</div>
+              </td>`;
+            } else {
+              const shortfall = Math.max(0, si.tgtConn - si.achConn);
+              return `<td class="bp-seg-cell" data-sort="${si.p.toFixed(2)}" title="${esc(tip)}">
+                <div class="bp-cell-main">${fmt(si.achConn)} <span class="bp-shortfall">(-${fmt(shortfall)})</span></div>
+                <div class="bp-cell-pct ${pctCls}">${si.p.toFixed(1)}%</div>
+              </td>`;
+            }
           } else {
-            const shortfall = Math.max(0, si.tgtConn - si.achConn);
-            return `<td class="bp-seg-cell" data-sort="${si.p.toFixed(2)}" title="${esc(tip)}">
-              <div class="bp-cell-main">${fmt(si.achConn)} <span class="bp-shortfall">(-${fmt(shortfall)})</span></div>
-              <div class="bp-cell-pct ${pctCls}">${si.p.toFixed(1)}%</div>
-            </td>`;
+            const extraInfo = s.key === 'm1'
+              ? ` • Domestic: ₹${fmt(r.m2Ach||0)}, Parcel: ₹${fmt(r.m3Ach||0)}, Int.: ₹${fmt(r.m4Ach||0)}`
+              : (s.key === 'm6' ? ` • Parcel: ₹${fmt(r.m3Ach||0)}, Int.: ₹${fmt(r.m4Ach||0)}` : '');
+            const tip = `${s.label}: ${fmtDbuFig(si.achRaw, s.isRupee)} / ${fmtDbuFig(si.tgtRaw, s.isRupee)} (${si.p.toFixed(1)}%)${extraInfo}`;
+            if (si.isMet) {
+              const extra = Math.max(0, si.achRaw - si.tgtRaw);
+              const mainHtml = `${fmtDbuFig(si.tgtRaw, s.isRupee)}<span class="bp-star">★</span>${extra > 0 ? `<span class="bp-extra">(+${fmtDbuFig(extra, s.isRupee)})</span>` : ''}`;
+              return `<td class="bp-seg-cell bp-cell-done" data-sort="${si.p.toFixed(2)}" title="${esc(tip)}">
+                <div class="bp-cell-main">${mainHtml}</div>
+                <div class="bp-cell-pct ${pctCls}">${si.p.toFixed(1)}%</div>
+              </td>`;
+            } else {
+              const shortfall = Math.max(0, si.tgtRaw - si.achRaw);
+              return `<td class="bp-seg-cell" data-sort="${si.p.toFixed(2)}" title="${esc(tip)}">
+                <div class="bp-cell-main">${fmtDbuFig(si.achRaw, s.isRupee)} <span class="bp-shortfall">(-${fmtDbuFig(shortfall, s.isRupee)})</span></div>
+                <div class="bp-cell-pct ${pctCls}">${si.p.toFixed(1)}%</div>
+              </td>`;
+            }
           }
         }).join('');
 
-        const compCls = item.metCnt >= totalMand ? 'bp-comp-all' : (item.metCnt >= 4 ? 'bp-comp-high' : (item.metCnt >= 1 ? 'bp-comp-part' : 'bp-comp-0'));
-        const compLbl = item.metCnt >= totalMand ? `★ ${item.metCnt}/${totalMand} Completed` : `${item.metCnt}/${totalMand} Completed`;
+        const compCls = item.metCnt >= totalMand ? 'bp-comp-all' : (item.metCnt >= Math.ceil(totalMand / 2) ? 'bp-comp-high' : (item.metCnt >= 1 ? 'bp-comp-part' : 'bp-comp-0'));
+        const compHtml = item.metCnt >= totalMand
+          ? `★ ${item.metCnt}/${totalMand}<span class="bp-comp-txt">Completed</span>`
+          : `${item.metCnt}/${totalMand}<span class="bp-comp-txt">Completed</span>`;
+
+        const nameSubHtml = isBO
+          ? `<div class="bp-conn-sub">${fmt(item.totConn)} Conn.</div>`
+          : ` ${formatOfficeTypeBadge(r.officeType)}`;
 
         return `<tr>
-          <td class="center">${idx + 1}</td>
-          <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a><div style="font-size:11px;color:var(--muted);">${esc(r.officeId)} • ${fmt(item.totConn)}c</div></td>
+          <td class="center bp-num-idx" data-sort="${idx + 1}">${idx + 1}</td>
+          <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${nameSubHtml}</td>
           ${showDiv ? `<td>${esc(r.division.replace(/\s*Division$/i, ''))}</td>` : ''}
-          ${showSub ? `<td>${esc(r.subDivision)}</td>` : ''}
+          ${showSub ? `<td>${esc(fmtSubShort(r.subDivision))}</td>` : ''}
           ${cells}
-          <td class="center" data-sort="${item.metCnt}"><span class="bp-comp-badge ${compCls}">${compLbl}</span></td>
+          <td class="center" data-sort="${item.metCnt}"><span class="bp-comp-badge ${compCls}">${compHtml}</span></td>
         </tr>`;
-      }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${colSpan}">Showing ${shown.length} of ${fmt(filtered.length)} BOs <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderBoProgressMatrix(cachedRenderCtx.data)">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${filtered.length};renderBoProgressMatrix(cachedRenderCtx.data)">Show All (${fmt(filtered.length)})</button></td></tr>` : '');
+      }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${colSpan}">Showing ${shown.length} of ${fmt(filtered.length)} ${unitLbl} <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderBoProgressMatrix(cachedRenderCtx.data)">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${filtered.length};renderBoProgressMatrix(cachedRenderCtx.data)">Show All (${fmt(filtered.length)})</button></td></tr>` : '');
 
       if (!shown.length) {
-        document.getElementById('boProgressBody').innerHTML = `<tr><td colspan="${colSpan}" class="center" style="padding:20px;color:var(--muted);">No BOs match the current filter.</td></tr>`;
+        document.getElementById('boProgressBody').innerHTML = `<tr><td colspan="${colSpan}" class="center" style="padding:20px;color:var(--muted);">No ${unitLbl.toLowerCase()} match the current filter.</td></tr>`;
       }
-      applyTableCompactFilter('boprogress');
-      refreshTableAutoScroll();
+      applyTableSortingTo('#tableBoProgress');
+      applyDirectTableDomFilter('boprogress');
     }
 
     function renderBoMonitorReport(data) {
@@ -11234,7 +11299,7 @@
         const moreRowHtml = remCnt > 0 ? `<tr class="load-more-row no-print"><td colspan="${BO_SCHEMA.length+5}">Showing ${shownRows.length} of ${rows.length} BOs <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'bomonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remCnt)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${rows.length},'bomonitor')">Show All (${rows.length})</button></td></tr>` : '';
         const bodyHtml = rows.length ? shownRows.map((r, i) => {
           const cp = Math.min(100, (r.totalConn/BO_TOTAL_TARGET_CONNECTIONS)*100);
-          return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(r.subDivision.replace(/\s*Sub Division$/i,''))}</td>${BO_SCHEMA.map(s => `<td class="num"><strong>${fmtConn(getBoSegmentConnections(r,s))}c</strong><div style="font-size:11px;color:var(--muted);">${fmtVal(r[s.key+'Ach']||0,s)}</div></td>`).join('')}<td class="num anubandh-col-cell" style="min-width:130px;"><div><strong>${fmtConn(r.totalConn)} / 500</strong>${r.totalConn>=500?' <span class="star-100">★</span>':''}</div><div class="glow-track sm" style="margin-top:3px;"><div class="glow-fill ${glowBarClass(cp)}" style="width:${cp.toFixed(1)}%;"></div></div></td></tr>`;
+          return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td>${BO_SCHEMA.map(s => `<td class="num"><strong>${fmtConn(getBoSegmentConnections(r,s))}c</strong><div style="font-size:11px;color:var(--muted);">${fmtVal(r[s.key+'Ach']||0,s)}</div></td>`).join('')}<td class="num anubandh-col-cell" style="min-width:130px;"><div><strong>${fmtConn(r.totalConn)} / 500</strong>${r.totalConn>=500?' <span class="star-100">★</span>':''}</div><div class="glow-track sm" style="margin-top:3px;"><div class="glow-fill ${glowBarClass(cp)}" style="width:${cp.toFixed(1)}%;"></div></div></td></tr>`;
         }).join('') + moreRowHtml : `<tr><td colspan="${BO_SCHEMA.length+5}" class="center" style="padding:14px;color:var(--muted);">No BOs in ${esc(blk.title)}.</td></tr>`;
         return `<div class="slab-group-block"><div class="slab-group-head ${blk.headCls}" style="cursor:default;"><span>${esc(blk.title)}</span><span>${rows.length} BOs (${pct(rows.length,total).toFixed(1)}%)</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>BO Name</th><th>Division</th><th>Sub-Division</th>${BO_SCHEMA.map(s => `<th class="num">${esc(s.short)} (${s.isSubSegment ? 'of POSB*' : s.connections+'c'})</th>`).join('')}<th class="num anubandh-col-head">Total Conn.</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
       }).join('');
@@ -11283,7 +11348,7 @@
         const moreAnuHtml = remAnu > 0 ? `<tr class="load-more-row no-print"><td colspan="${tsc.length+(isBO?6:5)}">Showing ${shownAnu.length} of ${anuRows.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remAnu)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${anuRows.length},'segmonitor')">Show All (${anuRows.length})</button></td></tr>` : '';
         const anuBody = anuRows.length ? shownAnu.map((r, i) => {
           const totalConn = isBO ? getBoTotalConnections(r) : 0;
-          return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(r.subDivision.replace(/\s*Sub Division$/i,''))}</td>${tsc.map(s => `<td class="num">${badge(pct(r[s.key+'Ach']||0, r[s.key+'Tgt']||0))}</td>`).join('')}${isBO ? `<td class="num anubandh-col-cell"><strong>${fmtConn(totalConn)} / 500</strong> ★</td>` : ''}</tr>`;
+          return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td>${tsc.map(s => `<td class="num">${badge(pct(r[s.key+'Ach']||0, r[s.key+'Tgt']||0))}</td>`).join('')}${isBO ? `<td class="num anubandh-col-cell"><strong>${fmtConn(totalConn)} / 500</strong> ★</td>` : ''}</tr>`;
         }).join('') + moreAnuHtml : `<tr><td colspan="${tsc.length+(isBO?6:5)}" class="center" style="padding:14px;color:var(--muted);">No Anubandh Achieved offices in this scope yet.</td></tr>`;
         sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head sg-anubandh" style="cursor:default;"><span>★ Anubandh Achieved Offices (100% in All ${getMandatorySchema(sc).length} Mandatory Segments)</span><span>${anuRows.length}/${totalOff} Achieved (${anuPct.toFixed(1)}%)</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>Sub-Division</th>${tsc.map(s => `<th class="num">${esc(s.short)} %</th>`).join('')}${isBO?'<th class="num anubandh-col-head">Total Conn.</th>':''}</tr></thead><tbody>${anuBody}</tbody></table></div></div>`;
       } else {
@@ -11300,7 +11365,7 @@
           const moreSegHtml = remSeg > 0 ? `<tr class="load-more-row no-print"><td colspan="7">Showing ${shownSeg.length} of ${sortedRows.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remSeg)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${sortedRows.length},'segmonitor')">Show All (${sortedRows.length})</button></td></tr>` : '';
           const bodyHtml = sortedRows.length ? shownSeg.map((r, i) => {
             const a = r[seg.key+'Ach']||0, g = r[seg.key+'Gain']||0, pA = r[pSeg.key+'Ach']||0, sh = pA>0 ? (a/pA)*100 : 0;
-            return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(r.subDivision.replace(/\s*Sub Division$/i,''))}</td><td class="num"><strong>${isR ? fmtSigned(g) : fmtVal(a, seg)}</strong></td><td class="num">${sh.toFixed(1)}%</td></tr>`;
+            return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td><td class="num"><strong>${isR ? fmtSigned(g) : fmtVal(a, seg)}</strong></td><td class="num">${sh.toFixed(1)}%</td></tr>`;
           }).join('') + moreSegHtml : `<tr><td colspan="7" class="center" style="padding:14px;color:var(--muted);">No offices found.</td></tr>`;
           sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head" style="background:linear-gradient(90deg,#334155,#475569);cursor:default;"><span>${seg.icon} ${esc(seg.label)} (Revenue Component) — ${fmtVal(aSum,seg)} (${shSum.toFixed(1)}% of ${esc(pSeg.short)})</span><span>Ach. Only</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>Sub-Division</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">% of ${esc(pSeg.short)}</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
         } else {
@@ -11311,7 +11376,7 @@
           const moreSegHtml = remSeg > 0 ? `<tr class="load-more-row no-print"><td colspan="${isBO?10:9}">Showing ${shownSeg.length} of ${sortedRows.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remSeg)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${sortedRows.length},'segmonitor')">Show All (${sortedRows.length})</button></td></tr>` : '';
           const bodyHtml = sortedRows.length ? shownSeg.map((r, i) => {
             const t = r[seg.key+'Tgt']||0, a = r[seg.key+'Ach']||0, g = r[seg.key+'Gain']||0, pend = Math.max(0, t - a), p = pct(a, t), conn = isBO ? getBoSegmentConnections(r, seg) : 0;
-            return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(r.subDivision.replace(/\s*Sub Division$/i,''))}</td><td class="num">${fmtVal(t, seg)}</td><td class="num"><strong>${isR ? fmtSigned(g) : fmtVal(a, seg)}</strong></td><td class="num">${pend <= 0 && t > 0 ? '<span style="color:#15803d;font-weight:700;">0 ★</span>' : fmtVal(pend, seg)}</td>${isBO ? `<td class="num"><strong>${fmtConn(conn)} / ${seg.connections}c</strong></td>` : ''}<td class="num" style="min-width:130px;"><div>${badge(p)}</div><div class="glow-track sm" style="margin-top:3px;"><div class="glow-fill ${glowBarClass(p)}" style="width:${Math.min(100,p).toFixed(1)}%;"></div></div></td></tr>`;
+            return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td><td class="num">${fmtVal(t, seg)}</td><td class="num"><strong>${isR ? fmtSigned(g) : fmtVal(a, seg)}</strong></td><td class="num">${pend <= 0 && t > 0 ? '<span style="color:#15803d;font-weight:700;">0 ★</span>' : fmtVal(pend, seg)}</td>${isBO ? `<td class="num"><strong>${fmtConn(conn)} / ${seg.connections}c</strong></td>` : ''}<td class="num" style="min-width:130px;"><div>${badge(p)}</div><div class="glow-track sm" style="margin-top:3px;"><div class="glow-fill ${glowBarClass(p)}" style="width:${Math.min(100,p).toFixed(1)}%;"></div></div></td></tr>`;
           }).join('') + moreSegHtml : `<tr><td colspan="${isBO?10:9}" class="center" style="padding:14px;color:var(--muted);">No offices found.</td></tr>`;
           sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head ${isBO?'sg-seg-bo':'sg-seg-po'}" style="cursor:default;"><span>${seg.icon} ${esc(seg.label)} — ${pSum.toFixed(1)}% (${fmtVal(aSum,seg)} / ${fmtVal(tSum,seg)})</span><span>${metCnt}/${totalOff} Achieved</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>Sub-Division</th><th class="num">Target</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">Pending</th>${isBO?'<th class="num">Connections</th>':''}<th class="num">% Achieved</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
         }
@@ -12357,10 +12422,10 @@
           ? `<th class="center">#</th><th>BO Name</th><th>Division</th><th>Sub Division</th><th class="num">POSB Tgt</th><th class="num">POSB Ach</th><th class="num">POSB %</th><th class="num">TD Tgt (Des.)</th><th class="num">TD Ach</th><th class="num">TD %</th><th class="center">Completed In</th>`
           : `<th class="center">#</th><th>PO Name</th><th>Division</th><th>Sub Division</th><th class="num">Target</th><th class="num">Achieved</th><th class="num">% Ach.</th><th class="center">Completed In</th>`);
       document.getElementById('achieversBody').innerHTML = list.length ? list.map((r,i) => isAll
-        ? `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>${tsc.map(s=>`<td class="num">${badge(pct(r[s.key+'Ach']||0,r[s.key+'Tgt']||0))}</td>`).join('')}<td class="center"><span class="badge ${r.sortKey==='9999-99-99'?'bg-gold':'bg-green'}">${esc(r.lbl)}</span></td></tr>`
+        ? `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(fmtSubShort(r.subDivision))}</td>${tsc.map(s=>`<td class="num">${badge(pct(r[s.key+'Ach']||0,r[s.key+'Tgt']||0))}</td>`).join('')}<td class="center"><span class="badge ${r.sortKey==='9999-99-99'?'bg-gold':'bg-green'}">${esc(r.lbl)}</span></td></tr>`
         : (isBoPosbTd
-          ? `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td><td class="num">${fmt(r.m1Tgt||0)}</td><td class="num"><strong>${fmt(r.m1Ach||0)}</strong>${isSegmentAchieved(r,'m1')?'★':''}</td><td class="num">${badge(pct(r.m1Ach||0,r.m1Tgt||0))}</td><td class="num">${fmt(r.m2Tgt||0)}</td><td class="num"><strong>${fmt(r.m2Ach||0)}</strong>${isSegmentAchieved(r,'m2')?'★':''}</td><td class="num">${badge(pct(r.m2Ach||0,r.m2Tgt||0))}</td><td class="center"><span class="badge ${r.sortKey==='9999-99-99'?'bg-gold':'bg-green'}">${esc(r.lbl)}</span></td></tr>`
-          : `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td><td class="num">${fmt(r.mT)}</td><td class="num"><strong>${fmt(r.mA)}</strong>★</td><td class="num">${badge(r.mP)}</td><td class="center"><span class="badge ${r.sortKey==='9999-99-99'?'bg-gold':'bg-green'}">${esc(r.lbl)}</span></td></tr>`)
+          ? `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(fmtSubShort(r.subDivision))}</td><td class="num">${fmt(r.m1Tgt||0)}</td><td class="num"><strong>${fmt(r.m1Ach||0)}</strong>${isSegmentAchieved(r,'m1')?'★':''}</td><td class="num">${badge(pct(r.m1Ach||0,r.m1Tgt||0))}</td><td class="num">${fmt(r.m2Tgt||0)}</td><td class="num"><strong>${fmt(r.m2Ach||0)}</strong>${isSegmentAchieved(r,'m2')?'★':''}</td><td class="num">${badge(pct(r.m2Ach||0,r.m2Tgt||0))}</td><td class="center"><span class="badge ${r.sortKey==='9999-99-99'?'bg-gold':'bg-green'}">${esc(r.lbl)}</span></td></tr>`
+          : `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(fmtSubShort(r.subDivision))}</td><td class="num">${fmt(r.mT)}</td><td class="num"><strong>${fmt(r.mA)}</strong>★</td><td class="num">${badge(r.mP)}</td><td class="center"><span class="badge ${r.sortKey==='9999-99-99'?'bg-gold':'bg-green'}">${esc(r.lbl)}</span></td></tr>`)
       ).join('') : `<tr><td colspan="13" class="center" style="padding:18px;color:var(--muted);">No offices found.</td></tr>`;
       applyTableSortingTo('#achieversModal table'); document.getElementById('achieversModal').classList.add('open');
     }
@@ -12421,7 +12486,7 @@
       document.getElementById('achieversModalTitle').textContent = slabTitle;
       document.getElementById('achieversModalSub').textContent = 'Click any BO Name for Line Chart • Use Excel / Screenshot below to export';
       document.getElementById('achieversHeadRow').innerHTML = `<th class="center">#</th><th>BO Name</th><th>Division</th><th>Sub Division</th>${BO_SCHEMA.map(s=>`<th class="num">${esc(s.short)} (${s.connections}c)</th>`).join('')}<th class="num anubandh-col-head">Total Conn.</th>`;
-      document.getElementById('achieversBody').innerHTML = list.length ? list.map((r,i) => `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>${BO_SCHEMA.map(s => `<td class="num">${fmtConn(getBoSegmentConnections(r,s))}</td>`).join('')}<td class="num anubandh-col-cell">${fmtConn(r.tc)}${r.tc>=500?' ★':''}</td></tr>`).join('') : `<tr><td colspan="13" class="center">No BOs found.</td></tr>`;
+      document.getElementById('achieversBody').innerHTML = list.length ? list.map((r,i) => `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(fmtSubShort(r.subDivision))}</td>${BO_SCHEMA.map(s => `<td class="num">${fmtConn(getBoSegmentConnections(r,s))}</td>`).join('')}<td class="num anubandh-col-cell">${fmtConn(r.tc)}${r.tc>=500?' ★':''}</td></tr>`).join('') : `<tr><td colspan="13" class="center">No BOs found.</td></tr>`;
       applyTableSortingTo('#achieversModal table'); document.getElementById('achieversModal').classList.add('open');
     }
 
@@ -12440,7 +12505,7 @@
     }
     function buildDetailRowHtml(r, isR, incA) {
       const sc=getSchema(), isBO=reportType==='BO';
-      return `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td>${!isBO?`<td class="center">${formatOfficeTypeBadge(r.officeType)}</td>`:''}<td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td>${sc.map(s => {
+      return `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td>${!isBO?`<td class="center">${formatOfficeTypeBadge(r.officeType)}</td>`:''}<td>${esc(r.division)}</td><td>${esc(fmtSubShort(r.subDivision))}</td>${sc.map(s => {
         const t=r[s.key+'Tgt']||0, a=r[s.key+'Ach']||0, g=r[s.key+'Gain']||0, p=pct(a,t);
         if (s.achOnly) return isR ? `<td class="num comp-col-cell"><span class="${g>=0?'delta-pos':'delta-neg'}">${fmtSigned(g)}</span></td><td class="num comp-col-cell">${fmt(a)}</td>` : `<td class="num comp-col-cell">${fmt(a)}</td>`;
         return isR ? `<td class="num"><span class="${g>=0?'delta-pos':'delta-neg'}">${fmtSigned(g)}</span></td><td class="num">${fmt(a)}</td><td class="num">${badge(p)}</td>` : `<td class="num">${fmt(t)}</td><td class="num">${fmt(a)}</td><td class="num">${badge(p)}</td>`;
@@ -13416,8 +13481,8 @@
       bodyEl.innerHTML = shown.map((it, idx) => {
         const r = it.rec;
         const subCell = ctx.isRegion
-          ? `<strong>${esc(r.subDivision)}</strong><div style="font-size:12px;color:var(--muted);">${esc(r.division)}</div>`
-          : `<strong>${esc(r.subDivision)}</strong>`;
+          ? `<strong>${esc(fmtSubShort(r.subDivision))}</strong><div style="font-size:12px;color:var(--muted);">${esc(r.division)}</div>`
+          : `<strong>${esc(fmtSubShort(r.subDivision))}</strong>`;
         return `<tr>
           <td class="center"><strong>${idx + 1}</strong></td>
           <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}', ${it.isBO})">${esc(r.poName)}</a> ${formatOfficeTypeBadge(r.officeType)}${it.isAnu ? '<span class="anubandh-seal">★ ANUBANDH</span>' : ''}</td>
@@ -13452,7 +13517,7 @@
         const progTxt = !it.isBO
           ? `Rev: ₹${fmt(r.m1Ach||0)} (${pct(r.m1Ach||0,r.m1Tgt||0).toFixed(1)}%) | Par+Int: ₹${fmt(r.m6Ach||0)} (${pct(r.m6Ach||0,r.m6Tgt||0).toFixed(1)}%) | POSB: ${fmt(r.m5Ach||0)} (${pct(r.m5Ach||0,r.m5Tgt||0).toFixed(1)}%)`
           : `Conn: ${fmtConn(getBoTotalConnections(r))}/500c | POSB: ${fmt(r.m1Ach||0)} | PLI+RPLI: ₹${fmt((r.m3Ach||0)+(r.m4Ach||0))} | Booking: ₹${fmt(r.m5Ach||0)}`;
-        return `<tr><td>${idx+1}</td><td>${esc(r.officeId)}</td><td>${esc(r.poName)}</td><td>${esc(it.oCat)}</td><td>${esc(r.division)}</td><td>${esc(r.subDivision)}</td><td>${esc(progTxt)}</td><td>${it.score.toFixed(1)}%</td><td>${it.isAnu?'ANUBANDH':'In Progress'}</td></tr>`;
+        return `<tr><td>${idx+1}</td><td>${esc(r.officeId)}</td><td>${esc(r.poName)}</td><td>${esc(it.oCat)}</td><td>${esc(r.division)}</td><td>${esc(fmtSubShort(r.subDivision))}</td><td>${esc(progTxt)}</td><td>${it.score.toFixed(1)}%</td><td>${it.isAnu?'ANUBANDH':'In Progress'}</td></tr>`;
       }).join('');
       const htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:#1B365D;color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}</style></head><body><h2>${esc(title)} — ${esc(pcLastScopeCtx.scopeTitle)}</h2><table><thead><tr><th>Rank</th><th>Office ID</th><th>Office Name</th><th>Type</th><th>Division</th><th>Sub-Division</th><th>Brief Progress Data</th><th>Overall %</th><th>Status</th></tr></thead><tbody>${trs}</tbody></table></body></html>`;
       const a = document.createElement('a');
@@ -13790,7 +13855,7 @@
       if (!dock) return;
       const orderIds = isBO
         ? ['tabSummary', 'tabPulse', 'tabDaily', 'tabBoProgress', 'tabConn', 'tabBoMonitor', 'tabSegMonitor', 'tabCount', 'tabChartView', 'tabPerfCard']
-        : ['tabSummary', 'tabPulse', 'tabDaily', 'tabCount', 'tabSegMonitor', 'tabChartView', 'tabDetail', 'tabPerfCard'];
+        : ['tabSummary', 'tabPulse', 'tabDaily', 'tabBoProgress', 'tabCount', 'tabSegMonitor', 'tabChartView', 'tabDetail', 'tabPerfCard'];
       orderIds.forEach(id => {
         const el = document.getElementById(id);
         if (el) dock.appendChild(el);
@@ -13927,7 +13992,7 @@
         count:      { el: document.getElementById('viewCount'), titleEl: 'countReportTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
         conn:       { el: document.getElementById('viewConn'), titleEl: 'connReportTitle', allowStream: false, sub: () => `SDBU (BOs) • ${currentScopeText} • ${currentPeriodText}` },
         bomonitor:  { el: document.getElementById('boMonitorCaptureArea'), titleEl: 'boMonitorTitle', allowStream: false, sub: () => `SDBU (BOs) • ${currentScopeText} • ${currentPeriodText}` },
-        boprogress: { el: document.getElementById('viewBoProgress'), titleEl: 'boProgressTitle', allowStream: false, sub: () => `SDBU (BOs) • ${currentScopeText} • ${currentPeriodText}` },
+        boprogress: { el: document.getElementById('viewBoProgress'), titleEl: 'boProgressTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
         segmonitor: { el: document.getElementById('segMonitorCaptureArea'), titleEl: 'segMonitorTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
         detail:     { el: document.getElementById('viewDetail'), titleEl: 'detailReportTitle', allowStream: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText} • ${currentPeriodText}` },
         barchart:   { el: document.querySelector('#viewChartView .bar-chart-section'), titleEl: 'barChartHeading', allowStream: true, isChart: true, sub: () => `${reportType==='BO'?'SDBU (BOs)':'DBU (HOs/SOs)'} • ${currentScopeText}` },
@@ -16897,7 +16962,7 @@
         <td class="sv-c sv-num">${i + 1}</td>
         <td><a href="javascript:void(0)" class="po-link" onclick="selectSvOffice('${esc(r.officeId)}');switchSvTab('trend');">${esc(r.boName)}</a></td>
         <td>${esc(r.division.replace(/\s*Division$/i,''))}</td>
-        <td>${esc(r.subDivision.replace(/\s*Sub Division$/i,''))}</td>
+        <td>${esc(fmtSubShort(r.subDivision))}</td>
         <td class="sv-r sv-num">₹${fmt(r.target)}</td>
         <td class="sv-r sv-num"><strong>₹${fmt(r.totalBooking)}</strong></td>
         <td class="sv-r sv-num">${r.shortfall <= 0 ? '<span style="color:#15803d;">₹0 ★</span>' : `<span style="color:#b91c1c;">₹${fmt(r.shortfall)}</span>`}</td>
@@ -17190,7 +17255,7 @@
         <td class="sv-c sv-num">${i + 1}</td>
         <td><strong>${esc(r.boName)}</strong></td>
         <td>${esc(r.division.replace(/\s*Division$/i,''))}</td>
-        <td>${esc(r.subDivision.replace(/\s*Sub Division$/i,''))}</td>
+        <td>${esc(fmtSubShort(r.subDivision))}</td>
         <td class="sv-r sv-num"><strong>₹${fmt(r.totalBooking)}</strong></td>
         <td class="sv-r sv-num">${r.shortfall <= 0 ? '<span style="color:#15803d;">₹0 ★</span>' : `<strong style="color:#b91c1c;">₹${fmt(r.shortfall)}</strong>`}</td>
         <td class="sv-c">${r.isSv ? svCrestBadgeHtml() : svPendTagHtml()}</td>
