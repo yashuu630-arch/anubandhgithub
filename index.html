@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v61-DbuTeamSupport-SafeMasterRevisionDiffPreview -->
+  <!-- v62-PartialNewOfficesPastUpload-ZeroTargetCleanDisplay -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7648,8 +7648,14 @@
 
         <button type="button" class="admin-action-card ac-gold" onclick="openMasterUploadModal()">
           <div class="ac-top"><span class="ac-icon">📤</span><span class="ac-title">Upload Master</span></div>
-          <div class="ac-desc">Update office names, divisions, sub-divisions or revised targets (master_PO / master_BO).</div>
-          <span class="ac-pill">Targets &amp; Offices →</span>
+          <div class="ac-desc">Update office names, DBU Teams, targets, or safely add/remove offices (master_PO / master_BO).</div>
+          <span class="ac-pill">Targets, DBU &amp; Offices →</span>
+        </button>
+
+        <button type="button" class="admin-action-card ac-navy" onclick="openPartialHistoryModal()">
+          <div class="ac-top"><span class="ac-icon">➕</span><span class="ac-title">New Offices Past Data</span></div>
+          <div class="ac-desc">Upload Nov 2026 &amp; past weekly data for ONLY newly added offices (all other ~500 offices stay untouched).</div>
+          <span class="ac-pill on">Nov 2026 &amp; Dec Wks →</span>
         </button>
 
         <button type="button" class="admin-action-card ac-slate" onclick="enableAutoSync()">
@@ -8478,6 +8484,60 @@
           <button type="button" onclick="closeModal('monthlyCompleteModal')">Cancel</button>
           <button type="button" id="btnSubmitMonthlyComplete" class="btn-primary" onclick="submitMonthlyCompleteUpload()">Upload Month &amp; Save →</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN MODAL 1C: UPLOAD PAST DATA FOR ONLY SELECTED / NEWLY ADDED OFFICES (NOV 2026 & WEEKLY) -->
+  <div id="partialHistoryModal" class="modal-backdrop top-layer" role="dialog" aria-modal="true">
+    <div class="modal modal-analytics" style="max-width:740px;">
+      <div class="modal-head">
+        <div>
+          <h2>➕ Upload Past Data — Newly Added / Selected Offices Only</h2>
+          <div class="modal-sub">Safely uploads Nov 2026 or any Week (Dec Wk 1/2/3/4) for ONLY the Office IDs in your file — all other ~500 offices stay 100% untouched!</div>
+        </div>
+        <button type="button" class="no-print" onclick="closeModal('partialHistoryModal')">✕ Close</button>
+      </div>
+      <div class="form-grid" style="margin-bottom:10px;">
+        <div class="form-field">
+          <label for="phReportType">1. Select Dashboard</label>
+          <select id="phReportType" onchange="onPartialHistTypeChange()">
+            <option value="HOSO" selected>🏛️ DBU — HOs / SOs (4 cols: Dom, Parcel, Int, POSB)</option>
+            <option value="BO">🏘️ SDBU — BOs (8 cols: POSB, TD, PLI, RPLI, Book, IPPB GI, Prem, Aadhar)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="phPeriodSelect">2. Select Period / Week (Incremental Data for That Period)</label>
+          <select id="phPeriodSelect">
+            <option value="2026-11-30">Nov 2026 (Complete: 01–30 Nov 2026)</option>
+            <option value="2026-12-01">Dec Wk 1 (01–06 Dec 2026)</option>
+            <option value="2026-12-07">Dec Wk 2 (07–13 Dec 2026)</option>
+            <option value="2026-12-14">Dec Wk 3 (14–20 Dec 2026)</option>
+            <option value="2026-12-21">Dec Wk 4 (21–27 Dec 2026)</option>
+            <option value="2026-12-28">Dec Wk 5 (28 Dec – 03 Jan)</option>
+            <option value="2027-01-04">Jan Wk 1 (04–10 Jan 2027)</option>
+          </select>
+        </div>
+      </div>
+      <div class="preview-box" style="margin-top:0;margin-bottom:10px;font-size:12.8px;line-height:1.5;">
+        <div id="phFormatHint"><strong>Columns (DBU PO):</strong> <code>Office ID, Domestic Mails, Parcel Revenue, Int. Mails, POSB Net</code> <span style="color:var(--muted);">(POSB Net optional / 0 if blank)</span></div>
+        <div style="margin-top:4px;color:#065f46;font-weight:700;">✅ Safe &amp; Idempotent: Updates Baseline + Monthly + Weekly History ONLY for listed Office IDs. Re-uploading the same period replaces only that period's figures (zero double-counting).</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <div class="form-field" style="flex:1;min-width:220px;margin:0;">
+          <label for="phFileInput">3. Upload Excel (.xlsx / .xls) or CSV (ONLY the 4 new offices)</label>
+          <input type="file" id="phFileInput" accept=".xlsx,.xls,.csv,.txt" onchange="onPartialHistFilePicked(event)">
+        </div>
+        <button type="button" class="btn-excel" style="margin-top:18px;" onclick="downloadPartialHistTemplateCSV()">📥 Download New/Zero-Tgt Template CSV</button>
+      </div>
+      <div class="form-field">
+        <label for="phPasteBox">Or paste directly from Excel (including Office ID column):</label>
+        <textarea id="phPasteBox" style="min-height:115px;font-family:monospace;font-size:12.5px;" placeholder="Office ID&#9;Domestic Mails&#9;Parcel Revenue&#9;Int. Mails&#9;POSB Net" oninput="previewPartialHistUpload()"></textarea>
+      </div>
+      <div id="phStatus" class="help-form-status hidden"></div>
+      <div class="modal-footer">
+        <button type="button" onclick="closeModal('partialHistoryModal')">Cancel</button>
+        <button type="button" id="btnSubmitPartialHist" class="btn-primary" onclick="submitPartialHistUpload()">Save Selected Offices for Period →</button>
       </div>
     </div>
   </div>
@@ -11664,7 +11724,12 @@
               ? ` • Domestic: ₹${fmt(r.m2Ach||0)}, Parcel: ₹${fmt(r.m3Ach||0)}, Int.: ₹${fmt(r.m4Ach||0)}`
               : (s.key === 'm6' ? ` • Parcel: ₹${fmt(r.m3Ach||0)}, Int.: ₹${fmt(r.m4Ach||0)}` : '');
             const tip = `${s.label}: ${fmtDbuFig(si.achRaw, s.isRupee)} / ${fmtDbuFig(si.tgtRaw, s.isRupee)} (${si.p.toFixed(1)}%)${extraInfo}`;
-            if (si.isMet) {
+            if (si.tgtRaw <= 0) {
+              return `<td class="bp-seg-cell" data-sort="-1" title="${esc(s.label + ': ' + fmtDbuFig(si.achRaw, s.isRupee) + ' (No individual target — added to Division/DBU Team)')}">
+                <div class="bp-cell-main">${fmtDbuFig(si.achRaw, s.isRupee)}</div>
+                <div class="bp-cell-pct" style="color:var(--muted);font-size:12px !important;">No Target</div>
+              </td>`;
+            } else if (si.isMet) {
               const extra = Math.max(0, si.achRaw - si.tgtRaw);
               const mainHtml = `${fmtDbuFig(si.tgtRaw, s.isRupee)}<span class="bp-star">★</span>${extra > 0 ? `<span class="bp-extra">(+${fmtDbuFig(extra, s.isRupee)})</span>` : ''}`;
               return `<td class="bp-seg-cell bp-cell-done" data-sort="${si.p.toFixed(2)}" title="${esc(tip)}">
@@ -12894,7 +12959,9 @@
       const fmtSumCell = (obj, s) => {
         const v = isR ? (obj[s.key+'Gain'] || 0) : (obj[s.key+'Ach'] || 0);
         if (s.achOnly) return isR ? `<span class="${v>=0?'delta-pos':'delta-neg'}">${fmtSigned(v)}</span>` : `<strong>${fmt(v)}</strong>`;
-        return inlineValPct(v, pct(obj[s.key+'Ach'] || 0, obj[s.key+'Tgt'] || 0), isR);
+        const tVal = obj[s.key+'Tgt'] || 0;
+        if (isOff && tVal <= 0) return isR ? `<span class="${v>=0?'delta-pos':'delta-neg'}">${fmtSigned(v)}</span> <span style="font-size:11px;color:var(--muted);">(No Tgt)</span>` : `<strong>${fmt(v)}</strong> <span style="font-size:11px;color:var(--muted);">(No Tgt)</span>`;
+        return inlineValPct(v, pct(obj[s.key+'Ach'] || 0, tVal), isR);
       };
       const subUnitLbl = getSubUnitLabel();
       document.getElementById('summaryHead').innerHTML = `<tr class="single-head"><th>${isOff ? 'Post Office Name' : (bySub ? (subUnitLbl + ' Name') : 'Division Name')}</th>${showDivCol ? '<th>Division</th>' : ''}${showSubCol ? `<th>${subUnitLbl}</th>` : ''}<th class="num">${isOff ? 'Type' : u}</th>${sc.map(s => `<th class="num ${s.achOnly?'comp-col-head':''}">${esc(isR?s.short+' Gain':s.label+' Ach.')}</th>`).join('')}</tr>`;
@@ -12928,7 +12995,9 @@
         document.getElementById('countHead').innerHTML = `<tr class="single-head"><th>Office Name</th>${showSubCol ? `<th>${subUnitLbl}</th>` : ''}<th class="center">Type</th>${tsc.map(s => `<th class="center">${esc(s.short)} Status (%)</th>`).join('')}<th class="center anubandh-col-head">★ Anubandh Status</th></tr>`;
         document.getElementById('countBody').innerHTML = rows.length ? rows.map(({ r, met, isAnu }) => {
           const segCells = tsc.map(s => {
-            const p = pct(r[s.key+'Ach'] || 0, r[s.key+'Tgt'] || 0);
+            const tVal = r[s.key+'Tgt'] || 0;
+            if (tVal <= 0) return `<td class="center" data-sort="-1"><span style="font-size:12px;color:var(--muted);font-weight:700;">${fmtVal(r[s.key+'Ach']||0, s)} (No Tgt)</span></td>`;
+            const p = pct(r[s.key+'Ach'] || 0, tVal);
             const ok = isSegmentAchieved(r, s.key);
             return `<td class="center" data-sort="${p.toFixed(2)}"><span class="${ok ? 'count-off-met' : 'count-off-pend'}">${ok ? '★ ' : ''}${p.toFixed(1)}%</span></td>`;
           }).join('');
@@ -13651,7 +13720,7 @@
       ];
       pcLastScopeCtx = { isRegion, div, sub, oType, scopeTitle: isRegion ? 'Ajmer Region' : (sub || div), allPos, allBos };
       const top3=[...comb].sort((a,b)=>b.score-a.score || a.poName.localeCompare(b.poName)).slice(0,3);
-      const low5=[...comb].sort((a,b)=>a.score-b.score || a.poName.localeCompare(b.poName)).slice(0,5);
+      const low5=[...comb].filter(o => o._isBO || (o.m1Tgt > 0 || o.m6Tgt > 0 || o.m5Tgt > 0)).sort((a,b)=>a.score-b.score || a.poName.localeCompare(b.poName)).slice(0,5);
       const allAnuList = comb.filter(x=>x.isAnu).sort((a,b)=>b.score-a.score || a.poName.localeCompare(b.poName));
       const rec3 = allAnuList.slice(0,3);
       const typeTag = oType ? ` • ${oType}s Only` : '';
@@ -16635,6 +16704,138 @@
           st.textContent = 'Upload failed: ' + (e.message || e); st.className = 'help-form-status err';
         })
         .uploadMasterSheet(adminPasscode, masterUploadTargetType, rows);
+    }
+
+
+    /* ==================== ADMIN MODAL 1C: PARTIAL-OFFICE PAST DATA UPLOAD (NEW OFFICES ONLY) ==================== */
+    function openPartialHistoryModal() {
+      document.getElementById('phReportType').value = reportType;
+      document.getElementById('phFileInput').value = '';
+      document.getElementById('phPasteBox').value = '';
+      document.getElementById('phStatus').className = 'help-form-status hidden';
+      onPartialHistTypeChange();
+      document.getElementById('partialHistoryModal').classList.add('open');
+    }
+
+    function onPartialHistTypeChange() {
+      const isBO = document.getElementById('phReportType').value === 'BO';
+      const hint = document.getElementById('phFormatHint');
+      if (hint) {
+        hint.innerHTML = isBO
+          ? '<strong>Columns (SDBU BO — 9 cols):</strong> <code>Office ID, POSB Net, TD Net, PLI, RPLI, PO Booking, IPPB GI, IPPB Prem, Aadhar/CELC</code>'
+          : '<strong>Columns (DBU PO — 5 cols):</strong> <code>Office ID, Domestic Mails, Parcel Revenue, Int. Mails, POSB Net</code> <span style="color:var(--muted);">(POSB Net optional / 0 if blank)</span>';
+      }
+      previewPartialHistUpload();
+    }
+
+    async function onPartialHistFilePicked(ev) {
+      const f = ev.target && ev.target.files && ev.target.files[0];
+      const st = document.getElementById('phStatus');
+      if (!f) return;
+      const ext = (f.name.split('.').pop() || '').toLowerCase();
+      if (ext === 'xlsx' || ext === 'xls') {
+        try {
+          const XL = await ensureSheetJsLoaded();
+          const wb = XL.read(await f.arrayBuffer(), { type: 'array' });
+          const rows = XL.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+          document.getElementById('phPasteBox').value = rows.map(r => r.join('\t')).join('\n');
+          previewPartialHistUpload();
+        } catch (err) {
+          st.textContent = 'Excel read error: ' + (err.message || err);
+          st.className = 'help-form-status err';
+        }
+      } else {
+        const rd = new FileReader();
+        rd.onload = () => {
+          document.getElementById('phPasteBox').value = String(rd.result || '');
+          previewPartialHistUpload();
+        };
+        rd.readAsText(f);
+      }
+    }
+
+    function previewPartialHistUpload() {
+      const rows = parseDelimitedTable(document.getElementById('phPasteBox').value);
+      const st = document.getElementById('phStatus');
+      if (!rows.length) { st.className = 'help-form-status hidden'; return; }
+      const isBO = document.getElementById('phReportType').value === 'BO';
+      const firstCell = String((rows[0] && rows[0][0]) || '').toLowerCase();
+      const hasHdr = /office|id|domestic|posb|pli/.test(firstCell);
+      const dataRows = rows.slice(hasHdr ? 1 : 0).filter(r => r && String(r[0] || '').trim() !== '');
+      const pool = isBO ? boLiveRecords : poLiveRecords;
+      const validSet = new Set(pool.map(r => String(r.officeId || '').trim().toUpperCase()));
+      const matched = [], unknown = [];
+      dataRows.forEach(r => {
+        const id = String(r[0] || '').trim().toUpperCase();
+        if (!id) return;
+        if (validSet.has(id)) matched.push(id);
+        else unknown.push(id);
+      });
+      const perLbl = document.getElementById('phPeriodSelect').selectedOptions[0]?.textContent || '';
+      if (!matched.length) {
+        st.textContent = `⚠️ 0 Office IDs matched ${isBO ? 'master_BO' : 'master_PO'}! Upload your revised Master file first. Unknown: ${unknown.slice(0, 5).join(', ')}`;
+        st.className = 'help-form-status err';
+        return;
+      }
+      st.textContent = `✅ Ready for ${perLbl}: ${matched.length} office(s) matched — all other ${Math.max(0, pool.length - matched.length)} offices will remain 100% untouched.${unknown.length ? ' ⚠️ Unmatched IDs ignored: ' + unknown.slice(0, 4).join(', ') : ''}`;
+      st.className = 'help-form-status info';
+    }
+
+    function downloadPartialHistTemplateCSV() {
+      const isBO = document.getElementById('phReportType').value === 'BO';
+      const hdr = isBO
+        ? ['Office ID', 'POSB Net', 'TD Net', 'PLI', 'RPLI', 'PO Booking', 'IPPB GI', 'IPPB Prem', 'Aadhar/CELC']
+        : ['Office ID', 'Domestic Mails', 'Parcel Revenue', 'Int. Mails', 'POSB Net'];
+      const zeroTgtPo = !isBO
+        ? (poLiveRecords || []).filter(r => !(r.m1Tgt > 0) && !(r.m6Tgt > 0) && !(r.m5Tgt > 0))
+        : [];
+      const lines = [hdr.join(',')];
+      if (zeroTgtPo.length) {
+        zeroTgtPo.forEach(r => lines.push([r.officeId, 0, 0, 0, 0].join(',')));
+      } else {
+        lines.push((isBO ? ['OFFICE_ID_1',0,0,0,0,0,0,0,0] : ['OFFICE_ID_1',0,0,0,0]).join(','));
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = isBO ? 'new_BOs_period_template.csv' : 'new_POs_period_template.csv';
+      a.click();
+    }
+
+    function submitPartialHistUpload() {
+      const rows = parseDelimitedTable(document.getElementById('phPasteBox').value);
+      const st = document.getElementById('phStatus');
+      const btn = document.getElementById('btnSubmitPartialHist');
+      const rt = document.getElementById('phReportType').value;
+      const periodKey = document.getElementById('phPeriodSelect').value;
+      if (!rows.length) {
+        st.textContent = 'Please select an Excel/CSV file or paste rows first.';
+        st.className = 'help-form-status err';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      st.textContent = 'Updating Baseline, Monthly & Weekly History for listed offices only...';
+      st.className = 'help-form-status info';
+      google.script.run
+        .withSuccessHandler(res => {
+          btn.disabled = false;
+          btn.textContent = 'Save Selected Offices for Period →';
+          st.textContent = '✅ ' + ((res && res.message) || 'Saved!');
+          st.className = 'help-form-status ok';
+          dailyPayloadData = null;
+          poHistSummary = []; boHistSummary = []; poMonthSummary = []; boMonthSummary = [];
+          histSummaryLoaded.HOSO = false; histSummaryLoaded.BO = false;
+          singleOfficeTrendCache = {};
+          pulseLast4WeeksByOffice = { HOSO: null, BO: null };
+          fetchLatestFromSheet(true);
+        })
+        .withFailureHandler(e => {
+          btn.disabled = false;
+          btn.textContent = 'Save Selected Offices for Period →';
+          st.textContent = 'Upload failed: ' + (e.message || e);
+          st.className = 'help-form-status err';
+        })
+        .uploadSelectedOfficesPeriodData(adminPasscode, { reportType: rt, periodKey, rows2D: rows });
     }
 
     /* Clean Universal Data Update Modal (Date Upload Default / Period Upload for ALL Streams — File Upload Only) */
