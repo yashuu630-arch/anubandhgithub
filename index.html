@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v65-HinglishVisualStrategyCard-PaceConnectionsTopOffices-NoRegionNoRoadmap -->
+  <!-- v66-SegmentTargeted500ConnAnubandhRuleEverywhere-StrategyAndDashboard -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8115,7 +8115,7 @@
           </div>
         </div>
 
-        <div class="gauge-hero-card" onclick="openAchieversModal('all', reportType==='BO' ? 'Anubandh BOs (500 Connections)' : 'Anubandh HOs/SOs — 100% in All 3 Mandatory Segments')">
+        <div class="gauge-hero-card" onclick="openAchieversModal('all', reportType==='BO' ? 'Anubandh BOs — All 7 Mandatory Segments Targeted Connections (500c)' : 'Anubandh HOs/SOs — 100% in All 3 Mandatory Segments')">
           <div class="gauge-hero-inner">
             <div class="gauge-hero-head"><span class="gauge-hero-title" id="gaugeCardHeading">Anubandh HOs/SOs Achievement Gauge</span><span class="gauge-live-tag">● TARGET</span></div>
             <div id="gauge3dContainer" class="gauge-3d-wrap"></div>
@@ -8424,7 +8424,7 @@
                 <label for="stStream">1. Stream (DBU / SDBU)</label>
                 <select id="stStream" onchange="onStrategyStreamChange()">
                   <option value="HOSO">🏛️ DBU (HOs / SOs — 3 Mandatory Segments)</option>
-                  <option value="BO">🏘️ SDBU (BOs — 7 Mandatory / 500 Conn.)</option>
+                  <option value="BO">🏘️ SDBU (BOs — All 7 Seg. Targeted Conn. = 500c)</option>
                 </select>
               </div>
               <div class="filter-group">
@@ -11480,7 +11480,7 @@
         </div>`;
       });
       kEl.innerHTML=kH; dEl.innerHTML=dH; pEl.innerHTML=pH;
-      document.getElementById('footerAnubandhNote').textContent = '= 500 Connections (≥100% in All 7 Mandatory Segments; TD 50 desirable within POSB 100)';
+      document.getElementById('footerAnubandhNote').textContent = '= Targeted Connections in All 7 Mandatory Segments (100+100+100+100+25+25+50 = 500c; TD 50 desirable in POSB 100)';
     }
 
     /* WORK DONE / PENDING INTERACTIVE LOGIC & PENDING / COMPONENT / SEGMENT EXPORT MODALS */
@@ -12595,7 +12595,7 @@
               <div class="glow-track sm"><div class="glow-fill ${glowBarClass(anuPct)}" style="width:${Math.min(100, anuPct).toFixed(1)}%;"></div></div>
             </div>
             <div class="lb-pop-sum-card sum-bo">
-              <div class="lb-pop-sum-kicker"><span>🏘️ BOs ≥ 500 Connections</span>${badge(bo500Pct)}</div>
+              <div class="lb-pop-sum-kicker"><span>🏘️ BOs ≥ 500 Raw Conn.</span>${badge(bo500Pct)}</div>
               <div class="lb-pop-sum-val-row"><span class="lb-pop-sum-num">${bo500} / ${totalOff}</span><span class="lb-pop-sum-sub">Branch Offices (BO)</span></div>
               <div class="glow-track sm"><div class="glow-fill ${glowBarClass(bo500Pct)}" style="width:${Math.min(100, bo500Pct).toFixed(1)}%;"></div></div>
             </div>
@@ -14320,12 +14320,9 @@
       const sc = isBO ? BO_SCHEMA : PO_SCHEMA;
       const mandSc = getMandatorySchema(sc);
       const totalMand = mandSc.length;
-      const unitSing = isBO ? 'Sub-Division' : 'DBU Team';
-      const unitPlur = isBO ? 'Sub-Divisions' : 'DBU Teams';
 
       // Exact Campaign Timeline Math: 01 Nov 2026 -> 31 Mar 2027 (151 Days)
       const campStart = new Date(2026, 10, 1, 0, 0, 0);
-      const campEnd   = new Date(2027, 2, 31, 23, 59, 59);
       const nowDt     = new Date();
       const totalDays = 151;
       const rawElapsed = Math.floor((nowDt.getTime() - campStart.getTime()) / 86400000) + 1;
@@ -14347,7 +14344,7 @@
       const titleScope = sub ? `${fmtSubShort(sub)} (${div.replace(/\s*Division$/i, '')})` : divHiName;
       const subUnitCnt = (getActiveSubMap(isBO)[div] || []).length;
 
-      // Classify every eligible office
+      // Classify every eligible office using STRICT Segment-Wise Targeted Connections for SDBU (7/7 segments = 500 targeted conn.)
       const analyzed = eligible.map(r => {
         const pendSegs = [];
         let met = 0;
@@ -14356,44 +14353,61 @@
           else pendSegs.push(s);
         });
         const avgPct = getOfficeCappedAvgPct(r, sc);
-        const totConn = isBO ? getBoTotalConnections(r) : 0;
-        const connPct = isBO ? pct(totConn, BO_TOTAL_TARGET_CONNECTIONS) : avgPct;
-        const connGap = isBO ? Math.max(0, BO_TOTAL_TARGET_CONNECTIONS - totConn) : 0;
+        const totConn = isBO ? getBoTotalConnections(r) : 0; // Raw total connections
+        const capProg = isBO ? getBoCappedConnProgress(r) : { cappedAch: 0, totalTgt: 0, val: avgPct };
+        const capConn = isBO ? capProg.cappedAch : 0; // Target-qualified connections (capped per segment at 100/100/100/100/25/25/50)
+        const capPct  = isBO ? capProg.val : avgPct;   // 100% ONLY when all 7 mandatory segments meet their targeted connections!
+        const segGapConn = isBO ? Math.max(0, (capProg.totalTgt || BO_TOTAL_TARGET_CONNECTIONS) - capConn) : 0;
         const totalAchRaw = mandSc.reduce((acc, s) => acc + (r[s.key + 'Ach'] || 0), 0);
         const isAnu = (met >= totalMand);
-        const isNear = !isAnu && (isBO ? (met >= 5 || totConn >= 350) : (met >= 2 || (met === 1 && avgPct >= 65)));
+        // Near-to-Anubandh strictly requires segment readiness (not just raw surplus in 1 segment!)
+        const isNear = !isAnu && (isBO ? (met >= 5 || (met >= 4 && capConn >= 350)) : (met >= 2 || (met === 1 && avgPct >= 65)));
         const isZero = !isAnu && !isNear && (isBO ? (totConn === 0) : (met === 0 && totalAchRaw <= 0));
-        const isNearZero = !isAnu && !isNear && !isZero && (isBO ? (totConn > 0 && totConn <= 25) : (met === 0 && avgPct < 15));
-        return { r, met, pendSegs, avgPct, totConn, connPct, connGap, isAnu, isNear, isZero, isNearZero };
+        const isNearZero = !isAnu && !isNear && !isZero && (isBO ? (totConn > 0 && capConn <= 25) : (met === 0 && avgPct < 15));
+        return { r, met, pendSegs, avgPct, totConn, capConn, capPct, segGapConn, isAnu, isNear, isZero, isNearZero };
       });
 
       const anuList      = analyzed.filter(x => x.isAnu);
-      const nearList     = analyzed.filter(x => x.isNear).sort((a, b) => isBO ? (b.totConn - a.totConn || b.met - a.met) : (b.met - a.met || b.avgPct - a.avgPct));
+      const raw500NotAnu = isBO ? analyzed.filter(x => !x.isAnu && x.totConn >= BO_TOTAL_TARGET_CONNECTIONS) : [];
+      const nearList     = analyzed.filter(x => x.isNear).sort((a, b) => isBO ? (b.met - a.met || b.capConn - a.capConn || b.totConn - a.totConn) : (b.met - a.met || b.avgPct - a.avgPct));
       const zeroList     = analyzed.filter(x => x.isZero).sort((a, b) => a.r.poName.localeCompare(b.r.poName));
-      const nearZeroList = analyzed.filter(x => x.isNearZero).sort((a, b) => (isBO ? a.totConn - b.totConn : a.avgPct - b.avgPct) || a.r.poName.localeCompare(b.r.poName));
-      const topPerformers = [...analyzed].sort((a, b) => isBO ? (b.connPct - a.connPct || b.totConn - a.totConn) : (b.avgPct - a.avgPct || b.met - a.met)).slice(0, 6);
+      const nearZeroList = analyzed.filter(x => x.isNearZero).sort((a, b) => (isBO ? a.capConn - b.capConn : a.avgPct - b.avgPct) || a.r.poName.localeCompare(b.r.poName));
+      // Top Performers ranked strictly by Anubandh readiness (7/7 seg. & segment-targeted %)
+      const topPerformers = [...analyzed].sort((a, b) => isBO
+        ? ((b.isAnu ? 1 : 0) - (a.isAnu ? 1 : 0) || b.met - a.met || b.capPct - a.capPct || b.totConn - a.totConn)
+        : ((b.isAnu ? 1 : 0) - (a.isAnu ? 1 : 0) || b.met - a.met || b.avgPct - a.avgPct)
+      ).slice(0, 6);
 
-      // Connections totals for SDBU (primary metric!)
-      const totConnTgt = totalElig * BO_TOTAL_TARGET_CONNECTIONS;
-      const totConnAch = isBO ? analyzed.reduce((s, x) => s + x.totConn, 0) : 0;
-      const totConnPct = isBO ? pct(totConnAch, totConnTgt) : getBucketAvgPct(totStats, sc);
-      const totConnGap = isBO ? Math.max(0, totConnTgt - totConnAch) : 0;
-      const avgConnPerBo = (isBO && totalElig) ? (totConnAch / totalElig) : 0;
-      const curPacePerDay = isBO ? (totConnAch / elapsedDays) : (totConnPct / elapsedDays);
+      // Connections totals for SDBU: Target-Qualified Connections (capped per segment) drives true Anubandh pace!
+      const totConnTgt    = totalElig * BO_TOTAL_TARGET_CONNECTIONS;
+      const totCapConnAch = isBO ? analyzed.reduce((s, x) => s + x.capConn, 0) : 0;
+      const totRawConnAch = isBO ? analyzed.reduce((s, x) => s + x.totConn, 0) : 0;
+      const totQualPct    = isBO ? pct(totCapConnAch, totConnTgt) : getBucketAvgPct(totStats, sc);
+      const totSegGapConn = isBO ? Math.max(0, totConnTgt - totCapConnAch) : 0;
+      const avgCapPerBo   = (isBO && totalElig) ? (totCapConnAch / totalElig) : 0;
+      const curPacePerDay = isBO ? (totCapConnAch / elapsedDays) : (totQualPct / elapsedDays);
       const reqPacePerDay = isBO
-        ? (remainingDays > 0 ? (totConnGap / remainingDays) : totConnGap)
-        : (remainingDays > 0 ? (Math.max(0, 100 - totConnPct) / remainingDays) : 0);
-      const paceAhead = (totConnPct >= timeElapsedPct - 2);
+        ? (remainingDays > 0 ? (totSegGapConn / remainingDays) : totSegGapConn)
+        : (remainingDays > 0 ? (Math.max(0, 100 - totQualPct) / remainingDays) : 0);
+      const paceAhead = (totQualPct >= timeElapsedPct - 2);
 
-      // Segment performance array
+      // Segment performance array (SDBU tracks BOTH Segment-Targeted Capped Connections & Raw Connections + BOs met!)
       const segPerf = mandSc.map(s => {
         const tgt = totStats[s.key + 'Tgt'] || 0;
         const ach = totStats[s.key + 'Ach'] || 0;
-        const p = pct(ach, tgt);
         const metCnt = totStats[s.key + 'Cnt'] || 0;
-        const achC = isBO ? toBoConn(ach, s) : 0;
-        const tgtC = isBO ? toBoConn(tgt, s) : 0;
-        return { s, tgt, ach, pend: Math.max(0, tgt - ach), p, metCnt, achC, tgtC, gapC: Math.max(0, tgtC - achC) };
+        let capAchC = 0, rawAchC = 0, tgtC = 0;
+        if (isBO) {
+          eligible.forEach(r => {
+            const tc = (r[s.key + 'Tgt'] || 0) > 0 ? toBoConn(r[s.key + 'Tgt'], s) : s.connections;
+            const ac = getBoSegmentConnections(r, s);
+            tgtC += tc;
+            rawAchC += ac;
+            capAchC += Math.min(tc, ac);
+          });
+        }
+        const p = isBO ? pct(capAchC, tgtC) : pct(ach, tgt);
+        return { s, tgt, ach, pend: Math.max(0, tgt - ach), p, metCnt, capAchC, rawAchC, tgtC, gapC: Math.max(0, tgtC - capAchC) };
       });
       const segDesc = [...segPerf].sort((a, b) => b.p - a.p);
       const segAsc  = [...segPerf].sort((a, b) => a.p - b.p);
@@ -14406,27 +14420,27 @@
       const kpi5Html = isBO ? `
         <div class="st-kpi-5">
           <div class="st-kbox k-blue"><div class="st-kbox-val">${fmt(totalElig)}</div><div class="st-kbox-lbl">कुल BOs</div><div class="st-kbox-sub">${sub ? fmtSubShort(sub) : subUnitCnt + ' Sub-Divisions'}</div></div>
-          <div class="st-kbox k-green"><div class="st-kbox-val">${fmt(anuList.length)}</div><div class="st-kbox-lbl">★ Anubandh BOs</div><div class="st-kbox-sub">${anuPct.toFixed(1)}% (500c पूर्ण)</div></div>
-          <div class="st-kbox k-blue"><div class="st-kbox-val">${fmtConn(totConnAch)}c</div><div class="st-kbox-lbl">कुल Connections</div><div class="st-kbox-sub">${totConnPct.toFixed(1)}% of ${fmtConn(totConnTgt)}c</div></div>
-          <div class="st-kbox k-amber"><div class="st-kbox-val">${avgConnPerBo.toFixed(1)}c</div><div class="st-kbox-lbl">औसत Conn. / BO</div><div class="st-kbox-sub">Gap: ${fmtConn(totConnGap)}c बाकी</div></div>
+          <div class="st-kbox k-green"><div class="st-kbox-val">${fmt(anuList.length)}</div><div class="st-kbox-lbl">★ Anubandh BOs</div><div class="st-kbox-sub">${anuPct.toFixed(1)}% (सभी 7 Seg. पूर्ण)</div></div>
+          <div class="st-kbox k-blue"><div class="st-kbox-val">${fmtConn(totCapConnAch)}c</div><div class="st-kbox-lbl">Target-Qual. Conn.</div><div class="st-kbox-sub">${totQualPct.toFixed(1)}% of ${fmtConn(totConnTgt)}c • Raw ${fmtConn(totRawConnAch)}c</div></div>
+          <div class="st-kbox k-amber"><div class="st-kbox-val">${avgCapPerBo.toFixed(1)}c</div><div class="st-kbox-lbl">औसत Qual. Conn./BO</div><div class="st-kbox-sub">Seg. Gap: ${fmtConn(totSegGapConn)}c बाकी</div></div>
           <div class="st-kbox k-red"><div class="st-kbox-val">${fmt(zeroList.length + nearZeroList.length)}</div><div class="st-kbox-lbl">0 / Slow BOs</div><div class="st-kbox-sub">0c: ${zeroList.length} • ≤25c: ${nearZeroList.length}</div></div>
         </div>` : `
         <div class="st-kpi-5">
           <div class="st-kbox k-blue"><div class="st-kbox-val">${fmt(totalElig)}</div><div class="st-kbox-lbl">कुल Anubandh POs</div><div class="st-kbox-sub">${sub ? fmtSubShort(sub) : subUnitCnt + ' DBU Teams'}${bpcPool.length ? ' (+' + bpcPool.length + ' BPC)' : ''}</div></div>
-          <div class="st-kbox k-green"><div class="st-kbox-val">${fmt(anuList.length)}</div><div class="st-kbox-lbl">★ Anubandh पूर्ण</div><div class="st-kbox-sub">${anuPct.toFixed(1)}% लक्ष्य प्राप्त</div></div>
-          <div class="st-kbox k-blue"><div class="st-kbox-val">${totConnPct.toFixed(1)}%</div><div class="st-kbox-lbl">Overall Progress</div><div class="st-kbox-sub">3 Mandatory Pillars Avg</div></div>
+          <div class="st-kbox k-green"><div class="st-kbox-val">${fmt(anuList.length)}</div><div class="st-kbox-lbl">★ Anubandh पूर्ण</div><div class="st-kbox-sub">${anuPct.toFixed(1)}% (सभी 3 Seg. पूर्ण)</div></div>
+          <div class="st-kbox k-blue"><div class="st-kbox-val">${totQualPct.toFixed(1)}%</div><div class="st-kbox-lbl">Overall Progress</div><div class="st-kbox-sub">3 Mandatory Pillars Avg</div></div>
           <div class="st-kbox k-amber"><div class="st-kbox-val">${fmt(nearList.length)}</div><div class="st-kbox-lbl">Anubandh के करीब</div><div class="st-kbox-sub">Quick-Win Sprint (2/3)</div></div>
           <div class="st-kbox k-red"><div class="st-kbox-val">${fmt(zeroList.length + nearZeroList.length)}</div><div class="st-kbox-lbl">0 / Slow Alert</div><div class="st-kbox-sub">तत्काल शुरुआत Focus</div></div>
         </div>`;
 
-      // 2. Stacked Distribution Bar Chart
+      // 2. Stacked Distribution Bar Chart (SDBU strictly by Segment-Targeted Qualified Connections + 7/7 Anubandh!)
       const distSegs = isBO ? [
-        { lbl: '0c',        cnt: analyzed.filter(x => x.totConn === 0).length,                     col: '#dc2626' },
-        { lbl: '1–99c',     cnt: analyzed.filter(x => x.totConn >= 1 && x.totConn < 100).length,   col: '#ea580c' },
-        { lbl: '100–249c',  cnt: analyzed.filter(x => x.totConn >= 100 && x.totConn < 250).length, col: '#94a3b8' },
-        { lbl: '250–399c',  cnt: analyzed.filter(x => x.totConn >= 250 && x.totConn < 400).length, col: '#eab308' },
-        { lbl: '400–499c',  cnt: analyzed.filter(x => !x.isAnu && x.totConn >= 400).length,        col: '#2563eb' },
-        { lbl: '★ Anubandh',cnt: anuList.length,                                                   col: '#059669' }
+        { lbl: '0c',                cnt: analyzed.filter(x => x.capConn === 0).length,                                       col: '#dc2626' },
+        { lbl: '1–99c Qual.',       cnt: analyzed.filter(x => !x.isAnu && x.capConn >= 1 && x.capConn < 100).length,         col: '#ea580c' },
+        { lbl: '100–249c Qual.',    cnt: analyzed.filter(x => !x.isAnu && x.capConn >= 100 && x.capConn < 250).length,       col: '#94a3b8' },
+        { lbl: '250–399c Qual.',    cnt: analyzed.filter(x => !x.isAnu && x.capConn >= 250 && x.capConn < 400).length,       col: '#eab308' },
+        { lbl: '400–499c (Near)',   cnt: analyzed.filter(x => !x.isAnu && x.capConn >= 400).length,                          col: '#2563eb' },
+        { lbl: '★ Anubandh (7/7)',  cnt: anuList.length,                                                                     col: '#059669' }
       ] : [
         { lbl: '0–15% (Slow)', cnt: analyzed.filter(x => !x.isAnu && !x.isNear && x.avgPct < 15).length,                    col: '#dc2626' },
         { lbl: '15–49%',       cnt: analyzed.filter(x => !x.isAnu && !x.isNear && x.avgPct >= 15 && x.avgPct < 50).length,  col: '#f59e0b' },
@@ -14440,16 +14454,16 @@
       }).join('');
       const stackLegendHtml = distSegs.map(d => `<span><i class="st-leg-dot" style="background:${d.col};"></i>${esc(d.lbl)}: <strong>${d.cnt}</strong></span>`).join('');
 
-      // 3. Segment Health Chips (SDBU shows Connections Ach / Tgt!)
+      // 3. Segment Health Chips (SDBU shows Per-BO Target Conn + Target-Qualified Conn Ach/Tgt + BOs Met!)
       const segChipsHtml = segPerf.map(sp => {
         const cls = sp.p >= 100 ? 'ok' : (sp.p >= 45 ? 'mid' : 'low');
         const txt = isBO
-          ? `${sp.s.icon} ${sp.s.short}: ${fmtConn(sp.achC)}/${fmtConn(sp.tgtC)}c (${sp.p.toFixed(0)}%)`
+          ? `${sp.s.icon} ${sp.s.short} (${sp.s.connections}c/BO): ${fmtConn(sp.capAchC)}/${fmtConn(sp.tgtC)}c (${sp.p.toFixed(0)}% • ${sp.metCnt} BOs)`
           : `${sp.s.icon} ${sp.s.short}: ${sp.p.toFixed(1)}% (${sp.metCnt}/${totalElig} Off.)`;
         return `<span class="st-seg-chip ${cls}">${esc(txt)}</span>`;
       }).join('');
 
-      // 4. Compact Sub-Division / DBU Team Visual Comparison Bars (only when full Division selected & >1 unit)
+      // 4. Compact Sub-Division / DBU Team Visual Comparison Bars (SDBU ranked by Target-Qualified Connections %!)
       let unitBarsHtml = '';
       let topUnit = null, lagUnit = null;
       if (!sub) {
@@ -14463,29 +14477,29 @@
           const arr = uMap[k];
           const eligArr = isBO ? arr : arr.filter(r => !isBpcOffice(r));
           const b = sumStats(arr, false, sc);
-          const uConn = isBO ? eligArr.reduce((s, r) => s + getBoTotalConnections(r), 0) : 0;
-          const uPct = isBO ? pct(uConn, eligArr.length * 500) : getBucketAvgPct(b, sc);
-          const uAvgC = (isBO && eligArr.length) ? (uConn / eligArr.length) : 0;
-          return { name: k, shortName: fmtSubShort(k), cnt: eligArr.length, anu: b.anubandh, uConn, uAvgC, uPct };
+          const uCapConn = isBO ? eligArr.reduce((s, r) => s + getBoCappedConnProgress(r).cappedAch, 0) : 0;
+          const uPct = isBO ? pct(uCapConn, eligArr.length * BO_TOTAL_TARGET_CONNECTIONS) : getBucketAvgPct(b, sc);
+          const uAvgC = (isBO && eligArr.length) ? (uCapConn / eligArr.length) : 0;
+          return { name: k, shortName: fmtSubShort(k), cnt: eligArr.length, anu: b.anubandh, uCapConn, uAvgC, uPct };
         }).sort((a, b) => b.uPct - a.uPct || b.anu - a.anu);
         if (uList.length > 1) {
           topUnit = uList[0]; lagUnit = uList[uList.length - 1];
           unitBarsHtml = `<div class="st-unit-bars">${uList.map((u, idx) => {
             const barCol = u.uPct >= 75 ? '#059669' : (u.uPct >= 45 ? '#2563eb' : (u.uPct >= 25 ? '#d97706' : '#dc2626'));
             const rightTxt = isBO
-              ? `${fmtConn(u.uConn)}c (Avg ${u.uAvgC.toFixed(0)}c) • ★${u.anu}`
+              ? `${u.uPct.toFixed(1)}% (${fmtConn(u.uCapConn)}c Qual., Avg ${u.uAvgC.toFixed(0)}c) • ★${u.anu}`
               : `${u.uPct.toFixed(1)}% • ★${u.anu}/${u.cnt}`;
             return `<div class="st-ub-row"><div class="st-ub-top"><span>${idx + 1}. ${esc(u.shortName)}</span><span style="font-family:'Roboto',sans-serif;color:${barCol};">${esc(rightTxt)}</span></div><div class="st-ub-track"><div class="st-ub-fill" style="width:${Math.max(3, Math.min(100, u.uPct)).toFixed(1)}%;background:${barCol};"></div></div></div>`;
           }).join('')}</div>`;
         }
       }
 
-      // 5. Left Card: Top Performing Offices with Names & Exact % (and Connections for SDBU!)
+      // 5. Left Card: Top Performing Offices with Names & Exact Segment-Qualified % (+ Seg Count & Qual Conn for SDBU!)
       const topHtml = topPerformers.length ? `<div class="st-top-list">${topPerformers.map((x, idx) => {
         const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `${idx + 1}.`));
         const pctBadge = isBO
-          ? `${x.connPct.toFixed(1)}% (${fmtConn(x.totConn)}c)`
-          : `${x.avgPct.toFixed(1)}% (${x.met}/3)`;
+          ? `${x.capPct.toFixed(1)}% (${x.met}/7 • ${fmtConn(x.capConn)}/500c)${x.isAnu ? ' ★' : ''}`
+          : `${x.avgPct.toFixed(1)}% (${x.met}/3)${x.isAnu ? ' ★' : ''}`;
         const subLbl = !sub ? fmtSubShort(x.r.subDivision) : getOfficeCategory(x.r.officeType);
         return `<div class="st-top-item"><span class="st-top-name" title="${esc(x.r.poName)}">${medal} ${esc(x.r.poName)}<span class="st-top-sub">• ${esc(subLbl)}</span></span><span class="st-top-pct">${esc(pctBadge)}</span></div>`;
       }).join('')}</div>` : '<div style="font-size:11.5px;color:#64748b;">कोई डेटा उपलब्ध नहीं।</div>';
@@ -14508,57 +14522,68 @@
         const take = arr.slice(0, Math.max(1, MAX_ALERT_CHIPS - shownAlertCnt));
         shownAlertCnt += take.length;
         const chips = take.map(x => {
-          const valHint = isBO ? (x.totConn > 0 ? ` (${x.totConn}c)` : '') : (x.avgPct > 0 ? ` (${x.avgPct.toFixed(0)}%)` : '');
+          const valHint = isBO ? (x.capConn > 0 ? ` (${x.capConn}c)` : '') : (x.avgPct > 0 ? ` (${x.avgPct.toFixed(0)}%)` : '');
           return `<span class="st-off-pill ${alertIsStrictZero ? '' : 'warn'}">${esc(x.r.poName)}${esc(valHint)}</span>`;
         }).join('');
         return `<div class="st-zero-grp"><div class="st-zero-grp-lbl">${esc(gk)} (${arr.length})</div><div class="st-chip-wrap">${chips}</div></div>`;
       }).join('') + (alertPool.length > shownAlertCnt ? `<div style="font-size:10.5px;font-weight:800;color:#991b1b;margin-top:4px;">+ ${alertPool.length - shownAlertCnt} अन्य Offices भी Alert लिस्ट में हैं — तत्काल काम शुरू कराएँ।</div>` : '')
       : `<div style="padding:14px 8px;text-align:center;font-size:12px;font-weight:800;color:#15803d;">🎉 शानदार! 0-Progress या Non-Working Office एक भी नहीं बचा है।</div>`;
 
-      // 7. Quick-Win Sprint Section (Near-to-Anubandh Offices)
-      const qwPool = nearList.length ? nearList : analyzed.filter(x => !x.isAnu).sort((a, b) => isBO ? (b.totConn - a.totConn) : (b.avgPct - a.avgPct));
+      // 7. Quick-Win Sprint Section (Near-to-Anubandh Offices — SDBU shows exact pending segment gaps in connections!)
+      const qwPool = nearList.length ? nearList : analyzed.filter(x => !x.isAnu).sort((a, b) => isBO ? (b.met - a.met || b.capConn - a.capConn) : (b.met - a.met || b.avgPct - a.avgPct));
       const qwShow = qwPool.slice(0, 10);
-      const qwGapSumConn = isBO ? qwShow.reduce((s, x) => s + x.connGap, 0) : 0;
+      const qwGapSumConn = isBO ? qwShow.reduce((s, x) => s + x.segGapConn, 0) : 0;
       const qwHtml = qwShow.length ? `<div class="st-qw-grid">${qwShow.map((x, idx) => {
         const tierCls = idx < 3 ? 'tier1' : (idx < 6 ? 'tier2' : '');
         const subLbl = !sub ? fmtSubShort(x.r.subDivision) : getOfficeCategory(x.r.officeType);
-        const valTxt = isBO ? `${fmtConn(x.totConn)}c (${x.connPct.toFixed(0)}%)` : `${x.avgPct.toFixed(1)}% (${x.met}/3)`;
-        const gapTxt = isBO
-          ? (x.connGap > 0 ? `+${fmtConn(x.connGap)}c` : (x.pendSegs[0] ? fmtStrategySegGap(x.r, x.pendSegs[0], true) : 'Final Push'))
-          : (x.pendSegs.slice(0, 1).map(ps => fmtStrategySegGap(x.r, ps, false))[0] || 'Final Push');
-        return `<div class="st-qw-item ${tierCls}"><div class="st-qw-left"><span class="st-qw-name">${esc(x.r.poName)}</span><span class="st-qw-meta">${esc(subLbl)} • ${isBO ? x.met + '/7 Seg.' : (x.pendSegs.map(p => p.short).slice(0, 2).join(', ') || 'Almost Done')}</span></div><div class="st-qw-right"><span class="st-qw-val">${esc(valTxt)}</span><span class="st-qw-gap">${esc(gapTxt)}</span></div></div>`;
+        const valTxt = isBO ? `${fmtConn(x.capConn)}/500c (${x.met}/7)` : `${x.avgPct.toFixed(1)}% (${x.met}/3)`;
+        let gapTxt = '';
+        if (isBO) {
+          if (x.pendSegs.length <= 2) {
+            gapTxt = x.pendSegs.map(ps => fmtStrategySegGap(x.r, ps, true)).filter(Boolean).join(', ') || `+${fmtConn(x.segGapConn)}c`;
+          } else {
+            gapTxt = `+${fmtConn(x.segGapConn)}c (${x.pendSegs.length} Seg.)`;
+          }
+        } else {
+          gapTxt = x.pendSegs.slice(0, 1).map(ps => fmtStrategySegGap(x.r, ps, false))[0] || 'Final Push';
+        }
+        const pendNames = x.pendSegs.map(p => p.short).slice(0, 2).join(', ') + (x.pendSegs.length > 2 ? ` +${x.pendSegs.length - 2}` : '');
+        return `<div class="st-qw-item ${tierCls}"><div class="st-qw-left"><span class="st-qw-name">${esc(x.r.poName)}</span><span class="st-qw-meta">${esc(subLbl)} • बाकी: ${esc(pendNames || 'Almost Done')}</span></div><div class="st-qw-right"><span class="st-qw-val">${esc(valTxt)}</span><span class="st-qw-gap">${esc(gapTxt)}</span></div></div>`;
       }).join('')}</div>` : `<div style="text-align:center;padding:8px;font-size:12px;font-weight:800;color:#15803d;">🏆 सभी ${totalElig} Offices ने Anubandh लक्ष्य प्राप्त कर लिया है!</div>`;
 
-      // 8. Crisp Hinglish Key Takeaways & Focus (4 Short Bullets — NO 15-Day Roadmap!)
-      const top3Names = topPerformers.slice(0, 3).map(x => `<strong>${esc(x.r.poName)} (${(isBO ? x.connPct : x.avgPct).toFixed(1)}%)</strong>`).join(', ');
+      // 8. Crisp Hinglish Key Takeaways & Focus (4 Short Bullets — Explicitly Enforcing Segment-Wise Targeted Connections!)
+      const top3Names = topPerformers.slice(0, 3).map(x => `<strong>${esc(x.r.poName)} (${(isBO ? x.capPct : x.avgPct).toFixed(1)}%)</strong>`).join(', ');
       const qwTopNames = qwShow.slice(0, 3).map(x => esc(x.r.poName)).join(', ');
+      const raw500AlertNote = (isBO && raw500NotAnu.length > 0)
+        ? ` ⚠️ <strong>${raw500NotAnu.length} BOs</strong> में 500+ Raw Connections होने के बावजूद Anubandh Badge लंबित है क्योंकि सभी 7 Segments का अलग-अलग लक्ष्य पूरा नहीं हुआ।`
+        : '';
       const b1Pace = isBO
-        ? `<li><strong>रफ़्तार एवं लक्ष्य (01 Nov – 31 Mar):</strong> अभियान के <strong>${elapsedDays}/${totalDays} दिन (${timeElapsedPct.toFixed(0)}%)</strong> पूरे हुए हैं और <strong>${remainingDays} दिन शेष</strong> हैं। अब तक <strong>${fmtConn(totConnAch)}/${fmtConn(totConnTgt)} Connections (${totConnPct.toFixed(1)}%)</strong> प्राप्त हुए (वर्तमान रफ़्तार: <strong>${curPacePerDay.toFixed(1)}c/दिन</strong>)। 31 मार्च तक लक्ष्य हेतु अब <strong>${reqPacePerDay.toFixed(1)} Connections/दिन</strong> की रफ़्तार आवश्यक है।</li>`
-        : `<li><strong>रफ़्तार एवं समय (01 Nov – 31 Mar):</strong> <strong>${elapsedDays}/${totalDays} दिन (${timeElapsedPct.toFixed(0)}%)</strong> बीत चुके हैं और <strong>${remainingDays} दिन शेष</strong> हैं। वर्तमान Overall Achievement <strong>${totConnPct.toFixed(1)}%</strong> (${paceAhead ? 'समय के साथ बेहतर गति' : 'गति बढ़ाने की आवश्यकता'}) है। सर्वश्रेष्ठ प्रदर्शन: ${top3Names || '—'}।</li>`;
+        ? `<li><strong>रफ़्तार एवं Anubandh नियम (01 Nov – 31 Mar):</strong> <strong>${elapsedDays}/${totalDays} दिन (${timeElapsedPct.toFixed(0)}%)</strong> पूरे हुए हैं, <strong>${remainingDays} दिन शेष</strong> हैं। <strong>Target-Qualified Connections: ${fmtConn(totCapConnAch)}/${fmtConn(totConnTgt)}c (${totQualPct.toFixed(1)}%)</strong> [Raw कुल: ${fmtConn(totRawConnAch)}c • औसत Qual.: ${avgCapPerBo.toFixed(1)}c/BO]। वर्तमान रफ़्तार <strong>${curPacePerDay.toFixed(1)}c/दिन</strong> → 31 मार्च तक सभी 7 Segments पूर्ण करने हेतु <strong>${reqPacePerDay.toFixed(1)} Targeted Conn./दिन</strong> आवश्यक है।${raw500AlertNote}</li>`
+        : `<li><strong>रफ़्तार एवं समय (01 Nov – 31 Mar):</strong> <strong>${elapsedDays}/${totalDays} दिन (${timeElapsedPct.toFixed(0)}%)</strong> बीत चुके हैं और <strong>${remainingDays} दिन शेष</strong> हैं। वर्तमान Overall Achievement <strong>${totQualPct.toFixed(1)}%</strong> (${paceAhead ? 'समय के साथ बेहतर गति' : 'गति बढ़ाने की आवश्यकता'}) है। सर्वश्रेष्ठ प्रदर्शन: ${top3Names || '—'}।</li>`;
       const b2Quick = nearList.length > 0
-        ? `<li><strong>आसान जीत (Quick-Win Focus):</strong> <strong>${nearList.length} ${isBO ? 'BOs' : 'Offices'}</strong> Anubandh Badge के बेहद करीब हैं${isBO ? ` (शीर्ष ${qwShow.length} BOs में सिर्फ ${fmtConn(qwGapSumConn)}c gap)` : ''} — <strong>${qwTopNames}</strong> पर तुरंत Focus कर Anubandh संख्या <strong>${anuList.length} → ${anuList.length + nearList.length}</strong> की जा सकती है।</li>`
-        : `<li><strong>Anubandh Pipeline तैयार करें:</strong> शीर्ष प्रदर्शन करने वाले ${top3Names || 'Offices'} को आदर्श बनाकर बाकी Mid-Progress Offices को अगले सप्ताह Anubandh के करीब लाएँ।</li>`;
+        ? `<li><strong>आसान जीत (Quick-Win Focus):</strong> <strong>${nearList.length} ${isBO ? 'BOs' : 'Offices'}</strong> Anubandh Badge के बेहद करीब हैं${isBO ? ` (शीर्ष ${qwShow.length} BOs में Pending Segments का कुल Gap सिर्फ ${fmtConn(qwGapSumConn)}c)` : ''} — <strong>${qwTopNames}</strong> के बचे हुए Segments पूर्ण कर Anubandh संख्या <strong>${anuList.length} → ${anuList.length + nearList.length}</strong> की जा सकती है।</li>`
+        : `<li><strong>Anubandh Pipeline तैयार करें:</strong> शीर्ष प्रदर्शन करने वाले ${top3Names || 'Offices'} को आदर्श बनाकर बाकी BOs/Offices में लंबित Segments के लक्षित Connections पूरे कराएँ।</li>`;
       const b3Seg = isBO
-        ? `<li><strong>Connections Segment Focus:</strong> सर्वाधिक Connections <strong>${esc(bestSeg.s.short)} (${fmtConn(bestSeg.achC)}c / ${bestSeg.p.toFixed(1)}%)</strong> से आ रहे हैं, जबकि <strong>${esc(worstSeg.s.short)} (${fmtConn(worstSeg.achC)}/${fmtConn(worstSeg.tgtC)}c, ${worstSeg.p.toFixed(1)}%)</strong>${secondWorst ? ` व <strong>${esc(secondWorst.s.short)} (${secondWorst.p.toFixed(1)}%)</strong>` : ''} सबसे कमजोर हैं — इन पर विशेष कैंप लगाएँ।</li>`
+        ? `<li><strong>Segment-Wise Targeted Connections Focus:</strong> हर BO को Anubandh हेतु सभी 7 Segments में अलग-अलग लक्ष्य (POSB 100c, PLI 100c, RPLI 100c, PO Booking 100c, IPPB GI 25c, Prem 25c, Aadhar 50c) पूरा करना अनिवार्य है। सबसे आगे <strong>${esc(bestSeg.s.short)} (${fmtConn(bestSeg.capAchC)}/${fmtConn(bestSeg.tgtC)}c • ${bestSeg.p.toFixed(1)}%)</strong> है, जबकि <strong>${esc(worstSeg.s.short)} (${fmtConn(worstSeg.capAchC)}/${fmtConn(worstSeg.tgtC)}c • ${worstSeg.p.toFixed(1)}%, ${totalElig - worstSeg.metCnt} BOs बाकी)</strong>${secondWorst ? ` व <strong>${esc(secondWorst.s.short)} (${secondWorst.p.toFixed(1)}%)</strong>` : ''} मुख्य बाधा हैं।</li>`
         : `<li><strong>मुख्य Focus Segment:</strong> <strong>${esc(bestSeg.s.label)} (${bestSeg.p.toFixed(1)}%)</strong> में अच्छा काम हुआ है, पर <strong>${esc(worstSeg.s.label)} (${worstSeg.p.toFixed(1)}% • ${totalElig - worstSeg.metCnt} Off. बाकी)</strong> सबसे बड़ी बाधा है — इसी पर दैनिक Review केंद्रित करें${bpcPool.length ? ` (${bpcPool.length} BPC की आय Division कुल में शामिल है)` : ''}।</li>`;
       const b4Zero = (zeroList.length + nearZeroList.length) > 0
-        ? `<li><strong>तत्काल शुरुआत (Zero / Slow Alert):</strong> <strong>${zeroList.length + nearZeroList.length} ${isBO ? 'BOs' : 'Offices'}</strong> में काम शून्य या बहुत कम है${alertKeys[0] ? ` (सर्वाधिक <strong>${esc(alertKeys[0])}</strong> में: ${grpAlert[alertKeys[0]].length})` : ''} — इनसे आज ही सीधा संपर्क कर दैनिक कार्य तुरंत प्रारंभ कराएँ।</li>`
+        ? `<li><strong>तत्काल शुरुआत (Zero / Slow Alert):</strong> <strong>${zeroList.length + nearZeroList.length} ${isBO ? 'BOs' : 'Offices'}</strong> में काम शून्य या बहुत कम है${alertKeys[0] ? ` (सर्वाधिक <strong>${esc(alertKeys[0])}</strong> में: ${grpAlert[alertKeys[0]].length})` : ''} — इनसे आज ही सीधा संपर्क कर सभी Segments में दैनिक कार्य प्रारंभ कराएँ।</li>`
         : `<li><strong>सक्रिय सहभागिता:</strong> सभी ${totalElig} ${isBO ? 'BOs' : 'Offices'} सक्रिय हैं। ${topUnit && lagUnit ? `<strong>${esc(topUnit.shortName)}</strong> सबसे आगे है; <strong>${esc(lagUnit.shortName)}</strong> पर विशेष Supervisory Follow-up रखें।` : 'दैनिक रफ़्तार बनाए रखें।'}</li>`;
 
       // Segment up-to dates for footer
       const posbDt = fmtDateDDMMYYYY(getEffectiveSegmentDateISO(isBO ? 'boPosb' : 'poPosb'));
       const ippbDt = isBO ? fmtDateDDMMYYYY(getEffectiveSegmentDateISO('boIppb')) : '';
       const footMeta = isBO
-        ? `POSB: ${posbDt || 'Live'}${ippbDt ? ' | IPPB/Aadhar: ' + ippbDt : ''} • Target: 500 Conn./BO`
-        : `POSB: ${posbDt || 'Live'} • Target: 3 Mandatory Pillars ≥100%`;
+        ? `POSB: ${posbDt || 'Live'}${ippbDt ? ' | IPPB/Aadhar: ' + ippbDt : ''} • Rule: All 7 Mandatory Seg. Targeted Conn. (100+100+100+100+25+25+50 = 500c)`
+        : `POSB: ${posbDt || 'Live'} • Rule: All 3 Mandatory Pillars ≥100%`;
 
       sheet.innerHTML = `
         <div class="st-banner ${isBO ? 'is-sdbu' : ''}">
           <div class="st-banner-left">
             <div class="st-ip-crest"><span class="ic-t">IP</span><span class="ic-s">डाक</span></div>
             <div style="min-width:0;">
-              <div class="st-banner-title">${esc(titleScope)} — ${isBO ? 'SDBU Connections & Anubandh Strategy' : 'DBU Anubandh Action Strategy'}</div>
-              <div class="st-banner-sub">अभियान: 01 Nov 2026 – 31 Mar 2027 • लक्ष्य: ${isBO ? 'प्रत्येक BO में 500 Connections व 7 Mandatory Segments पूर्ण' : 'प्रत्येक HO/SO में 3 Mandatory Segments ≥100% (Anubandh Badge)'}</div>
+              <div class="st-banner-title">${esc(titleScope)} — ${isBO ? 'SDBU Segment-Targeted Connections Strategy' : 'DBU Anubandh Action Strategy'}</div>
+              <div class="st-banner-sub">अभियान: 01 Nov 2026 – 31 Mar 2027 • नियम: ${isBO ? '★ Anubandh हेतु सिर्फ़ कुल 500c नहीं, बल्कि सभी 7 Mandatory Segments में अलग-अलग लक्ष्य Connections पूर्ण करना अनिवार्य' : 'प्रत्येक HO/SO में 3 Mandatory Segments ≥100% (Anubandh Badge)'}</div>
             </div>
           </div>
           <div class="st-banner-right">
@@ -14572,7 +14597,7 @@
 
           <div class="st-card c-blue">
             <div class="st-card-head">
-              <span class="st-card-title">⚡ अभियान की रफ़्तार (Pace: 01 Nov 2026 – 31 Mar 2027) एवं ${isBO ? 'Connection Slab वितरण' : 'Progress वितरण'}</span>
+              <span class="st-card-title">⚡ अभियान की रफ़्तार (01 Nov – 31 Mar) एवं ${isBO ? 'Target-Qualified Connections (7 Seg.) वितरण' : 'Progress वितरण'}</span>
               <span class="st-badge-chip ${paceAhead ? 'b-ok' : 'b-warn'}">${paceAhead ? '✅ रफ़्तार सही दिशा में' : '⚡ रफ़्तार बढ़ाना आवश्यक'} • ${elapsedDays}/151 दिन (${timeElapsedPct.toFixed(0)}%)</span>
             </div>
             <div class="st-pace-strip">
@@ -14582,8 +14607,8 @@
                 <div class="st-pace-sub"><span>Start: 01 Nov 2026</span><span>End: 31 Mar 2027 (${remainingDays} दिन बाकी)</span></div>
               </div>
               <div class="st-pace-meter">
-                <div class="st-pace-row"><span>🎯 ${isBO ? 'Connections Achievement' : 'Overall Achievement'}</span><strong style="font-family:'Roboto',sans-serif;color:${paceAhead ? '#065f46' : '#b91c1c'};">${totConnPct.toFixed(1)}%</strong></div>
-                <div class="st-pace-bar-bg"><div class="st-pace-bar-fill" style="width:${Math.min(100, totConnPct).toFixed(1)}%;background:${paceAhead ? 'linear-gradient(90deg,#10b981,#059669)' : 'linear-gradient(90deg,#f59e0b,#dc2626)'};"></div></div>
+                <div class="st-pace-row"><span>🎯 ${isBO ? 'Target-Qualified Connections (7 Seg.)' : 'Overall Achievement'}</span><strong style="font-family:'Roboto',sans-serif;color:${paceAhead ? '#065f46' : '#b91c1c'};">${totQualPct.toFixed(1)}%</strong></div>
+                <div class="st-pace-bar-bg"><div class="st-pace-bar-fill" style="width:${Math.min(100, totQualPct).toFixed(1)}%;background:${paceAhead ? 'linear-gradient(90deg,#10b981,#059669)' : 'linear-gradient(90deg,#f59e0b,#dc2626)'};"></div></div>
                 <div class="st-pace-sub"><span>वर्तमान: ${isBO ? curPacePerDay.toFixed(1) + 'c/दिन' : curPacePerDay.toFixed(2) + '%/दिन'}</span><span>आवश्यक: <strong>${isBO ? reqPacePerDay.toFixed(1) + 'c/दिन' : reqPacePerDay.toFixed(2) + '%/दिन'}</strong></span></div>
               </div>
             </div>
@@ -14597,7 +14622,7 @@
             <div class="st-card c-green">
               <div class="st-card-head">
                 <span class="st-card-title">🌟 अच्छा प्रदर्शन करने वाले ${isBO ? 'BOs' : 'Offices'} (Top Performers)</span>
-                <span class="st-badge-chip b-ok">Top ${topPerformers.length} • % सहित</span>
+                <span class="st-badge-chip b-ok">Top ${topPerformers.length} • ${isBO ? '7-Seg. % सहित' : '% सहित'}</span>
               </div>
               ${topHtml}
             </div>
@@ -14612,7 +14637,7 @@
 
           <div class="st-card c-amber">
             <div class="st-card-head">
-              <span class="st-card-title">🔥 Anubandh Badge के करीब ${isBO ? 'BOs' : 'Offices'} — Quick-Win Sprint</span>
+              <span class="st-card-title">🔥 Anubandh Badge के करीब ${isBO ? 'BOs (Pending Segment Gaps)' : 'Offices'} — Quick-Win Sprint</span>
               <span class="st-badge-chip b-warn">${nearList.length > 0 ? `${nearList.length} करीब • जल्द Anubandh संभावित (${anuList.length} → ${anuList.length + nearList.length})` : `शीर्ष ${qwShow.length} Priority ${isBO ? 'BOs' : 'Offices'}`}</span>
             </div>
             ${qwHtml}
@@ -14635,10 +14660,10 @@
         </div>`;
 
       // Crisp Hinglish WhatsApp Brief
-      const topWa = topPerformers.slice(0, 4).map((x, i) => `${i + 1}. ${x.r.poName} — ${(isBO ? x.connPct : x.avgPct).toFixed(1)}%${isBO ? ' (' + fmtConn(x.totConn) + 'c)' : ''}`).join('\n');
-      const qwWa = qwShow.slice(0, 5).map(x => `• ${x.r.poName}: ${isBO ? fmtConn(x.totConn) + 'c (Gap +' + fmtConn(x.connGap) + 'c)' : x.avgPct.toFixed(1) + '% (' + x.met + '/3)'}`).join('\n');
+      const topWa = topPerformers.slice(0, 4).map((x, i) => `${i + 1}. ${x.r.poName} — ${(isBO ? x.capPct : x.avgPct).toFixed(1)}%${isBO ? ' (' + x.met + '/7 Seg. • ' + fmtConn(x.capConn) + '/500c)' : ' (' + x.met + '/3)'}`).join('\n');
+      const qwWa = qwShow.slice(0, 5).map(x => `• ${x.r.poName}: ${isBO ? fmtConn(x.capConn) + '/500c (' + x.met + '/7 • बाकी ' + x.pendSegs.slice(0, 2).map(ps => fmtStrategySegGap(x.r, ps, true)).filter(Boolean).join(', ') + ')' : x.avgPct.toFixed(1) + '% (' + x.met + '/3)'}`).join('\n');
       const zeroWa = alertPool.slice(0, 6).map(x => x.r.poName).join(', ');
-      _strategyLastBriefText = `*${titleScope} — ANUBANDH STRATEGY (${isBO ? 'SDBU / BOs' : 'DBU / HOs-SOs'})*\nदिनांक: ${dateStr} | ⏳ *${remainingDays} दिन शेष* (31 Mar 2027 तक)\n\n*1. स्थिति व रफ़्तार (Pace):*\n• कुल ${isBO ? 'BOs' : 'POs'}: ${totalElig} | ★ Anubandh: *${anuList.length} (${anuPct.toFixed(1)}%)*\n${isBO ? `• कुल Connections: *${fmtConn(totConnAch)} / ${fmtConn(totConnTgt)}c (${totConnPct.toFixed(1)}%)* | औसत: *${avgConnPerBo.toFixed(1)}c/BO*\n• वर्तमान रफ़्तार: ${curPacePerDay.toFixed(1)}c/दिन → आवश्यक: *${reqPacePerDay.toFixed(1)}c/दिन*` : `• Overall Progress: *${totConnPct.toFixed(1)}%* (समय बीता: ${timeElapsedPct.toFixed(0)}%)`}\n• मुख्य Focus Segment: *${worstSeg.s.short} (${worstSeg.p.toFixed(1)}%)*\n\n*2. अच्छा प्रदर्शन (Top Performers):*\n${topWa}\n\n*3. Anubandh के करीब (Quick-Win — ${nearList.length}):*\n${qwWa || '• Mid-Progress offices को आगे बढ़ाएँ।'}\n\n*4. तत्काल शुरुआत (${alertPool.length} Zero/Slow):*\n${zeroWa || 'कोई भी Zero Office नहीं!'} `;
+      _strategyLastBriefText = `*${titleScope} — ANUBANDH STRATEGY (${isBO ? 'SDBU / BOs' : 'DBU / HOs-SOs'})*\nदिनांक: ${dateStr} | ⏳ *${remainingDays} दिन शेष* (31 Mar 2027 तक)\n${isBO ? '📌 _नियम: ★ Anubandh हेतु सिर्फ़ कुल 500c नहीं, बल्कि सभी 7 Mandatory Segments में लक्षित Connections (100+100+100+100+25+25+50) पूर्ण करना अनिवार्य है।_\n' : ''}\n*1. स्थिति व रफ़्तार (Pace):*\n• कुल ${isBO ? 'BOs' : 'POs'}: ${totalElig} | ★ Anubandh: *${anuList.length} (${anuPct.toFixed(1)}%)*\n${isBO ? `• Target-Qual. Connections: *${fmtConn(totCapConnAch)} / ${fmtConn(totConnTgt)}c (${totQualPct.toFixed(1)}%)* [Raw: ${fmtConn(totRawConnAch)}c]\n• वर्तमान रफ़्तार: ${curPacePerDay.toFixed(1)}c/दिन → आवश्यक: *${reqPacePerDay.toFixed(1)} Targeted Conn./दिन*${raw500NotAnu.length ? '\n• ⚠️ ' + raw500NotAnu.length + ' BOs में 500+ Raw Conn. हैं पर सभी 7 Segments पूर्ण न होने से Anubandh लंबित है।' : ''}` : `• Overall Progress: *${totQualPct.toFixed(1)}%* (समय बीता: ${timeElapsedPct.toFixed(0)}%)`}\n• मुख्य Focus Segment: *${worstSeg.s.short} (${worstSeg.p.toFixed(1)}%)*\n\n*2. अच्छा प्रदर्शन (Top Performers):*\n${topWa}\n\n*3. Anubandh के करीब (Quick-Win — ${nearList.length}):*\n${qwWa || '• Mid-Progress offices के लंबित Segments पूरे कराएँ।'}\n\n*4. तत्काल शुरुआत (${alertPool.length} Zero/Slow):*\n${zeroWa || 'कोई भी Zero Office नहीं!'}`;
     }
 
     async function captureStrategyCardPNG() {
@@ -14763,7 +14788,7 @@
         <div class="pc-exec-tile"><div class="pc-exec-lbl">📅 Last 7 Working Days</div><div class="pc-exec-val">${esc(chartsObj.fmtM(chartsObj.grand7))}</div><div class="pc-exec-sub">${chartsObj.dodPct>=0?'▲ +':'▼ '}${chartsObj.dodPct.toFixed(1)}% vs Prev Day</div></div>
       </div>`;
 
-      const ringsHtml = `<div class="pc-rings-grid" style="${(showDbu && showSdbu) ? '' : 'grid-template-columns:1fr;'}">${showDbu ? `<div class="pc-ring-card">${buildMiniRingSVG(pS.anubandh,pS.anuPos,'#1B365D')}<div><div class="pc-ring-title">🏛️ ${oType ? oType+'s' : 'HOs / SOs'} Anubandh (DBU)</div><div class="pc-ho-so-split">${(!oType || oType==='HO') ? `<span class="pc-pill-ho">★ Anubandh HO: ${hoAnu}/${hoC}</span>` : ''}${(!oType || oType==='SO') ? `<span class="pc-pill-so">★ Anubandh SO: ${soAnu}/${soC}</span>` : ''}${bpcC>0 ? `<span class="otype-tag otype-bpc">+${bpcC} BPC (Excl. Anubandh)</span>` : ''}</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${pS.anubandh} / ${pS.anuPos}</span><span class="pc-pill-rem">Pending: ${Math.max(0,pS.anuPos-pS.anubandh)}</span></div></div></div>` : ''}${showSdbu ? `<div class="pc-ring-card bo-accent">${buildMiniRingSVG(bS.anubandh,bS.pos,'#0F766E')}<div><div class="pc-ring-title">🏘️ BOs Anubandh (SDBU • 500c)</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${bS.anubandh}</span><span class="pc-pill-rem">Pending: ${Math.max(0,bS.pos-bS.anubandh)}</span></div></div></div>` : ''}</div>`;
+      const ringsHtml = `<div class="pc-rings-grid" style="${(showDbu && showSdbu) ? '' : 'grid-template-columns:1fr;'}">${showDbu ? `<div class="pc-ring-card">${buildMiniRingSVG(pS.anubandh,pS.anuPos,'#1B365D')}<div><div class="pc-ring-title">🏛️ ${oType ? oType+'s' : 'HOs / SOs'} Anubandh (DBU)</div><div class="pc-ho-so-split">${(!oType || oType==='HO') ? `<span class="pc-pill-ho">★ Anubandh HO: ${hoAnu}/${hoC}</span>` : ''}${(!oType || oType==='SO') ? `<span class="pc-pill-so">★ Anubandh SO: ${soAnu}/${soC}</span>` : ''}${bpcC>0 ? `<span class="otype-tag otype-bpc">+${bpcC} BPC (Excl. Anubandh)</span>` : ''}</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${pS.anubandh} / ${pS.anuPos}</span><span class="pc-pill-rem">Pending: ${Math.max(0,pS.anuPos-pS.anubandh)}</span></div></div></div>` : ''}${showSdbu ? `<div class="pc-ring-card bo-accent">${buildMiniRingSVG(bS.anubandh,bS.pos,'#0F766E')}<div><div class="pc-ring-title">🏘️ BOs Anubandh (All 7 Seg. • 500c)</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${bS.anubandh}</span><span class="pc-pill-rem">Pending: ${Math.max(0,bS.pos-bS.anubandh)}</span></div></div></div>` : ''}</div>`;
 
       // Complete Segment-wise Summary Data Tables (Clean Separate DBU & SDBU Executive Cards with Proper Alignment)
       const fmtPcPctBar = (pVal) => {
@@ -14904,7 +14929,7 @@
 
         sdbuSegCardHtml = `<div class="pc-seg-group-card pc-seg-sdbu">
           <div class="pc-seg-group-bar">
-            <span class="pc-seg-group-title">🏘️ SDBU — Branch Post Offices (BOs • 500 Connections Model)</span>
+            <span class="pc-seg-group-title">🏘️ SDBU — Branch Post Offices (All 7 Seg. Targeted Conn. = 500c)</span>
             <div class="pc-seg-group-chips">
               <span class="pc-seg-chip">${bS.pos} BOs</span>
               <span class="pc-seg-chip chip-anu">★ Anubandh: ${bS.anubandh}/${bS.pos}</span>
@@ -15085,10 +15110,11 @@
         const totConn = getBoTotalConnections(r);
         const met = getMandatorySchema(BO_SCHEMA).filter(s => isSegmentAchieved(r, s.key)).length;
         const connPct = pct(totConn, BO_TOTAL_TARGET_CONNECTIONS);
-        const cCls = connPct >= 100 ? 'ok' : (connPct >= 50 ? 'warn' : 'low');
+        const capC = getBoCappedConnProgress(r).cappedAch;
+        const cCls = met >= 7 ? 'ok' : (capC >= 250 ? 'warn' : 'low');
         const pliRpli = (r.m3Ach || 0) + (r.m4Ach || 0);
         return `<div class="pc-rm-prog-brief">
-          <span class="pc-rm-chip ${cCls}">Conn: ${fmtConn(totConn)} / 500c</span>
+          <span class="pc-rm-chip ${cCls}">Qual: ${fmtConn(capC)}/500c${totConn > capC ? ' (Raw ' + fmtConn(totConn) + 'c)' : ''}</span>
           <span class="pc-rm-chip ${met>=7?'ok':''}">Seg: ${met}/7</span>
           <span class="pc-rm-chip">POSB: ${fmt(r.m1Ach||0)}</span>
           <span class="pc-rm-chip">PLI+RPLI: ₹${fmt(pliRpli)}</span>
@@ -15535,7 +15561,7 @@
       const rt = isBO ? 'BO' : 'HOSO';
       if (officeChartMetric!=='anubandh' && !sc.some(s=>s.key===officeChartMetric)) officeChartMetric = 'anubandh';
       document.getElementById('officeModalTitle').innerHTML = `${esc(r.poName)} — Performance Card & Trend`;
-      document.getElementById('officeModalSub').textContent = `${r.division} → ${isBO ? r.subDivision : ('DBU Team: ' + r.subDivision)} • ${isBO ? 'SDBU (BO) • ' + fmtConn(getBoTotalConnections(r)) + ' / 500 Conn.' : 'DBU (' + getOfficeCategory(r.officeType) + (isBpcOffice(r) ? ' — Excl. Anubandh' : '') + ')'}`;
+      document.getElementById('officeModalSub').textContent = `${r.division} → ${isBO ? r.subDivision : ('DBU Team: ' + r.subDivision)} • ${isBO ? 'SDBU (BO) • Target-Qual: ' + fmtConn(getBoCappedConnProgress(r).cappedAch) + '/500c (Raw: ' + fmtConn(getBoTotalConnections(r)) + 'c)' : 'DBU (' + getOfficeCategory(r.officeType) + (isBpcOffice(r) ? ' — Excl. Anubandh' : '') + ')'}`;
       document.getElementById('officeModalPerfCard').innerHTML = buildOfficePerfCardHtml(r, isBO, false);
       renderOfficeMetricPills();
       document.getElementById('officeChartBox').innerHTML = '<div style="padding:20px;text-align:center;color:var(--muted);font-weight:700;">Loading trend chart...</div>';
