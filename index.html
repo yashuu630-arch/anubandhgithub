@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v73-ConnSlabDailyMovementTrackerDivAndSubDiv -->
+  <!-- v74-ConnSlabTodayFixNoShakeDockSegMonitorPace3to5sLoader -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1642,12 +1642,14 @@
     .filter-gauge-row .gauge-stat-lbl { font-size:10px; }
     .filter-gauge-row .gauge-cta-foot { font-size:11px; margin-top:2px; text-align:right; }
 
-    /* Highlighted Floating Rounded Capsule Report Strip (Balanced Size) */
+    /* Highlighted Floating Rounded Capsule Report Strip (Zero-Reflow GPU Hanging — Never Shakes!) */
     .floating-pill-dock {
-      position:sticky; top:9px; z-index:950;
+      position:sticky; top:8px; z-index:950;
       display:flex; justify-content:center;
       margin:14px 0 16px;
       pointer-events:none;
+      overflow-anchor:none;
+      contain:layout style;
     }
     .floating-pill-bar {
       pointer-events:auto;
@@ -1656,7 +1658,10 @@
       background:linear-gradient(135deg, rgba(255,253,245,0.97), rgba(254,243,199,0.95) 55%, rgba(254,242,242,0.97));
       border:2px solid #f59e0b;
       box-shadow:0 10px 24px rgba(185,28,28,0.18), 0 0 0 2px rgba(251,191,36,0.28);
-      transition:box-shadow 0.2s ease, border-color 0.2s ease, padding 0.2s ease, background 0.2s ease;
+      transform:translateZ(0) scale(1);
+      transform-origin:center top;
+      will-change:transform;
+      transition:transform 0.18s cubic-bezier(0.22,1,0.36,1), box-shadow 0.18s ease, border-color 0.18s ease;
     }
     body.bo-theme .floating-pill-bar {
       background:linear-gradient(135deg, rgba(240,249,255,0.97), rgba(219,234,254,0.95) 55%, rgba(239,246,255,0.97));
@@ -1707,37 +1712,30 @@
     }
 
     /* ============================================================
-       SEPARATE HANGING-ONLY THEME BLOCK (HIGHLIGHTED & SLIGHTLY COMPACT)
+       SEPARATE HANGING-ONLY THEME BLOCK (PURE GPU SCALE — ZERO REFLOW/SHAKE)
        ============================================================ */
-    .floating-pill-dock.is-hanging { top:6px; }
     .floating-pill-dock.is-hanging .floating-pill-bar {
-      padding:4.5px 8px;
-      border-width:2px;
+      transform:translateZ(0) scale(0.968);
       border-color:#f59e0b;
-      box-shadow:0 12px 26px rgba(127,29,29,0.28), 0 0 0 2.5px rgba(251,191,36,0.38);
+      box-shadow:0 12px 26px rgba(127,29,29,0.30), 0 0 0 2.5px rgba(251,191,36,0.40);
     }
     body.bo-theme .floating-pill-dock.is-hanging .floating-pill-bar {
       border-color:#2563eb;
-      box-shadow:0 12px 26px rgba(30,58,138,0.30), 0 0 0 2.5px rgba(56,189,248,0.40);
+      box-shadow:0 12px 26px rgba(30,58,138,0.32), 0 0 0 2.5px rgba(56,189,248,0.42);
     }
     body.dark-mode .floating-pill-dock.is-hanging .floating-pill-bar {
       border-color:#fbbf24;
       box-shadow:0 14px 30px rgba(0,0,0,0.60), 0 0 0 2.5px rgba(251,191,36,0.34);
     }
-    .floating-pill-dock.is-hanging .pill-tab-btn {
-      padding:5px 11.5px; font-size:12.8px; gap:4px;
-    }
     @media (max-width:720px) {
       .floating-pill-dock { top:5px; margin:9px 0 11px; }
       .floating-pill-bar { border-radius:16px; padding:4.5px 6px; gap:3px; }
       .floating-pill-bar .pill-tab-btn { padding:5px 9px; font-size:12px; gap:3px; }
-      .floating-pill-dock.is-hanging { top:4px; }
-      .floating-pill-dock.is-hanging .floating-pill-bar { padding:3.5px 5px; border-radius:14px; }
-      .floating-pill-dock.is-hanging .pill-tab-btn { padding:4px 8px; font-size:11.5px; }
+      .floating-pill-dock.is-hanging .floating-pill-bar { transform:translateZ(0) scale(0.975); }
     }
     body.mobile-view .floating-pill-bar { border-radius:16px; padding:4.5px 6px; gap:3px; }
     body.mobile-view .floating-pill-bar .pill-tab-btn { padding:5px 9px; font-size:12px; gap:3px; }
-    body.mobile-view .floating-pill-dock.is-hanging .pill-tab-btn { padding:4px 8px; font-size:11.5px; }
+    body.mobile-view .floating-pill-dock.is-hanging .floating-pill-bar { transform:translateZ(0) scale(0.975); }
 
     /* Fast Row Windowing Footer Bar for Large Tables (2,892+ BOs Zero-Lag) */
     .load-more-row td { text-align:center !important; padding:9px !important; background:var(--surface-alt) !important; }
@@ -7751,47 +7749,138 @@
       box-shadow: inset 0 0 0 1px rgba(220, 38, 38, 0.25);
     }
 
-    /* Executive Bottom Summary Strip inside Connections Slab (#connSummaryStrip) */
-    .conn-summary-strip {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px;
-      padding: 10px 14px 12px;
-      background: var(--surface-alt);
-      border-top: 1.5px solid var(--border);
-    }
-    @media (max-width: 960px) { .conn-summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 520px) { .conn-summary-strip { grid-template-columns: 1fr; } }
-    body.mobile-view .conn-summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-    .conn-sum-card {
-      border-radius: 10px; padding: 9px 12px;
-      color: #ffffff; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .conn-sum-card.is-click { cursor: pointer; }
-    .conn-sum-card.is-click:hover { transform: translateY(-2px); box-shadow: 0 7px 16px rgba(15, 23, 42, 0.22); }
-    .conn-sum-card.cs-navy { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); border: 1px solid #60a5fa; }
-    .conn-sum-card.cs-red  { background: linear-gradient(135deg, #991b1b, #dc2626); border: 1px solid #f87171; }
-    .conn-sum-card.cs-blue { background: linear-gradient(135deg, #0f4c81, #0284c7); border: 1px solid #38bdf8; }
-    .conn-sum-card.cs-green { background: linear-gradient(135deg, #065f46, #15803d); border: 1px solid #4ade80; }
-    .conn-sum-card.cs-amber { background: linear-gradient(135deg, #92400e, #d97706); border: 1px solid #fbbf24; }
-    .conn-sum-ico {
-      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.18); border: 1.5px solid rgba(255, 255, 255, 0.45);
-      display: inline-flex; align-items: center; justify-content: center; font-size: 18px;
-    }
-    .conn-sum-txt { flex: 1; min-width: 0; }
-    .conn-sum-val {
-      font-family: 'Roboto', sans-serif !important; font-size: 20px; font-weight: 900; line-height: 1.15;
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-variant-numeric: tabular-nums;
-    }
-    .conn-sum-lbl { font-family: Cambria, Georgia, serif; font-size: 12px; font-weight: 700; opacity: 0.94; margin-top: 2px; }
     .conn-move-flow-badge {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 2.5px 8px; border-radius: 999px; font-family: 'Roboto', sans-serif !important;
       font-size: 12px; font-weight: 800; white-space: nowrap;
     }
     .conn-move-flow-badge.up { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .conn-move-flow-badge.promo { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
     .conn-move-flow-badge.down { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .conn-cause-txt {
+      font-family: 'Roboto', sans-serif !important; font-size: 11.5px; font-weight: 700;
+      color: var(--muted); white-space: nowrap;
+    }
+
+    /* ============================================================================
+       v65: SEGMENT MONITOR CAMPAIGN PACE (01.11.2026 - 31.03.2027) & FOCUS BLINKS
+       ============================================================================ */
+    .seg-pace-banner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding: 7px 12px; margin-bottom: 10px; border-radius: 9px;
+      background: linear-gradient(90deg, #fffbeb 0%, #f8fafc 55%, #eff6ff 100%);
+      border: 1.5px solid #e2b857;
+      font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; color: #1e293b;
+    }
+    body.bo-theme .seg-pace-banner {
+      background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 55%, #ecfdf5 100%);
+      border-color: #93c5fd;
+    }
+    body.dark-mode .seg-pace-banner {
+      background: rgba(30, 41, 59, 0.85); border-color: #475569; color: #f1f5f9;
+    }
+    .seg-pace-timeline {
+      display: inline-flex; align-items: center; flex-wrap: wrap; gap: 7px;
+    }
+    .seg-pace-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px;
+      font-family: 'Roboto', sans-serif !important; font-size: 11.2px; font-weight: 800;
+      background: #1e3a8a; color: #fef9c3; white-space: nowrap;
+    }
+    .seg-pace-legend {
+      display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      font-family: 'Roboto', sans-serif !important; font-size: 11px; font-weight: 800;
+    }
+    .seg-leg-dot {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 1.5px 7px; border-radius: 999px; white-space: nowrap;
+    }
+    .seg-leg-dot.l-met { background: #dcfce7; color: #065f46; border: 1px solid #4ade80; }
+    .seg-leg-dot.l-ahead { background: #ecfdf5; color: #15803d; border: 1px solid #86efac; }
+    .seg-leg-dot.l-onpace { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .seg-leg-dot.l-lag { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+    .seg-leg-dot.l-focus { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
+
+    /* Compact Campaign Progress Line Inside Every Segment Monitor Card */
+    .seg-pace-note {
+      margin-top: 3px; padding: 2px 6px; border-radius: 6px; width: 100%;
+      font-family: 'Roboto', sans-serif !important; font-size: 10.2px; font-weight: 800; line-height: 1.25;
+      letter-spacing: 0.05px; text-align: center;
+    }
+    .seg-pace-note.pace-met     { background: #dcfce7; color: #065f46; border: 1px solid #4ade80; }
+    .seg-pace-note.pace-ahead   { background: #ecfdf5; color: #15803d; border: 1px solid #86efac; }
+    .seg-pace-note.pace-onpace  { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .seg-pace-note.pace-lag     { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+    .seg-pace-note.pace-focus   { background: #fee2e2; color: #991b1b; border: 1px solid #f87171; }
+    .seg-pace-note.pace-info    { background: rgba(100,116,139,0.12); color: #334155; border: 1px solid rgba(100,116,139,0.28); }
+    .seg-pace-sub-mini {
+      display: block; font-size: 9.4px; font-weight: 700; opacity: 0.88; margin-top: 1px;
+    }
+    .seg-mon-card.card-pace-met    { border-top-color: #059669 !important; background: linear-gradient(160deg, #f0fdf4, #dcfce7); }
+    .seg-mon-card.card-pace-ahead  { border-top-color: #16a34a !important; }
+    .seg-mon-card.card-pace-onpace { border-top-color: #0284c7 !important; }
+    .seg-mon-card.card-pace-lag    { border-top-color: #d97706 !important; background: linear-gradient(160deg, #fffbeb, #fef3c7); }
+    .seg-mon-card.card-pace-focus  {
+      position: relative; isolation: isolate;
+      border-top-color: #dc2626 !important; border-color: #fca5a5;
+      background: linear-gradient(160deg, #fff5f5, #fee2e2);
+    }
+    .seg-mon-card.card-pace-focus::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      border: 2px solid #dc2626;
+      background: radial-gradient(circle at 85% 15%, rgba(239,68,68,0.22), transparent 65%);
+      will-change: opacity;
+      animation: segFocusBlinkGpu 1.65s ease-in-out infinite;
+    }
+
+    /* Color-Coded Performance Cells & GPU-Smooth Focus Blink Inside Segment Monitor Tables */
+    #viewSegMonitor td.seg-cell-met {
+      background: #dcfce7 !important;
+      box-shadow: inset 0 0 0 1.5px rgba(22, 163, 74, 0.42);
+    }
+    #viewSegMonitor td.seg-cell-ahead {
+      background: rgba(22, 163, 74, 0.085) !important;
+    }
+    #viewSegMonitor td.seg-cell-onpace {
+      background: rgba(2, 132, 199, 0.075) !important;
+    }
+    #viewSegMonitor td.seg-cell-lag {
+      background: rgba(245, 158, 11, 0.12) !important;
+      box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.28);
+    }
+    #viewSegMonitor td.seg-cell-focus {
+      position: relative;
+      background: #fee2e2 !important;
+      box-shadow: inset 0 0 0 1.5px rgba(220, 38, 38, 0.45);
+    }
+    #viewSegMonitor td.seg-cell-focus::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: rgba(239, 68, 68, 0.24);
+      border: 1.5px solid #dc2626;
+      will-change: opacity;
+      animation: segFocusBlinkGpu 1.5s ease-in-out infinite;
+    }
+    .seg-cell-tag {
+      display: inline-block; margin-left: 4px; padding: 1px 5px; border-radius: 4px;
+      font-family: 'Roboto', sans-serif !important; font-size: 10px; font-weight: 800;
+      vertical-align: middle; white-space: nowrap;
+    }
+    .seg-cell-tag.t-met    { background: #15803d; color: #ffffff; }
+    .seg-cell-tag.t-ahead  { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .seg-cell-tag.t-onpace { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .seg-cell-tag.t-lag    { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .seg-cell-tag.t-focus  { background: #dc2626; color: #ffffff; }
+    @keyframes segFocusBlinkGpu {
+      0%, 100% { opacity: 0.08; }
+      50%      { opacity: 0.92; }
+    }
+    .capture-exporting #viewSegMonitor td.seg-cell-focus::after,
+    .capture-exporting .seg-mon-card.card-pace-focus::after { animation: none !important; opacity: 0.45; }
+    @media print {
+      #viewSegMonitor td.seg-cell-focus::after,
+      .seg-mon-card.card-pace-focus::after { animation: none !important; opacity: 0.35; }
+    }
 
   </style>
 </head>
@@ -7821,7 +7910,7 @@
       <div class="loader-title">Anubandh Performance Dashboard</div>
       <div class="loader-hindi">अनुबंध डाकघर प्रदर्शन पोर्टल</div>
       <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
-      <div class="loader-status"><span class="loader-dot"></span><span>Fetching live operational data from Google Sheets...</span></div>
+      <div class="loader-status"><span class="loader-dot"></span><span id="loaderStatusText">Fetching live operational data from Google Sheets...</span></div>
     </div>
   </div>
 
@@ -8200,7 +8289,6 @@
             <div id="connModeNoteBar" class="conn-mode-note hidden"></div>
             <div class="mobile-scroll-hint no-print">↔ Swipe left / right to view all columns</div>
             <div class="table-wrap"><table id="tableConn"><thead id="connHead"></thead><tbody id="connBody"></tbody><tfoot id="connFoot"></tfoot></table></div>
-            <div id="connSummaryStrip" class="conn-summary-strip hidden"></div>
           </div>
 
           <!-- TAB 4 (BOs Only): Slab Monitoring Report -->
@@ -8234,7 +8322,7 @@
             <div class="table-card" id="segMonitorCaptureArea">
               <div class="report-bar"><span class="report-bar-title" id="segMonitorTitle">📑 Segment-wise Performance Monitor</span><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" class="no-print"><button type="button" class="tbl-filter-trigger no-print" id="tfBtn_segmonitor" data-tf-key="segmonitor" onclick="toggleReportFilterDrawer('segmonitor', event)" title="Filter by Division, Sub-Division, Office Name or Row Search" aria-expanded="false"><svg class="tf-ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Filter</span><span class="tf-active-pill hidden" id="tfPill_segmonitor"></span><span class="tf-chev" aria-hidden="true">▾</span></button><div class="report-bar-actions"><button type="button" class="btn-act-neutral act-icon-btn" onclick="openFullScreenReport('segmonitor')" title="Full Screen" aria-label="Full Screen"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button><button type="button" class="btn-gold act-icon-btn" id="btnSegMonSnap" onclick="captureSegMonitorPNG()" title="Screenshot (PNG)" aria-label="Screenshot (PNG)"><svg class="act-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button><button type="button" class="btn-excel act-icon-btn" onclick="downloadSegMonitorExcel()" title="Download Excel" aria-label="Download Excel"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2" width="18" height="20" rx="2.5" fill="#107C41"/><path d="M14 2v5h5" fill="#21A366"/><path d="M8.2 9.2L11 13.5l-2.8 4.3h2.1l1.7-2.8 1.7 2.8h2.1L13 13.5l2.8-4.3h-2.1L12 12l-1.7-2.8H8.2z" fill="#ffffff"/></svg></button><button type="button" class="btn-pdf act-icon-btn" onclick="downloadSegMonitorPDF()" title="Print / Save PDF" aria-label="Print / Save PDF"><svg class="act-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h10l5 5v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#DC2626"/><path d="M15 2v5h5" fill="#FCA5A5"/><rect x="4.5" y="12" width="15" height="6.8" rx="1.5" fill="#ffffff"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="5.8" font-weight="900" fill="#B91C1C">PDF</text></svg></button></div></div></div>
               <div class="report-drill-back-bar hidden no-print" data-drill-bar="1"></div>
-              <div style="padding:12px 14px;"><div id="segMonitorCards" class="seg-mon-grid"></div><div id="segMonitorSections"></div></div>
+              <div style="padding:12px 14px;"><div id="segMonitorPaceStrip" class="seg-pace-banner"></div><div id="segMonitorCards" class="seg-mon-grid"></div><div id="segMonitorSections"></div></div>
             </div>
           </div>
 
@@ -9516,8 +9604,8 @@
     }
 
     const LOADER_STARTED_AT = window.__LOADER_START__ || Date.now();
-    const LOADER_MIN_MS = 450;
-    const LOADER_MAX_MS = 6500;
+    const LOADER_MIN_MS = 3800;
+    const LOADER_MAX_MS = 9500;
     let loaderDismissed = false;
 
     function initPortal3DTilt() {
@@ -9573,6 +9661,10 @@
       }
     }
     function hideLoader(forceNow) {
+      const stEl = document.getElementById('loaderStatusText');
+      if (stEl && (poLiveRecords.length > 0 || boLiveRecords.length > 0)) {
+        stEl.textContent = '✓ Live data synced — Opening dashboard...';
+      }
       if (loaderDismissed) return;
       const el = document.getElementById('appLoader');
       if (!el || el.classList.contains('fade-out')) return;
@@ -10899,7 +10991,7 @@
       if (b) { b.disabled = true; b.textContent = '↻ Refreshing...'; }
       dailyPayloadData = null;
       dailyLoading = false;
-      const needDaily = (activeTab === 'daily' || activeTab === 'pulse' || activeTab === 'chartview' || activeTab === 'perfcard');
+      const needDaily = (activeTab === 'daily' || activeTab === 'pulse' || activeTab === 'conn' || activeTab === 'chartview' || activeTab === 'perfcard');
       let pending = needDaily ? 2 : 1;
       const onPartDone = () => {
         pending--;
@@ -11870,9 +11962,13 @@
     /* Universal Column Header Sorting (Ascending -> Descending -> Default; Resets on Reload) */
     function parseSortCellValue(td) {
       if (!td) return { isNum:false, num:0, str:'' };
-      const raw = (td.innerText || td.textContent || '').trim();
+      const ds = td.dataset && td.dataset.sort;
+      if (ds !== undefined && ds !== '') {
+        const dv = parseFloat(ds);
+        if (!isNaN(dv)) return { isNum:true, num:dv, str:ds };
+      }
+      const raw = (td.textContent || '').trim();
       if (!raw || raw === '-') return { isNum:true, num:-Infinity, str:'' };
-      // Prefer percentage inside parentheses if user sorts a combined cell, otherwise first numeric figure
       const cleaned = raw.replace(/[₹,★↗›]/g, '').replace(/\s+/g, ' ').trim();
       const mNum = cleaned.match(/^[+-]?\d+(?:\.\d+)?/);
       if (mNum && (td.classList.contains('num') || td.classList.contains('center') || td.classList.contains('sv-num') || td.classList.contains('sv-c') || td.classList.contains('sv-r'))) {
@@ -12310,29 +12406,72 @@
     function toggleSegBlock() {}
     function setAllSegsCollapsed() { renderSegMonitorReport(currentFilteredData); }
 
+    function getCampaignPaceInfo() {
+      const startMs = new Date(2026, 10, 1, 0, 0, 0).getTime();   // 01.11.2026
+      const endMs   = new Date(2027, 2, 31, 23, 59, 59).getTime(); // 31.03.2027
+      const totalDays = 151;
+      const nowIso = (typeof getTodayISTISO === 'function') ? getTodayISTISO() : '';
+      let nowMs = Date.now();
+      const m = nowIso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) nowMs = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0).getTime();
+      const rawDay = Math.floor((nowMs - startMs) / 86400000) + 1;
+      const elapsedDays = Math.max(1, Math.min(totalDays, rawDay));
+      const remainingDays = Math.max(0, totalDays - elapsedDays);
+      const elapsedPct = (elapsedDays / totalDays) * 100;
+      const todayLbl = m ? `${m[3]}.${m[2]}.${m[1]}` : new Date().toLocaleDateString('en-IN');
+      return { startLbl: '01.11.2026', endLbl: '31.03.2027', todayLbl, totalDays, elapsedDays, remainingDays, elapsedPct };
+    }
+
+    function evaluateSegmentPace(achPct, pace) {
+      const p = Number(achPct || 0);
+      const req = pace.elapsedPct;
+      const diff = p - req;
+      if (p >= 100) {
+        return { tier: 'met', cardCls: 'card-pace-met', cellCls: 'seg-cell-met', tagCls: 't-met', badgeTxt: '★ Target Met', shortTxt: '★ Target Met (100%+)', subTxt: `Completed • ${pace.remainingDays}d spare` };
+      }
+      if (p >= req + 5) {
+        return { tier: 'ahead', cardCls: 'card-pace-ahead', cellCls: 'seg-cell-ahead', tagCls: 't-ahead', badgeTxt: '▲ Ahead', shortTxt: `▲ Ahead (+${diff.toFixed(0)}% vs time)`, subTxt: `Time ${req.toFixed(0)}% • ${pace.remainingDays}d left` };
+      }
+      if (p >= req - 5) {
+        return { tier: 'onpace', cardCls: 'card-pace-onpace', cellCls: 'seg-cell-onpace', tagCls: 't-onpace', badgeTxt: '● On Pace', shortTxt: `● On Pace (Req ${req.toFixed(0)}%)`, subTxt: `${pace.remainingDays}d left to 31.03.27` };
+      }
+      if (p >= req * 0.55) {
+        return { tier: 'lag', cardCls: 'card-pace-lag', cellCls: 'seg-cell-lag', tagCls: 't-lag', badgeTxt: '▼ Lagging', shortTxt: `▼ Lagging (${diff.toFixed(0)}% vs time)`, subTxt: `Need faster push • ${pace.remainingDays}d left` };
+      }
+      return { tier: 'focus', cardCls: 'card-pace-focus', cellCls: 'seg-cell-focus', tagCls: 't-focus', badgeTxt: '🚨 Focus', shortTxt: `🚨 Focus Needed (${diff.toFixed(0)}%)`, subTxt: `Below ${Math.round(req*0.55)}% • ${pace.remainingDays}d left` };
+    }
+
     function renderSegMonitorReport(data) {
       const sc = getSchema(), tsc = getTargetSchema(sc), isBO = reportType==='BO', isR = document.getElementById('fPeriodMode').value==='range';
       const list = filterOfficeListByCompactQuery(data || [], 'segmonitor'), totalOff = list.length;
       updateCompactFilterBadge('segmonitor', list.length, (data || []).length);
       if (activeSegMonitorKey !== 'anubandh' && !sc.some(s => s.key === activeSegMonitorKey)) activeSegMonitorKey = 'anubandh';
 
+      const pace = getCampaignPaceInfo();
+      const paceStrip = document.getElementById('segMonitorPaceStrip');
+      if (paceStrip) {
+        paceStrip.innerHTML = `<div class="seg-pace-timeline"><span class="seg-pace-pill">📅 Drive: ${pace.startLbl} – ${pace.endLbl}</span><span>Day <strong>${pace.elapsedDays}</strong> / ${pace.totalDays} (<strong>${pace.elapsedPct.toFixed(1)}%</strong> Time Elapsed • <strong>${pace.remainingDays}d</strong> Remaining)</span></div><div class="seg-pace-legend"><span class="seg-leg-dot l-met">★ ≥100% Met</span><span class="seg-leg-dot l-ahead">▲ Ahead</span><span class="seg-leg-dot l-onpace">● On Pace (${pace.elapsedPct.toFixed(0)}%)</span><span class="seg-leg-dot l-lag">▼ Lagging</span><span class="seg-leg-dot l-focus">🚨 Focus Needed</span></div>`;
+      }
+
       const totStats = sumStats(list, isR);
       const anuTotalOff = isBO ? totalOff : totStats.anuPos;
       const anuRows = list.filter(r => isAllCategories100(r, sc)).sort((a, b) => (isBO ? (getBoTotalConnections(b) - getBoTotalConnections(a)) : (getOfficeAvgPct(b, sc) - getOfficeAvgPct(a, sc))) || a.poName.localeCompare(b.poName));
       const anuPct = pct(anuRows.length, anuTotalOff);
+      const anuPace = evaluateSegmentPace(anuPct, pace);
 
       const cardsEl = document.getElementById('segMonitorCards');
       cardsEl.classList.toggle('cols-bo', isBO);
-      let cardsHtml = `<div class="seg-mon-card sm-anubandh ${activeSegMonitorKey==='anubandh'?'active-seg':''}" onclick="setSegMonitorKey('anubandh')"><div class="slab-sum-lbl">★ Anubandh Achieved</div><div class="seg-mon-pct" style="color:#b45309">${anuRows.length}</div><div class="seg-mon-meta">${anuPct.toFixed(1)}% of ${anuTotalOff} Off.</div></div>`;
+      let cardsHtml = `<div class="seg-mon-card sm-anubandh ${activeSegMonitorKey==='anubandh'?'active-seg':''}" onclick="setSegMonitorKey('anubandh')"><div class="slab-sum-lbl">★ Anubandh Achieved</div><div class="seg-mon-pct" style="color:#b45309">${anuRows.length}</div><div class="seg-mon-meta">${anuPct.toFixed(1)}% of ${anuTotalOff} Off.</div><div class="seg-pace-note pace-${anuPace.tier}">${anuPace.shortTxt}<span class="seg-pace-sub-mini">${anuPace.subTxt}</span></div></div>`;
       sc.forEach(seg => {
         const t = totStats[seg.key+'Tgt'], a = totStats[seg.key+'Ach'], p = pct(a, t), metCnt = totStats[seg.key+'Cnt'];
         if (seg.achOnly) {
           const pSeg = sc.find(x => x.key === seg.parentKey) || sc[0];
           const pAch = totStats[pSeg.key + 'Ach'] || 0;
           const sh = pAch > 0 ? (a / pAch) * 100 : 0;
-          cardsHtml += `<div class="seg-mon-card ${activeSegMonitorKey===seg.key?'active-seg':''}" style="border-top-color:#475569;" onclick="setSegMonitorKey('${seg.key}')"><div class="slab-sum-lbl">${seg.icon} ${esc(seg.short)}</div><div class="seg-mon-pct" style="font-size:16px;color:var(--text);">${fmtVal(a, seg)}</div><div class="seg-mon-meta">Ach. Only • ${sh.toFixed(1)}% share</div></div>`;
+          cardsHtml += `<div class="seg-mon-card ${activeSegMonitorKey===seg.key?'active-seg':''}" style="border-top-color:#475569;" onclick="setSegMonitorKey('${seg.key}')"><div class="slab-sum-lbl">${seg.icon} ${esc(seg.short)}</div><div class="seg-mon-pct" style="font-size:16px;color:var(--text);">${fmtVal(a, seg)}</div><div class="seg-mon-meta">Ach. Only • ${sh.toFixed(1)}% share</div><div class="seg-pace-note pace-info">Day ${pace.elapsedDays}/${pace.totalDays} (${pace.elapsedPct.toFixed(0)}%)<span class="seg-pace-sub-mini">${pace.remainingDays}d left to 31.03.27</span></div></div>`;
         } else {
-          cardsHtml += `<div class="seg-mon-card ${activeSegMonitorKey===seg.key?'active-seg':''}" onclick="setSegMonitorKey('${seg.key}')"><div class="slab-sum-lbl">${seg.icon} ${esc(seg.short)}</div><div class="seg-mon-pct" style="color:${bandColor(p)}">${p.toFixed(1)}%${p>=100?' ★':''}</div><div class="seg-mon-meta">${metCnt}/${totalOff} Off. Met</div></div>`;
+          const ev = evaluateSegmentPace(p, pace);
+          cardsHtml += `<div class="seg-mon-card ${ev.cardCls} ${activeSegMonitorKey===seg.key?'active-seg':''}" onclick="setSegMonitorKey('${seg.key}')"><div class="slab-sum-lbl">${seg.icon} ${esc(seg.short)}</div><div class="seg-mon-pct" style="color:${bandColor(p)}">${p.toFixed(1)}%${p>=100?' ★':''}</div><div class="seg-mon-meta">${metCnt}/${totalOff} Off. Met</div><div class="seg-pace-note pace-${ev.tier}">${ev.shortTxt}<span class="seg-pace-sub-mini">${ev.subTxt}</span></div></div>`;
         }
       });
       cardsEl.innerHTML = cardsHtml;
@@ -12345,7 +12484,7 @@
         const moreAnuHtml = remAnu > 0 ? `<tr class="load-more-row no-print"><td colspan="${tsc.length+(isBO?6:5)}">Showing ${shownAnu.length} of ${anuRows.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remAnu)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${anuRows.length},'segmonitor')">Show All (${anuRows.length})</button></td></tr>` : '';
         const anuBody = anuRows.length ? shownAnu.map((r, i) => {
           const totalConn = isBO ? getBoTotalConnections(r) : 0;
-          return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td>${tsc.map(s => `<td class="num">${badge(pct(r[s.key+'Ach']||0, r[s.key+'Tgt']||0))}</td>`).join('')}${isBO ? `<td class="num anubandh-col-cell"><strong>${fmtConn(totalConn)} / 500</strong> ★</td>` : ''}</tr>`;
+          return `<tr><td class="center" data-sort="${i+1}"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td>${tsc.map(s => { const sp = pct(r[s.key+'Ach']||0, r[s.key+'Tgt']||0); const ev = evaluateSegmentPace(sp, pace); return `<td class="num ${ev.cellCls}" data-sort="${sp.toFixed(2)}">${badge(sp)}</td>`; }).join('')}${isBO ? `<td class="num anubandh-col-cell seg-cell-met" data-sort="${totalConn}"><strong>${fmtConn(totalConn)} / 500</strong> ★</td>` : ''}</tr>`;
         }).join('') + moreAnuHtml : `<tr><td colspan="${tsc.length+(isBO?6:5)}" class="center" style="padding:14px;color:var(--muted);">No Anubandh Achieved offices in this scope yet.</td></tr>`;
         sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head sg-anubandh" style="cursor:default;"><span>★ Anubandh Achieved Offices (100% in All ${getMandatorySchema(sc).length} Mandatory Segments)</span><span>${anuRows.length}/${anuTotalOff} Achieved (${anuPct.toFixed(1)}%)</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>${getSubUnitLabel(isBO)}</th>${tsc.map(s => `<th class="num">${esc(s.short)} %</th>`).join('')}${isBO?'<th class="num anubandh-col-head">Total Conn.</th>':''}</tr></thead><tbody>${anuBody}</tbody></table></div></div>`;
       } else {
@@ -12362,10 +12501,12 @@
           const moreSegHtml = remSeg > 0 ? `<tr class="load-more-row no-print"><td colspan="7">Showing ${shownSeg.length} of ${sortedRows.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remSeg)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${sortedRows.length},'segmonitor')">Show All (${sortedRows.length})</button></td></tr>` : '';
           const bodyHtml = sortedRows.length ? shownSeg.map((r, i) => {
             const a = r[seg.key+'Ach']||0, g = r[seg.key+'Gain']||0, pA = r[pSeg.key+'Ach']||0, sh = pA>0 ? (a/pA)*100 : 0;
-            return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td><td class="num"><strong>${isR ? fmtSigned(g) : fmtVal(a, seg)}</strong></td><td class="num">${sh.toFixed(1)}%</td></tr>`;
+            const zCls = a <= 0 ? 'seg-cell-focus' : (sh >= 20 ? 'seg-cell-ahead' : '');
+            return `<tr><td class="center" data-sort="${i+1}"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td><td class="num ${zCls}" data-sort="${isR?g:a}"><strong>${isR ? fmtSigned(g) : fmtVal(a, seg)}</strong>${a<=0?' <span class="seg-cell-tag t-focus">🚨 Zero</span>':''}</td><td class="num" data-sort="${sh.toFixed(2)}">${sh.toFixed(1)}%</td></tr>`;
           }).join('') + moreSegHtml : `<tr><td colspan="7" class="center" style="padding:14px;color:var(--muted);">No offices found.</td></tr>`;
-          sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head" style="background:linear-gradient(90deg,#334155,#475569);cursor:default;"><span>${seg.icon} ${esc(seg.label)} (Revenue Component) — ${fmtVal(aSum,seg)} (${shSum.toFixed(1)}% of ${esc(pSeg.short)})</span><span>Ach. Only</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>${getSubUnitLabel(isBO)}</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">% of ${esc(pSeg.short)}</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
+          sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head" style="background:linear-gradient(90deg,#334155,#475569);cursor:default;"><span>${seg.icon} ${esc(seg.label)} (Revenue Component) — ${fmtVal(aSum,seg)} (${shSum.toFixed(1)}% of ${esc(pSeg.short)})</span><span>Ach. Only • Day ${pace.elapsedDays}/${pace.totalDays}</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>${getSubUnitLabel(isBO)}</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">% of ${esc(pSeg.short)}</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
         } else {
+          const segEv = evaluateSegmentPace(pSum, pace);
           const sortedRows = [...list].sort((x, y) => pct(y[seg.key+'Ach']||0, y[seg.key+'Tgt']||0) - pct(x[seg.key+'Ach']||0, x[seg.key+'Tgt']||0) || x.poName.localeCompare(y.poName));
           const limKey = 'seg_' + seg.key, lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
           const shownSeg = sortedRows.length > lim ? sortedRows.slice(0, lim) : sortedRows;
@@ -12373,9 +12514,12 @@
           const moreSegHtml = remSeg > 0 ? `<tr class="load-more-row no-print"><td colspan="${isBO?10:9}">Showing ${shownSeg.length} of ${sortedRows.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remSeg)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${sortedRows.length},'segmonitor')">Show All (${sortedRows.length})</button></td></tr>` : '';
           const bodyHtml = sortedRows.length ? shownSeg.map((r, i) => {
             const t = r[seg.key+'Tgt']||0, a = r[seg.key+'Ach']||0, g = r[seg.key+'Gain']||0, pend = Math.max(0, t - a), p = pct(a, t), conn = isBO ? getBoSegmentConnections(r, seg) : 0;
-            return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td><td class="num">${fmtVal(t, seg)}</td><td class="num"><strong>${isR ? fmtSigned(g) : fmtVal(a, seg)}</strong></td><td class="num">${pend <= 0 && t > 0 ? '<span style="color:#15803d;font-weight:700;">0 ★</span>' : fmtVal(pend, seg)}</td>${isBO ? `<td class="num"><strong>${fmtConn(conn)} / ${seg.connections}c</strong></td>` : ''}<td class="num" style="min-width:130px;"><div>${badge(p)}</div><div class="glow-track sm" style="margin-top:3px;"><div class="glow-fill ${glowBarClass(p)}" style="width:${Math.min(100,p).toFixed(1)}%;"></div></div></td></tr>`;
+            const ev = evaluateSegmentPace(p, pace);
+            const achCellCls = (p >= 100) ? 'seg-cell-met' : (a <= 0 && t > 0 ? 'seg-cell-focus' : '');
+            const pendCellCls = (pend <= 0 && t > 0) ? 'seg-cell-met' : (ev.tier === 'focus' ? 'seg-cell-focus' : (ev.tier === 'lag' ? 'seg-cell-lag' : ''));
+            return `<tr><td class="center" data-sort="${i+1}"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td><td class="num" data-sort="${t}">${fmtVal(t, seg)}</td><td class="num ${achCellCls}" data-sort="${isR?g:a}"><strong>${isR ? fmtSigned(g) : fmtVal(a, seg)}</strong></td><td class="num ${pendCellCls}" data-sort="${pend}">${pend <= 0 && t > 0 ? '<span style="color:#15803d;font-weight:800;">0 ★</span>' : fmtVal(pend, seg)}</td>${isBO ? `<td class="num ${ev.cellCls}" data-sort="${conn}"><strong>${fmtConn(conn)} / ${seg.connections}c</strong></td>` : ''}<td class="num ${ev.cellCls}" style="min-width:148px;" data-sort="${p.toFixed(2)}"><div>${badge(p)}<span class="seg-cell-tag ${ev.tagCls}">${ev.badgeTxt}</span></div><div class="glow-track sm" style="margin-top:3px;"><div class="glow-fill ${glowBarClass(p)}" style="width:${Math.min(100,p).toFixed(1)}%;"></div></div></td></tr>`;
           }).join('') + moreSegHtml : `<tr><td colspan="${isBO?10:9}" class="center" style="padding:14px;color:var(--muted);">No offices found.</td></tr>`;
-          sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head ${isBO?'sg-seg-bo':'sg-seg-po'}" style="cursor:default;"><span>${seg.icon} ${esc(seg.label)} — ${pSum.toFixed(1)}% (${fmtVal(aSum,seg)} / ${fmtVal(tSum,seg)})</span><span>${metCnt}/${anuTotalOff} Achieved</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>${getSubUnitLabel(isBO)}</th><th class="num">Target</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">Pending</th>${isBO?'<th class="num">Connections</th>':''}<th class="num">% Achieved</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
+          sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head ${isBO?'sg-seg-bo':'sg-seg-po'}" style="cursor:default;"><span>${seg.icon} ${esc(seg.label)} — ${pSum.toFixed(1)}% (${fmtVal(aSum,seg)} / ${fmtVal(tSum,seg)}) • ${segEv.shortTxt}</span><span>${metCnt}/${anuTotalOff} Achieved</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>${getSubUnitLabel(isBO)}</th><th class="num">Target</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">Pending</th>${isBO?'<th class="num">Connections</th>':''}<th class="num">% Achieved &amp; Pace</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
         }
       }
       document.getElementById('segMonitorSections').innerHTML = sectionsHtml;
@@ -13852,6 +13996,18 @@
       return 0;
     }
 
+    function getTodayISTISO() {
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+        const y = parts.find(p => p.type === 'year')?.value;
+        const mo = parts.find(p => p.type === 'month')?.value;
+        const d = parts.find(p => p.type === 'day')?.value;
+        if (y && mo && d) return `${y}-${mo}-${d}`;
+      } catch (e) {}
+      const dt = new Date();
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
     function formatIsoDateLong(iso) {
       const m = String(iso || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
       if (!m) return String(iso || '');
@@ -13887,79 +14043,84 @@
       return '';
     }
 
-    /* Helper: Compute latest active working day's raw daily changes [PLI, RPLI, Booking] per BO + Cur/Prev dates */
+    let _boPrevDayCtxCache = { refPayload: null, refCfg: null, refToday: '', val: null };
+
+    /* Memoized Helper: Uses Today's Working Date with Previous Working Date (NEVER skips back to yesterday when today is 0!) */
     function getBoPrevDayConnDeltaContext() {
+      const todayISO = getTodayISTISO();
+      if (_boPrevDayCtxCache.val && _boPrevDayCtxCache.refPayload === dailyPayloadData && _boPrevDayCtxCache.refCfg === activeWeekConfig && _boPrevDayCtxCache.refToday === todayISO) {
+        return _boPrevDayCtxCache.val;
+      }
       const byId = new Map();
       const rawById = new Map();
       if (!dailyPayloadData) {
-        return { loaded: false, dateLabel: '', curDateISO: '', prevDateISO: '', curDateLong: '', prevDateMed: '', prevDateShort: '', byId, rawById };
+        return { loaded: false, dateLabel: '', curDateISO: todayISO, prevDateISO: '', curDateLong: formatIsoDateLong(todayISO), curDateMed: formatIsoDateMed(todayISO), curDateShort: formatIsoDateShort(todayISO), prevDateMed: '', prevDateShort: '', byId, rawById };
       }
       const wkCfg = (dailyPayloadData && dailyPayloadData.weekConfig) || activeWeekConfig || getDefaultRollingConfigFallback();
       const rawSlots = (wkCfg.slots && wkCfg.slots.length === 7) ? wkCfg.slots : getDefaultRollingConfigFallback().slots;
       const chronoSlots = rawSlots.filter(s => Boolean(s.dateISO) && !s.isHoliday).slice().sort((a, b) => a.dateISO.localeCompare(b.dateISO));
-      if (!chronoSlots.length) {
-        return { loaded: true, dateLabel: '', curDateISO: '', prevDateISO: '', curDateLong: '', prevDateMed: '', prevDateShort: '', byId, rawById };
-      }
 
       const dMap = dailyPayloadData.sparse ? (dailyPayloadData.boDailyMap || {}) : null;
       const rawRows = !dailyPayloadData.sparse ? (dailyPayloadData.boDailyRows || []) : null;
 
-      // Pick rightmost chronological working day that has non-zero activity across BOs (matching Daily Pulse "Present Day")
-      let targetIdxInChrono = chronoSlots.length - 1;
-      for (let si = chronoSlots.length - 1; si >= 0; si--) {
-        const sIdx = chronoSlots[si].slotIdx;
-        let hasNz = false;
+      // Always anchor on Today's slot if present in active rolling slots; otherwise use newest working slot in sheet
+      let targetIdxInChrono = chronoSlots.findIndex(s => s.dateISO === todayISO);
+      let targetSlot = null;
+      let prevSlot = null;
+      if (targetIdxInChrono >= 0) {
+        targetSlot = chronoSlots[targetIdxInChrono];
+        prevSlot = targetIdxInChrono > 0 ? chronoSlots[targetIdxInChrono - 1] : null;
+      } else if (chronoSlots.length) {
+        targetIdxInChrono = chronoSlots.length - 1;
+        targetSlot = chronoSlots[targetIdxInChrono];
+        prevSlot = targetIdxInChrono > 0 ? chronoSlots[targetIdxInChrono - 1] : null;
+      }
+
+      if (targetSlot) {
+        const tIdx = targetSlot.slotIdx;
+        const pushRow = (oidKey, sl) => {
+          if (!sl) return;
+          const a0 = Number(sl[0] || 0), a1 = Number(sl[1] || 0), a2 = Number(sl[2] || 0);
+          if (!a0 && !a1 && !a2) return;
+          const keyU = String(oidKey || '').trim().toUpperCase();
+          rawById.set(keyU, [a0, a1, a2]);
+          const c3 = Math.round(a0 / 500), c4 = Math.round(a1 / 500), c5 = Math.round(a2 / 50);
+          byId.set(keyU, { m1: 0, m2: 0, m3: c3, m4: c4, m5: c5, m6: 0, m7: 0, m8: 0, total: c3 + c4 + c5 });
+        };
         if (dMap) {
           const keys = Object.keys(dMap);
-          for (let i = 0; i < keys.length; i++) {
-            const sl = dMap[keys[i]] && dMap[keys[i]][sIdx];
-            if (sl && (Number(sl[0]||0) || Number(sl[1]||0) || Number(sl[2]||0))) { hasNz = true; break; }
-          }
+          for (let i = 0; i < keys.length; i++) pushRow(keys[i], dMap[keys[i]] && dMap[keys[i]][tIdx]);
         } else if (rawRows) {
-          for (let i = 0; i < rawRows.length; i++) {
-            const mat = rawRows[i][6];
-            const sl = mat && mat[sIdx];
-            if (sl && (Number(sl[0]||0) || Number(sl[1]||0) || Number(sl[2]||0))) { hasNz = true; break; }
-          }
+          for (let i = 0; i < rawRows.length; i++) pushRow(rawRows[i][0], rawRows[i][6] && rawRows[i][6][tIdx]);
         }
-        if (hasNz) { targetIdxInChrono = si; break; }
       }
 
-      const targetSlot = chronoSlots[targetIdxInChrono];
-      const prevSlot = targetIdxInChrono > 0 ? chronoSlots[targetIdxInChrono - 1] : null;
-      const tIdx = targetSlot.slotIdx;
+      const curDateISO = (targetSlot && targetSlot.dateISO) ? targetSlot.dateISO : todayISO;
+      const prevDateISO = (prevSlot && prevSlot.dateISO && prevSlot.dateISO < curDateISO)
+        ? prevSlot.dateISO
+        : stepPrevWorkingDateISO(curDateISO, wkCfg);
+      const dateLabel = (targetSlot && targetSlot.shortDate)
+        ? `${targetSlot.dayName ? targetSlot.dayName + ', ' : ''}${targetSlot.shortDate}`
+        : formatIsoDateShort(curDateISO);
 
-      const pushRow = (oidKey, sl) => {
-        if (!sl) return;
-        const a0 = Number(sl[0] || 0), a1 = Number(sl[1] || 0), a2 = Number(sl[2] || 0);
-        const keyU = String(oidKey || '').trim().toUpperCase();
-        rawById.set(keyU, [a0, a1, a2]);
-        const c3 = Math.round(a0 / 500), c4 = Math.round(a1 / 500), c5 = Math.round(a2 / 50);
-        byId.set(keyU, { m1: 0, m2: 0, m3: c3, m4: c4, m5: c5, m6: 0, m7: 0, m8: 0, total: c3 + c4 + c5 });
-      };
-      if (dMap) {
-        Object.keys(dMap).forEach(k => pushRow(k, dMap[k] && dMap[k][tIdx]));
-      } else if (rawRows) {
-        rawRows.forEach(rr => pushRow(rr[0], rr[6] && rr[6][tIdx]));
-      }
-
-      const curDateISO = targetSlot.dateISO || '';
-      const prevDateISO = (prevSlot && prevSlot.dateISO) ? prevSlot.dateISO : stepPrevWorkingDateISO(curDateISO, wkCfg);
-      const dateLabel = targetSlot.shortDate ? `${targetSlot.dayName ? targetSlot.dayName + ', ' : ''}${targetSlot.shortDate}` : curDateISO;
-      return {
+      const res = {
         loaded: true,
         dateLabel,
         curDateISO,
         prevDateISO,
         curDateLong: formatIsoDateLong(curDateISO),
+        curDateMed: formatIsoDateMed(curDateISO),
+        curDateShort: formatIsoDateShort(curDateISO),
         prevDateMed: formatIsoDateMed(prevDateISO),
         prevDateShort: formatIsoDateShort(prevDateISO),
         byId,
         rawById
       };
+      _boPrevDayCtxCache = { refPayload: dailyPayloadData, refCfg: activeWeekConfig, refToday: todayISO, val: res };
+      return res;
     }
 
-    /* Exact Previous-Day Reconstruction per BO: Subtracts latest working day's raw values (handles both gains and movebacks by subtracting) */
+    /* Exact Previous-Day Reconstruction per BO: Subtracts today's raw values (accurately handles both gains and movebacks by subtracting) */
     function computeBoPrevDaySnapshot(r, deltaCtx) {
       const curTc = getBoTotalConnections(r);
       const curSlabIdx = getConnSlabIndex(curTc);
@@ -13969,6 +14130,7 @@
           curTc, prevTc: curTc, deltaTc: 0,
           curSlabIdx, prevSlabIdx: curSlabIdx,
           curAnu, prevAnu: curAnu,
+          raw: [0, 0, 0],
           segDelta: { m1:0, m2:0, m3:0, m4:0, m5:0, m6:0, m7:0, m8:0, total:0 }
         };
       }
@@ -13979,6 +14141,7 @@
           curTc, prevTc: curTc, deltaTc: 0,
           curSlabIdx, prevSlabIdx: curSlabIdx,
           curAnu, prevAnu: curAnu,
+          raw: [0, 0, 0],
           segDelta: { m1:0, m2:0, m3:0, m4:0, m5:0, m6:0, m7:0, m8:0, total:0 }
         };
       }
@@ -14000,35 +14163,79 @@
         curTc, prevTc, deltaTc: curTc - prevTc,
         curSlabIdx, prevSlabIdx,
         curAnu, prevAnu,
+        raw: [raw[0], raw[1], raw[2]],
         segDelta: { m1:0, m2:0, m3:d3, m4:d4, m5:d5, m6:0, m7:0, m8:0, total: curTc - prevTc }
       };
     }
 
     let lastConnMovementState = { map: {}, tot: null, bySub: false, deltaCtx: null };
 
+    function formatSlabMoveCause(mv) {
+      const sd = mv.segDelta || {};
+      const raw = mv.raw || [0, 0, 0];
+      const parts = [];
+      if (sd.m3 || raw[0]) parts.push(`PLI: ${sd.m3>=0?'+':''}${fmtConn(sd.m3||0)}c (₹${fmt(raw[0]||0)})`);
+      if (sd.m4 || raw[1]) parts.push(`RPLI: ${sd.m4>=0?'+':''}${fmtConn(sd.m4||0)}c (₹${fmt(raw[1]||0)})`);
+      if (sd.m5 || raw[2]) parts.push(`Booking: ${sd.m5>=0?'+':''}${fmtConn(sd.m5||0)}c (₹${fmt(raw[2]||0)})`);
+      return parts.length ? parts.join(' • ') : '—';
+    }
+
     function openSlabMovementModal(groupKey, isSub, slabKey) {
       const st = lastConnMovementState || {};
-      const bucket = (groupKey === '__ALL__') ? st.tot : (st.map && st.map[groupKey]);
+      let bucket = (groupKey === '__ALL__') ? st.tot : (st.map && st.map[groupKey]);
+      if (!bucket && st.map && groupKey !== '__ALL__') {
+        const targetNorm = isSub ? normSub(groupKey) : normDiv(groupKey);
+        const matchKey = Object.keys(st.map).find(k => (isSub ? normSub(k) : normDiv(k)) === targetNorm);
+        if (matchKey) bucket = st.map[matchKey];
+      }
       if (!bucket) return;
+
       const dCtx = st.deltaCtx || {};
-      const vsTxt = dCtx.prevDateMed ? `vs ${dCtx.prevDateMed}` : 'vs Previous Day';
+      const datePairTxt = (dCtx.curDateShort && dCtx.prevDateShort)
+        ? `${dCtx.prevDateShort} → ${dCtx.curDateShort}`
+        : (dCtx.prevDateMed ? `vs ${dCtx.prevDateMed}` : 'vs Previous Day');
+
       let list = [];
       let labelPart = '';
+      let netDelta = 0, enteredCnt = 0, exitedCnt = 0;
+
       if (slabKey === '__GROUP__') {
         list = (bucket.moves || []).slice();
         labelPart = 'All Slab Movements';
+        enteredCnt = bucket.movedUp || 0;
+        exitedCnt = bucket.movedDown || 0;
       } else if (slabKey === 'anubandh') {
         list = (bucket.anuMoves || []).slice();
         labelPart = '★ Anubandh BOs Movement';
+        enteredCnt = bucket.anubandhIn || 0;
+        exitedCnt = bucket.anubandhOut || 0;
+        netDelta = enteredCnt - exitedCnt;
       } else {
         const slObj = CONN_SLABS.find(x => x.key === slabKey);
         list = (bucket['moves_' + slabKey] || []).slice();
-        labelPart = `${slObj ? slObj.label : slabKey} Conn. Slab Movement`;
+        labelPart = `${slObj ? slObj.label : slabKey} Conn. Slab`;
+        enteredCnt = (bucket['upIn_' + slabKey] || 0) + (bucket['dnIn_' + slabKey] || 0);
+        exitedCnt  = (bucket['upOut_' + slabKey] || 0) + (bucket['dnOut_' + slabKey] || 0);
+        netDelta   = enteredCnt - exitedCnt;
       }
-      list.sort((a, b) => (b.dir === 'up' ? 1 : 0) - (a.dir === 'up' ? 1 : 0) || b.deltaTc - a.deltaTc || a.r.poName.localeCompare(b.r.poName));
+
+      // Sort cleanly: when net change is negative (e.g. -1, -2), put Exited (-1) & Moveback BOs at the very top!
+      list.sort((a, b) => {
+        if (slabKey !== '__GROUP__' && slabKey !== 'anubandh') {
+          const aOut = (a.fromKey === slabKey) ? 1 : 0;
+          const bOut = (b.fromKey === slabKey) ? 1 : 0;
+          if (netDelta < 0 && aOut !== bOut) return bOut - aOut;
+          if (netDelta > 0 && aOut !== bOut) return aOut - bOut;
+        }
+        if (a.dir !== b.dir) return a.dir === 'down' ? -1 : 1;
+        return Math.abs(b.deltaTc) - Math.abs(a.deltaTc) || a.r.poName.localeCompare(b.r.poName);
+      });
 
       const grpTitle = (groupKey === '__ALL__') ? currentScopeText : groupKey;
-      const modalTitle = `${grpTitle} — ${labelPart} (${list.length} BOs • ${vsTxt})`;
+      const netStr = (slabKey === '__GROUP__')
+        ? `▲ ${enteredCnt} Up${exitedCnt ? ', ▼ ' + exitedCnt + ' Back' : ''}`
+        : `Entered: +${enteredCnt} • Exited: −${exitedCnt} • Net: ${netDelta > 0 ? '+' + netDelta : netDelta}`;
+      const modalTitle = `${grpTitle} — ${labelPart} (${list.length} BO${list.length===1?'':'s'} • ${datePairTxt})`;
       currentAchieversModalExport = {
         title: modalTitle,
         filePrefix: `Slab_Movement_${slabKey}_${grpTitle.replace(/[^a-zA-Z0-9]+/g, '_')}`,
@@ -14037,24 +14244,51 @@
       const exSlabBtn = document.getElementById('btnAchModalExcel');
       if (exSlabBtn) exSlabBtn.textContent = `📊 Download Excel (${list.length})`;
       document.getElementById('achieversModalTitle').textContent = modalTitle;
-      document.getElementById('achieversModalSub').textContent = `Daily slab transition tracker (${dCtx.curDateLong ? 'Position as on ' + dCtx.curDateLong + ' • ' : ''}${vsTxt}) • Click any BO Name for Performance Card`;
-      document.getElementById('achieversHeadRow').innerHTML = `<th class="center">#</th><th>BO Name</th><th>Division</th><th>Sub-Division</th><th class="num">Prev Day Conn.</th><th class="num">Today Conn.</th><th class="num">Daily Change</th><th class="center">Slab Movement</th>`;
+      document.getElementById('achieversModalSub').textContent = `${netStr} | ${dCtx.curDateMed || 'Today'} vs ${dCtx.prevDateMed || 'Previous Working Day'}`;
+
+      const prevColLbl = dCtx.prevDateShort ? `Prev (${dCtx.prevDateShort})` : 'Prev Day';
+      const curColLbl  = dCtx.curDateShort  ? `Today (${dCtx.curDateShort})` : 'Today';
+      document.getElementById('achieversHeadRow').innerHTML = `<th class="center">#</th><th>BO Name</th><th>Division</th><th>Sub-Division</th><th class="num">${esc(prevColLbl)}</th><th class="num">${esc(curColLbl)}</th><th class="num">Change</th><th class="center">Effect on Slab</th><th class="center">Slab Movement</th><th>Daily Segment Cause</th>`;
+
       document.getElementById('achieversBody').innerHTML = list.length ? list.map((mv, i) => {
         const r = mv.r;
         const isUp = mv.dir === 'up';
         const dTxt = mv.deltaTc > 0 ? `+${fmtConn(mv.deltaTc)}c` : `${fmtConn(mv.deltaTc)}c`;
         const dCls = mv.deltaTc > 0 ? 'conn-inc-pos' : (mv.deltaTc < 0 ? 'conn-inc-neg' : 'conn-inc-zero');
+
+        let effectBadge = '';
+        if (slabKey === '__GROUP__') {
+          effectBadge = isUp
+            ? `<span class="conn-move-flow-badge up">▲ Promoted Up</span>`
+            : `<span class="conn-move-flow-badge down">▼ Moved Back</span>`;
+        } else if (slabKey === 'anubandh') {
+          effectBadge = isUp
+            ? `<span class="conn-move-flow-badge up">+1 Achieved ★</span>`
+            : `<span class="conn-move-flow-badge down">−1 Dropped ↓</span>`;
+        } else if (mv.toKey === slabKey) {
+          effectBadge = isUp
+            ? `<span class="conn-move-flow-badge up">+1 Entered (Up ↑)</span>`
+            : `<span class="conn-move-flow-badge down">+1 Entered (Back ↓)</span>`;
+        } else {
+          effectBadge = isUp
+            ? `<span class="conn-move-flow-badge promo">−1 Exited (Up ↑)</span>`
+            : `<span class="conn-move-flow-badge down">−1 Exited (Back ↓)</span>`;
+        }
+
         return `<tr>
-          <td class="center"><strong>${i + 1}</strong></td>
+          <td class="center" data-sort="${i + 1}"><strong>${i + 1}</strong></td>
           <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td>
           <td>${esc(r.division.replace(/\s*Division$/i, ''))}</td>
           <td>${esc(fmtSubShort(r.subDivision))}</td>
-          <td class="num">${fmtConn(mv.prevTc)}c</td>
-          <td class="num"><strong>${fmtConn(mv.curTc)}c</strong></td>
-          <td class="num"><span class="${dCls}">${dTxt}</span></td>
+          <td class="num" data-sort="${mv.prevTc}">${fmtConn(mv.prevTc)}c</td>
+          <td class="num" data-sort="${mv.curTc}"><strong>${fmtConn(mv.curTc)}c</strong></td>
+          <td class="num" data-sort="${mv.deltaTc}"><span class="${dCls}">${dTxt}</span></td>
+          <td class="center">${effectBadge}</td>
           <td class="center"><span class="conn-move-flow-badge ${isUp ? 'up' : 'down'}">${isUp ? '▲' : '▼'} ${esc(mv.fromLabel)} → ${esc(mv.toLabel)}</span></td>
+          <td><span class="conn-cause-txt">${esc(formatSlabMoveCause(mv))}</span></td>
         </tr>`;
-      }).join('') : `<tr><td colspan="8" class="center" style="padding:18px;color:var(--muted);">No BOs changed slab in this category ${esc(vsTxt)}.</td></tr>`;
+      }).join('') : `<tr><td colspan="10" class="center" style="padding:18px;color:var(--muted);">No BOs moved in this slab (${esc(datePairTxt)}).</td></tr>`;
+
       applyTableSortingTo('#achieversModal table');
       document.getElementById('achieversModal').classList.add('open');
     }
@@ -14137,7 +14371,6 @@
       const tbl = document.getElementById('tableConn');
       const noteBar = document.getElementById('connModeNoteBar');
       const posBanner = document.getElementById('connPosBanner');
-      const sumStrip = document.getElementById('connSummaryStrip');
       const selOid = document.getElementById('fOfficeName') ? document.getElementById('fOfficeName').value : '';
       const isLiveMode = ((document.getElementById('fPeriodMode') && document.getElementById('fPeriodMode').value) || 'live') === 'live';
       syncConnViewAllBosBtn(isDiv, selD, selS, selOid);
@@ -14149,7 +14382,6 @@
       if (isSubBoView) {
         if (tbl) tbl.classList.add('conn-bo-mode');
         if (posBanner) posBanner.classList.add('hidden');
-        if (sumStrip) sumStrip.classList.add('hidden');
         const deltaCtx = isLiveMode ? getBoPrevDayConnDeltaContext() : { loaded: true, dateLabel: '', byId: new Map(), rawById: new Map() };
         if (isLiveMode && !deltaCtx.loaded && typeof ensureDailyLoadedAndRender === 'function') {
           ensureDailyLoadedAndRender();
@@ -14166,10 +14398,10 @@
         }).sort((a, b) => b.ovPct - a.ovPct || b.totalConn - a.totalConn || a.r.poName.localeCompare(b.r.poName));
 
         const scopeTitleTxt = selOid && rows.length ? `${rows[0].r.poName} (${fmtSubShort(rows[0].r.subDivision)})` : `${fmtSubShort(selS || currentScopeText)}`;
-        document.getElementById('connReportTitle').textContent = `BOs Segment Connections & Prev-Day Growth — ${scopeTitleTxt} (${fmt(rows.length)} BOs)`;
+        document.getElementById('connReportTitle').textContent = `BOs Segment Connections & Daily Growth — ${scopeTitleTxt} (${fmt(rows.length)} BOs)`;
         if (noteBar) {
           noteBar.classList.remove('hidden');
-          noteBar.innerHTML = `<span>📊 Showing segment-wise connections per BO suffixed with change from previous working day${deltaCtx.dateLabel ? ` (<strong>${esc(deltaCtx.dateLabel)}</strong>${deltaCtx.prevDateShort ? ' vs ' + esc(deltaCtx.prevDateShort) : ''})` : (isLiveMode && !deltaCtx.loaded ? ' (⏳ Loading daily tracker...)' : '')}</span><span>Daily tracked: PLI, RPLI &amp; PO Booking • Weighted Overall % (max 100%/seg)</span>`;
+          noteBar.innerHTML = `<span>📊 Segment-wise connections per BO with daily change${deltaCtx.curDateMed ? ` (<strong>${esc(deltaCtx.curDateMed)}</strong>${deltaCtx.prevDateMed ? ' vs ' + esc(deltaCtx.prevDateMed) : ''})` : (isLiveMode && !deltaCtx.loaded ? ' (⏳ Loading daily tracker...)' : '')}</span><span>Daily tracked: PLI, RPLI &amp; PO Booking • Weighted Overall %</span>`;
         }
 
         const limKey = 'conn_bos', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
@@ -14177,7 +14409,7 @@
         const rem = rows.length - shown.length;
         const colSpan = BO_SCHEMA.length + 4;
 
-        document.getElementById('connHead').innerHTML = `<tr class="single-head"><th class="center">#</th><th>BO Name</th>${BO_SCHEMA.map(s => `<th class="num ${s.isSubSegment ? 'bp-des-head' : ''}">${esc(s.short)}<div style="font-size:10.5px;font-weight:600;opacity:0.90;">${s.isSubSegment ? 'of POSB • 50c Des.' : ('Tgt: ' + s.connections + 'c')}</div></th>`).join('')}<th class="num anubandh-col-head">Total Conn.<div style="font-size:10.5px;font-weight:600;opacity:0.92;">(+Prev Day)</div></th><th class="num anubandh-col-head">Overall %<div style="font-size:10.5px;font-weight:600;opacity:0.92;">(Weighted)</div></th></tr>`;
+        document.getElementById('connHead').innerHTML = `<tr class="single-head"><th class="center">#</th><th>BO Name</th>${BO_SCHEMA.map(s => `<th class="num ${s.isSubSegment ? 'bp-des-head' : ''}">${esc(s.short)}<div style="font-size:10.5px;font-weight:600;opacity:0.90;">${s.isSubSegment ? 'of POSB • 50c Des.' : ('Tgt: ' + s.connections + 'c')}</div></th>`).join('')}<th class="num anubandh-col-head">Total Conn.<div style="font-size:10.5px;font-weight:600;opacity:0.92;">(${deltaCtx.curDateShort && deltaCtx.prevDateShort ? esc(deltaCtx.curDateShort + ' vs ' + deltaCtx.prevDateShort) : '+Prev Day'})</div></th><th class="num anubandh-col-head">Overall %<div style="font-size:10.5px;font-weight:600;opacity:0.92;">(Weighted)</div></th></tr>`;
 
         const segTotals = {}, segDeltaTotals = {};
         BO_SCHEMA.forEach(s => { segTotals[s.key] = 0; segDeltaTotals[s.key] = 0; });
@@ -14204,7 +14436,7 @@
             const cVal = getBoSegmentConnections(r, s);
             const dVal = it.delta[s.key] || 0;
             const incHtml = fmtConnIncSuffix(dVal);
-            return `<td class="num" data-sort="${cVal}" title="${esc(s.label)}: ${fmtConn(cVal)}c (${fmtVal(r[s.key+'Ach']||0, s)}) • Prev-day change: ${dVal>=0?'+':''}${fmtConn(dVal)}c"><div><strong>${fmtConn(cVal)}c</strong> ${incHtml}</div><div style="font-size:11px;color:var(--muted);">${fmtVal(r[s.key+'Ach']||0, s)}</div></td>`;
+            return `<td class="num" data-sort="${cVal}" title="${esc(s.label)}: ${fmtConn(cVal)}c (${fmtVal(r[s.key+'Ach']||0, s)}) • Daily change: ${dVal>=0?'+':''}${fmtConn(dVal)}c"><div><strong>${fmtConn(cVal)}c</strong> ${incHtml}</div><div style="font-size:11px;color:var(--muted);">${fmtVal(r[s.key+'Ach']||0, s)}</div></td>`;
           }).join('');
           return `<tr>
             <td class="center" data-sort="${i + 1}"><strong>${i + 1}</strong></td>
@@ -14225,7 +14457,6 @@
       if (isFlatAllBosView) {
         if (tbl) tbl.classList.add('conn-bo-mode');
         if (posBanner) posBanner.classList.add('hidden');
-        if (sumStrip) sumStrip.classList.add('hidden');
         const showDivCol = !isDiv;
         const rows = (data || []).map(r => ({
           r,
@@ -14238,7 +14469,7 @@
         document.getElementById('connReportTitle').textContent = `All BOs Connections Report (Flat List) — ${scopeNm} (${fmt(rows.length)} BOs)`;
         if (noteBar) {
           noteBar.classList.remove('hidden');
-          noteBar.innerHTML = `<span>🏘️ Showing all <strong>${fmt(rows.length)} BOs</strong> under <strong>${esc(scopeNm)}</strong> in Slab Monitor format (without slab-wise grouping) • Sorted by Weighted Overall %</span><span>Click any BO Name for complete Performance Card &amp; Trend</span>`;
+          noteBar.innerHTML = `<span>🏘️ Showing all <strong>${fmt(rows.length)} BOs</strong> under <strong>${esc(scopeNm)}</strong> in Slab Monitor format • Sorted by Weighted Overall %</span><span>Click any BO Name for Performance Card</span>`;
         }
 
         const limKey = 'conn_bos', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
@@ -14282,11 +14513,11 @@
         return;
       }
 
-      // MODE C (Default): Division-wise (Region) OR Sub-Division-wise (when a Division is clicked) Connections Slab Table WITH DAILY MOVEMENT TRACKER!
+      // MODE C (Default): Division-wise (Region) OR Sub-Division-wise Connections Slab Table WITH DAILY MOVEMENT TRACKER!
       if (tbl) tbl.classList.remove('conn-bo-mode');
       if (noteBar) noteBar.classList.add('hidden');
 
-      const deltaCtx = isLiveMode ? getBoPrevDayConnDeltaContext() : { loaded: false, curDateLong: '', prevDateMed: '', prevDateShort: '', byId: new Map(), rawById: new Map() };
+      const deltaCtx = isLiveMode ? getBoPrevDayConnDeltaContext() : { loaded: false, curDateLong: '', curDateMed: '', curDateShort: '', prevDateMed: '', prevDateShort: '', byId: new Map(), rawById: new Map() };
       if (isLiveMode && !deltaCtx.loaded && typeof ensureDailyLoadedAndRender === 'function') {
         ensureDailyLoadedAndRender();
       }
@@ -14306,7 +14537,8 @@
         const snap = trackDaily ? computeBoPrevDaySnapshot(r, deltaCtx) : {
           curTc: getBoTotalConnections(r), prevTc: getBoTotalConnections(r), deltaTc: 0,
           curSlabIdx: getConnSlabIndex(getBoTotalConnections(r)), prevSlabIdx: getConnSlabIndex(getBoTotalConnections(r)),
-          curAnu: isAllCategories100(r, BO_SCHEMA), prevAnu: isAllCategories100(r, BO_SCHEMA)
+          curAnu: isAllCategories100(r, BO_SCHEMA), prevAnu: isAllCategories100(r, BO_SCHEMA),
+          raw: [0, 0, 0], segDelta: { m3:0, m4:0, m5:0, total:0 }
         };
         const curSl = CONN_SLABS[snap.curSlabIdx], prevSl = CONN_SLABS[snap.prevSlabIdx];
 
@@ -14323,7 +14555,8 @@
             dir: isUp ? 'up' : 'down',
             fromKey: prevSl.key, toKey: curSl.key,
             fromLabel: prevSl.label, toLabel: curSl.label,
-            prevTc: snap.prevTc, curTc: snap.curTc, deltaTc: snap.deltaTc
+            prevTc: snap.prevTc, curTc: snap.curTc, deltaTc: snap.deltaTc,
+            raw: snap.raw, segDelta: snap.segDelta
           };
           if (isUp) {
             m.movedUp++; tot.movedUp++;
@@ -14345,9 +14578,12 @@
           const isUp = snap.curAnu && !snap.prevAnu;
           const anuMv = {
             r, dir: isUp ? 'up' : 'down',
+            fromKey: isUp ? 'pending' : 'anubandh',
+            toKey: isUp ? 'anubandh' : 'pending',
             fromLabel: isUp ? 'Pending' : '★ Anubandh',
             toLabel: isUp ? '★ Anubandh' : 'Pending',
-            prevTc: snap.prevTc, curTc: snap.curTc, deltaTc: snap.deltaTc
+            prevTc: snap.prevTc, curTc: snap.curTc, deltaTc: snap.deltaTc,
+            raw: snap.raw, segDelta: snap.segDelta
           };
           if (isUp) { m.anubandhIn++; tot.anubandhIn++; }
           else { m.anubandhOut++; tot.anubandhOut++; }
@@ -14357,14 +14593,14 @@
 
       lastConnMovementState = { map, tot, bySub, deltaCtx };
 
-      // Position Date Sub-Banner (matching reference layout)
+      // Position Date Banner: Today's Date with Previous Date (NO helper text!)
       if (posBanner) {
         if (isLiveMode) {
           posBanner.classList.remove('hidden');
           if (trackDaily && deltaCtx.curDateLong) {
-            posBanner.innerHTML = `<span class="conn-pos-pill">Position as on ${esc(deltaCtx.curDateLong)}</span><span class="conn-pos-sub">Daily Slab Tracker vs ${esc(deltaCtx.prevDateMed || 'Previous Working Day')} • Click any change badge to view moved BOs</span>`;
+            posBanner.innerHTML = `<span class="conn-pos-pill">Position as on ${esc(deltaCtx.curDateLong)}</span><span class="conn-pos-sub">${esc(deltaCtx.curDateMed)} vs ${esc(deltaCtx.prevDateMed || 'Previous Working Day')}</span>`;
           } else {
-            posBanner.innerHTML = `<span class="conn-pos-pill">⏳ Loading Daily Slab Tracker...</span><span class="conn-pos-sub">Fetching previous working day comparison</span>`;
+            posBanner.innerHTML = `<span class="conn-pos-pill">Position as on ${esc(deltaCtx.curDateLong || 'Today')}</span><span class="conn-pos-sub">⏳ Syncing daily comparison...</span>`;
           }
         } else {
           posBanner.classList.add('hidden');
@@ -14373,15 +14609,16 @@
 
       document.getElementById('connReportTitle').textContent = `BOs Connections Slab — ${currentScopeText}`;
       const col1Title = bySub ? 'Sub-Division (Click for BOs)' : 'Division (Click for Sub-Divisions)';
-      const vsMedLbl = (trackDaily && deltaCtx.prevDateMed) ? `Progress vs ${deltaCtx.prevDateMed}` : '';
-      const vsShortLbl = (trackDaily && deltaCtx.prevDateShort) ? `Change vs ${deltaCtx.prevDateShort}` : '';
+      const pairShortLbl = (trackDaily && deltaCtx.curDateShort && deltaCtx.prevDateShort)
+        ? `${deltaCtx.curDateShort} vs ${deltaCtx.prevDateShort}`
+        : '';
 
       document.getElementById('connHead').innerHTML = `<tr class="single-head">
-        <th>${col1Title}${vsMedLbl ? `<span class="conn-th-sub">(${esc(vsMedLbl)})</span>` : ''}</th>
+        <th>${col1Title}${pairShortLbl ? `<span class="conn-th-sub">(${esc(pairShortLbl)})</span>` : ''}</th>
         ${showDivCol ? '<th>Division</th>' : ''}
         <th class="num">Total BOs</th>
-        ${CONN_SLABS.map(sl => `<th class="num ${sl.key==='s5'?'slab-top-head':''}">${esc(sl.label)} Conn.${vsShortLbl ? `<span class="conn-th-sub">(${esc(vsShortLbl)})</span>` : ''}</th>`).join('')}
-        <th class="num anubandh-col-head">★ Anubandh BOs${vsShortLbl ? `<span class="conn-th-sub">(${esc(vsShortLbl)})</span>` : ''}</th>
+        ${CONN_SLABS.map(sl => `<th class="num ${sl.key==='s5'?'slab-top-head':''}">${esc(sl.label)} Conn.${pairShortLbl ? `<span class="conn-th-sub">(${esc(pairShortLbl)})</span>` : ''}</th>`).join('')}
+        <th class="num anubandh-col-head">★ Anubandh BOs${pairShortLbl ? `<span class="conn-th-sub">(${esc(pairShortLbl)})</span>` : ''}</th>
       </tr>`;
 
       // Build daily movement pill + cell highlight class for each slab & Anubandh column
@@ -14399,25 +14636,23 @@
 
         if (d === 0 && totalTouched === 0) {
           return {
-            pillHtml: isFooter ? `<span class="conn-chg-pill chg-zero" title="No change vs ${esc(deltaCtx.prevDateShort || 'prev day')}">0</span>` : '',
+            pillHtml: isFooter ? `<span class="conn-chg-pill chg-zero">0</span>` : '',
             cellTint: ''
           };
         }
 
         let cls = 'chg-zero', txt = '0', cellTint = '', tipParts = [];
         if (upIn)  tipParts.push(`+${upIn} moved up into this slab`);
-        if (upOut) tipParts.push(`-${upOut} promoted to higher slab`);
+        if (upOut) tipParts.push(`−${upOut} promoted to higher slab`);
         if (dnIn)  tipParts.push(`+${dnIn} moved back from higher slab`);
-        if (dnOut) tipParts.push(`-${dnOut} moved back to lower slab`);
-        const tipStr = `${tipParts.join(' • ')} (Click to view BOs)`;
+        if (dnOut) tipParts.push(`−${dnOut} moved back to lower slab`);
+        const tipStr = tipParts.join(' • ');
 
         if (slKey === 's0') {
-          // 0 - 100 slab: decrease (-N) is GOOD (BOs graduating out), increase (+N) is BAD (moveback into 0-100)
           if (d < 0) { cls = 'chg-good'; txt = `▼ ${d}`; cellTint = 'conn-cell-moved-pos'; }
           else if (d > 0) { cls = 'chg-bad'; txt = `▲ +${d}`; cellTint = 'conn-cell-moved-neg'; }
           else { cls = 'chg-promo'; txt = `0 ⇄`; cellTint = 'conn-cell-moved-promo'; }
         } else {
-          // Higher slabs (100-200 .. 500+) & Anubandh BOs
           if (d > 0) {
             if (dnIn > 0 && upIn === 0) { cls = 'chg-bad'; txt = `+${d} ↓`; cellTint = 'conn-cell-moved-neg'; }
             else { cls = 'chg-good'; txt = `▲ +${d}`; cellTint = 'conn-cell-moved-pos'; }
@@ -14461,78 +14696,26 @@
         if (trackDaily && (m.movedUp > 0 || m.movedDown > 0)) {
           const arrCls = (m.movedUp > 0 && m.movedDown === 0) ? 'arr-up' : ((m.movedDown > 0 && m.movedUp === 0) ? 'arr-down' : (m.movedUp >= m.movedDown ? 'arr-up' : 'arr-mix'));
           const arrSym = arrCls === 'arr-up' ? '▲' : (arrCls === 'arr-down' ? '▼' : '⇅');
-          const arrTip = `${m.movedUp} BO(s) moved up${m.movedDown ? ', ' + m.movedDown + ' BO(s) moved back' : ''} vs ${deltaCtx.prevDateShort || 'prev day'} — Click to view`;
+          const arrTip = `${m.movedUp} BO(s) moved up${m.movedDown ? ', ' + m.movedDown + ' BO(s) moved back' : ''} (${pairShortLbl || 'Daily'})`;
           rowArrowHtml = `<a href="javascript:void(0)" class="conn-row-arrow ${arrCls}" onclick="event.stopPropagation();openSlabMovementModal('${esc(k)}',${bySub},'__GROUP__')" title="${esc(arrTip)}">${arrSym}</a>`;
         }
 
         return `<tr>
           <td><div class="conn-row-name-wrap"><a href="javascript:void(0)" class="drill-link" onclick="${clickHandler}">${esc(k)}</a>${rowArrowHtml}</div></td>
           ${showDivCol ? `<td>${esc(divNm)}</td>` : ''}
-          <td class="num"><strong>${m.total}</strong></td>
+          <td class="num" data-sort="${m.total}"><strong>${m.total}</strong></td>
           ${CONN_SLABS.map(sl => sCell(m, m.total, k, sl.key, bySub, sl.key==='s5'?'slab-top-cell':'', false)).join('')}
           ${anuCell(m, m.total, k, bySub, false)}
         </tr>`;
       }).join('');
 
       document.getElementById('connFoot').innerHTML = `<tr>
-        <td><div>Total</div>${(trackDaily && deltaCtx.prevDateMed) ? `<div style="font-size:11px;font-weight:600;opacity:0.85;">(vs ${esc(deltaCtx.prevDateMed)})</div>` : ''}</td>
+        <td><div>Total</div>${pairShortLbl ? `<div style="font-size:11px;font-weight:600;opacity:0.85;">(${esc(pairShortLbl)})</div>` : ''}</td>
         ${showDivCol ? '<td>All 9 Div.</td>' : ''}
         <td class="num">${tot.total}</td>
         ${CONN_SLABS.map(sl => sCell(tot, tot.total, '__ALL__', sl.key, bySub, sl.key==='s5'?'slab-top-cell':'', true)).join('')}
         ${anuCell(tot, tot.total, '__ALL__', bySub, true)}
       </tr>`;
-
-      // Executive Bottom Summary Strip (matching reference image: Total BOs | % in 0-100 Slab + change | 500+ Conn BOs | Daily Moved Up/Back)
-      if (sumStrip) {
-        const s0Pct = pct(tot.s0, tot.total);
-        const s0Delta = tot.s0 - tot.prev_s0;
-        const s5Delta = tot.s5 - tot.prev_s5;
-        const s0Pill = trackDaily
-          ? (s0Delta < 0
-              ? `<span class="conn-chg-pill chg-good">▼ ${s0Delta} BOs</span>`
-              : (s0Delta > 0 ? `<span class="conn-chg-pill chg-bad">▲ +${s0Delta} BOs</span>` : `<span class="conn-chg-pill chg-zero">0</span>`))
-          : '';
-        const s5Pill = (trackDaily && s5Delta !== 0)
-          ? `<span class="conn-chg-pill ${s5Delta > 0 ? 'chg-good' : 'chg-bad'}">${s5Delta > 0 ? '▲ +' + s5Delta : '▼ ' + s5Delta}</span>`
-          : '';
-        const moveValHtml = trackDaily
-          ? (tot.movedUp > 0 || tot.movedDown > 0
-              ? `<span>▲ ${tot.movedUp} Up</span>${tot.movedDown > 0 ? `<span class="conn-chg-pill chg-bad">▼ ${tot.movedDown} Back</span>` : ''}`
-              : '0 Moved')
-          : 'Live Tracker';
-        const moveCardCls = (trackDaily && tot.movedDown > tot.movedUp) ? 'cs-amber' : 'cs-green';
-
-        sumStrip.classList.remove('hidden');
-        sumStrip.innerHTML = `
-          <div class="conn-sum-card cs-navy">
-            <span class="conn-sum-ico">🏘️</span>
-            <div class="conn-sum-txt">
-              <div class="conn-sum-val">${fmt(tot.total)}</div>
-              <div class="conn-sum-lbl">Total BOs (${esc(bySub && isDiv ? selD.replace(/\s*Division$/i,' Div.') : 'Ajmer Region')})</div>
-            </div>
-          </div>
-          <div class="conn-sum-card cs-red is-click" onclick="openSlabDetailModal('__ALL__',${bySub},'s0')" title="Click to view all BOs in 0 – 100 Slab">
-            <span class="conn-sum-ico">⚠️</span>
-            <div class="conn-sum-txt">
-              <div class="conn-sum-val">${s0Pct.toFixed(1)}% ${s0Pill}</div>
-              <div class="conn-sum-lbl">in 0 – 100 Slab (${fmt(tot.s0)} BOs)</div>
-            </div>
-          </div>
-          <div class="conn-sum-card cs-blue is-click" onclick="openSlabDetailModal('__ALL__',${bySub},'s5')" title="Click to view all BOs with 500+ Connections">
-            <span class="conn-sum-ico">📈</span>
-            <div class="conn-sum-txt">
-              <div class="conn-sum-val">${fmt(tot.s5)} ${s5Pill}</div>
-              <div class="conn-sum-lbl">BOs with 500+ Connections</div>
-            </div>
-          </div>
-          <div class="conn-sum-card ${moveCardCls} is-click" onclick="openSlabMovementModal('__ALL__',${bySub},'__GROUP__')" title="Click to view all BOs that moved between slabs vs previous day">
-            <span class="conn-sum-ico">🚀</span>
-            <div class="conn-sum-txt">
-              <div class="conn-sum-val">${moveValHtml}</div>
-              <div class="conn-sum-lbl">Slab Movements${(trackDaily && deltaCtx.prevDateShort) ? ' (vs ' + esc(deltaCtx.prevDateShort) + ')' : ''}</div>
-            </div>
-          </div>`;
-      }
 
       applyTableSortingTo('#tableConn'); applyDirectTableDomFilter('conn');
     }
@@ -19117,44 +19300,46 @@
       }
     });
 
-    // Zero-Jank Scroll Handler (rAF-throttled + IntersectionObserver for Floating Pill Dock — zero getBoundingClientRect during scroll)
+    // Zero-Jank Scroll Handler (Single rAF-throttled listener + 30px Hysteresis Deadband — eliminates all hanging-tab shaking!)
     (function initZeroLagScroll() {
-      let scrollTicking = false, lastShowTop = false;
+      let scrollTicking = false, lastShowTop = false, lastHang = false;
       const topBtn = document.getElementById('backToTopBtn');
+      const dock = document.getElementById('floatingPillDock');
+      let sentinel = null;
+      if (dock && dock.parentNode) {
+        sentinel = document.createElement('div');
+        sentinel.style.cssText = 'position:relative;height:0;width:100%;margin:0;padding:0;pointer-events:none;overflow-anchor:none;';
+        dock.parentNode.insertBefore(sentinel, dock);
+      }
+      const updateOnScroll = () => {
+        scrollTicking = false;
+        const showTop = window.scrollY > 320;
+        if (showTop !== lastShowTop) {
+          lastShowTop = showTop;
+          if (topBtn) topBtn.classList.toggle('show', showTop);
+        }
+        if (dock && sentinel) {
+          const top = sentinel.getBoundingClientRect().top;
+          if (!lastHang && top <= -12) {
+            lastHang = true;
+            dock.classList.add('is-hanging');
+          } else if (lastHang && top >= 18) {
+            lastHang = false;
+            dock.classList.remove('is-hanging');
+          }
+        }
+      };
       window.addEventListener('scroll', () => {
         if (scrollTicking) return;
         scrollTicking = true;
-        requestAnimationFrame(() => {
-          scrollTicking = false;
-          const showTop = window.scrollY > 320;
-          if (showTop !== lastShowTop) {
-            lastShowTop = showTop;
-            if (topBtn) topBtn.classList.toggle('show', showTop);
-          }
-        });
+        requestAnimationFrame(updateOnScroll);
       }, { passive:true });
-
-      const dock = document.getElementById('floatingPillDock');
-      if (dock && 'IntersectionObserver' in window) {
-        const sentinel = document.createElement('div');
-        sentinel.style.cssText = 'position:relative;height:1px;width:100%;pointer-events:none;';
-        dock.parentNode.insertBefore(sentinel, dock);
-        let lastHang = false;
-        const obs = new IntersectionObserver(entries => {
-          const hang = !entries[0].isIntersecting && entries[0].boundingClientRect.top < 16;
-          if (hang !== lastHang) {
-            lastHang = hang;
-            dock.classList.toggle('is-hanging', hang);
-          }
-        }, { threshold: 0 });
-        obs.observe(sentinel);
-      }
     })();
 
     setTimeout(() => hideLoader(true), LOADER_MAX_MS);
     initPortal3DTilt(); initDisplayPreferences(); initDropdowns(); reorderReportTabs(false);
 
-    // Start RAM/Drive cache network fetch IMMEDIATELY (0ms delay) in parallel with local IndexedDB hydration (<25ms!)
+    // Parallel Zero-Wait Bootstrap: Main RAM/Drive fetch + Local IndexedDB + Daily Rolling Cache all hydrate while 3.8s wallpaper plays!
     fetchLatestFromSheet(false);
     readLocalDashCache().then(cached => {
       if (cached && !lastDataFingerprint) {
@@ -19164,12 +19349,18 @@
         });
       }
     }).catch(() => {});
+    if (typeof readDailyLocalCache === 'function') {
+      readDailyLocalCache().then(c => {
+        if (c && c.weekConfig && !dailyPayloadData) {
+          dailyPayloadData = c;
+          if (!activeWeekConfig && c.weekConfig) activeWeekConfig = c.weekConfig;
+        }
+      }).catch(() => {});
+    }
+    setTimeout(() => {
+      if (typeof refreshDailyMonitor === 'function' && !dailyLoading) refreshDailyMonitor(false);
+    }, 350);
     startLiveAutoSync();
-    (window.requestIdleCallback || (fn => setTimeout(fn, 900)))(() => {
-      if (!dailyPayloadData && typeof readDailyLocalCache === 'function') {
-        readDailyLocalCache().then(c => { if (c && !dailyPayloadData) dailyPayloadData = c; }).catch(() => {});
-      }
-    });
 
     /* ==================== SAHASTRAVEER MINI-DASHBOARD ENGINE (ZERO-LAG, LAZY-LOADED) ==================== */
     let svEnabled = true;
