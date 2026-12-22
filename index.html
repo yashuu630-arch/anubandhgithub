@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v74-ConnSlabTodayFixNoShakeDockSegMonitorPace3to5sLoader -->
+  <!-- v75-HelpImageCompressionUniformBoLabelsConnCornerInOut -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7700,11 +7700,80 @@
     body.dark-mode .conn-row-arrow.arr-down { background: rgba(220,38,38,0.28); color: #fca5a5; border-color: #f87171; }
     body.dark-mode .conn-row-arrow.arr-mix { background: rgba(217,119,6,0.28); color: #fde68a; border-color: #fbbf24; }
 
-    .conn-slab-cell-wrap {
-      display: flex; flex-direction: column; align-items: flex-end; gap: 3px;
+    #tableConn:not(.conn-bo-mode) td.conn-corner-td {
+      padding: 4px 7px 6px !important;
+      vertical-align: middle;
+      min-width: 118px;
     }
+    .conn-slab-cell-wrap {
+      display: flex; flex-direction: column; align-items: stretch; gap: 3px; width: 100%;
+    }
+    .conn-corners-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 6px;
+      margin: -3px -5px 1px -5px;
+      min-height: 17px;
+      pointer-events: none;
+    }
+    .conn-corner-slot {
+      display: inline-flex; align-items: center; gap: 2px;
+      pointer-events: auto;
+    }
+    .conn-corner-slot.is-empty { min-width: 1px; pointer-events: none; }
+    .conn-corner-badge {
+      display: inline-flex; align-items: center; gap: 2px;
+      padding: 1px 5.5px;
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 10.2px !important; font-weight: 900; line-height: 1.22;
+      text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: transform 0.13s ease, filter 0.13s ease;
+    }
+    .conn-corner-badge:hover { transform: scale(1.12); filter: brightness(1.06); }
+    .conn-corner-badge.corner-in {
+      border-radius: 3px 0 7px 0;
+    }
+    .conn-corner-badge.corner-out {
+      border-radius: 0 3px 0 7px;
+    }
+    .conn-corner-badge.cb-in-good {
+      background: #15803d; color: #ffffff; border: 1px solid #166534;
+      box-shadow: 0 1px 3px rgba(21, 128, 61, 0.30);
+    }
+    .conn-corner-badge.cb-in-bad {
+      background: #dc2626; color: #ffffff; border: 1px solid #991b1b;
+      box-shadow: 0 1px 3px rgba(220, 38, 38, 0.30);
+    }
+    .conn-corner-badge.cb-in-mix {
+      background: #d97706; color: #ffffff; border: 1px solid #b45309;
+    }
+    .conn-corner-badge.cb-out-promo {
+      background: #0369a1; color: #ffffff; border: 1px solid #075985;
+      box-shadow: 0 1px 3px rgba(3, 105, 161, 0.30);
+    }
+    .conn-corner-badge.cb-out-good {
+      background: #0f766e; color: #ffffff; border: 1px solid #115e59;
+      box-shadow: 0 1px 3px rgba(15, 118, 110, 0.30);
+    }
+    .conn-corner-badge.cb-out-bad {
+      background: #dc2626; color: #ffffff; border: 1px solid #991b1b;
+      box-shadow: 0 1px 3px rgba(220, 38, 38, 0.30);
+    }
+    .conn-corner-badge.cb-out-mix {
+      background: #d97706; color: #ffffff; border: 1px solid #b45309;
+    }
+    .conn-corner-legend {
+      display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-family: 'Roboto', sans-serif !important; font-size: 11px; font-weight: 800;
+    }
+    .conn-leg-chip {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 1.5px 7px; border-radius: 999px; white-space: nowrap;
+    }
+    .conn-leg-chip.cl-in { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .conn-leg-chip.cl-out { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+    .conn-leg-chip.cl-back { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
     .conn-slab-top {
-      display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: flex-end; gap: 3px; white-space: nowrap; width: 100%;
     }
     .conn-chg-pill {
       display: inline-flex; align-items: center; justify-content: center; gap: 3px;
@@ -9358,7 +9427,7 @@
       for (let i = 0; i < arr.length; i++) {
         const r = arr[i];
         if (!r) continue;
-        const oid = String(r.officeId || '').trim();
+        const oid = String(r.officeId || '').trim().toUpperCase();
         if (oid) {
           if (seenIds.has(oid)) continue;
           seenIds.add(oid);
@@ -9375,6 +9444,8 @@
       }
       return { byName, byNameDiv, byNameDivSub };
     }
+    // Uniform Duplicate BO Label: ALL duplicate-name BOs consistently show "BO Name - DIV • Sub-Div"
+    // (Office ID is appended ONLY if two distinct BOs literally share the exact same Name + Division + Sub-Division)
     function formatBoFilterLabel(r, dupStats, includeCat) {
       const base = String(r.poName || r.boName || '').trim();
       const cat = includeCat ? ` (${r._cat || getOfficeCategory(r.officeType) || 'BO'})` : '';
@@ -9382,16 +9453,16 @@
       const nk = base.toLowerCase().replace(/\s+/g, ' ');
       if ((dupStats.byName.get(nk) || 0) <= 1) return `${base}${cat}`;
       const dShort = getDivShortCode(r.division);
+      const sShort = fmtSubShort(r.subDivision);
       const dk = normDiv(r.division);
-      const ndk = nk + '|' + dk;
-      let suffix = dShort;
-      if ((dupStats.byNameDiv.get(ndk) || 0) > 1) {
-        const sShort = fmtSubShort(r.subDivision);
-        const sk = normSub(r.subDivision);
-        const sameSubDup = (dupStats.byNameDivSub.get(ndk + '|' + sk) || 0) > 1;
-        if (sameSubDup) suffix = [dShort, sShort, String(r.officeId || '').trim()].filter(Boolean).join(' • ');
-        else suffix = [dShort, sShort || String(r.officeId || '').trim()].filter(Boolean).join(' • ');
+      const sk = normSub(r.subDivision);
+      const sameSubDup = (dupStats.byNameDivSub.get(nk + '|' + dk + '|' + sk) || 0) > 1;
+      const parts = [dShort, sShort].filter(Boolean);
+      if (sameSubDup) {
+        const oid = String(r.officeId || '').trim();
+        if (oid) parts.push(oid);
       }
+      const suffix = parts.join(' • ');
       return suffix ? `${base} - ${suffix}${cat}` : `${base}${cat}`;
     }
     function matchesOfficeSearchTuple(opt, qLower, terms) {
@@ -14180,7 +14251,7 @@
       return parts.length ? parts.join(' • ') : '—';
     }
 
-    function openSlabMovementModal(groupKey, isSub, slabKey) {
+    function openSlabMovementModal(groupKey, isSub, slabKey, focusDir) {
       const st = lastConnMovementState || {};
       let bucket = (groupKey === '__ALL__') ? st.tot : (st.map && st.map[groupKey]);
       if (!bucket && st.map && groupKey !== '__ALL__') {
@@ -14190,6 +14261,7 @@
       }
       if (!bucket) return;
 
+      const modeDir = (focusDir === 'in' || focusDir === 'out') ? focusDir : 'all';
       const dCtx = st.deltaCtx || {};
       const datePairTxt = (dCtx.curDateShort && dCtx.prevDateShort)
         ? `${dCtx.prevDateShort} → ${dCtx.curDateShort}`
@@ -14206,22 +14278,26 @@
         exitedCnt = bucket.movedDown || 0;
       } else if (slabKey === 'anubandh') {
         list = (bucket.anuMoves || []).slice();
-        labelPart = '★ Anubandh BOs Movement';
         enteredCnt = bucket.anubandhIn || 0;
         exitedCnt = bucket.anubandhOut || 0;
         netDelta = enteredCnt - exitedCnt;
+        if (modeDir === 'in') list = list.filter(mv => mv.toKey === 'anubandh');
+        else if (modeDir === 'out') list = list.filter(mv => mv.fromKey === 'anubandh');
+        labelPart = `★ Anubandh BOs${modeDir === 'in' ? ' — Entered (+IN)' : (modeDir === 'out' ? ' — Exited (−OUT)' : ' Movement')}`;
       } else {
         const slObj = CONN_SLABS.find(x => x.key === slabKey);
         list = (bucket['moves_' + slabKey] || []).slice();
-        labelPart = `${slObj ? slObj.label : slabKey} Conn. Slab`;
         enteredCnt = (bucket['upIn_' + slabKey] || 0) + (bucket['dnIn_' + slabKey] || 0);
         exitedCnt  = (bucket['upOut_' + slabKey] || 0) + (bucket['dnOut_' + slabKey] || 0);
         netDelta   = enteredCnt - exitedCnt;
+        if (modeDir === 'in') list = list.filter(mv => mv.toKey === slabKey);
+        else if (modeDir === 'out') list = list.filter(mv => mv.fromKey === slabKey);
+        const dirTag = modeDir === 'in' ? ' — Entered (+IN)' : (modeDir === 'out' ? ' — Exited (−OUT)' : '');
+        labelPart = `${slObj ? slObj.label : slabKey} Conn. Slab${dirTag}`;
       }
 
-      // Sort cleanly: when net change is negative (e.g. -1, -2), put Exited (-1) & Moveback BOs at the very top!
       list.sort((a, b) => {
-        if (slabKey !== '__GROUP__' && slabKey !== 'anubandh') {
+        if (slabKey !== '__GROUP__' && slabKey !== 'anubandh' && modeDir === 'all') {
           const aOut = (a.fromKey === slabKey) ? 1 : 0;
           const bOut = (b.fromKey === slabKey) ? 1 : 0;
           if (netDelta < 0 && aOut !== bOut) return bOut - aOut;
@@ -14234,7 +14310,7 @@
       const grpTitle = (groupKey === '__ALL__') ? currentScopeText : groupKey;
       const netStr = (slabKey === '__GROUP__')
         ? `▲ ${enteredCnt} Up${exitedCnt ? ', ▼ ' + exitedCnt + ' Back' : ''}`
-        : `Entered: +${enteredCnt} • Exited: −${exitedCnt} • Net: ${netDelta > 0 ? '+' + netDelta : netDelta}`;
+        : `IN: +${enteredCnt} • OUT: −${exitedCnt} • Net: ${netDelta > 0 ? '+' + netDelta : netDelta}`;
       const modalTitle = `${grpTitle} — ${labelPart} (${list.length} BO${list.length===1?'':'s'} • ${datePairTxt})`;
       currentAchieversModalExport = {
         title: modalTitle,
@@ -14593,12 +14669,12 @@
 
       lastConnMovementState = { map, tot, bySub, deltaCtx };
 
-      // Position Date Banner: Today's Date with Previous Date (NO helper text!)
+      // Position Date Banner: Today's Date with Previous Date + Compact Corner Legend
       if (posBanner) {
         if (isLiveMode) {
           posBanner.classList.remove('hidden');
           if (trackDaily && deltaCtx.curDateLong) {
-            posBanner.innerHTML = `<span class="conn-pos-pill">Position as on ${esc(deltaCtx.curDateLong)}</span><span class="conn-pos-sub">${esc(deltaCtx.curDateMed)} vs ${esc(deltaCtx.prevDateMed || 'Previous Working Day')}</span>`;
+            posBanner.innerHTML = `<span class="conn-pos-pill">Position as on ${esc(deltaCtx.curDateLong)}</span><span class="conn-pos-sub">${esc(deltaCtx.curDateMed)} vs ${esc(deltaCtx.prevDateMed || 'Previous Working Day')}</span><span class="conn-corner-legend"><span class="conn-leg-chip cl-in">↖ Top-Left: +IN (Entered)</span><span class="conn-leg-chip cl-out">↗ Top-Right: −OUT (Promoted ↑)</span><span class="conn-leg-chip cl-back">▼ Red: Moved Back ↓</span></span>`;
           } else {
             posBanner.innerHTML = `<span class="conn-pos-pill">Position as on ${esc(deltaCtx.curDateLong || 'Today')}</span><span class="conn-pos-sub">⏳ Syncing daily comparison...</span>`;
           }
@@ -14621,67 +14697,70 @@
         <th class="num anubandh-col-head">★ Anubandh BOs${pairShortLbl ? `<span class="conn-th-sub">(${esc(pairShortLbl)})</span>` : ''}</th>
       </tr>`;
 
-      // Build daily movement pill + cell highlight class for each slab & Anubandh column
-      const buildMovePill = (bucket, grpKey, isS, slKey, isFooter) => {
-        if (!trackDaily) return { pillHtml: '', cellTint: '' };
+      // Build BOTH Corner Movement Badges (Top-Left = IN (+N), Top-Right = OUT (−N)) for each slab & Anubandh column
+      const buildMoveCorners = (bucket, grpKey, isS, slKey, isFooter) => {
+        if (!trackDaily) return { cornersHtml: '', cellTint: '', hasMoves: false };
         const isAnuCol = (slKey === 'anubandh');
-        const curC = isAnuCol ? bucket.anubandh : bucket[slKey];
-        const prevC = isAnuCol ? bucket.prevAnubandh : bucket['prev_' + slKey];
-        const d = curC - prevC;
-        const upIn  = isAnuCol ? bucket.anubandhIn  : bucket['upIn_' + slKey];
-        const upOut = isAnuCol ? 0                  : bucket['upOut_' + slKey];
-        const dnIn  = isAnuCol ? 0                  : bucket['dnIn_' + slKey];
-        const dnOut = isAnuCol ? bucket.anubandhOut : bucket['dnOut_' + slKey];
-        const totalTouched = upIn + upOut + dnIn + dnOut;
+        const upIn  = isAnuCol ? (bucket.anubandhIn || 0)  : (bucket['upIn_' + slKey] || 0);
+        const upOut = isAnuCol ? 0                         : (bucket['upOut_' + slKey] || 0);
+        const dnIn  = isAnuCol ? 0                         : (bucket['dnIn_' + slKey] || 0);
+        const dnOut = isAnuCol ? (bucket.anubandhOut || 0) : (bucket['dnOut_' + slKey] || 0);
+        const inCnt = upIn + dnIn;
+        const outCnt = upOut + dnOut;
 
-        if (d === 0 && totalTouched === 0) {
-          return {
-            pillHtml: isFooter ? `<span class="conn-chg-pill chg-zero">0</span>` : '',
-            cellTint: ''
-          };
+        if (inCnt === 0 && outCnt === 0) {
+          return { cornersHtml: '', cellTint: '', hasMoves: false };
         }
 
-        let cls = 'chg-zero', txt = '0', cellTint = '', tipParts = [];
-        if (upIn)  tipParts.push(`+${upIn} moved up into this slab`);
-        if (upOut) tipParts.push(`−${upOut} promoted to higher slab`);
-        if (dnIn)  tipParts.push(`+${dnIn} moved back from higher slab`);
-        if (dnOut) tipParts.push(`−${dnOut} moved back to lower slab`);
-        const tipStr = tipParts.join(' • ');
-
-        if (slKey === 's0') {
-          if (d < 0) { cls = 'chg-good'; txt = `▼ ${d}`; cellTint = 'conn-cell-moved-pos'; }
-          else if (d > 0) { cls = 'chg-bad'; txt = `▲ +${d}`; cellTint = 'conn-cell-moved-neg'; }
-          else { cls = 'chg-promo'; txt = `0 ⇄`; cellTint = 'conn-cell-moved-promo'; }
-        } else {
-          if (d > 0) {
-            if (dnIn > 0 && upIn === 0) { cls = 'chg-bad'; txt = `+${d} ↓`; cellTint = 'conn-cell-moved-neg'; }
-            else { cls = 'chg-good'; txt = `▲ +${d}`; cellTint = 'conn-cell-moved-pos'; }
-          } else if (d < 0) {
-            if (upOut > 0 && dnOut === 0) { cls = 'chg-promo'; txt = `${d} ↑`; cellTint = 'conn-cell-moved-promo'; }
-            else if (dnOut > 0 && upOut === 0) { cls = 'chg-bad'; txt = `▼ ${d}`; cellTint = 'conn-cell-moved-neg'; }
-            else { cls = 'chg-mix'; txt = `${d} ⇅`; cellTint = 'conn-cell-moved-promo'; }
-          } else {
-            cls = 'chg-promo'; txt = `0 ⇄`; cellTint = 'conn-cell-moved-promo';
-          }
+        // Top-Left Corner: IN (+N)
+        let inHtml = '';
+        if (inCnt > 0) {
+          let inCls = 'cb-in-good', inSym = '▲';
+          if (dnIn > 0 && upIn === 0) { inCls = 'cb-in-bad'; inSym = '▼'; }
+          else if (dnIn > 0 && upIn > 0) { inCls = 'cb-in-mix'; inSym = '⇅'; }
+          const inTipParts = [];
+          if (upIn) inTipParts.push(`+${upIn} promoted UP into this slab`);
+          if (dnIn) inTipParts.push(`+${dnIn} moved BACK from higher slab`);
+          inHtml = `<a href="javascript:void(0)" class="conn-corner-badge corner-in ${inCls}" onclick="event.stopPropagation();openSlabMovementModal('${esc(grpKey)}',${isS},'${slKey}','in')" title="${esc(inTipParts.join(' • '))}">${inSym}+${inCnt}</a>`;
         }
-        const pillHtml = `<a href="javascript:void(0)" class="conn-chg-pill ${cls}" onclick="event.stopPropagation();openSlabMovementModal('${esc(grpKey)}',${isS},'${slKey}')" title="${esc(tipStr)}">${txt}</a>`;
-        return { pillHtml, cellTint: isFooter ? '' : cellTint };
+
+        // Top-Right Corner: OUT (−N)
+        let outHtml = '';
+        if (outCnt > 0) {
+          let outCls = (slKey === 's0') ? 'cb-out-good' : 'cb-out-promo', outSym = '▲';
+          if (dnOut > 0 && upOut === 0) { outCls = 'cb-out-bad'; outSym = '▼'; }
+          else if (dnOut > 0 && upOut > 0) { outCls = 'cb-out-mix'; outSym = '⇅'; }
+          const outTipParts = [];
+          if (upOut) outTipParts.push(`−${upOut} promoted UP to higher slab`);
+          if (dnOut) outTipParts.push(`−${dnOut} moved BACK to lower slab`);
+          outHtml = `<a href="javascript:void(0)" class="conn-corner-badge corner-out ${outCls}" onclick="event.stopPropagation();openSlabMovementModal('${esc(grpKey)}',${isS},'${slKey}','out')" title="${esc(outTipParts.join(' • '))}">−${outCnt}${outSym}</a>`;
+        }
+
+        let cellTint = '';
+        if (!isFooter) {
+          if (dnIn > 0 || dnOut > 0) cellTint = 'conn-cell-moved-neg';
+          else if (upIn > 0) cellTint = 'conn-cell-moved-pos';
+          else if (upOut > 0) cellTint = (slKey === 's0') ? 'conn-cell-moved-pos' : 'conn-cell-moved-promo';
+        }
+
+        const cornersHtml = `<div class="conn-corners-row"><span class="conn-corner-slot${inHtml ? '' : ' is-empty'}">${inHtml}</span><span class="conn-corner-slot${outHtml ? '' : ' is-empty'}">${outHtml}</span></div>`;
+        return { cornersHtml, cellTint, hasMoves: true };
       };
 
       const sCell = (bucket, t, g, k, isS, cls, isFooter) => {
         if (!t) return `<td class="num ${cls}">-</td>`;
         const c = bucket[k];
-        const mv = buildMovePill(bucket, g, isS, k, isFooter);
+        const mv = buildMoveCorners(bucket, g, isS, k, isFooter);
         const topLine = c === 0
           ? `<span style="color:var(--muted)">0 (0.0%)</span>`
           : `<a href="javascript:void(0)" class="slab-link" onclick="openSlabDetailModal('${esc(g)}',${isS},'${k}')">${c}</a> <span class="badge ${k==='s5'?'bg-green':(k==='s0'?'bg-dred':(k==='s1'?'bg-lred':'bg-byel'))}">(${pct(c,t).toFixed(1)}%)</span>`;
-        return `<td class="num ${cls} ${mv.cellTint}" data-sort="${c}"><div class="conn-slab-cell-wrap"><div class="conn-slab-top">${topLine}</div>${mv.pillHtml}</div></td>`;
+        return `<td class="num ${mv.hasMoves ? 'conn-corner-td' : ''} ${cls} ${mv.cellTint}" data-sort="${c}"><div class="conn-slab-cell-wrap">${mv.cornersHtml}<div class="conn-slab-top">${topLine}</div></div></td>`;
       };
 
       const anuCell = (bucket, t, g, isS, isFooter) => {
         if (!t) return `<td class="num anubandh-col-cell">-</td>`;
-        const mv = buildMovePill(bucket, g, isS, 'anubandh', isFooter);
-        return `<td class="num anubandh-col-cell ${mv.cellTint}" data-sort="${bucket.anubandh}"><div class="conn-slab-cell-wrap"><div class="conn-slab-top">${inlineCountPct(bucket.anubandh, t)}</div>${mv.pillHtml}</div></td>`;
+        const mv = buildMoveCorners(bucket, g, isS, 'anubandh', isFooter);
+        return `<td class="num anubandh-col-cell ${mv.hasMoves ? 'conn-corner-td' : ''} ${mv.cellTint}" data-sort="${bucket.anubandh}"><div class="conn-slab-cell-wrap">${mv.cornersHtml}<div class="conn-slab-top">${inlineCountPct(bucket.anubandh, t)}</div></div></td>`;
       };
 
       document.getElementById('connBody').innerHTML = Object.keys(map).map(k => {
@@ -17015,11 +17094,13 @@
       if (inp) { inp.required = Boolean(isOther); if (!isOther) inp.value = ''; }
     }
 
-    const HELP_MAX_IMG_BYTES = 2 * 1024 * 1024; // 2 MB limit
+    const HELP_MAX_IMG_BYTES = 2 * 1024 * 1024; // 2 MB picker limit
     let helpAttachedImage = null; // { name, mime, sizeKB, base64 }
+    let helpImgReadPromise = null;
 
     function clearHelpImage() {
       helpAttachedImage = null;
+      helpImgReadPromise = null;
       const inp = document.getElementById('helpScreenshot');
       const err = document.getElementById('helpImgError');
       const row = document.getElementById('helpImgPreviewRow');
@@ -17030,6 +17111,45 @@
       if (thumb) thumb.src = '';
     }
 
+    function optimizeHelpImageDataUrl(dataUrl, origName, origMime) {
+      return new Promise(resolve => {
+        // Keep small images (< 380 KB base64) untouched for maximum speed & sharpness
+        const rawB64 = dataUrl.includes(',') ? dataUrl.slice(dataUrl.indexOf(',') + 1) : dataUrl;
+        if (rawB64.length <= 520000) {
+          resolve({ name: origName, mime: origMime, dataUrl, base64: rawB64 });
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const MAX_EDGE = 1440;
+            let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+            if (w > MAX_EDGE || h > MAX_EDGE) {
+              const scale = MAX_EDGE / Math.max(w, h);
+              w = Math.max(1, Math.round(w * scale));
+              h = Math.max(1, Math.round(h * scale));
+            }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const outUrl = c.toDataURL('image/jpeg', 0.82);
+            const outB64 = outUrl.slice(outUrl.indexOf(',') + 1);
+            if (outB64.length < rawB64.length) {
+              const jpgName = origName.replace(/\.[^.]+$/, '') + '.jpg';
+              resolve({ name: jpgName, mime: 'image/jpeg', dataUrl: outUrl, base64: outB64 });
+              return;
+            }
+          } catch (_) {}
+          resolve({ name: origName, mime: origMime, dataUrl, base64: rawB64 });
+        };
+        img.onerror = () => resolve({ name: origName, mime: origMime, dataUrl, base64: rawB64 });
+        img.src = dataUrl;
+      });
+    }
+
     function onHelpImagePicked(ev) {
       const f = ev && ev.target && ev.target.files && ev.target.files[0];
       const err = document.getElementById('helpImgError');
@@ -17038,6 +17158,7 @@
       const nmEl = document.getElementById('helpImgName');
       const metaEl = document.getElementById('helpImgMeta');
       helpAttachedImage = null;
+      helpImgReadPromise = null;
       if (err) { err.textContent = ''; err.classList.add('hidden'); }
       if (row) row.classList.add('hidden');
       if (!f) return;
@@ -17054,22 +17175,25 @@
         return;
       }
 
-      const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = String(reader.result || '');
-        const commaIdx = dataUrl.indexOf(',');
-        const b64 = commaIdx !== -1 ? dataUrl.slice(commaIdx + 1) : '';
-        const sizeKB = Math.max(1, Math.round(f.size / 1024));
-        helpAttachedImage = { name: f.name, mime: f.type, sizeKB, base64: b64 };
-        if (thumb) thumb.src = dataUrl;
-        if (nmEl) nmEl.textContent = f.name;
-        if (metaEl) metaEl.textContent = `${sizeKB >= 1024 ? (f.size / (1024 * 1024)).toFixed(2) + ' MB' : sizeKB + ' KB'} • Ready to upload`;
-        if (row) row.classList.remove('hidden');
-      };
-      reader.onerror = () => {
-        if (err) { err.textContent = 'Could not read image file. Please try again.'; err.classList.remove('hidden'); }
-      };
-      reader.readAsDataURL(f);
+      helpImgReadPromise = new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const opt = await optimizeHelpImageDataUrl(String(reader.result || ''), f.name, f.type);
+          const estBytes = Math.round((opt.base64.length * 3) / 4);
+          const sizeKB = Math.max(1, Math.round(estBytes / 1024));
+          helpAttachedImage = { name: opt.name, mime: opt.mime, sizeKB, base64: opt.base64 };
+          if (thumb) thumb.src = opt.dataUrl;
+          if (nmEl) nmEl.textContent = opt.name;
+          if (metaEl) metaEl.textContent = `${sizeKB >= 1024 ? (estBytes / (1024 * 1024)).toFixed(2) + ' MB' : sizeKB + ' KB'} • Ready to upload`;
+          if (row) row.classList.remove('hidden');
+          resolve(helpAttachedImage);
+        };
+        reader.onerror = () => {
+          if (err) { err.textContent = 'Could not read image file. Please try again.'; err.classList.remove('hidden'); }
+          resolve(null);
+        };
+        reader.readAsDataURL(f);
+      });
     }
 
     function openHelpDeskModal() {
@@ -17119,6 +17243,7 @@
         return;
       }
 
+      if (helpImgReadPromise) { try { await helpImgReadPromise; } catch (_) {} }
       const refId = 'AJM-HELP-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
       const payload = {
         refId,
@@ -17153,9 +17278,16 @@
       st.className = 'help-form-status info';
 
       const bodyJson = JSON.stringify({ action: 'submitHelpEntry', payload });
-      const onDone = (confirmedId, viaNoCors) => {
+      const onDone = (confirmedId, viaNoCors, serverJson) => {
         btn.disabled = false; btn.textContent = 'Submit to Help Desk →';
-        st.innerHTML = `✅ Submitted successfully! Reference ID: <strong>${esc(confirmedId || refId)}</strong>${viaNoCors ? ' (Saved via direct relay)' : ''}`;
+        const hadImg = Boolean(payload.attachmentBase64);
+        let imgNote = '';
+        if (hadImg && serverJson) {
+          if (serverJson.attachmentSaved) imgNote = ' • 📎 Screenshot saved to Drive & Sheet';
+          else if (serverJson.attachmentError) imgNote = ` • ⚠️ Image error: ${esc(serverJson.attachmentError)}`;
+          else imgNote = ' • ⚠️ Text saved, but Help Sheet Apps Script needs HelpDesk_Code.gs v2 to save screenshots';
+        }
+        st.innerHTML = `✅ Submitted successfully! Reference ID: <strong>${esc(confirmedId || refId)}</strong>${imgNote}${viaNoCors ? ' (Saved via direct relay)' : ''}`;
         st.className = 'help-form-status ok';
         document.getElementById('helpDeskForm').reset();
         onHelpDesigChange();
@@ -17191,7 +17323,7 @@
           const txt = await r.text();
           let j = null;
           try { j = JSON.parse(txt); } catch (_) {}
-          if (!j || j.ok !== false) { onDone((j && j.refId) || refId, false); return; }
+          if (!j || j.ok !== false) { onDone((j && j.refId) || refId, false, j); return; }
           throw new Error(j.error || 'Server rejected submission');
         }
       } catch (postErr) {
