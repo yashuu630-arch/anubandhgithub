@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v80-FullDatasetSort-OfficeWeekChartFix-AnimatedAnubandhETA-3DaySwitch -->
+  <!-- v81-SDBU-5ColPoster-ShortAnimatedETA-DupBoIdDisambig -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8174,54 +8174,51 @@
     }
 
     /* ============================================================================
-       v80: PERFORMANCE CARD — ANIMATED ANUBANDH BADGE ETA PREDICTOR (5 DYNAMIC THEMES)
+       v81: COMPACT ANIMATED PREDICTION DATE STRIP (SHORT — PREDICTED DATE + TAB ANIMATION)
+       + SDBU 5-COL POSTER PILLAR CARDS (SINGLE BO, OFFICE MODAL & SCOPE PERF CARD)
        ============================================================================ */
-    .pc-eta-card {
+    .pc-eta-strip {
       position: relative;
       overflow: hidden;
-      border-radius: 13px;
-      padding: 14px 16px 13px;
+      border-radius: 11px;
+      padding: 8px 14px;
       color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 8px 24px rgba(15, 30, 54, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 5px 16px rgba(15, 30, 54, 0.16);
       display: flex;
-      flex-direction: column;
-      gap: 11px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
       isolation: isolate;
     }
-    /* Theme 1: Already Achieved (Royal Emerald & Gold Celebration) */
-    .pc-eta-card.eta-achieved {
-      background:
-        radial-gradient(circle at 86% 18%, rgba(253, 224, 71, 0.28), transparent 48%),
-        linear-gradient(135deg, #064e3b 0%, #047857 52%, #065f46 100%);
+    /* 5 Dynamic Theme Palettes Based on Predicted Status Tab */
+    .pc-eta-strip.eta-achieved {
+      background: linear-gradient(125deg, #064e3b 0%, #059669 52%, #047857 100%);
       border-color: #fbbf24;
+      box-shadow: 0 5px 18px rgba(5, 150, 105, 0.32), 0 0 0 1px rgba(251, 191, 36, 0.35);
     }
-    /* Theme 2: Ahead of Schedule / Early (High-Velocity Sapphire-Teal Express) */
-    .pc-eta-card.eta-early {
-      background:
-        radial-gradient(circle at 84% 20%, rgba(52, 211, 153, 0.25), transparent 50%),
-        linear-gradient(135deg, #0f2942 0%, #124e66 52%, #0f766e 100%);
+    .pc-eta-strip.eta-early {
+      background: linear-gradient(125deg, #0f2942 0%, #0e7490 52%, #0f766e 100%);
       border-color: #34d399;
+      box-shadow: 0 5px 18px rgba(14, 116, 144, 0.30);
     }
-    /* Theme 3: On Track / Precision Finish (Executive Navy & Amber Sprint) */
-    .pc-eta-card.eta-ontrack {
-      background:
-        radial-gradient(circle at 84% 20%, rgba(251, 191, 36, 0.24), transparent 50%),
-        linear-gradient(135deg, #0f1e36 0%, #1b365d 54%, #78350f 100%);
+    .pc-eta-strip.eta-ontrack {
+      background: linear-gradient(125deg, #0f1e36 0%, #1d4ed8 52%, #92400e 100%);
       border-color: #f59e0b;
+      box-shadow: 0 5px 18px rgba(29, 78, 216, 0.26);
     }
-    /* Theme 4: Delayed / Past 31 Mar 2027 (Crimson-Slate Turbo Alert) */
-    .pc-eta-card.eta-delayed {
-      background:
-        radial-gradient(circle at 84% 20%, rgba(248, 113, 113, 0.26), transparent 50%),
-        linear-gradient(135deg, #450a0a 0%, #7f1d1d 52%, #9a3412 100%);
+    .pc-eta-strip.eta-delayed {
+      background: linear-gradient(125deg, #450a0a 0%, #991b1b 52%, #c2410c 100%);
       border-color: #f87171;
+      animation: pcEtaAlertBorder 1.8s ease-in-out infinite;
     }
-    /* Theme 5: Not Started / 0% Progress (Matte Slate Radar Standby) */
-    .pc-eta-card.eta-idle {
-      background: linear-gradient(135deg, #1e293b 0%, #334155 58%, #1e293b 100%);
+    .pc-eta-strip.eta-idle {
+      background: linear-gradient(125deg, #1e293b 0%, #334155 58%, #1e293b 100%);
       border-color: #94a3b8;
     }
+
+    /* Tab-Specific Ambient Sweep Animations */
     .pc-eta-bg-sweep {
       position: absolute;
       inset: 0;
@@ -8232,151 +8229,390 @@
     .pc-eta-bg-sweep::before {
       content: "";
       position: absolute;
-      top: -30%; bottom: -30%; left: -45%;
-      width: 38%;
+      top: -35%; bottom: -35%; left: -45%;
+      width: 34%;
       transform: skewX(-22deg);
       will-change: transform;
     }
     .eta-achieved .pc-eta-bg-sweep::before {
-      background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.26), transparent);
-      animation: pcEtaSweep 3.8s linear infinite;
+      background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.34), transparent);
+      animation: pcEtaSweep 3.2s linear infinite;
     }
     .eta-early .pc-eta-bg-sweep::before {
-      background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.24), transparent);
-      animation: pcEtaSweep 2.4s linear infinite;
+      background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.30), transparent);
+      animation: pcEtaSweep 2.0s linear infinite;
     }
     .eta-ontrack .pc-eta-bg-sweep::before {
-      background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.18), transparent);
-      animation: pcEtaSweep 4.2s linear infinite;
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.24), transparent);
+      animation: pcEtaSweep 3.8s linear infinite;
     }
     .eta-delayed .pc-eta-bg-sweep::before {
-      background: linear-gradient(90deg, transparent, rgba(252, 165, 165, 0.22), transparent);
-      animation: pcEtaSweep 1.9s linear infinite;
+      background: linear-gradient(90deg, transparent, rgba(254, 202, 202, 0.28), transparent);
+      animation: pcEtaSweep 1.65s linear infinite;
     }
     .eta-idle .pc-eta-bg-sweep::before {
-      background: linear-gradient(90deg, transparent, rgba(203, 213, 225, 0.14), transparent);
-      animation: pcEtaSweep 4.8s linear infinite;
+      background: linear-gradient(90deg, transparent, rgba(203, 213, 225, 0.16), transparent);
+      animation: pcEtaSweep 4.6s linear infinite;
     }
     @keyframes pcEtaSweep {
       0%   { transform: translate3d(0, 0, 0) skewX(-22deg); }
-      100% { transform: translate3d(420%, 0, 0) skewX(-22deg); }
+      100% { transform: translate3d(440%, 0, 0) skewX(-22deg); }
     }
-    .pc-eta-top, .pc-eta-timeline-wrap, .pc-eta-metrics { position: relative; z-index: 1; }
-    .pc-eta-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .pc-eta-lead { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .pc-eta-emblem {
+    @keyframes pcEtaAlertBorder {
+      0%, 100% { box-shadow: 0 4px 14px rgba(153, 27, 27, 0.32), 0 0 0 0 rgba(248, 113, 113, 0.45); }
+      50%      { box-shadow: 0 6px 22px rgba(220, 38, 38, 0.55), 0 0 0 3px rgba(248, 113, 113, 0.38); }
+    }
+
+    .pc-eta-left, .pc-eta-right {
       position: relative;
-      width: 46px; height: 46px; border-radius: 12px;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 22px; flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.14);
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .pc-eta-icon {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.16);
       border: 1.5px solid rgba(255, 255, 255, 0.34);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.26);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.24);
     }
-    .pc-eta-emblem::after {
-      content: ""; position: absolute; inset: -4px; border-radius: 14px;
-      border: 2px solid currentColor; opacity: 0; pointer-events: none;
+    .pc-eta-icon::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 12px;
+      border: 2px solid currentColor;
+      opacity: 0;
+      pointer-events: none;
     }
-    .eta-achieved .pc-eta-emblem { color: #fde047; animation: pcEtaStarBob 2.2s ease-in-out infinite; }
-    .eta-achieved .pc-eta-emblem::after { animation: pcEtaHalo 2s ease-out infinite; }
-    .eta-early .pc-eta-emblem { color: #6ee7b7; animation: pcEtaRocket 1.8s ease-in-out infinite; }
-    .eta-ontrack .pc-eta-emblem { color: #fde68a; animation: pcEtaPulseSoft 2.4s ease-in-out infinite; }
-    .eta-delayed .pc-eta-emblem { color: #fca5a5; }
-    .eta-delayed .pc-eta-emblem::after { animation: pcEtaHalo 1.35s ease-out infinite; }
-    @keyframes pcEtaStarBob   { 0%,100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.09) rotate(6deg); } }
-    @keyframes pcEtaRocket    { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    @keyframes pcEtaPulseSoft { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-    @keyframes pcEtaHalo      { 0% { transform: scale(0.92); opacity: 0.78; } 100% { transform: scale(1.32); opacity: 0; } }
-    .pc-eta-kicker {
-      font-family: 'Roboto', sans-serif !important;
-      font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #fde68a;
-    }
-    .pc-eta-title {
+    .eta-achieved .pc-eta-icon { color: #fde047; animation: pcEtaStarBob 2.1s ease-in-out infinite; }
+    .eta-achieved .pc-eta-icon::after { animation: pcEtaHalo 2.0s ease-out infinite; }
+    .eta-early .pc-eta-icon    { color: #6ee7b7; animation: pcEtaRocket 1.5s ease-in-out infinite; }
+    .eta-ontrack .pc-eta-icon  { color: #fde68a; animation: pcEtaPulseSoft 2.3s ease-in-out infinite; }
+    .eta-delayed .pc-eta-icon  { color: #fca5a5; animation: pcEtaUrgentShake 1.8s ease-in-out infinite; }
+    .eta-delayed .pc-eta-icon::after { animation: pcEtaHalo 1.3s ease-out infinite; }
+    .eta-idle .pc-eta-icon     { color: #cbd5e1; animation: pcEtaPulseSoft 3.4s ease-in-out infinite; }
+    @keyframes pcEtaStarBob     { 0%,100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.10) rotate(7deg); } }
+    @keyframes pcEtaRocket      { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
+    @keyframes pcEtaPulseSoft   { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+    @keyframes pcEtaUrgentShake { 0%,80%,100% { transform: scale(1) rotate(0deg); } 86% { transform: scale(1.08) rotate(-5deg); } 93% { transform: scale(1.08) rotate(5deg); } }
+    @keyframes pcEtaHalo        { 0% { transform: scale(0.90); opacity: 0.80; } 100% { transform: scale(1.36); opacity: 0; } }
+
+    .pc-eta-lbl {
       font-family: Cambria, Georgia, serif;
-      font-size: 16.5px; font-weight: 800; color: #ffffff; line-height: 1.22;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.15px;
+      white-space: nowrap;
     }
-    .pc-eta-sub {
-      font-family: 'Inter', sans-serif;
-      font-size: 12px; color: rgba(255, 255, 255, 0.86); margin-top: 2px;
-    }
-    .pc-eta-date-box {
-      padding: 7px 14px; border-radius: 10px; text-align: right;
-      background: rgba(0, 0, 0, 0.30); border: 1.5px solid rgba(255, 255, 255, 0.28); min-width: 172px;
-    }
-    .pc-eta-date-lbl {
+    .pc-eta-tab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2.5px 9px;
+      border-radius: 999px;
       font-family: 'Roboto', sans-serif !important;
-      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255, 255, 255, 0.78);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #fef08a;
+      white-space: nowrap;
     }
+    .eta-early .pc-eta-tab-pill   { color: #a7f3d0; border-color: rgba(110, 231, 183, 0.52); }
+    .eta-delayed .pc-eta-tab-pill { color: #fecaca; border-color: rgba(252, 165, 165, 0.55); }
+    .eta-idle .pc-eta-tab-pill    { color: #e2e8f0; }
+
+    .pc-eta-date-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 4.5px 13px;
+      border-radius: 9px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .eta-achieved .pc-eta-date-chip { border-color: #fde047; animation: pcEtaChipGlowGold 2.2s ease-in-out infinite; }
+    .eta-early .pc-eta-date-chip    { border-color: #34d399; animation: pcEtaChipGlowMint 2.0s ease-in-out infinite; }
+    .eta-ontrack .pc-eta-date-chip  { border-color: #fbbf24; animation: pcEtaChipGlowGold 2.6s ease-in-out infinite; }
+    .eta-delayed .pc-eta-date-chip  { border-color: #f87171; animation: pcEtaChipGlowRed 1.5s ease-in-out infinite; }
+    @keyframes pcEtaChipGlowGold { 0%,100% { box-shadow: 0 0 0 0 rgba(253,224,71,0.18); } 50% { box-shadow: 0 0 14px rgba(253,224,71,0.55); } }
+    @keyframes pcEtaChipGlowMint { 0%,100% { box-shadow: 0 0 0 0 rgba(52,211,153,0.18); } 50% { box-shadow: 0 0 14px rgba(52,211,153,0.55); } }
+    @keyframes pcEtaChipGlowRed  { 0%,100% { box-shadow: 0 0 0 0 rgba(248,113,113,0.22); } 50% { box-shadow: 0 0 16px rgba(248,113,113,0.65); } }
+
     .pc-eta-date-val {
       font-family: 'Roboto', sans-serif !important;
-      font-size: 19px; font-weight: 900; color: #fef08a; line-height: 1.18; margin-top: 1px;
+      font-size: 17.5px;
+      font-weight: 900;
+      color: #fef08a;
+      line-height: 1.15;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
-    .eta-early .pc-eta-date-val { color: #6ee7b7; }
+    .eta-early .pc-eta-date-val   { color: #6ee7b7; }
     .eta-delayed .pc-eta-date-val { color: #fecaca; }
+    .eta-idle .pc-eta-date-val    { color: #f1f5f9; }
     .pc-eta-date-delta {
       font-family: 'Roboto', sans-serif !important;
-      font-size: 11px; font-weight: 800; color: rgba(255, 255, 255, 0.90); margin-top: 1px;
+      font-size: 11px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.88);
+      white-space: nowrap;
     }
-    .pc-eta-timeline-wrap {
-      background: rgba(0, 0, 0, 0.24); border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 10px; padding: 10px 13px 9px;
-    }
-    .pc-eta-track {
-      position: relative; height: 12px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16); margin: 16px 0 8px;
-    }
-    .pc-eta-fill {
-      position: relative; height: 100%; border-radius: 999px; overflow: hidden; transition: width 0.55s ease;
-    }
-    .eta-achieved .pc-eta-fill { background: linear-gradient(90deg, #34d399, #fde047); }
-    .eta-early .pc-eta-fill    { background: linear-gradient(90deg, #38bdf8, #34d399); }
-    .eta-ontrack .pc-eta-fill  { background: linear-gradient(90deg, #60a5fa, #fbbf24); }
-    .eta-delayed .pc-eta-fill  { background: linear-gradient(90deg, #f87171, #fb923c); }
-    .eta-idle .pc-eta-fill     { background: #94a3b8; }
-    .pc-eta-fill::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
-      transform: translateX(-100%); animation: pcEtaBarGlide 2.2s linear infinite;
-    }
-    @keyframes pcEtaBarGlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
-    .pc-eta-pin {
-      position: absolute; top: 50%; transform: translate(-50%, -50%);
-      width: 16px; height: 16px; border-radius: 50%;
-      border: 2.5px solid #ffffff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); z-index: 3;
-    }
-    .pc-eta-pin.pin-today { width: 11px; height: 11px; background: #ffffff; border-color: #0f172a; z-index: 2; }
-    .pc-eta-pin.pin-eta { background: #facc15; animation: pcEtaPinPulse 1.8s ease-in-out infinite; }
-    .eta-early .pc-eta-pin.pin-eta   { background: #34d399; }
-    .eta-delayed .pc-eta-pin.pin-eta { background: #ef4444; }
-    @keyframes pcEtaPinPulse { 0%,100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.22); } }
-    .pc-eta-pin-tag {
-      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
-      font-family: 'Roboto', sans-serif !important; font-size: 9.8px; font-weight: 800;
-      padding: 1px 6px; border-radius: 4px; background: rgba(15, 23, 42, 0.88);
-      color: #fef08a; white-space: nowrap; border: 1px solid rgba(255, 255, 255, 0.24);
-    }
-    .pc-eta-axis {
-      display: flex; justify-content: space-between; align-items: center;
-      font-family: 'Roboto', sans-serif !important; font-size: 11px; font-weight: 700;
-      color: rgba(255, 255, 255, 0.85); gap: 8px; flex-wrap: wrap;
-    }
-    .pc-eta-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 860px) { .pc-eta-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    body.mobile-view .pc-eta-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-    .pc-eta-m-box {
-      padding: 7px 10px; border-radius: 8px;
-      background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.18);
-      display: flex; flex-direction: column; gap: 2px;
-    }
-    .pc-eta-m-lbl { font-family: Cambria, Georgia, serif; font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.78); }
-    .pc-eta-m-val { font-family: 'Roboto', sans-serif !important; font-size: 14.5px; font-weight: 900; color: #ffffff; }
-    .pc-eta-m-sub { font-family: 'Roboto', sans-serif !important; font-size: 10.5px; font-weight: 600; color: rgba(255, 255, 255, 0.78); }
-    .capture-exporting .pc-eta-bg-sweep::before,
-    .capture-exporting .pc-eta-fill::after,
-    .capture-exporting .pc-eta-emblem,
-    .capture-exporting .pc-eta-emblem::after,
-    .capture-exporting .pc-eta-pin { animation: none !important; }
 
+    /* ============================================================================
+       v81: SDBU 5-COL POSTER PILLAR CARDS (MATCHING GOAL SETTING POSTER)
+       ============================================================================ */
+    #officeAnalysisModalBox.modal-analytics {
+      max-width: 1180px;
+    }
+    .sdbu-5p-poster-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    @media (max-width: 1120px) { .sdbu-5p-poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 720px)  { .sdbu-5p-poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px)  { .sdbu-5p-poster-grid { grid-template-columns: 1fr; } }
+    body.mobile-view .sdbu-5p-poster-grid { grid-template-columns: 1fr !important; }
+
+    .sdbu-p-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid var(--p-border, #cbd5e1);
+      box-shadow: 0 4px 14px rgba(15, 30, 54, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.18s ease;
+    }
+    .sdbu-p-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(15, 30, 54, 0.14);
+    }
+    .sdbu-p-card.p-met {
+      border-color: #16a34a !important;
+      box-shadow: 0 5px 16px rgba(22, 163, 74, 0.18), 0 0 0 1px rgba(22, 163, 74, 0.25);
+    }
+    .sdbu-p-card.p1 { --p-main: #4338ca; --p-soft: #eef2ff; --p-border: #a5b4fc; --p-tint: #f5f7ff; }
+    .sdbu-p-card.p2 { --p-main: #db2777; --p-soft: #fdf2f8; --p-border: #f9a8d4; --p-tint: #fff5fa; }
+    .sdbu-p-card.p3 { --p-main: #0284c7; --p-soft: #ecfeff; --p-border: #7dd3fc; --p-tint: #f2fbff; }
+    .sdbu-p-card.p4 { --p-main: #ea580c; --p-soft: #fff7ed; --p-border: #fdba74; --p-tint: #fffaf3; }
+    .sdbu-p-card.p5 { --p-main: #059669; --p-soft: #ecfdf5; --p-border: #6ee7b7; --p-tint: #f2fdf8; }
+
+    .sdbu-p-top-pill {
+      text-align: center;
+      padding: 4px 8px;
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      border-bottom: 1.5px solid #f59e0b;
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 11px;
+      font-weight: 900;
+      color: #1e293b;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .sdbu-p-head {
+      padding: 8px 10px 7px;
+      background: var(--p-soft);
+      border-bottom: 1.5px solid var(--p-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .sdbu-p-head-l {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .sdbu-p-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--p-main);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+    .sdbu-p-kicker {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+      color: var(--p-main);
+      line-height: 1.1;
+    }
+    .sdbu-p-title {
+      font-family: Cambria, Georgia, serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+    .sdbu-p-pct {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--p-main);
+      border: 1px solid var(--p-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sdbu-p-card.p-met .sdbu-p-pct {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+
+    .sdbu-p-body {
+      flex: 1;
+      padding: 9px 10px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--p-tint) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+    }
+    .sdbu-p-sub {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sdbu-p-sub + .sdbu-p-sub {
+      padding-top: 7px;
+      border-top: 1.5px dotted var(--p-border);
+    }
+    .sdbu-p-sub-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .sdbu-p-sub-lbl {
+      font-family: Cambria, Georgia, serif;
+      font-size: 12.2px;
+      font-weight: 800;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .sdbu-p-tag-des {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      white-space: nowrap;
+    }
+    .sdbu-p-val-big {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--p-main);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .sdbu-p-val-big .p-tgt-sm {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .sdbu-p-meta {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 10.6px;
+      font-weight: 700;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sdbu-p-meta .p-ok-txt { color: #15803d; font-weight: 800; }
+    .sdbu-p-meta .p-pend-txt { color: #b91c1c; font-weight: 700; }
+
+    .sdbu-p-foot {
+      padding: 6px 9px;
+      background: var(--p-soft);
+      border-top: 1px solid var(--p-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--p-main);
+    }
+    .sdbu-p-card.p-met .sdbu-p-foot {
+      background: #dcfce7;
+      color: #14532d;
+      border-top-color: #86efac;
+    }
+
+    /* Grouped Pillar Header Rows inside Regional/Divisional SDBU Table */
+    #perfCardCanvas table.pc-seg-tbl tbody tr.pc-pillar-grp-row td {
+      background: linear-gradient(90deg, #eef2ff 0%, #f8fafc 100%) !important;
+      color: #0f1e36 !important;
+      font-family: Cambria, Georgia, serif !important;
+      font-weight: 800 !important;
+      padding: 7px 11px !important;
+      border-top: 1.5px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    #perfCardCanvas table.pc-seg-tbl tbody tr.pc-pillar-grp-row.pg-p1 td { background: linear-gradient(90deg, #eef2ff 0%, #f8fafc 100%) !important; border-left: 4px solid #4338ca; }
+    #perfCardCanvas table.pc-seg-tbl tbody tr.pc-pillar-grp-row.pg-p2 td { background: linear-gradient(90deg, #fdf2f8 0%, #f8fafc 100%) !important; border-left: 4px solid #db2777; }
+    #perfCardCanvas table.pc-seg-tbl tbody tr.pc-pillar-grp-row.pg-p3 td { background: linear-gradient(90deg, #ecfeff 0%, #f8fafc 100%) !important; border-left: 4px solid #0284c7; }
+    #perfCardCanvas table.pc-seg-tbl tbody tr.pc-pillar-grp-row.pg-p4 td { background: linear-gradient(90deg, #fff7ed 0%, #f8fafc 100%) !important; border-left: 4px solid #ea580c; }
+    #perfCardCanvas table.pc-seg-tbl tbody tr.pc-pillar-grp-row.pg-p5 td { background: linear-gradient(90deg, #ecfdf5 0%, #f8fafc 100%) !important; border-left: 4px solid #059669; }
+    .pc-pillar-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 1.5px 7px; border-radius: 999px;
+      font-family: 'Roboto', sans-serif !important; font-size: 10.5px; font-weight: 900;
+      color: #ffffff; background: #1b365d; margin-right: 5px;
+    }
+
+    .capture-exporting .pc-eta-strip,
+    .capture-exporting .pc-eta-bg-sweep::before,
+    .capture-exporting .pc-eta-icon,
+    .capture-exporting .pc-eta-icon::after,
+    .capture-exporting .pc-eta-date-chip {
+      animation: none !important;
+    }
   </style>
 </head>
 <body class="portal-open">
@@ -10015,7 +10251,37 @@
     }
     const normalizeRecords = (l, isBOOverride) => {
       const isBO = (typeof isBOOverride === 'boolean') ? isBOOverride : (reportType === 'BO');
-      return (l||[]).map(r => enrichRecord(r, isBO));
+      const arr = (l || []).map(r => {
+        const er = enrichRecord(r, isBO);
+        er._rawPoName = String(r._rawPoName || er.poName || '').trim();
+        return er;
+      });
+      // Disambiguate duplicate BO names across SDBU by appending (Office ID) after the BO name
+      if (isBO && arr.length > 1) {
+        const nameCounts = {};
+        const nameIds = {};
+        for (let i = 0; i < arr.length; i++) {
+          const base = String(arr[i]._rawPoName || arr[i].poName || '').replace(/\s+\([^)]+\)$/, '').trim();
+          const key = base.toLowerCase().replace(/\s+/g, ' ');
+          if (!key) continue;
+          if (!nameIds[key]) nameIds[key] = new Set();
+          nameIds[key].add(String(arr[i].officeId || i).trim().toUpperCase());
+          nameCounts[key] = nameIds[key].size;
+        }
+        for (let i = 0; i < arr.length; i++) {
+          const r = arr[i];
+          const base = String(r._rawPoName || r.poName || '').replace(/\s+\([^)]+\)$/, '').trim();
+          const key = base.toLowerCase().replace(/\s+/g, ' ');
+          const oid = String(r.officeId || '').trim();
+          if (key && nameCounts[key] > 1 && oid) {
+            r._rawPoName = base;
+            r.poName = `${base} (${oid})`;
+            r._optLbl = `${r.poName} (${r._cat})`;
+            r._searchStr = `${r.poName} ${oid} ${r.division || ''} ${r.subDivision || ''} ${r._cat}`.toLowerCase();
+          }
+        }
+      }
+      return arr;
     };
     const bandColor = p => p < 25 ? '#7f1d1d' : (p < 50 ? '#ef4444' : (p < 75 ? '#b45309' : (p < 90 ? '#4ade80' : (p < 100 ? '#16a34a' : '#14532d'))));
     const badgeClass = p => p < 25 ? 'bg-dred' : (p < 50 ? 'bg-lred' : (p < 75 ? 'bg-byel' : 'bg-green'));
@@ -16467,7 +16733,7 @@
       };
     }
 
-    /* v80: Animated Anubandh Badge ETA Predictor (01.11.2026 -> 31.03.2027) with 5 Dynamic Speed-Based Themes */
+    /* v81: Compact Short Animated Prediction Date Strip (Only Predicted Date + Tab-Driven Animation) */
     function buildAnubandhEtaPredictorHtml(opts) {
       const o = opts || {};
       const CAMPAIGN_START = '2026-11-01';
@@ -16485,106 +16751,142 @@
       const totalDays   = Math.max(1, Math.round((endDt - startDt) / DAY_MS) + 1);
       const elapsedDays = Math.max(1, Math.min(totalDays, Math.round((todayDt - startDt) / DAY_MS) + 1));
       const daysLeft    = Math.max(0, Math.round((endDt - todayDt) / DAY_MS));
-      const todayPosPct = Math.max(2, Math.min(98, (elapsedDays / totalDays) * 100));
 
-      const progPct    = Math.max(0, Math.min(100, Number(o.progressPct || 0)));
-      const isAchieved = Boolean(o.isAchieved);
+      const progPct     = Math.max(0, Math.min(100, Number(o.progressPct || 0)));
+      const isAchieved  = Boolean(o.isAchieved);
       const speedPerDay = progPct / elapsedDays;
-      const reqSpeedPerDay = daysLeft > 0 ? Math.max(0, 100 - progPct) / daysLeft : (100 - progPct);
 
-      let themeCls = 'eta-idle', icon = '⏳', title = 'Kickoff Needed — Progress Not Yet Started';
-      let dateMain = 'Needs Kickoff', deltaTxt = `${daysLeft} days left till 31 Mar 2027`;
-      let etaPinPct = todayPosPct, etaPinLbl = 'Start', varianceVal = '0% Done', varianceSub = 'Immediate action required';
-      let subtitle = o.subtitle || 'Estimated achievement date calculated from campaign start (01 Nov 2026) progress speed';
+      let themeCls = 'eta-idle', icon = '⏳', tabLabel = 'Kickoff Needed';
+      let dateMain = 'Not Started', deltaTxt = `${daysLeft}d left`;
 
       if (isAchieved) {
         themeCls = 'eta-achieved';
         icon = '🏆';
-        title = '★ Anubandh Badge Achieved!';
+        tabLabel = '★ Achieved';
         dateMain = 'ACHIEVED ★';
-        deltaTxt = daysLeft > 0 ? `Completed ${daysLeft} days ahead of deadline` : 'Completed within drive window';
-        etaPinPct = todayPosPct;
-        etaPinLbl = '★ Achieved';
-        varianceVal = `${daysLeft}d Early`;
-        varianceSub = 'All mandatory targets met';
+        deltaTxt = daysLeft > 0 ? `${daysLeft}d early` : 'Within drive';
       } else if (speedPerDay > 0.0001) {
         const daysNeeded = Math.ceil(Math.max(0, 100 - progPct) / speedPerDay);
         const etaDt = new Date(todayDt.getTime() + daysNeeded * DAY_MS);
         const diffVsEnd = Math.round((endDt - etaDt) / DAY_MS);
         dateMain = fmtEtaDate(etaDt);
-        const etaDaysFromStart = Math.round((etaDt - startDt) / DAY_MS) + 1;
-        etaPinPct = Math.max(5, Math.min(95, (etaDaysFromStart / totalDays) * 100));
 
         if (diffVsEnd >= 15) {
           themeCls = 'eta-early';
           icon = '🚀';
-          title = 'Ahead of Schedule — High-Velocity Pace';
-          deltaTxt = `${diffVsEnd} days BEFORE 31 Mar 2027`;
-          etaPinLbl = `Est. ${fmtEtaDate(etaDt)}`;
-          varianceVal = `${diffVsEnd}d Early`;
-          varianceSub = 'Surpassing campaign timeline';
+          tabLabel = 'Ahead of Schedule';
+          deltaTxt = `${diffVsEnd}d early`;
         } else if (diffVsEnd >= 0) {
           themeCls = 'eta-ontrack';
           icon = '⚡';
-          title = 'On Track — Projected Within Drive Window';
-          deltaTxt = diffVsEnd === 0 ? 'Right on 31 Mar 2027 deadline' : `${diffVsEnd} days before 31 Mar 2027`;
-          etaPinLbl = `Est. ${fmtEtaDate(etaDt)}`;
-          varianceVal = diffVsEnd === 0 ? 'Exact Day' : `${diffVsEnd}d Buffer`;
-          varianceSub = 'Maintain steady daily momentum';
+          tabLabel = 'On Track';
+          deltaTxt = diffVsEnd === 0 ? 'On deadline' : `${diffVsEnd}d buffer`;
         } else {
-          const lateDays = Math.abs(diffVsEnd);
-          const mult = speedPerDay > 0 ? (reqSpeedPerDay / speedPerDay) : 0;
           themeCls = 'eta-delayed';
           icon = '🔥';
-          title = 'Acceleration Needed — Projected Past Deadline';
-          deltaTxt = `${lateDays} days AFTER 31 Mar 2027`;
-          etaPinPct = 96;
-          etaPinLbl = `+${lateDays}d Past End`;
-          varianceVal = `+${lateDays}d Late`;
-          varianceSub = mult > 1 ? `Needs ${mult.toFixed(1)}× faster pace` : 'Boost daily output immediately';
+          tabLabel = 'Delayed • Needs Boost';
+          deltaTxt = `+${Math.abs(diffVsEnd)}d past 31 Mar`;
         }
       }
 
-      const focusLbl = o.focusLabel || 'Key Focus';
-      const focusVal = o.focusVal || (isAchieved ? 'All Met ★' : `${(100 - progPct).toFixed(1)}% Left`);
-      const focusSub = o.focusSub || `Day ${elapsedDays} of ${totalDays} (${daysLeft}d left)`;
-
-      return `<div class="pc-eta-card ${themeCls}">
+      const tipTxt = `Predicted based on ${progPct.toFixed(1)}% progress in ${elapsedDays} days (${speedPerDay.toFixed(2)}%/day) from 01 Nov 2026 to 31 Mar 2027`;
+      return `<div class="pc-eta-strip ${themeCls}" title="${esc(tipTxt)}">
         <div class="pc-eta-bg-sweep" aria-hidden="true"></div>
-        <div class="pc-eta-top">
-          <div class="pc-eta-lead">
-            <div class="pc-eta-emblem">${icon}</div>
-            <div>
-              <div class="pc-eta-kicker">★ Anubandh Badge ETA Predictor • Drive: 01 Nov 2026 → 31 Mar 2027</div>
-              <div class="pc-eta-title">${esc(title)}</div>
-              <div class="pc-eta-sub">${esc(subtitle)}</div>
-            </div>
-          </div>
-          <div class="pc-eta-date-box">
-            <div class="pc-eta-date-lbl">Estimated Badge Date</div>
-            <div class="pc-eta-date-val">${esc(dateMain)}</div>
-            <div class="pc-eta-date-delta">${esc(deltaTxt)}</div>
-          </div>
+        <div class="pc-eta-left">
+          <span class="pc-eta-icon">${icon}</span>
+          <span class="pc-eta-lbl">Est. Anubandh Badge Date</span>
+          <span class="pc-eta-tab-pill">${esc(tabLabel)}</span>
         </div>
-        <div class="pc-eta-timeline-wrap">
-          <div class="pc-eta-track">
-            <div class="pc-eta-fill" style="width:${(isAchieved ? 100 : progPct).toFixed(1)}%;"></div>
-            <div class="pc-eta-pin pin-today" style="left:${todayPosPct.toFixed(1)}%;" title="Today: Day ${elapsedDays}/${totalDays}"></div>
-            <div class="pc-eta-pin pin-eta" style="left:${etaPinPct.toFixed(1)}%;" title="${esc(etaPinLbl)}"><span class="pc-eta-pin-tag">${esc(etaPinLbl)}</span></div>
+        <div class="pc-eta-right">
+          <div class="pc-eta-date-chip">
+            <span class="pc-eta-date-val">${esc(dateMain)}</span>
+            <span class="pc-eta-date-delta">(${esc(deltaTxt)})</span>
           </div>
-          <div class="pc-eta-axis">
-            <span>🚩 Start: 01 Nov 2026</span>
-            <span>📍 Today: Day ${elapsedDays}/${totalDays} (${progPct.toFixed(1)}% Progress)</span>
-            <span>🏁 Drive End: 31 Mar 2027 (${daysLeft}d left)</span>
-          </div>
-        </div>
-        <div class="pc-eta-metrics">
-          <div class="pc-eta-m-box"><div class="pc-eta-m-lbl">⚡ Current Speed</div><div class="pc-eta-m-val">${speedPerDay.toFixed(2)}% / day</div><div class="pc-eta-m-sub">${progPct.toFixed(1)}% in ${elapsedDays} days</div></div>
-          <div class="pc-eta-m-box"><div class="pc-eta-m-lbl">🎯 Required Pace</div><div class="pc-eta-m-val">${isAchieved ? '0.00% / day' : (reqSpeedPerDay.toFixed(2) + '% / day')}</div><div class="pc-eta-m-sub">${isAchieved ? 'Target complete' : `${(100 - progPct).toFixed(1)}% across ${daysLeft}d`}</div></div>
-          <div class="pc-eta-m-box"><div class="pc-eta-m-lbl">📅 Schedule Variance</div><div class="pc-eta-m-val">${esc(varianceVal)}</div><div class="pc-eta-m-sub">${esc(varianceSub)}</div></div>
-          <div class="pc-eta-m-box"><div class="pc-eta-m-lbl">🔍 ${esc(focusLbl)}</div><div class="pc-eta-m-val">${esc(focusVal)}</div><div class="pc-eta-m-sub">${esc(focusSub)}</div></div>
         </div>
       </div>`;
+    }
+
+    /* v81: SDBU 5-Pillar Architecture Helper (Matches Official Goal Setting BO-Level Poster) */
+    const SDBU_5_PILLARS = [
+      { id: 'p1', num: 1, title: 'POSB', connPill: '100 New Connections', targetConn: 100, icon: '🐷', keys: ['m1', 'm2'], mandKeys: ['m1'], note: 'At least 50 from TD (Des.)' },
+      { id: 'p2', num: 2, title: 'PLI & RPLI', connPill: '200 New Connections', targetConn: 200, icon: '🛡️', keys: ['m3', 'm4'], mandKeys: ['m3', 'm4'], note: '₹50,000 in each category' },
+      { id: 'p3', num: 3, title: 'PO Booking', connPill: '100 New Connections', targetConn: 100, icon: '📦', keys: ['m5'], mandKeys: ['m5'], note: '₹5,000 Booking Value' },
+      { id: 'p4', num: 4, title: 'IPPB GI & Prem.', connPill: '50 New Connections', targetConn: 50, icon: '🚘', keys: ['m6', 'm7'], mandKeys: ['m6', 'm7'], note: '25 GI + 25 Prem. Acc.' },
+      { id: 'p5', num: 5, title: 'Aadhaar, POSA & CELC', connPill: '50 New Connections', targetConn: 50, icon: '🆔', keys: ['m8'], mandKeys: ['m8'], note: '50 Enrolments / Tran.' }
+    ];
+
+    function buildSdbu5ColPosterHtml(recOrBucket, isBucket, boCountOpt) {
+      const boCnt = isBucket ? Math.max(1, Number(boCountOpt || recOrBucket.pos || 1)) : 1;
+      const fmtShortU = (v, s) => s.isRupee ? ('₹' + fmt(v)) : fmt(v);
+
+      return `<div class="sdbu-5p-poster-grid">${SDBU_5_PILLARS.map(pl => {
+        const subSegs = pl.keys.map(k => BO_SCHEMA.find(s => s.key === k)).filter(Boolean);
+        const mandSegs = pl.mandKeys.map(k => BO_SCHEMA.find(s => s.key === k)).filter(Boolean);
+
+        // Pillar connections & capped % across mandatory sub-segments
+        let plConnAch = 0, plConnTgt = 0, plCapSum = 0, plAllMet = true;
+        mandSegs.forEach(s => {
+          const tRaw = isBucket ? (recOrBucket[s.key + 'Tgt'] || (s.connections * s.perConn * boCnt)) : ((s.key === 'm1') ? 100 : (recOrBucket[s.key + 'Tgt'] || (s.connections * s.perConn)));
+          const aRaw = Number(recOrBucket[s.key + 'Ach'] || 0);
+          const aC = toBoConn(aRaw, s), tC = isBucket ? (s.connections * boCnt) : s.connections;
+          const pRaw = tRaw > 0 ? (aRaw / tRaw) * 100 : 0;
+          plConnAch += aC;
+          plConnTgt += tC;
+          plCapSum += Math.min(100, Math.max(0, pRaw)) * tC;
+          if (!(tRaw > 0 && aRaw >= tRaw)) plAllMet = false;
+        });
+        const plPct = plConnTgt > 0 ? (plCapSum / plConnTgt) : 0;
+
+        const subBlocksHtml = subSegs.map(s => {
+          const isDes = Boolean(s.isSubSegment);
+          const tRaw = isBucket
+            ? (recOrBucket[s.key + 'Tgt'] || (s.connections * s.perConn * boCnt))
+            : (s.key === 'm1' ? 100 : (s.key === 'm2' ? 50 : (recOrBucket[s.key + 'Tgt'] || (s.connections * s.perConn))));
+          const aRaw = Number(recOrBucket[s.key + 'Ach'] || 0);
+          const pendRaw = Math.max(0, tRaw - aRaw);
+          const pVal = pct(aRaw, tRaw);
+          const aC = toBoConn(aRaw, s), tC = isBucket ? (s.connections * boCnt) : s.connections;
+          const subLbl = s.key === 'm1' ? 'POSB Net' : (s.key === 'm2' ? 'TD Net' : (s.key === 'm3' ? 'PLI' : (s.key === 'm4' ? 'RPLI' : (s.key === 'm5' ? 'Booking Value' : (s.key === 'm6' ? 'IPPB GI' : (s.key === 'm7' ? 'IPPB Premium' : 'Aadhaar / CELC'))))));
+          const pendHtml = (pendRaw <= 0 && tRaw > 0)
+            ? `<span class="p-ok-txt">✓ Met ★</span>`
+            : `<span class="p-pend-txt">Pend: ${esc(fmtShortU(pendRaw, s))}</span>`;
+          return `<div class="sdbu-p-sub">
+            <div class="sdbu-p-sub-row">
+              <span class="sdbu-p-sub-lbl">${esc(subLbl)}${isDes ? ' <span class="sdbu-p-tag-des">Des.</span>' : ''}</span>
+              <span style="font-family:'Roboto',sans-serif;font-size:11px;font-weight:800;color:${bandColor(pVal)};">${pVal.toFixed(1)}%${pVal>=100?' ★':''}</span>
+            </div>
+            <div class="sdbu-p-val-big">
+              <span>${esc(fmtShortU(aRaw, s))}</span>
+              <span class="p-tgt-sm">/ ${esc(fmtShortU(tRaw, s))}</span>
+            </div>
+            <div class="glow-track sm"><div class="glow-fill ${glowBarClass(pVal)}" style="width:${Math.min(100, pVal).toFixed(1)}%;"></div></div>
+            <div class="sdbu-p-meta">
+              <span>${fmtConn(aC)}/${fmtConn(tC)}c${isDes ? ' (incl.)' : ''}</span>
+              ${pendHtml}
+            </div>
+          </div>`;
+        }).join('');
+
+        const connPillLbl = isBucket ? `${fmtConn(plConnTgt)} Conn. Tgt` : pl.connPill;
+        return `<div class="sdbu-p-card ${pl.id}${plAllMet ? ' p-met' : ''}">
+          <div class="sdbu-p-top-pill">${esc(connPillLbl)}</div>
+          <div class="sdbu-p-head">
+            <div class="sdbu-p-head-l">
+              <span class="sdbu-p-ico">${pl.icon}</span>
+              <div style="min-width:0;">
+                <div class="sdbu-p-kicker">Pillar ${pl.num}</div>
+                <div class="sdbu-p-title">${esc(pl.title)}</div>
+              </div>
+            </div>
+            <span class="sdbu-p-pct">${plPct.toFixed(0)}%${plAllMet ? ' ★' : ''}</span>
+          </div>
+          <div class="sdbu-p-body">${subBlocksHtml}</div>
+          <div class="sdbu-p-foot">
+            <span>${fmtConn(plConnAch)} / ${fmtConn(plConnTgt)}c</span>
+            <span>${plAllMet ? '★ Pillar Met' : esc(pl.note)}</span>
+          </div>
+        </div>`;
+      }).join('')}</div>`;
     }
 
     function buildOfficePerfCardHtml(rec, isBO, includeFooter) {
@@ -16593,9 +16895,10 @@
       const oCat = getOfficeCategory(rec.officeType);
       const isBpc = !isBO && isBpcOffice(rec);
       const met = isBpc ? 0 : mandSc.filter(s => isSegmentAchieved(rec, s.key)).length, isAnu = !isBpc && (met === mandSc.length);
+      const metPillars = isBO ? SDBU_5_PILLARS.filter(pl => pl.mandKeys.every(k => isSegmentAchieved(rec, k))).length : met;
       const totBoConn = isBO ? getBoTotalConnections(rec) : 0;
       const ovScore = isBO ? getBoWeightedOverallPct(rec, false) : getOfficeCappedAvgPct(rec, sc);
-      let tilesHtml = '';
+      let metricsSectionHtml = '';
 
       if (!isBO) {
         const m1T = rec.m1Tgt||0, m1A = rec.m1Ach||0, m1P = pct(m1A, m1T), m1Ok = m1P>=100;
@@ -16604,7 +16907,7 @@
         const m3A = rec.m3Ach||0, m4A = rec.m4Ach||0, m3Sh = m6A>0 ? (m3A/m6A)*100 : 0, m4Sh = m6A>0 ? (m4A/m6A)*100 : 0;
         const m5T = rec.m5Tgt||0, m5A = rec.m5Ach||0, m5P = pct(m5A, m5T), m5Ok = m5P>=100;
 
-        tilesHtml = `
+        metricsSectionHtml = `<div class="pc-metric-grid dbu-pc-3col">
           <div class="pc-metric-tile dbu-pc-pillar ${m1Ok?'pc-met':''}">
             <div class="dbu-pc-upper">
               <div class="pc-mt-top"><span class="pc-mt-name">📈 Total Revenue</span>${badge(m1P)}</div>
@@ -16640,80 +16943,35 @@
             <div class="dbu-pc-upper">
               <div class="pc-mt-top"><span class="pc-mt-name">🏦 POSB Net Addition</span>${badge(m5P)}</div>
               <div class="glow-track"><div class="glow-fill ${glowBarClass(m5P)}" style="width:${Math.min(100,m5P).toFixed(1)}%;"></div></div>
-              <div class="pc-mt-foot"><span>Ach: <strong>${fmt(m5A)} acc.</strong></span><span>Tgt: ${fmt(m5T)} acc.</span><span>Pend: ${fmt(Math.max(0,m5T-m5A))}</span></div>
+              <div class="pc-mt-foot"><span>Ach: <strong>${fmt(m5A)} acc.</strong></span><span>Tgt: ${fmt(m5T)}</span><span>Pend: ${fmt(Math.max(0,m5T-m5A))}</span></div>
             </div>
             <div class="dbu-pc-lower">
               <div class="dbu-comp-head"><span>★ Qualification Status</span><span class="dbu-comp-chip">${met}/${mandSc.length} Met</span></div>
               <div class="dbu-comp-note"><span>${isAnu ? 'All 3 Mandatory Targets Achieved ★' : `Pending: ${Math.max(0, mandSc.length - met)} mandatory segment(s)`}</span></div>
             </div>
-          </div>`;
-      } else {
-        const posb = sc[0], td = sc[1];
-        const pT = rec.m1Tgt || 100, pA = rec.m1Ach || 0, pPct = pct(pA, pT), pAC = toBoConn(pA, posb), pTC = toBoConn(pT, posb);
-        const tT = rec.m2Tgt || 50, tA = rec.m2Ach || 0, tPct = pct(tA, tT), tAC = toBoConn(tA, td), tTC = toBoConn(tT, td);
-        tilesHtml += `<div class="pc-metric-tile merged-posb-tile">
-          <div class="pc-inv-t-top">
-            <div class="pc-merged-pane">
-              <div class="pc-mt-top"><span class="pc-mt-name">${posb.icon} POSB Net (incl. TD)</span>${badge(pPct)}</div>
-              <span class="posb-mand-pill">Mandatory: 100c</span>
-              <div class="glow-track"><div class="glow-fill ${glowBarClass(pPct)}" style="width:${Math.min(100,pPct).toFixed(1)}%;"></div></div>
-              <div class="pc-mt-foot"><span>Ach: <strong>${fmtConn(pAC)} conn.</strong></span><span>Tgt: ${fmtConn(pTC)} conn.</span></div>
-            </div>
-            <div class="pc-merged-pane pc-merged-pane-right">
-              <div class="pc-mt-top"><span class="pc-mt-name">${td.icon} TD Net</span>${badge(tPct)}</div>
-              <span class="td-des-pill">Desirable: 50c</span>
-              <div class="glow-track"><div class="glow-fill ${glowBarClass(tPct)}" style="width:${Math.min(100,tPct).toFixed(1)}%;"></div></div>
-              <div class="pc-mt-foot"><span>Ach: <strong>${fmtConn(tAC)} conn.</strong></span><span>Des: ${fmtConn(tTC)} conn.</span></div>
-            </div>
-          </div>
-          <div class="pc-inv-t-bottom">
-            <span>Accounts Ach: <strong>${fmt(pA)}</strong> (<strong>${fmt(tA)}</strong> TD)</span>
-            <span>Pending: <strong>${fmt(Math.max(0, pT - pA))}</strong> acc.</span>
           </div>
         </div>`;
-
-        tilesHtml += sc.map(s => {
-          if (s.key === 'm1' || s.key === 'm2') return '';
-          const t = rec[s.key+'Tgt'] || 0, a = rec[s.key+'Ach'] || 0, p = pct(a, t);
-          const connInfo = ` (${fmtConn(toBoConn(a, s))}/${fmtConn(toBoConn(t, s))}c)`;
-          return `<div class="pc-metric-tile"><div class="pc-mt-top"><span class="pc-mt-name">${s.icon} ${esc(s.label)}</span>${badge(p)}</div><div class="glow-track"><div class="glow-fill ${glowBarClass(p)}" style="width:${Math.min(100,p).toFixed(1)}%;"></div></div><div class="pc-mt-foot"><span>Ach: <strong>${fmtVal(a,s)}</strong>${connInfo}</span><span>Pend: ${fmtVal(Math.max(0,t-a),s)}</span></div></div>`;
-        }).join('');
+      } else {
+        // SDBU: 5-Col Poster Pillar Layout (POSB+TD | PLI+RPLI | PO Booking | IPPB GI+Prem | Aadhaar/POSA/CELC)
+        metricsSectionHtml = buildSdbu5ColPosterHtml(rec, false, 1);
       }
 
       const mandBoxCls = `pc-count-box pc-box-highlight ${isAnu ? 'pc-box-achieved' : ''}`;
       const connBoxCls = `pc-count-box pc-box-highlight ${totBoConn >= BO_TOTAL_TARGET_CONNECTIONS ? 'pc-box-achieved' : ''}`;
 
-      // When rendered inside full Performance Report Card (includeFooter=true), include the complete 3-chart suite!
       const chartsBlock = includeFooter
         ? buildPerfCardChartsSuiteHtml({ isBO, isRegion: false, div: rec.division, sub: rec.subDivision, officeRec: rec, allowStreamSwitch: false }).html
         : '';
 
-      // Compute Single-Office Animated Anubandh Badge ETA Predictor (excluded for BPC)
-      let officeEtaHtml = '';
-      if (!isBpc) {
-        let weakestSeg = null, weakestPct = Infinity;
-        mandSc.forEach(s => {
-          const tV = (isBO && s.key === 'm1') ? 100 : (rec[s.key + 'Tgt'] || 0);
-          const sp = pct(rec[s.key + 'Ach'] || 0, tV);
-          if (sp < weakestPct) { weakestPct = sp; weakestSeg = s; }
-        });
-        officeEtaHtml = buildAnubandhEtaPredictorHtml({
-          progressPct: ovScore,
-          isAchieved: isAnu,
-          subtitle: isAnu
-            ? `${rec.poName} has met 100% in all ${mandSc.length} mandatory segments!`
-            : `Based on ${rec.poName}'s ${ovScore.toFixed(1)}% overall progress (${met}/${mandSc.length} mandatory segments achieved)`,
-          focusLabel: isAnu ? 'Badge Status' : 'Bottleneck Segment',
-          focusVal: isAnu ? '★ Qualified' : (weakestSeg ? `${weakestSeg.short} (${weakestPct.toFixed(1)}%)` : `${met}/${mandSc.length} Seg.`),
-          focusSub: isAnu ? `${mandSc.length}/${mandSc.length} segments at 100%` : `${mandSc.length - met} mandatory seg. remaining`
-        });
-      }
+      const officeEtaHtml = !isBpc
+        ? buildAnubandhEtaPredictorHtml({ progressPct: ovScore, isAchieved: isAnu })
+        : '';
 
       const pcOffUnitLbl = isBO ? rec.subDivision : (`DBU Team: ${rec.subDivision}`);
       const pcOffPillsHtml = isBpc
         ? `<div class="pc-count-box"><div class="pc-count-num">₹${fmt(rec.m1Ach||0)}</div><div class="pc-count-lbl">Total Rev.</div></div><div class="pc-count-box"><div class="pc-count-num">BPC</div><div class="pc-count-lbl">DBU Contrib.</div></div>`
-        : `<div class="pc-count-box" title="${isBO ? 'Weighted across all 7 mandatory segments by connection target (100/100/100/100/25/25/50 = 500c), each segment capped at max 100%' : 'Average across all 3 mandatory segments (each capped at max 100%)'}"><div class="pc-count-num">${ovScore.toFixed(1)}%</div><div class="pc-count-lbl">Overall %</div></div><div class="${mandBoxCls}"><div class="pc-count-num">${met} / ${mandSc.length}</div><div class="pc-count-lbl">Segments</div></div>${isBO?`<div class="${connBoxCls}"><div class="pc-count-num">${fmtConn(totBoConn)} / 500</div><div class="pc-count-lbl">Connections</div></div>`:''}`;
-      return `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • ${esc(oCat)} Executive Performance Report Card (${isBO?'SDBU':'DBU'})</div><div class="pc-banner-title">${esc(rec.poName)} ${formatOfficeTypeBadge(rec.officeType)} ${isAnu?'<span class="anubandh-seal">★ ANUBANDH</span>':(isBpc?'<span class="otype-tag otype-bpc" style="margin-left:6px;vertical-align:middle;">Excluded from Anubandh</span>':'')}</div><div class="pc-banner-sub">Office ID: ${esc(rec.officeId)} • ${esc(rec.division)} → ${esc(pcOffUnitLbl)} • ${dateStr}</div></div><div class="pc-office-pills">${pcOffPillsHtml}</div></div><div class="pc-body">${officeEtaHtml}<div class="pc-metric-grid ${!isBO?'dbu-pc-3col':''}">${tilesHtml}</div>${chartsBlock}</div>${includeFooter ? `<div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer • Campaign: 01.11.2026 – 31.03.2027</span><span>Generated: ${dateStr}</span></div>` : ''}`;
+        : `<div class="pc-count-box" title="${isBO ? 'Weighted across all 5 Pillars (7 mandatory sub-segments = 500c), each capped at max 100%' : 'Average across all 3 mandatory segments (each capped at max 100%)'}"><div class="pc-count-num">${ovScore.toFixed(1)}%</div><div class="pc-count-lbl">Overall %</div></div><div class="${mandBoxCls}" title="${isBO ? `${metPillars}/5 Pillars (${met}/7 mandatory sub-segments) achieved` : `${met}/${mandSc.length} mandatory segments achieved`}"><div class="pc-count-num">${isBO ? (metPillars + ' / 5') : (met + ' / ' + mandSc.length)}</div><div class="pc-count-lbl">${isBO ? 'Pillars' : 'Segments'}</div></div>${isBO?`<div class="${connBoxCls}"><div class="pc-count-num">${fmtConn(totBoConn)} / 500</div><div class="pc-count-lbl">Connections</div></div>`:''}`;
+      return `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • ${esc(oCat)} Executive Performance Report Card (${isBO?'SDBU • 5 Pillars':'DBU'})</div><div class="pc-banner-title">${esc(rec.poName)} ${formatOfficeTypeBadge(rec.officeType)} ${isAnu?'<span class="anubandh-seal">★ ANUBANDH</span>':(isBpc?'<span class="otype-tag otype-bpc" style="margin-left:6px;vertical-align:middle;">Excluded from Anubandh</span>':'')}</div><div class="pc-banner-sub">Office ID: ${esc(rec.officeId)} • ${esc(rec.division)} → ${esc(pcOffUnitLbl)} • ${dateStr}</div></div><div class="pc-office-pills">${pcOffPillsHtml}</div></div><div class="pc-body">${officeEtaHtml}${metricsSectionHtml}${chartsBlock}</div>${includeFooter ? `<div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer • Campaign: 01.11.2026 – 31.03.2027</span><span>Generated: ${dateStr}</span></div>` : ''}`;
     }
 
     function renderPerfCard() {
@@ -16780,7 +17038,7 @@
         <div class="pc-exec-tile"><div class="pc-exec-lbl">📅 Last 7 Working Days</div><div class="pc-exec-val">${esc(chartsObj.fmtM(chartsObj.grand7))}</div><div class="pc-exec-sub">${chartsObj.dodPct>=0?'▲ +':'▼ '}${chartsObj.dodPct.toFixed(1)}% vs Prev Day</div></div>
       </div>`;
 
-      const ringsHtml = `<div class="pc-rings-grid" style="${(showDbu && showSdbu) ? '' : 'grid-template-columns:1fr;'}">${showDbu ? `<div class="pc-ring-card">${buildMiniRingSVG(pS.anubandh,pS.anuPos,'#1B365D')}<div><div class="pc-ring-title">🏛️ ${oType ? oType+'s' : 'HOs / SOs'} Anubandh (DBU)</div><div class="pc-ho-so-split">${(!oType || oType==='HO') ? `<span class="pc-pill-ho">★ Anubandh HO: ${hoAnu}/${hoC}</span>` : ''}${(!oType || oType==='SO') ? `<span class="pc-pill-so">★ Anubandh SO: ${soAnu}/${soC}</span>` : ''}${bpcC>0 ? `<span class="otype-tag otype-bpc">+${bpcC} BPC (Excl. Anubandh)</span>` : ''}</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${pS.anubandh} / ${pS.anuPos}</span><span class="pc-pill-rem">Pending: ${Math.max(0,pS.anuPos-pS.anubandh)}</span></div></div></div>` : ''}${showSdbu ? `<div class="pc-ring-card bo-accent">${buildMiniRingSVG(bS.anubandh,bS.pos,'#0F766E')}<div><div class="pc-ring-title">🏘️ BOs Anubandh (All 7 Seg. • 500c)</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${bS.anubandh}</span><span class="pc-pill-rem">Pending: ${Math.max(0,bS.pos-bS.anubandh)}</span></div></div></div>` : ''}</div>`;
+      const ringsHtml = `<div class="pc-rings-grid" style="${(showDbu && showSdbu) ? '' : 'grid-template-columns:1fr;'}">${showDbu ? `<div class="pc-ring-card">${buildMiniRingSVG(pS.anubandh,pS.anuPos,'#1B365D')}<div><div class="pc-ring-title">🏛️ ${oType ? oType+'s' : 'HOs / SOs'} Anubandh (DBU)</div><div class="pc-ho-so-split">${(!oType || oType==='HO') ? `<span class="pc-pill-ho">★ Anubandh HO: ${hoAnu}/${hoC}</span>` : ''}${(!oType || oType==='SO') ? `<span class="pc-pill-so">★ Anubandh SO: ${soAnu}/${soC}</span>` : ''}${bpcC>0 ? `<span class="otype-tag otype-bpc">+${bpcC} BPC (Excl. Anubandh)</span>` : ''}</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${pS.anubandh} / ${pS.anuPos}</span><span class="pc-pill-rem">Pending: ${Math.max(0,pS.anuPos-pS.anubandh)}</span></div></div></div>` : ''}${showSdbu ? `<div class="pc-ring-card bo-accent">${buildMiniRingSVG(bS.anubandh,bS.pos,'#0F766E')}<div><div class="pc-ring-title">🏘️ BOs Anubandh (5 Pillars • 500c)</div><div class="pc-stat-pills"><span class="pc-pill-ok">★ Achieved: ${bS.anubandh}</span><span class="pc-pill-rem">Pending: ${Math.max(0,bS.pos-bS.anubandh)}</span></div></div></div>` : ''}</div>`;
 
       // Complete Segment-wise Summary Data Tables (Clean Separate DBU & SDBU Executive Cards with Proper Alignment)
       const fmtPcPctBar = (pVal) => {
@@ -16897,34 +17155,75 @@
       let sdbuSegCardHtml = '';
       if (showSdbu) {
         const sdbuPosbDate = fmtDateDDMMYYYY(getEffectiveSegmentDateISO('boPosb'));
-        const sdbuRows = BO_SCHEMA.map(s => {
-          const tV = bS[s.key + 'Tgt'] || 0, aV = bS[s.key + 'Ach'] || 0, pendV = Math.max(0, tV - aV), pcV = pct(aV, tV);
-          const aC = toBoConn(aV, s), tC = toBoConn(tV, s);
-          const isDes = Boolean(s.isSubSegment);
-          const lblClean = isDes ? 'TD Net Addition' : s.label;
-          const tagHtml = isDes
-            ? `<span class="pc-seg-tag tag-des">Desirable • of POSB (${s.connections}c)</span>`
-            : `<span class="pc-seg-tag tag-conn">${s.connections}c / BO</span>`;
-          const connHtml = isDes
-            ? `<div class="pc-conn-cell-wrap" title="Included inside POSB Connections — not double-counted"><span class="pc-conn-ach">${fmtConn(aC)}</span><span class="pc-conn-tgt">/ ${fmtConn(tC)}c (incl.)</span></div>`
-            : `<div class="pc-conn-cell-wrap"><span class="pc-conn-ach">${fmtConn(aC)}</span><span class="pc-conn-tgt">/ ${fmtConn(tC)}c</span></div>`;
-          return `<tr class="${isDes ? 'pc-sub-row pc-des-row' : ''}">
-            <td class="pc-seg-name-cell"><div class="pc-seg-name-wrap"><span class="pc-seg-ico">${s.icon}</span><span class="pc-seg-main-lbl">${esc(lblClean)}</span>${tagHtml}</div></td>
-            <td class="num"><span class="pc-val-tgt">${esc(fmtBoSegUnit(tV, s))}</span></td>
-            <td class="num"><span class="pc-val-ach">${esc(fmtBoSegUnit(aV, s))}</span></td>
-            <td class="num">${pendV <= 0 && tV > 0 ? '<span class="pc-val-done">✓ Done</span>' : `<span class="pc-val-pend">${esc(fmtBoSegUnit(pendV, s))}</span>`}</td>
-            <td class="num">${connHtml}</td>
-            <td class="num">${fmtPcPctBar(pcV)}</td>
-            <td class="center">${fmtPcOffPill(bS[s.key + 'Cnt'] || 0, bS.pos)}</td>
+        const sdbu5PosterHtml = buildSdbu5ColPosterHtml(bS, true, bS.pos);
+        const sdbuPillarColors = { p1:'#4338ca', p2:'#db2777', p3:'#0284c7', p4:'#ea580c', p5:'#059669' };
+        const sdbuRows = SDBU_5_PILLARS.map(pl => {
+          const plSegs = pl.keys.map(k => BO_SCHEMA.find(s => s.key === k)).filter(Boolean);
+          const mandSegs = pl.mandKeys.map(k => BO_SCHEMA.find(s => s.key === k)).filter(Boolean);
+          let pConnA = 0, pConnT = 0, pCapSum = 0;
+          mandSegs.forEach(s => {
+            const tV = bS[s.key + 'Tgt'] || 0, aV = bS[s.key + 'Ach'] || 0;
+            const tC = s.connections * bS.pos;
+            pConnA += toBoConn(aV, s);
+            pConnT += tC;
+            pCapSum += Math.min(100, Math.max(0, pct(aV, tV))) * tC;
+          });
+          const pWeightedPct = pConnT > 0 ? (pCapSum / pConnT) : 0;
+          const pMetBos = bos.filter(r => pl.mandKeys.every(k => isSegmentAchieved(r, k))).length;
+          const isSingle = plSegs.length === 1;
+
+          if (isSingle) {
+            const s = plSegs[0];
+            const tV = bS[s.key + 'Tgt'] || 0, aV = bS[s.key + 'Ach'] || 0, pendV = Math.max(0, tV - aV), pcV = pct(aV, tV);
+            const aC = toBoConn(aV, s), tC = toBoConn(tV, s);
+            return `<tr class="pc-pillar-grp-row pg-${pl.id}">
+              <td class="pc-seg-name-cell"><div class="pc-seg-name-wrap"><span class="pc-pillar-badge" style="background:${sdbuPillarColors[pl.id]};">Pillar ${pl.num}</span><span class="pc-seg-ico">${pl.icon}</span><span class="pc-seg-main-lbl">${esc(pl.title)}</span><span class="pc-seg-tag tag-conn">${pl.targetConn}c / BO</span></div></td>
+              <td class="num"><span class="pc-val-tgt">${esc(fmtBoSegUnit(tV, s))}</span></td>
+              <td class="num"><span class="pc-val-ach">${esc(fmtBoSegUnit(aV, s))}</span></td>
+              <td class="num">${pendV <= 0 && tV > 0 ? '<span class="pc-val-done">✓ Done</span>' : `<span class="pc-val-pend">${esc(fmtBoSegUnit(pendV, s))}</span>`}</td>
+              <td class="num"><div class="pc-conn-cell-wrap"><span class="pc-conn-ach">${fmtConn(aC)}</span><span class="pc-conn-tgt">/ ${fmtConn(tC)}c</span></div></td>
+              <td class="num">${fmtPcPctBar(pcV)}</td>
+              <td class="center">${fmtPcOffPill(pMetBos, bS.pos)}</td>
+            </tr>`;
+          }
+
+          const grpHdrRow = `<tr class="pc-pillar-grp-row pg-${pl.id}">
+            <td class="pc-seg-name-cell" colspan="4"><div class="pc-seg-name-wrap"><span class="pc-pillar-badge" style="background:${sdbuPillarColors[pl.id]};">Pillar ${pl.num}</span><span class="pc-seg-ico">${pl.icon}</span><span class="pc-seg-main-lbl">${esc(pl.title)}</span><span class="pc-seg-tag tag-conn">${pl.targetConn}c / BO • ${esc(pl.note)}</span></div></td>
+            <td class="num"><div class="pc-conn-cell-wrap"><span class="pc-conn-ach">${fmtConn(pConnA)}</span><span class="pc-conn-tgt">/ ${fmtConn(pConnT)}c</span></div></td>
+            <td class="num">${fmtPcPctBar(pWeightedPct)}</td>
+            <td class="center">${fmtPcOffPill(pMetBos, bS.pos)}</td>
           </tr>`;
+
+          const childRows = plSegs.map(s => {
+            const tV = bS[s.key + 'Tgt'] || 0, aV = bS[s.key + 'Ach'] || 0, pendV = Math.max(0, tV - aV), pcV = pct(aV, tV);
+            const aC = toBoConn(aV, s), tC = toBoConn(tV, s);
+            const isDes = Boolean(s.isSubSegment);
+            const lblClean = isDes ? 'TD Net Addition' : s.label;
+            const tagHtml = isDes
+              ? `<span class="pc-seg-tag tag-des">Desirable • of POSB (${s.connections}c)</span>`
+              : `<span class="pc-seg-tag tag-comp">${s.connections}c / BO</span>`;
+            const connHtml = isDes
+              ? `<div class="pc-conn-cell-wrap" title="Included inside POSB Connections — not double-counted"><span class="pc-conn-ach">${fmtConn(aC)}</span><span class="pc-conn-tgt">/ ${fmtConn(tC)}c (incl.)</span></div>`
+              : `<div class="pc-conn-cell-wrap"><span class="pc-conn-ach">${fmtConn(aC)}</span><span class="pc-conn-tgt">/ ${fmtConn(tC)}c</span></div>`;
+            return `<tr class="pc-sub-row ${isDes ? 'pc-des-row' : ''}">
+              <td class="pc-seg-name-cell"><div class="pc-seg-name-wrap"><span class="pc-seg-ico">${s.icon}</span><span class="pc-seg-main-lbl">${esc(lblClean)}</span>${tagHtml}</div></td>
+              <td class="num"><span class="pc-val-tgt">${esc(fmtBoSegUnit(tV, s))}</span></td>
+              <td class="num"><span class="pc-val-ach">${esc(fmtBoSegUnit(aV, s))}</span></td>
+              <td class="num">${pendV <= 0 && tV > 0 ? '<span class="pc-val-done">✓ Done</span>' : `<span class="pc-val-pend">${esc(fmtBoSegUnit(pendV, s))}</span>`}</td>
+              <td class="num">${connHtml}</td>
+              <td class="num">${fmtPcPctBar(pcV)}</td>
+              <td class="center">${fmtPcOffPill(bS[s.key + 'Cnt'] || 0, bS.pos)}</td>
+            </tr>`;
+          }).join('');
+          return grpHdrRow + childRows;
         }).join('');
 
-        sdbuSegCardHtml = `<div class="pc-seg-group-card pc-seg-sdbu">
+        sdbuSegCardHtml = `<div style="margin-bottom:10px;">${sdbu5PosterHtml}</div><div class="pc-seg-group-card pc-seg-sdbu">
           <div class="pc-seg-group-bar">
-            <span class="pc-seg-group-title">🏘️ SDBU — Branch Post Offices (All 7 Seg. Targeted Conn. = 500c)</span>
+            <span class="pc-seg-group-title">🏘️ SDBU — Branch Post Offices (5 Pillars • 500 Targeted Connections / BO)</span>
             <div class="pc-seg-group-chips">
               <span class="pc-seg-chip">${bS.pos} BOs</span>
-              <span class="pc-seg-chip chip-anu" title="Weighted across all 7 mandatory segments by connection target (100/100/100/100/25/25/50), each segment capped at max 100%">📊 Overall (Weighted): ${boWeightedPct.toFixed(1)}%</span>
+              <span class="pc-seg-chip chip-anu" title="Weighted across all 5 Pillars (500c target), each mandatory category capped at max 100%">📊 Overall (Weighted): ${boWeightedPct.toFixed(1)}%</span>
               <span class="pc-seg-chip chip-anu">★ Anubandh: ${bS.anubandh}/${bS.pos}</span>
               ${sdbuPosbDate ? `<span class="pc-seg-chip chip-posb">🏦 POSB / TD Up to ${esc(sdbuPosbDate)}</span>` : ''}
             </div>
@@ -16933,7 +17232,7 @@
             <table class="pc-seg-tbl">
               <thead>
                 <tr>
-                  <th style="width:28%;">Segment</th>
+                  <th style="width:28%;">Pillar / Category</th>
                   <th class="num" style="width:12%;">Target</th>
                   <th class="num" style="width:12%;">Achieved</th>
                   <th class="num" style="width:12%;">Pending</th>
@@ -16945,12 +17244,12 @@
               <tbody>${sdbuRows}</tbody>
               <tfoot>
                 <tr>
-                  <td style="font-family:Cambria,serif;">★ Total SDBU Connections &amp; Weighted Overall % (7 Mand. Seg., max 100%/seg)</td>
+                  <td style="font-family:Cambria,serif;">★ Total SDBU Connections &amp; Weighted Overall % (5 Pillars = 500c, max 100%/cat.)</td>
                   <td class="num">—</td>
                   <td class="num">—</td>
                   <td class="num">—</td>
                   <td class="num"><div class="pc-conn-cell-wrap"><span class="pc-conn-ach">${fmtConn(boTotConnAch)}</span><span class="pc-conn-tgt">/ ${fmtConn(boTotConnTgt)}c</span></div></td>
-                  <td class="num" title="Connection-weighted Overall % across all 7 mandatory segments (each capped at max 100%)">${fmtPcPctBar(boWeightedPct)}</td>
+                  <td class="num" title="Connection-weighted Overall % across all 5 Pillars (each mandatory category capped at max 100%)">${fmtPcPctBar(boWeightedPct)}</td>
                   <td class="center">${fmtPcOffPill(bS.anubandh || 0, bS.pos)}</td>
                 </tr>
               </tfoot>
@@ -17041,13 +17340,7 @@
       const titleTxt = isRegion ? 'Ajmer Region' : (sub || div);
       const scopeEtaHtml = buildAnubandhEtaPredictorHtml({
         progressPct: scopeProgPct,
-        isAchieved: scopeAllAnu,
-        subtitle: scopeAllAnu
-          ? `All ${fmt(totOff)} eligible offices under ${titleTxt} have achieved the ★ Anubandh Badge!`
-          : `${titleTxt} composite Anubandh pace: ${scopeProgPct.toFixed(1)}% • ${fmt(totAnu)}/${fmt(totOff)} offices qualified so far`,
-        focusLabel: scopeAllAnu ? 'Scope Status' : 'Slowest Segment',
-        focusVal: scopeWeakLbl,
-        focusSub: scopeWeakSub
+        isAchieved: scopeAllAnu
       });
 
       const subBannerTxt = isRegion ? `Office of the PMG, Southern Region, Ajmer • All 9 Divisions • ${dateStr}` : `${sub ? (div + ' • ') : ''}Southern Region, Ajmer • ${dateStr}`;
@@ -18086,7 +18379,7 @@
       }
     }
     function submitSnapshot() { const d=document.getElementById('snapDateInput').value; if (!d) return; google.script.run.withSuccessHandler(r => { closeModal('snapshotModal'); showStatus('Saved '+r.weekLabel,'success',3500); loadBothHistories(); }).saveWeekSnapshotByDate(adminPasscode, d); }
-    function openRecordModal(oid) { const r=oid?activeRecords.find(x=>x.officeId===oid):null, sc=getSchema(); document.getElementById('origOfficeId').value=r?r.officeId:''; document.getElementById('recOfficeId').value=r?r.officeId:''; document.getElementById('recPoName').value=r?r.poName:''; document.getElementById('recOfficeType').value=r?(getOfficeCategory(r.officeType)==='HO'?'HPO':(getOfficeCategory(r.officeType)==='BO'?'BPO':'SPO')):(reportType==='BO'?'BPO':'SPO'); document.getElementById('recDivision').value=(r&&DIV_SUBDIV_MAP[r.division])?r.division:Object.keys(DIV_SUBDIV_MAP)[0]; populateModalSubDivisions(r?r.subDivision:''); document.getElementById('dynamicSegmentInputs').innerHTML=sc.map(s=>{const defTgt=(reportType==='BO'&&(s.key==='m1'||s.key==='m2'))?(s.key==='m1'?100:50):(r?(r[s.key+'Tgt']||0):0);if(s.achOnly){return `<div class="form-section-title">${esc(s.label)} (Achievement Only)</div><input type="hidden" id="rec_${s.key}_tgt" value="0"><div class="form-field" style="grid-column:1/-1;"><label>Achieved</label><input type="number" step="0.01" id="rec_${s.key}_ach" value="${r?(r[s.key+'Ach']||0):0}"></div>`;}return `<div class="form-section-title">${esc(s.label)}${s.mandBadge?' ('+esc(s.mandBadge)+')':''}</div><div class="form-field"><label>Target</label><input type="number" step="0.01" id="rec_${s.key}_tgt" value="${defTgt}"></div><div class="form-field"><label>Achieved</label><input type="number" step="0.01" id="rec_${s.key}_ach" value="${r?(r[s.key+'Ach']||0):0}"></div>`;}).join(''); document.getElementById('recordModal').classList.add('open'); }
+    function openRecordModal(oid) { const r=oid?activeRecords.find(x=>x.officeId===oid):null, sc=getSchema(); document.getElementById('origOfficeId').value=r?r.officeId:''; document.getElementById('recOfficeId').value=r?r.officeId:''; document.getElementById('recPoName').value=r?(r._rawPoName||r.poName):''; document.getElementById('recOfficeType').value=r?(getOfficeCategory(r.officeType)==='HO'?'HPO':(getOfficeCategory(r.officeType)==='BO'?'BPO':'SPO')):(reportType==='BO'?'BPO':'SPO'); document.getElementById('recDivision').value=(r&&DIV_SUBDIV_MAP[r.division])?r.division:Object.keys(DIV_SUBDIV_MAP)[0]; populateModalSubDivisions(r?r.subDivision:''); document.getElementById('dynamicSegmentInputs').innerHTML=sc.map(s=>{const defTgt=(reportType==='BO'&&(s.key==='m1'||s.key==='m2'))?(s.key==='m1'?100:50):(r?(r[s.key+'Tgt']||0):0);if(s.achOnly){return `<div class="form-section-title">${esc(s.label)} (Achievement Only)</div><input type="hidden" id="rec_${s.key}_tgt" value="0"><div class="form-field" style="grid-column:1/-1;"><label>Achieved</label><input type="number" step="0.01" id="rec_${s.key}_ach" value="${r?(r[s.key+'Ach']||0):0}"></div>`;}return `<div class="form-section-title">${esc(s.label)}${s.mandBadge?' ('+esc(s.mandBadge)+')':''}</div><div class="form-field"><label>Target</label><input type="number" step="0.01" id="rec_${s.key}_tgt" value="${defTgt}"></div><div class="form-field"><label>Achieved</label><input type="number" step="0.01" id="rec_${s.key}_ach" value="${r?(r[s.key+'Ach']||0):0}"></div>`;}).join(''); document.getElementById('recordModal').classList.add('open'); }
     function saveRecord() { const wk=getActiveEditWeekKey(), sc=getSchema(), p={ originalOfficeId:document.getElementById('origOfficeId').value, officeId:document.getElementById('recOfficeId').value.trim(), poName:document.getElementById('recPoName').value.trim(), officeType:document.getElementById('recOfficeType').value, division:document.getElementById('recDivision').value, subDivision:document.getElementById('recSubDivision').value }; sc.forEach(s => { const tEl=document.getElementById(`rec_${s.key}_tgt`); p[s.key+'Tgt']=tEl?(parseFloat(tEl.value)||0):0; p[s.key+'Ach']=parseFloat(document.getElementById(`rec_${s.key}_ach`).value)||0; }); if (reportType!=='BO') { if (!(p.m6Ach>0) && ((p.m3Ach||0)+(p.m4Ach||0)>0)) p.m6Ach=(p.m3Ach||0)+(p.m4Ach||0); if (!(p.m1Ach>0) && ((p.m2Ach||0)+(p.m6Ach||0)>0)) p.m1Ach=(p.m2Ach||0)+(p.m6Ach||0); } google.script.run.withSuccessHandler(res => { closeModal('recordModal'); activeRecords=normalizeRecords(res.records); if (wk==='LIVE') { if (reportType==='BO') boLiveRecords=activeRecords; else poLiveRecords=activeRecords; } renderAll(); showStatus('Saved.','success',2500); }).saveRecord(adminPasscode, p, wk, reportType); }
     function deleteRec(id, nm) { if (!confirm(`Delete ${nm}?`)) return; google.script.run.withSuccessHandler(res => { activeRecords=normalizeRecords(res.records); if (getActiveEditWeekKey()==='LIVE') { if (reportType==='BO') boLiveRecords=activeRecords; else poLiveRecords=activeRecords; } renderAll(); showStatus('Deleted.','success',2500); }).deleteRecord(adminPasscode, id, getActiveEditWeekKey(), reportType); }
     /* ==================== FULL-SCREEN LIVE INTERACTIVE REPORT & CHART ENGINE (ANUBANDH + SAHASTRAVEER) ==================== */
