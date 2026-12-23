@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v81-SDBU-5ColPoster-ShortAnimatedETA-DupBoIdDisambig -->
+  <!-- v82-SubDivTrendFix-A4PortraitPrint-WhatsAppCrispAutoFitScreenshots -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8613,6 +8613,96 @@
     .capture-exporting .pc-eta-date-chip {
       animation: none !important;
     }
+    /* ============================================================================
+       v82: WHATSAPP-CRISP SCREENSHOT-ONLY COMPACT & SIDE-BY-SIDE AUTO-FIT STYLES
+       (Applies ONLY to hidden off-screen screenshot clones — live UI untouched!)
+       ============================================================================ */
+    .wa-tiled-grid {
+      display: grid !important;
+      gap: 10px !important;
+      align-items: start !important;
+      width: 100% !important;
+      padding: 6px !important;
+      box-sizing: border-box !important;
+    }
+    .wa-tiled-pane {
+      min-width: 0 !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-radius: 8px !important;
+      overflow: hidden !important;
+      background: #ffffff !important;
+    }
+    .wa-tiled-pane table {
+      width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      font-size: 13px !important;
+    }
+    .wa-tiled-pane th, .wa-tiled-pane td {
+      padding: 4.5px 6px !important;
+      font-size: 13px !important;
+      line-height: 1.24 !important;
+    }
+    .wa-tiled-pane thead th {
+      font-size: 12.5px !important;
+      padding: 5.5px 6px !important;
+    }
+    .wa-tiled-pane .drill-link, .wa-tiled-pane .po-link {
+      font-size: 13px !important;
+      padding: 1px 3px !important;
+      gap: 4px !important;
+    }
+    .wa-tiled-pane .badge, .wa-tiled-pane .pc-rm-chip {
+      font-size: 11.5px !important;
+    }
+    .wa-tiled-pane .sv-num-link {
+      font-size: 13px !important;
+      padding: 2px 6px !important;
+    }
+
+    /* Compact Screenshot Density for Wide Tall Tables (Saves ~35% Height for WhatsApp Clarity) */
+    .wa-compact-capture table {
+      font-size: 13.5px !important;
+    }
+    .wa-compact-capture th, .wa-compact-capture td {
+      padding: 4.5px 6.5px !important;
+      line-height: 1.22 !important;
+    }
+    .wa-compact-capture thead th {
+      font-size: 13px !important;
+      padding: 6px 6.5px !important;
+    }
+    .wa-compact-capture .drill-link, .wa-compact-capture .po-link {
+      font-size: 13.5px !important;
+      padding: 1px 4px !important;
+    }
+    .wa-compact-capture #tablePulse tbody td {
+      height: 66px !important;
+      padding: 4px 8px !important;
+    }
+    .wa-compact-capture .report-bar {
+      padding: 7px 12px !important;
+    }
+    .wa-compact-capture .slab-group-head {
+      padding: 6px 11px !important;
+      font-size: 14.5px !important;
+    }
+
+    /* Compact WhatsApp HD Poster Mode for Performance Card PNG Capture */
+    .wa-pc-compact .pc-banner { padding: 11px 16px !important; gap: 10px !important; }
+    .wa-pc-compact .pc-banner-title { font-size: 20px !important; }
+    .wa-pc-compact .pc-body { padding: 11px 13px !important; gap: 10px !important; }
+    .wa-pc-compact .pc-eta-strip { padding: 6px 12px !important; }
+    .wa-pc-compact .pc-exec-tile { padding: 7px 9px !important; }
+    .wa-pc-compact .pc-exec-val { font-size: 16.5px !important; }
+    .wa-pc-compact .pc-ring-card { padding: 8px 11px !important; }
+    .wa-pc-compact .sdbu-p-body { padding: 7px 8px !important; gap: 5px !important; }
+    .wa-pc-compact .pc-seg-group-bar { padding: 6px 11px !important; }
+    .wa-pc-compact table.pc-seg-tbl th, .wa-pc-compact table.pc-seg-tbl td { padding: 5.5px 8px !important; font-size: 12.8px !important; }
+    .wa-pc-compact .pc-chart-box { padding: 8px 10px !important; }
+    .wa-pc-compact .pc-spot-box { padding: 8px 10px !important; gap: 5px !important; }
+    .wa-pc-compact .pc-card-footer { padding: 6px 12px !important; }
+
   </style>
 </head>
 <body class="portal-open">
@@ -11530,6 +11620,8 @@
       mainLineMode = 'weekly';
       if (document.getElementById('btnLineModeWeekly')) { document.getElementById('btnLineModeWeekly').classList.add('active'); document.getElementById('btnLineModeMonthly').classList.remove('active'); }
 
+      pcChartStream = (reportType === 'BO') ? 'BO' : 'HOSO';
+      pcDailyMetric = (reportType === 'BO') ? 'boConn' : 'totRev';
       const pcDiv = document.getElementById('pcDivision');
       if (pcDiv && pcDiv.options.length) {
         pcDiv.selectedIndex = 0;
@@ -11558,6 +11650,8 @@
     function onToggleChange() {
       const isBO = document.getElementById('reportToggle').checked;
       reportType = isBO ? 'BO' : 'HOSO';
+      pcChartStream = isBO ? 'BO' : 'HOSO';
+      pcDailyMetric = isBO ? 'boConn' : 'totRev';
       document.body.classList.toggle('bo-theme', isBO);
       document.getElementById('cardBtnHOSO').classList.toggle('active-po', !isBO);
       document.getElementById('cardBtnBO').classList.toggle('active-bo', isBO);
@@ -13749,7 +13843,7 @@
       if (typeof html2canvas==='undefined') return alert('Screenshot library loading...');
       const targetEl = document.getElementById('segMonitorCaptureArea');
       const btn = document.getElementById('btnSegMonSnap'), orig = btn.innerHTML; btn.disabled=true; btn.innerHTML = IC_SPIN_SVG;
-      try { const canvas = await captureElementFullCanvas(targetEl, { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' }); downloadCanvasPng(canvas, `Segment_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`); showStatus('Segment Monitor HD Screenshot saved!', 'success', 3000); } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
+      try { const canvas = await captureElementFullCanvas(targetEl, { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' }); const waP = downloadWaSafePng(canvas, `Segment_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`); showStatus(waP > 1 ? `Segment Monitor saved in ${waP} WhatsApp-Crisp HD parts!` : 'Segment Monitor WhatsApp-Crisp HD Screenshot saved!', 'success', 3200); } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
       btn.disabled=false; btn.innerHTML = orig;
     }
     function downloadSegMonitorExcel() { getSchema().forEach(s => tableRowLimits['seg_'+s.key] = 99999); setAllSegsCollapsed(false); const c = document.getElementById('segMonitorSections').innerHTML, htmlDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;margin-bottom:14px;}th{background:${reportType==='BO'?'#1e3a8a':'#7f1d1d'};color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}.slab-group-head{font-weight:bold;font-size:13pt;background:#fef3c7;padding:6px;margin-top:10px;}</style></head><body><h2>Segment-wise Monitor — ${esc(currentScopeText)}</h2><p>Period: ${esc(currentPeriodText)}</p>${c}</body></html>`; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff'+htmlDoc], { type:'application/vnd.ms-excel;charset=utf-8;' })); a.download = `Segment_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.xls`; a.click(); }
@@ -13758,7 +13852,7 @@
     async function captureBoMonitorPNG() {
       if (typeof html2canvas==='undefined') return alert('Screenshot library loading...');
       const btn = document.getElementById('btnBoMonSnap'), orig = btn.innerHTML; btn.disabled=true; btn.innerHTML = IC_SPIN_SVG;
-      try { const canvas = await captureElementFullCanvas(document.getElementById('boMonitorCaptureArea'), { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' }); downloadCanvasPng(canvas, `BO_Slab_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`); showStatus('Slab Monitor HD Screenshot saved!', 'success', 3000); } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
+      try { const canvas = await captureElementFullCanvas(document.getElementById('boMonitorCaptureArea'), { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' }); const waP = downloadWaSafePng(canvas, `BO_Slab_Monitor_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`); showStatus(waP > 1 ? `Slab Monitor saved in ${waP} WhatsApp-Crisp HD parts!` : 'Slab Monitor WhatsApp-Crisp HD Screenshot saved!', 'success', 3200); } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
       btn.disabled=false; btn.innerHTML = orig;
     }
     function getRegionLeaderboardRecords() {
@@ -13785,17 +13879,18 @@
 
     let lbOffShowLimit = 100;
 
+    /* v82: WhatsApp-Crisp Side-by-Side Multi-Column Leaderboard Poster (Screenshot-Only) */
     async function captureLeaderboardPNG(kind, btnId) {
-      if (typeof html2canvas==='undefined') return alert('Screenshot library loading...');
+      if (typeof html2canvas === 'undefined') return alert('Screenshot library loading...');
       const isBO = (reportType === 'BO');
       const map = {
-        both: { el: document.getElementById('lbCaptureBoth'), prefix: 'Performance_Leaderboards_All3', label: 'All 3 Leaderboards' },
-        div:  { el: document.getElementById('lbCaptureDiv'),  prefix: 'Division_Leaderboard', label: 'Division Leaderboard' },
-        sub:  { el: document.getElementById('lbCaptureSub'),  prefix: isBO ? 'SubDivision_Leaderboard' : 'DBU_Leaderboard', label: isBO ? 'Sub-Division Leaderboard' : 'DBU Team Leaderboard' },
-        off:  { el: document.getElementById('lbCaptureOff'),  prefix: isBO ? 'BO_Leaderboard' : 'PO_Leaderboard', label: isBO ? 'BO-wise Leaderboard' : 'PO-wise Leaderboard' }
+        both: { prefix: 'Performance_Leaderboards_All3', label: 'All 3 Leaderboards', title: 'Performance Leaderboards' },
+        div:  { listId: 'divLeaderboardList', title: 'Division-wise Leaderboard', prefix: 'Division_Leaderboard', label: 'Division Leaderboard' },
+        sub:  { listId: 'subLeaderboardList', title: isBO ? 'Sub-Division-wise Leaderboard' : 'DBU Team-wise Leaderboard', prefix: isBO ? 'SubDivision_Leaderboard' : 'DBU_Leaderboard', label: isBO ? 'Sub-Division Leaderboard' : 'DBU Team Leaderboard' },
+        off:  { listId: 'offLeaderboardList', title: isBO ? 'BO-wise Leaderboard' : 'PO-wise Leaderboard', prefix: isBO ? 'BO_Leaderboard' : 'PO_Leaderboard', label: isBO ? 'BO-wise Leaderboard' : 'PO-wise Leaderboard' }
       };
       const cfg = map[kind];
-      if (!cfg || !cfg.el) return;
+      if (!cfg) return;
       const dualWrap = document.getElementById('lbDualWrap');
       if (dualWrap && dualWrap.classList.contains('hidden')) {
         dualWrap.classList.remove('hidden');
@@ -13804,14 +13899,138 @@
       }
       const btn = btnId ? document.getElementById(btnId) : null, orig = btn ? btn.innerHTML : '';
       if (btn) { btn.disabled = true; btn.innerHTML = IC_SPIN_SVG; }
+
+      const extractLbRows = (listId) => {
+        const el = document.getElementById(listId);
+        if (!el) return [];
+        return [...el.querySelectorAll('.lb-row')].map(r => ({
+          rank: (r.querySelector('.lb-rank-badge')?.childNodes[0]?.textContent || '').trim(),
+          rankOf: (r.querySelector('.lb-rk-of')?.textContent || '').trim(),
+          rankCls: r.querySelector('.lb-rank-badge')?.className || 'lb-rank-badge',
+          name: (r.querySelector('.lb-name')?.textContent || '').trim(),
+          meta: (r.querySelector('.lb-meta')?.textContent || '').trim(),
+          scoreHtml: r.querySelector('.lb-score-cell')?.innerHTML || '',
+          pinned: r.classList.contains('lb-pinned-row')
+        }));
+      };
+
+      const renderCompactGrid = (items, cols, maxFull, topCap, botCap) => {
+        if (!items.length) return '<div style="padding:12px;text-align:center;color:#64748b;font-size:12px;font-weight:700;">No entries in current scope</div>';
+        let list = items;
+        if (items.length > maxFull) {
+          list = [
+            ...items.slice(0, topCap),
+            { _gap: `Showing Top ${topCap} & Bottom ${botCap} of ${fmt(items.length)} (Filter by Division / Sub-Division for full crisp list)` },
+            ...items.slice(-botCap)
+          ];
+        }
+        return `<div style="display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:6px;">` + list.map(it => {
+          if (it._gap) {
+            return `<div style="grid-column:1/-1;text-align:center;padding:5px 10px;border-radius:6px;background:#fef3c7;border:1.5px dashed #d97706;color:#78350f;font-family:'Roboto',sans-serif;font-size:11.5px;font-weight:800;">⋯ ${esc(it._gap)} ⋯</div>`;
+          }
+          const bg = it.pinned ? '#fffbeb' : '#ffffff';
+          const bd = it.pinned ? '1.5px solid #d97706' : '1px solid #cbd5e1';
+          const rkStyle = it.rankCls.includes('r1')
+            ? 'background:#eab308;color:#451a03;'
+            : (it.rankCls.includes('r2')
+                ? 'background:#cbd5e1;color:#0f172a;'
+                : (it.rankCls.includes('r3')
+                    ? 'background:#ea580c;color:#ffffff;'
+                    : (isBO ? 'background:#1e3a8a;color:#ffffff;' : 'background:#991b1b;color:#fef9c3;')));
+          return `<div style="display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:7px;background:${bg};border:${bd};min-width:0;box-sizing:border-box;">
+            <span style="${rkStyle}min-width:34px;padding:2.5px 4px;border-radius:5px;text-align:center;font-family:'Roboto',sans-serif;font-size:11px;font-weight:900;flex-shrink:0;line-height:1.15;">${esc(it.rank)}</span>
+            <div style="min-width:0;flex:1;">
+              <div style="font-family:Cambria,Georgia,serif;font-size:12.2px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;">${esc(it.name)}</div>
+              <div style="font-family:'Roboto',sans-serif;font-size:9.8px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;">${esc(it.meta)}</div>
+            </div>
+            <div style="flex-shrink:0;font-family:'Roboto',sans-serif;font-size:11.5px;font-weight:900;">${it.scoreHtml}</div>
+          </div>`;
+        }).join('') + `</div>`;
+      };
+
+      const host = document.createElement('div');
+      host.setAttribute('data-capture-host', '1');
+      host.style.cssText = 'position:absolute;left:0;top:0;z-index:-999;pointer-events:none;overflow:visible;';
+      const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      const hdrBg = isBO ? 'linear-gradient(135deg,#0f172a,#1e3a8a 60%,#1d4ed8)' : 'linear-gradient(135deg,#5c0f0f,#991b1b 60%,#b91c1c)';
+      const metricPillEl = document.querySelector('#leaderboardPills .pill-chip.active');
+      const metricLbl = metricPillEl ? metricPillEl.textContent.trim() : 'Overall %';
+
       try {
-        const canvas = await captureElementFullCanvas(cfg.el, { backgroundColor: isDarkMode() ? '#0f172a' : '#fffdf9' });
-        downloadCanvasPng(canvas, `${cfg.prefix}_${reportType==='BO'?'SDBU':'DBU'}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
-        showStatus(`${cfg.label} HD Snapshot saved!`, 'success', 3000);
-      } catch(e) {
+        let posterW = 1360, bodyHtml = '';
+        if (kind === 'both') {
+          const divs = extractLbRows('divLeaderboardList');
+          const subs = extractLbRows('subLeaderboardList');
+          const offs = extractLbRows('offLeaderboardList');
+          const subCols = subs.length <= 12 ? 2 : 3;
+          const offCols = offs.length <= 15 ? 3 : (offs.length <= 60 ? 4 : 5);
+          posterW = 1520;
+          bodyHtml = `
+            <div style="display:grid;grid-template-columns:1fr 1.65fr;gap:10px;margin-bottom:10px;">
+              <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-top:3.5px solid #d97706;border-radius:10px;padding:9px;">
+                <div style="font-family:Cambria,serif;font-size:14px;font-weight:800;color:#0f172a;margin-bottom:6px;">🏛️ Division-wise (${divs.length})</div>
+                ${renderCompactGrid(divs, 2, 40, 25, 10)}
+              </div>
+              <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-top:3.5px solid #1e3a8a;border-radius:10px;padding:9px;">
+                <div style="font-family:Cambria,serif;font-size:14px;font-weight:800;color:#0f172a;margin-bottom:6px;">${isBO ? '📍 Sub-Division-wise' : '🏢 DBU Team-wise'} (${subs.length})</div>
+                ${renderCompactGrid(subs, subCols, 90, 45, 15)}
+              </div>
+            </div>
+            <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-top:3.5px solid #059669;border-radius:10px;padding:9px;">
+              <div style="font-family:Cambria,serif;font-size:14px;font-weight:800;color:#0f172a;margin-bottom:6px;">${isBO ? '🏘️ BO-wise' : '📮 PO-wise'} (${offs.length})</div>
+              ${renderCompactGrid(offs, offCols, 150, 80, 20)}
+            </div>`;
+        } else {
+          const items = extractLbRows(cfg.listId);
+          const cols = items.length <= 10 ? 2 : (items.length <= 24 ? 3 : (items.length <= 64 ? 4 : 5));
+          posterW = cols <= 2 ? 1020 : (cols === 3 ? 1280 : (cols === 4 ? 1480 : 1640));
+          bodyHtml = renderCompactGrid(items, cols, 220, 110, 30);
+        }
+
+        const poster = document.createElement('div');
+        poster.className = 'capture-exporting';
+        poster.style.cssText = `width:${posterW}px;background:#fffdf9;border:2px solid #d97706;border-radius:12px;overflow:hidden;font-family:Cambria,Georgia,serif;color:#0f172a;`;
+        poster.innerHTML = `
+          <div style="background:${hdrBg};color:#fff;padding:11px 16px;border-bottom:3px solid #fbbf24;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:#fde68a;text-transform:uppercase;letter-spacing:0.4px;">India Post • Southern Region, Ajmer • ${isBO ? 'SDBU (BOs)' : 'DBU (HOs / SOs)'} • Metric: ${esc(metricLbl)}</div>
+              <div style="font-size:18.5px;font-weight:800;line-height:1.2;margin-top:2px;">🏆 ${esc(cfg.title)} — ${esc(currentScopeText)}</div>
+            </div>
+            <div style="text-align:right;font-family:'Roboto',sans-serif;font-size:11.5px;color:#fef9c3;font-weight:700;white-space:nowrap;">
+              <div>${esc(currentPeriodText)}</div>
+              <div>${dateStr}</div>
+            </div>
+          </div>
+          <div style="padding:11px 13px;">${bodyHtml}</div>
+          <div style="background:#f1f5f9;border-top:1px solid #cbd5e1;padding:6px 14px;display:flex;justify-content:space-between;font-family:'Roboto',sans-serif;font-size:10.5px;font-weight:700;color:#475569;">
+            <span>Office of the PMG, Southern Region, Ajmer • Campaign: 01.11.2026 – 31.03.2027</span>
+            <span>WhatsApp-Crisp Compact Leaderboard Export</span>
+          </div>`;
+        host.appendChild(poster);
+        document.body.appendChild(host);
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const pH = Math.ceil(poster.scrollHeight);
+        const canvas = await html2canvas(poster, {
+          scale: 2, backgroundColor: '#fffdf9', useCORS: true, logging: false,
+          width: posterW, height: pH, windowWidth: posterW + 60, windowHeight: pH + 60, x: 0, y: 0, scrollX: 0, scrollY: 0,
+          onclone: (clonedDoc) => {
+            clonedDoc.body.style.margin = '0'; clonedDoc.body.style.padding = '0'; clonedDoc.body.style.background = '#fffdf9';
+            const cHost = clonedDoc.querySelector('[data-capture-host="1"]');
+            if (cHost) {
+              Array.from(clonedDoc.body.children).forEach(ch => { if (ch !== cHost) ch.style.display = 'none'; });
+              cHost.style.zIndex = '99999'; cHost.style.position = 'relative';
+            }
+          }
+        });
+        const fnBase = `${cfg.prefix}_${isBO ? 'SDBU' : 'DBU'}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g, '_')}.png`;
+        const parts = downloadWaSafePng(canvas, fnBase, { maxRatio: 2.35 });
+        showStatus(parts > 1 ? `${cfg.label} saved in ${parts} WhatsApp-Crisp HD parts!` : `${cfg.label} WhatsApp-Crisp Snapshot saved!`, 'success', 3200);
+      } catch (e) {
         showStatus('Snapshot failed: ' + e.message, 'error');
+      } finally {
+        host.remove();
+        if (btn) { btn.disabled = false; btn.innerHTML = orig; }
       }
-      if (btn) { btn.disabled = false; btn.innerHTML = orig; }
     }
 
     async function captureReportPNG(reportKind, btnId) {
@@ -13887,10 +14106,12 @@
         const canvas = await captureElementFullCanvas(targetEl, { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' });
         const prefix = (reportKind === 'boprogress' && reportType !== 'BO') ? 'DBU_Office_Progress' : cfg.prefix;
         const connDateSuffix = (reportKind === 'conn' && lastConnMovementState && lastConnMovementState.deltaCtx && lastConnMovementState.deltaCtx.curDateISO) ? `_${lastConnMovementState.deltaCtx.curDateISO}` : '';
-        downloadCanvasPng(canvas, `${prefix}${connDateSuffix}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
-        showStatus(restoreLim && restoreLim.capped
-          ? `${cfg.label} Screenshot saved (first ${PNG_MAX_AUTO_ROWS} rows — filter by Division/Sub-Division or use Excel/PDF for all ${fmt(currentFilteredData.length)} rows).`
-          : `${cfg.label} Complete HD Screenshot saved!`, 'success', 3500);
+        const waParts = downloadWaSafePng(canvas, `${prefix}${connDateSuffix}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
+        showStatus(waParts > 1
+          ? `${cfg.label} saved in ${waParts} WhatsApp-Crisp HD parts so text stays sharp when shared!`
+          : (restoreLim && restoreLim.capped
+              ? `${cfg.label} Screenshot saved (first ${PNG_MAX_AUTO_ROWS} rows — filter by Division/Sub-Division or use Excel/PDF for all ${fmt(currentFilteredData.length)} rows).`
+              : `${cfg.label} WhatsApp-Crisp HD Screenshot saved!`), 'success', 3600);
       } catch(e) { showStatus('Screenshot failed: '+e.message,'error'); }
       if (restoreLim) {
         tableRowLimits[restoreLim.key] = restoreLim.prev;
@@ -14748,8 +14969,8 @@
       const isBoSchema = (sc === BO_SCHEMA);
       const dN = divFilter ? normDiv(divFilter) : '', sN = subFilter ? normSub(subFilter) : '';
       (buckets || []).forEach(b => {
-        if (dN && normDiv(b.division) !== dN) return;
-        if (sN && normSub(b.subDivision) !== sN) return;
+        if (dN && normDiv(b.division) !== dN && normDiv(canonicalDiv(b.division)) !== dN) return;
+        if (sN && normSub(b.subDivision) !== sN && normSub(canonicalSub(b.division, b.subDivision)) !== sN) return;
         a.pos += b.pos || 0;
         a.anuPos += (typeof b.anuPos === 'number') ? b.anuPos : (b.pos || 0);
         a.anubandh += b.anubandh || 0;
@@ -15204,8 +15425,8 @@
       const expandFull = meta.count <= 120;
       try {
         const canvas = await captureElementFullCanvas(modalBox, { expandVertical: expandFull, backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff' });
-        downloadCanvasPng(canvas, `${meta.filePrefix}.png`);
-        showStatus(expandFull ? '100% Achievers HD Screenshot saved!' : 'Screenshot of visible rows saved (all columns included; use Excel for all ' + meta.count + ' offices).', 'success', 3500);
+        const waP = downloadWaSafePng(canvas, `${meta.filePrefix}.png`);
+        showStatus(waP > 1 ? `100% Achievers saved in ${waP} WhatsApp-Crisp HD parts!` : (expandFull ? '100% Achievers WhatsApp-Crisp HD Screenshot saved!' : 'Screenshot of visible rows saved (use Excel for all ' + meta.count + ' offices).'), 'success', 3500);
       } catch(e) {
         showStatus('Screenshot failed: ' + e.message, 'error');
       }
@@ -16646,21 +16867,52 @@
         );
         const liveB = sumStats(liveList, false, sc);
 
+        const mandScPc = getMandatorySchema(sc);
+        const liveSumAchPc = mandScPc.reduce((acc, s) => acc + Number(liveB[s.key + 'Ach'] || 0), 0);
         if (sumHist.length) {
-          let prevCum = null;
+          let prevCum = null, lastCumAgg = null;
           weekPts = sumHist.map(w => {
             const cumAgg = aggregateSummaryBuckets(w.buckets, divArg, subArg, sc);
             const stdAgg = (Array.isArray(w.standaloneBuckets) && w.standaloneBuckets.length)
               ? aggregateSummaryBuckets(w.standaloneBuckets, divArg, subArg, sc)
               : computeStandaloneDiffBucket(cumAgg, prevCum, sc);
             prevCum = cumAgg;
+            lastCumAgg = cumAgg;
             return makeBucketPt(w.weekLabel || formatWeekDisplayLabel(w.weekKey, w.weekLabel), pcPerWk ? stdAgg : cumAgg);
           });
+          if (lastCumAgg) {
+            const lastSumAchPc = mandScPc.reduce((acc, s) => acc + Number(lastCumAgg[s.key + 'Ach'] || 0), 0);
+            if (Math.abs(liveSumAchPc - lastSumAchPc) > 0.5) {
+              const liveUseB = pcPerWk ? computeStandaloneDiffBucket(liveB, lastCumAgg, sc) : liveB;
+              weekPts.push(makeBucketPt(pcPerWk ? 'This Week (Live)' : 'Current Live', liveUseB));
+            }
+          }
+          if (weekPts.every(p => !(Number(p.val || 0) > 0)) && liveSumAchPc > 0) {
+            weekPts = [makeBucketPt('Current Live', liveB)];
+          }
         } else {
           weekPts = [makeBucketPt('Current Live', liveB)];
         }
         if (monHist.length) {
-          monthPts = monHist.map(mo => makeBucketPt(mo.monthLabel, aggregateSummaryBuckets(mo.buckets, divArg, subArg, sc)));
+          let lastMonAgg = null;
+          monthPts = monHist.map(mo => {
+            const mAgg = aggregateSummaryBuckets(mo.buckets, divArg, subArg, sc);
+            lastMonAgg = mAgg;
+            return makeBucketPt(mo.monthLabel, mAgg);
+          });
+          if (lastMonAgg) {
+            const lastMonSum = mandScPc.reduce((acc, s) => acc + Number(lastMonAgg[s.key + 'Ach'] || 0), 0);
+            const curYm = new Date().toISOString().slice(0, 7);
+            const lastMk = monHist[monHist.length - 1].monthKey || '';
+            if (Math.abs(liveSumAchPc - lastMonSum) > 0.5 && curYm > lastMk) {
+              const mNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+              const pArr = curYm.split('-').map(Number);
+              monthPts.push(makeBucketPt((mNames[(pArr[1] || 1) - 1] || '') + ' ' + pArr[0] + ' (Live)', liveB));
+            }
+          }
+          if (monthPts.every(p => !(Number(p.val || 0) > 0)) && liveSumAchPc > 0) {
+            monthPts = [makeBucketPt('Current Live', liveB)];
+          }
         } else {
           monthPts = [makeBucketPt('Current Live', liveB)];
         }
@@ -17015,8 +17267,16 @@
       const showDbu = (!oType || oType === 'HO' || oType === 'SO' || oType === 'BPC') && pos.length > 0;
       const showSdbu = (!oType || oType === 'BO') && bos.length > 0;
 
-      // Determine chart stream based on office type filter
-      const chartIsBO = (oType === 'BO') ? true : ((oType === 'HO' || oType === 'SO' || oType === 'BPC') ? false : ((useDbuMode && sub) ? false : (pcChartStream === 'BO')));
+      // Determine chart stream based on active office type & populated stream (fixes Sub-Division zero trends!)
+      const chartIsBO = (oType === 'BO')
+        ? true
+        : ((oType === 'HO' || oType === 'SO' || oType === 'BPC')
+            ? false
+            : (showSdbu && !showDbu)
+              ? true
+              : (showDbu && !showSdbu)
+                ? false
+                : ((useDbuMode && sub) ? false : (pcChartStream === 'BO')));
       const chartsObj = buildPerfCardChartsSuiteHtml({
         isBO: chartIsBO, isRegion, div, sub, oType: (!chartIsBO && oType) ? oType : '', officeRec: null, allowStreamSwitch: (showDbu && showSdbu)
       });
@@ -17375,10 +17635,101 @@
       const title = `Performance Report Card — ${pcD === 'region' ? 'Ajmer Region' : (pcS || pcD)}`;
       const clone = cv.cloneNode(true);
       clone.style.zoom = ''; clone.style.transform = ''; clone.style.width = '100%';
-      clone.querySelectorAll('.no-print').forEach(n => n.remove());
+      clone.querySelectorAll('.no-print, .rfd-drawer').forEach(n => n.remove());
+
+      // Auto-scale all inline SVGs cleanly to A4 Portrait width without right-edge clipping
+      clone.querySelectorAll('svg').forEach(svg => {
+        if (!svg.getAttribute('viewBox')) {
+          const w = parseFloat(svg.getAttribute('width')) || 600;
+          const h = parseFloat(svg.getAttribute('height')) || 260;
+          svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        }
+        svg.removeAttribute('width');
+        svg.removeAttribute('height');
+        svg.style.width = '100%';
+        svg.style.height = 'auto';
+        svg.style.maxWidth = '100%';
+        svg.style.display = 'block';
+      });
+
       const styles = [...document.querySelectorAll('style')].map(s => s.innerHTML).join('\n');
+      const a4PortraitCss = `
+        @page { size: A4 portrait; margin: 7mm 7mm 8mm 7mm; }
+        * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-sizing: border-box; }
+        html, body { width: 100%; margin: 0 !important; padding: 0 !important; background: #ffffff !important; font-size: 11px !important; }
+        #perfCardCanvas {
+          width: 196mm !important; max-width: 196mm !important; margin: 0 auto !important;
+          box-shadow: none !important; border-radius: 8px !important; overflow: visible !important;
+        }
+        #perfCardCanvas .pc-banner { padding: 10px 13px !important; gap: 8px !important; break-inside: avoid; page-break-inside: avoid; }
+        #perfCardCanvas .pc-banner-kicker { font-size: 9.5px !important; }
+        #perfCardCanvas .pc-banner-title { font-size: 17px !important; }
+        #perfCardCanvas .pc-banner-sub { font-size: 10.5px !important; }
+        #perfCardCanvas .pc-count-box, #perfCardCanvas .pc-count-box.pc-box-highlight { min-width: 64px !important; padding: 4px 8px !important; }
+        #perfCardCanvas .pc-count-num { font-size: 15px !important; }
+        #perfCardCanvas .pc-count-lbl { font-size: 8.5px !important; }
+        #perfCardCanvas .pc-body { padding: 9px 10px !important; gap: 8px !important; }
+        #perfCardCanvas .pc-eta-strip { padding: 5px 10px !important; break-inside: avoid; page-break-inside: avoid; animation: none !important; }
+        #perfCardCanvas .pc-eta-strip *, #perfCardCanvas .pc-eta-bg-sweep::before { animation: none !important; }
+        #perfCardCanvas .pc-eta-icon { width: 26px !important; height: 26px !important; font-size: 14px !important; }
+        #perfCardCanvas .pc-eta-lbl { font-size: 12px !important; }
+        #perfCardCanvas .pc-eta-tab-pill { font-size: 9.5px !important; padding: 1.5px 7px !important; }
+        #perfCardCanvas .pc-eta-date-val { font-size: 13.5px !important; }
+        #perfCardCanvas .pc-eta-date-delta { font-size: 9.5px !important; }
+        #perfCardCanvas .pc-exec-kpi-strip { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 5px !important; break-inside: avoid; page-break-inside: avoid; }
+        #perfCardCanvas .pc-exec-tile { padding: 6px 7px !important; }
+        #perfCardCanvas .pc-exec-lbl { font-size: 9px !important; }
+        #perfCardCanvas .pc-exec-val { font-size: 13px !important; }
+        #perfCardCanvas .pc-exec-sub { font-size: 8.8px !important; }
+        #perfCardCanvas .pc-rings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7px !important; break-inside: avoid; page-break-inside: avoid; }
+        #perfCardCanvas .pc-ring-card { padding: 7px 9px !important; gap: 8px !important; }
+        #perfCardCanvas .pc-ring-card svg { width: 56px !important; height: 56px !important; }
+        #perfCardCanvas .pc-ring-title { font-size: 12px !important; }
+        #perfCardCanvas .pc-pill-ho, #perfCardCanvas .pc-pill-so, #perfCardCanvas .pc-pill-ok, #perfCardCanvas .pc-pill-rem { font-size: 9.5px !important; padding: 1.5px 6px !important; }
+        #perfCardCanvas .sdbu-5p-poster-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 5px !important; break-inside: avoid; page-break-inside: avoid; }
+        #perfCardCanvas .sdbu-p-top-pill { font-size: 8.5px !important; padding: 3px 4px !important; }
+        #perfCardCanvas .sdbu-p-head { padding: 5px 6px !important; }
+        #perfCardCanvas .sdbu-p-ico { width: 22px !important; height: 22px !important; font-size: 11px !important; }
+        #perfCardCanvas .sdbu-p-kicker { font-size: 8px !important; }
+        #perfCardCanvas .sdbu-p-title { font-size: 10.5px !important; }
+        #perfCardCanvas .sdbu-p-pct { font-size: 9px !important; padding: 1px 4px !important; }
+        #perfCardCanvas .sdbu-p-body { padding: 5px 6px !important; gap: 4px !important; }
+        #perfCardCanvas .sdbu-p-sub-lbl { font-size: 9.5px !important; }
+        #perfCardCanvas .sdbu-p-val-big { font-size: 12px !important; }
+        #perfCardCanvas .sdbu-p-val-big .p-tgt-sm { font-size: 9px !important; }
+        #perfCardCanvas .sdbu-p-meta, #perfCardCanvas .sdbu-p-foot { font-size: 8.5px !important; padding: 4px 5px !important; }
+        #perfCardCanvas .pc-metric-grid.dbu-pc-3col { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; break-inside: avoid; page-break-inside: avoid; }
+        #perfCardCanvas .pc-sec-hdr { padding: 5px 9px !important; font-size: 11.5px !important; break-after: avoid; page-break-after: avoid; }
+        #perfCardCanvas .pc-seg-group-card { break-inside: avoid; page-break-inside: avoid; }
+        #perfCardCanvas .pc-seg-group-bar { padding: 5px 9px !important; }
+        #perfCardCanvas .pc-seg-group-title { font-size: 11.5px !important; }
+        #perfCardCanvas .pc-seg-chip { font-size: 9px !important; padding: 1.5px 6px !important; }
+        #perfCardCanvas .pc-seg-tbl-scroll, #perfCardCanvas .chart-3d-scroll { overflow: visible !important; }
+        #perfCardCanvas table.pc-seg-tbl { width: 100% !important; min-width: 0 !important; font-size: 10px !important; }
+        #perfCardCanvas table.pc-seg-tbl th, #perfCardCanvas table.pc-seg-tbl td { padding: 4px 5px !important; font-size: 10px !important; }
+        #perfCardCanvas .pc-seg-main-lbl { font-size: 10.5px !important; }
+        #perfCardCanvas .pc-seg-tag { font-size: 8px !important; padding: 1px 4px !important; }
+        #perfCardCanvas .pc-prog-cell { min-width: 78px !important; gap: 4px !important; }
+        #perfCardCanvas .pc-prog-bar-bg { width: 30px !important; height: 5px !important; }
+        #perfCardCanvas .pc-pct-chip, #perfCardCanvas .pc-off-pill { font-size: 9px !important; padding: 1px 4px !important; min-width: 38px !important; }
+        #perfCardCanvas .pc-chart-box { padding: 7px 8px !important; break-inside: avoid; page-break-inside: avoid; }
+        #perfCardCanvas .pc-chart-box-head { font-size: 11px !important; padding-bottom: 4px !important; margin-bottom: 5px !important; }
+        #perfCardCanvas .pc-7day-strip { grid-template-columns: repeat(7, minmax(0, 1fr)) !important; gap: 4px !important; margin-bottom: 5px !important; }
+        #perfCardCanvas .pc-7day-chip { padding: 3px 4px !important; }
+        #perfCardCanvas .pc-7day-d { font-size: 8.5px !important; }
+        #perfCardCanvas .pc-7day-v { font-size: 10.5px !important; }
+        #perfCardCanvas .pc-7day-t { font-size: 7.5px !important; }
+        #perfCardCanvas .pc-charts-2col { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7px !important; break-inside: avoid; page-break-inside: avoid; }
+        #perfCardCanvas .pc-spotlights-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; break-inside: avoid; page-break-inside: avoid; }
+        #perfCardCanvas .pc-spot-box { padding: 6px 7px !important; gap: 4px !important; }
+        #perfCardCanvas .pc-spot-title { font-size: 11px !important; }
+        #perfCardCanvas .pc-rank-item { padding: 3px 5px !important; }
+        #perfCardCanvas .pc-rank-name { font-size: 10px !important; }
+        #perfCardCanvas .pc-medal { width: 17px !important; height: 17px !important; font-size: 9px !important; }
+        #perfCardCanvas .pc-card-footer { padding: 5px 10px !important; font-size: 9.5px !important; break-inside: avoid; page-break-inside: avoid; }
+      `;
       const w = window.open('', '_blank'); if (!w) return alert('Please allow pop-ups to save PDF / Print.');
-      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>${styles}\n@page{size:A4 landscape;margin:7mm;}body{padding:0!important;background:#fff!important;}#perfCardCanvas{box-shadow:none!important;}</style></head><body>${clone.outerHTML}<script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script></body></html>`);
+      w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(title)}</title><style>${styles}\n${a4PortraitCss}</style></head><body>${clone.outerHTML}<script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script></body></html>`);
       w.document.close();
     }
     /* ==================== PERFORMANCE CARD RANKED OFFICES POP-UP MODAL (BY OFFICE TYPE) ==================== */
@@ -17552,8 +17903,8 @@
       try {
         const canvas = await captureElementFullCanvas(box, { expandVertical: pcRmState.lastRows.length <= 80, backgroundColor: '#ffffff' });
         const fn = `PerfCard_${pcRmState.mode}_${pcRmState.oType || 'All'}_${pcLastScopeCtx.scopeTitle.replace(/[^a-zA-Z0-9]+/g,'_')}.png`;
-        downloadCanvasPng(canvas, fn);
-        showStatus('Ranked Offices Screenshot saved!', 'success', 3000);
+        const waP = downloadWaSafePng(canvas, fn);
+        showStatus(waP > 1 ? `Ranked Offices saved in ${waP} WhatsApp-Crisp HD parts!` : 'Ranked Offices WhatsApp-Crisp Screenshot saved!', 'success', 3200);
       } catch (e) { showStatus('Screenshot failed: ' + e.message, 'error'); }
       if (btn) { btn.disabled = false; btn.innerHTML = orig; }
     }
@@ -17580,7 +17931,7 @@
       if (typeof html2canvas==='undefined') return;
       const btn = document.getElementById(act==='share'?'btnPcShare':'btnPcSnap'), orig = btn.innerHTML; btn.disabled=true; btn.innerHTML = IC_SPIN_SVG;
       try {
-        const canvas = await captureElementFullCanvas(document.getElementById('perfCardCanvas'), { backgroundColor:isDarkMode()?'#0f172a':'#fffdf9' });
+        const canvas = await captureElementFullCanvas(document.getElementById('perfCardCanvas'), { backgroundColor:isDarkMode()?'#0f172a':'#fffdf9', waPerfCardCompact:true });
         const pcD = document.getElementById('pcDivision').value, pcS = document.getElementById('pcSubDivision').value;
         const pcLabel = pcD === 'region' ? 'Ajmer_Region' : (pcS || pcD || 'Ajmer');
         const fn = `Anubandh_Card_${pcLabel.replace(/[^a-zA-Z0-9]+/g,'_')}.png`;
@@ -17767,6 +18118,11 @@
         el.scrollTop = 0;
       });
 
+      if (opts.waPerfCardCompact) {
+        clone.classList.add('wa-pc-compact');
+        desiredW = Math.max(desiredW, 1340);
+      }
+
       // Expand wide tables cleanly & clear any temporary Full-Screen zoom inline fontSize
       clone.querySelectorAll('table').forEach(t => {
         t.style.fontSize = '';
@@ -17784,7 +18140,66 @@
         // Allow 1 layout frame after image replacement so heights & widths settle accurately
         await new Promise(r => requestAnimationFrame(r));
 
-        // Re-measure true laid-out dimensions after SVG rasterization & unclipping
+        // v82 WHATSAPP-SAFE SMART AUTO-FIT (Screenshot-Only):
+        // 1) Compact density for tall reports & modals
+        // 2) Auto side-by-side 2-col or 3-col tiling for tall narrow tables so WhatsApp NEVER blurs long lists!
+        if (opts.waAutoFit !== false && !opts.waPerfCardCompact) {
+          const tablesInClone = Array.from(clone.querySelectorAll('table'));
+          const singleMainTbl = (tablesInClone.length === 1) ? tablesInClone[0] : null;
+          const totalTrs = tablesInClone.reduce((sum, t) => sum + (t.tBodies && t.tBodies[0] ? t.tBodies[0].rows.length : 0), 0);
+          const initW = Math.ceil(Math.max(clone.scrollWidth, clone.offsetWidth, desiredW));
+          const initH = Math.ceil(Math.max(clone.scrollHeight, clone.offsetHeight));
+
+          if (totalTrs >= 14 || (initH / Math.max(1, initW)) > 1.35) {
+            clone.classList.add('wa-compact-capture');
+            await new Promise(r => requestAnimationFrame(r));
+          }
+
+          if (singleMainTbl && singleMainTbl.tBodies && singleMainTbl.tBodies[0]) {
+            const tbody = singleMainTbl.tBodies[0];
+            const dataRows = Array.from(tbody.rows).filter(r => !r.classList.contains('load-more-row'));
+            const tblW = Math.ceil(singleMainTbl.scrollWidth || singleMainTbl.offsetWidth || 0);
+            const curH = Math.ceil(Math.max(clone.scrollHeight, clone.offsetHeight));
+            const curW = Math.ceil(Math.max(clone.scrollWidth, clone.offsetWidth, desiredW));
+
+            // Decide optimal side-by-side column count (2 or 3) to keep aspect ratio crisp for WhatsApp!
+            let tileCols = 1;
+            if (dataRows.length >= 34 && tblW > 0 && tblW <= 620) tileCols = 3;
+            else if (dataRows.length >= 18 && tblW > 0 && tblW <= 980 && (curH / Math.max(1, curW)) > 1.28) tileCols = 2;
+
+            if (tileCols > 1) {
+              const grid = document.createElement('div');
+              grid.className = 'wa-tiled-grid';
+              grid.style.setProperty('grid-template-columns', `repeat(${tileCols}, minmax(0, 1fr))`, 'important');
+              const perCol = Math.ceil(dataRows.length / tileCols);
+              const tHeadClone = singleMainTbl.tHead ? singleMainTbl.tHead : null;
+              const tFootClone = singleMainTbl.tFoot ? singleMainTbl.tFoot : null;
+
+              for (let c = 0; c < tileCols; c++) {
+                const slice = dataRows.slice(c * perCol, (c + 1) * perCol);
+                if (!slice.length) continue;
+                const pane = document.createElement('div');
+                pane.className = 'wa-tiled-pane';
+                const subTbl = document.createElement('table');
+                subTbl.className = singleMainTbl.className;
+                if (tHeadClone) subTbl.appendChild(tHeadClone.cloneNode(true));
+                const subBody = document.createElement('tbody');
+                slice.forEach(tr => subBody.appendChild(tr));
+                subTbl.appendChild(subBody);
+                if (tFootClone && c === tileCols - 1) subTbl.appendChild(tFootClone.cloneNode(true));
+                pane.appendChild(subTbl);
+                grid.appendChild(pane);
+              }
+              singleMainTbl.parentNode.replaceChild(grid, singleMainTbl);
+              desiredW = Math.max(desiredW, Math.min(2040, Math.ceil(tblW * tileCols + 28 * tileCols)));
+              clone.style.setProperty('width', desiredW + 'px', 'important');
+              clone.style.setProperty('min-width', desiredW + 'px', 'important');
+              await new Promise(r => requestAnimationFrame(r));
+            }
+          }
+        }
+
+        // Re-measure true laid-out dimensions after SVG rasterization & WhatsApp auto-fit
         let finalW = Math.ceil(Math.max(clone.scrollWidth, clone.offsetWidth, desiredW));
         clone.querySelectorAll('table, img[data-svg-raster="1"], svg').forEach(el => {
           const r = el.getBoundingClientRect();
@@ -17803,7 +18218,7 @@
         let scale = 2;
         if (finalW * scale > maxDim || finalH * scale > maxDim || (finalW * finalH * scale * scale) > maxPixels) {
           scale = Math.min(2, maxDim / Math.max(1, finalW, finalH), Math.sqrt(maxPixels / Math.max(1, finalW * finalH)));
-          scale = Math.max(0.75, Math.floor(scale * 20) / 20);
+          scale = Math.max(0.85, Math.floor(scale * 20) / 20);
         }
 
         return await html2canvas(clone, {
@@ -17848,7 +18263,52 @@
       }
     }
 
-    function downloadCanvasPng(cv, fn) { const a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download=fn; a.click(); }
+    function downloadCanvasPng(cv, fn) {
+      const a = document.createElement('a');
+      a.href = cv.toDataURL('image/png');
+      a.download = fn;
+      a.click();
+    }
+
+    /* v82: WhatsApp-Safe Smart Multi-Part HD Splitter (Only splits if an image is STILL ultra-tall ratio > 2.35 after compacting/tiling!) */
+    function downloadWaSafePng(cv, fn, opts) {
+      const o = opts || {};
+      const maxRatio = o.maxRatio || 2.35;
+      const minSplitH = o.minSplitH || 2800;
+      const w = cv.width || 1, h = cv.height || 1;
+      if ((h / w) <= maxRatio || h < minSplitH) {
+        downloadCanvasPng(cv, fn);
+        return 1;
+      }
+      const maxSliceH = Math.max(1400, Math.round(w * 1.65));
+      const parts = Math.ceil(h / maxSliceH);
+      const footH = Math.max(36, Math.round(w * 0.024));
+      const baseFn = fn.replace(/\.png$/i, '');
+      for (let i = 0; i < parts; i++) {
+        const sy = i * maxSliceH;
+        const sh = Math.min(maxSliceH, h - sy);
+        const partCv = document.createElement('canvas');
+        partCv.width = w;
+        partCv.height = sh + footH;
+        const ctx = partCv.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, sh + footH);
+        ctx.drawImage(cv, 0, sy, w, sh, 0, 0, w, sh);
+        ctx.fillStyle = '#0f1e36';
+        ctx.fillRect(0, sh, w, footH);
+        ctx.fillStyle = '#fef08a';
+        ctx.font = `bold ${Math.max(15, Math.round(footH * 0.50))}px Roboto, Arial, sans-serif`;
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`WhatsApp HD — Part ${i + 1} of ${parts}`, w - 18, sh + footH / 2);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillText('Ajmer Region • Anubandh Dashboard', 18, sh + footH / 2);
+        const outFn = `${baseFn}_Part${i + 1}_of_${parts}.png`;
+        setTimeout(() => downloadCanvasPng(partCv, outFn), i * 260);
+      }
+      return parts;
+    }
 
     function getExportableTableClone(t) {
       if (t === 'detail' && currentFilteredData.length > (tableRowLimits['detail_all'] || TABLE_PAGE_SIZE)) {
@@ -18288,7 +18748,14 @@
       if (cvEl) cvEl.classList.toggle('hidden', !isCv);
       document.getElementById('tabChartView').classList.toggle('active', isCv);
       document.getElementById('tabPerfCard').classList.toggle('active', isC);
-      if (isC) populatePcSubDivisions();
+      if (isC) {
+        const pcOtVal = document.getElementById('pcOfficeType')?.value || '';
+        if (!pcOtVal) {
+          pcChartStream = (reportType === 'BO') ? 'BO' : 'HOSO';
+          pcDailyMetric = (reportType === 'BO') ? 'boConn' : 'totRev';
+        }
+        populatePcSubDivisions();
+      }
       syncReportDrillBackBars();
       if (_tabRenderRaf) cancelAnimationFrame(_tabRenderRaf);
       _tabRenderRaf = requestAnimationFrame(() => { _tabRenderRaf = 0; renderActiveTab(); });
@@ -18662,6 +19129,10 @@
       const targetEl = (fsLivePortal && fsLivePortal.el) ? fsLivePortal.el : document.getElementById('fsModalBox');
       if (!targetEl) return;
       closeReportFilterDrawer(true);
+      if (fsCurrentSourceKey === 'lb') {
+        await captureLeaderboardPNG('both', 'btnFsSnap');
+        return;
+      }
       if (btn) { btn.disabled = true; btn.innerHTML = IC_SPIN_SVG; }
       let restoreLim = null;
       const PNG_MAX_AUTO_ROWS = 450;
@@ -18711,8 +19182,8 @@
       }
       try {
         const canvas = await captureElementFullCanvas(targetEl, { backgroundColor: isDarkMode() ? '#0f172a' : '#ffffff' });
-        downloadCanvasPng(canvas, `FullScreen_${fsCurrentTitle.replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 56)}.png`);
-        showStatus('Full-Screen Complete HD Screenshot saved!', 'success', 3000);
+        const fsParts = downloadWaSafePng(canvas, `FullScreen_${fsCurrentTitle.replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 56)}.png`);
+        showStatus(fsParts > 1 ? `Full-Screen saved in ${fsParts} WhatsApp-Crisp HD parts!` : 'Full-Screen WhatsApp-Crisp HD Screenshot saved!', 'success', 3200);
       } catch (e) {
         showStatus('Screenshot failed: ' + e.message, 'error');
       }
@@ -19120,8 +19591,8 @@
           const r = recs[i];
           if (selOid && r.officeId !== selOid) continue;
           if (oType && getOfficeCategory(r.officeType) !== oType) continue;
-          if (dN && (r._divNorm || normDiv(r.division)) !== dN) continue;
-          if (sN && (r._subNorm || normSub(r.subDivision)) !== sN) continue;
+          if (dN && (r._divNorm || normDiv(r.division)) !== dN && normDiv(canonicalDiv(r.division)) !== dN) continue;
+          if (sN && (r._subNorm || normSub(r.subDivision)) !== sN && normSub(r.origSubDivision) !== sN && normSub(canonicalSub(r.division, r.subDivision)) !== sN) continue;
           const slots = dMap[String(r.officeId || '').trim().toUpperCase()] || _ZERO_DAILY_SLOTS;
           out.push({ raw: [r.officeId, r.poName, r.officeType, 0, 0, null, slots], officeId: r.officeId, poName: r.poName, officeType: r.officeType, division: r.division, subDivision: r.subDivision });
         }
@@ -19135,7 +19606,7 @@
         const div = canonicalDiv(divs[rr[3]] || '');
         const sub = canonicalSub(div, subs[rr[4]] || '');
         if (dN && normDiv(div) !== dN) continue;
-        if (sN && normSub(sub) !== sN) continue;
+        if (sN && normSub(sub) !== sN && normSub(subs[rr[4]] || '') !== sN) continue;
         out.push({ raw: rr, officeId: rr[0], poName: rr[1], officeType: rr[2], division: div, subDivision: sub });
       }
       return out;
@@ -22281,8 +22752,8 @@
       if (btn) { btn.disabled = true; btn.innerHTML = IC_SPIN_SVG; }
       try {
         const canvas = await captureElementFullCanvas(el, { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' });
-        downloadCanvasPng(canvas, `Sahastraveer_${kind}_${svScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
-        showStatus('Sahastraveer HD Screenshot saved!', 'success', 2800);
+        const waP = downloadWaSafePng(canvas, `Sahastraveer_${kind}_${svScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
+        showStatus(waP > 1 ? `Sahastraveer saved in ${waP} WhatsApp-Crisp HD parts!` : 'Sahastraveer WhatsApp-Crisp HD Screenshot saved!', 'success', 3200);
       } catch(e) { showStatus('Screenshot failed: ' + e.message, 'error'); }
       if (btn) { btn.disabled = false; btn.innerHTML = orig; }
     }
@@ -22317,8 +22788,8 @@
       const expand = svModalState.rows.length <= 120;
       try {
         const canvas = await captureElementFullCanvas(box, { expandVertical: expand, backgroundColor:isDarkMode()?'#0f172a':'#ffffff' });
-        downloadCanvasPng(canvas, `${svModalState.title.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
-        showStatus(expand ? 'BO List HD Screenshot saved!' : 'Visible BO rows saved (all columns included; use Excel for full list).', 'success', 3000);
+        const waP = downloadWaSafePng(canvas, `${svModalState.title.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
+        showStatus(waP > 1 ? `BO List saved in ${waP} WhatsApp-Crisp HD parts!` : (expand ? 'BO List WhatsApp-Crisp HD Screenshot saved!' : 'Visible BO rows saved (use Excel for full list).'), 'success', 3200);
       } catch(e) { showStatus('Screenshot failed: ' + e.message, 'error'); }
       if (btn) { btn.disabled = false; btn.innerHTML = orig; }
     }
