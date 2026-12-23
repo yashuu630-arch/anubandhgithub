@@ -4,7 +4,7 @@
   <script>window.__LOADER_START__ = Date.now();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- v78-3StagePriorityLiveSync-KPI-Daily-Weekly-ZeroStale -->
+  <!-- v80-FullDatasetSort-OfficeWeekChartFix-AnimatedAnubandhETA-3DaySwitch -->
   <title>Ajmer Region — Anubandh Post Offices Performance Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -7951,6 +7951,108 @@
       color: var(--muted); white-space: nowrap;
     }
 
+    /* v79: SDBU Connections Slab — Date-Wise Working Day Switcher Buttons & Shortcut Key Badges */
+    .conn-day-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    body.dark-mode .conn-day-switcher {
+      background: rgba(15, 23, 42, 0.86);
+      border-color: #475569;
+    }
+    .conn-day-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3.5px 10px !important;
+      border-radius: 999px !important;
+      border: 1px solid transparent !important;
+      background: transparent !important;
+      color: #1e293b !important;
+      font-family: 'Inter', Cambria, sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .conn-day-btn:hover:not(:disabled) {
+      background: #e0f2fe !important;
+      color: #0f172a !important;
+      border-color: #7dd3fc !important;
+      transform: translateY(-1px);
+    }
+    .conn-day-btn.active {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a) !important;
+      color: #ffffff !important;
+      border-color: #93c5fd !important;
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.34) !important;
+    }
+    .conn-day-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    body.dark-mode .conn-day-btn { color: #e2e8f0 !important; }
+    body.dark-mode .conn-day-btn:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.18) !important;
+      color: #ffffff !important;
+    }
+    .conn-kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-family: 'Roboto', monospace !important;
+      font-size: 10.5px;
+      font-weight: 900;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #94a3b8;
+      box-shadow: inset 0 -1px 0 #cbd5e1;
+      line-height: 1;
+    }
+    .conn-day-btn.active .conn-kbd {
+      background: #facc15;
+      color: #1e293b;
+      border-color: #fde047;
+      box-shadow: none;
+    }
+    body.dark-mode .conn-kbd {
+      background: #1e293b;
+      color: #fde68a;
+      border-color: #64748b;
+      box-shadow: none;
+    }
+    .conn-day-tag {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 9.8px;
+      font-weight: 700;
+      opacity: 0.78;
+      letter-spacing: 0.1px;
+    }
+    .conn-day-btn.active .conn-day-tag {
+      color: #fef08a;
+      opacity: 0.96;
+    }
+    .conn-pos-pill.is-past-day {
+      background: linear-gradient(180deg, #dbeafe 0%, #93c5fd 100%);
+      color: #0f172a;
+      border-color: #2563eb;
+    }
+    .capture-exporting .conn-day-switcher { display: none !important; }
+
     /* ============================================================================
        v65: SEGMENT MONITOR CAMPAIGN PACE (01.11.2026 - 31.03.2027) & FOCUS BLINKS
        ============================================================================ */
@@ -8070,6 +8172,210 @@
       #viewSegMonitor td.seg-cell-focus::after,
       .seg-mon-card.card-pace-focus::after { animation: none !important; opacity: 0.35; }
     }
+
+    /* ============================================================================
+       v80: PERFORMANCE CARD — ANIMATED ANUBANDH BADGE ETA PREDICTOR (5 DYNAMIC THEMES)
+       ============================================================================ */
+    .pc-eta-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 13px;
+      padding: 14px 16px 13px;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 24px rgba(15, 30, 54, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      isolation: isolate;
+    }
+    /* Theme 1: Already Achieved (Royal Emerald & Gold Celebration) */
+    .pc-eta-card.eta-achieved {
+      background:
+        radial-gradient(circle at 86% 18%, rgba(253, 224, 71, 0.28), transparent 48%),
+        linear-gradient(135deg, #064e3b 0%, #047857 52%, #065f46 100%);
+      border-color: #fbbf24;
+    }
+    /* Theme 2: Ahead of Schedule / Early (High-Velocity Sapphire-Teal Express) */
+    .pc-eta-card.eta-early {
+      background:
+        radial-gradient(circle at 84% 20%, rgba(52, 211, 153, 0.25), transparent 50%),
+        linear-gradient(135deg, #0f2942 0%, #124e66 52%, #0f766e 100%);
+      border-color: #34d399;
+    }
+    /* Theme 3: On Track / Precision Finish (Executive Navy & Amber Sprint) */
+    .pc-eta-card.eta-ontrack {
+      background:
+        radial-gradient(circle at 84% 20%, rgba(251, 191, 36, 0.24), transparent 50%),
+        linear-gradient(135deg, #0f1e36 0%, #1b365d 54%, #78350f 100%);
+      border-color: #f59e0b;
+    }
+    /* Theme 4: Delayed / Past 31 Mar 2027 (Crimson-Slate Turbo Alert) */
+    .pc-eta-card.eta-delayed {
+      background:
+        radial-gradient(circle at 84% 20%, rgba(248, 113, 113, 0.26), transparent 50%),
+        linear-gradient(135deg, #450a0a 0%, #7f1d1d 52%, #9a3412 100%);
+      border-color: #f87171;
+    }
+    /* Theme 5: Not Started / 0% Progress (Matte Slate Radar Standby) */
+    .pc-eta-card.eta-idle {
+      background: linear-gradient(135deg, #1e293b 0%, #334155 58%, #1e293b 100%);
+      border-color: #94a3b8;
+    }
+    .pc-eta-bg-sweep {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .pc-eta-bg-sweep::before {
+      content: "";
+      position: absolute;
+      top: -30%; bottom: -30%; left: -45%;
+      width: 38%;
+      transform: skewX(-22deg);
+      will-change: transform;
+    }
+    .eta-achieved .pc-eta-bg-sweep::before {
+      background: linear-gradient(90deg, transparent, rgba(254, 240, 138, 0.26), transparent);
+      animation: pcEtaSweep 3.8s linear infinite;
+    }
+    .eta-early .pc-eta-bg-sweep::before {
+      background: linear-gradient(90deg, transparent, rgba(110, 231, 183, 0.24), transparent);
+      animation: pcEtaSweep 2.4s linear infinite;
+    }
+    .eta-ontrack .pc-eta-bg-sweep::before {
+      background: linear-gradient(90deg, transparent, rgba(253, 224, 71, 0.18), transparent);
+      animation: pcEtaSweep 4.2s linear infinite;
+    }
+    .eta-delayed .pc-eta-bg-sweep::before {
+      background: linear-gradient(90deg, transparent, rgba(252, 165, 165, 0.22), transparent);
+      animation: pcEtaSweep 1.9s linear infinite;
+    }
+    .eta-idle .pc-eta-bg-sweep::before {
+      background: linear-gradient(90deg, transparent, rgba(203, 213, 225, 0.14), transparent);
+      animation: pcEtaSweep 4.8s linear infinite;
+    }
+    @keyframes pcEtaSweep {
+      0%   { transform: translate3d(0, 0, 0) skewX(-22deg); }
+      100% { transform: translate3d(420%, 0, 0) skewX(-22deg); }
+    }
+    .pc-eta-top, .pc-eta-timeline-wrap, .pc-eta-metrics { position: relative; z-index: 1; }
+    .pc-eta-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .pc-eta-lead { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .pc-eta-emblem {
+      position: relative;
+      width: 46px; height: 46px; border-radius: 12px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.26);
+    }
+    .pc-eta-emblem::after {
+      content: ""; position: absolute; inset: -4px; border-radius: 14px;
+      border: 2px solid currentColor; opacity: 0; pointer-events: none;
+    }
+    .eta-achieved .pc-eta-emblem { color: #fde047; animation: pcEtaStarBob 2.2s ease-in-out infinite; }
+    .eta-achieved .pc-eta-emblem::after { animation: pcEtaHalo 2s ease-out infinite; }
+    .eta-early .pc-eta-emblem { color: #6ee7b7; animation: pcEtaRocket 1.8s ease-in-out infinite; }
+    .eta-ontrack .pc-eta-emblem { color: #fde68a; animation: pcEtaPulseSoft 2.4s ease-in-out infinite; }
+    .eta-delayed .pc-eta-emblem { color: #fca5a5; }
+    .eta-delayed .pc-eta-emblem::after { animation: pcEtaHalo 1.35s ease-out infinite; }
+    @keyframes pcEtaStarBob   { 0%,100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.09) rotate(6deg); } }
+    @keyframes pcEtaRocket    { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes pcEtaPulseSoft { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    @keyframes pcEtaHalo      { 0% { transform: scale(0.92); opacity: 0.78; } 100% { transform: scale(1.32); opacity: 0; } }
+    .pc-eta-kicker {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #fde68a;
+    }
+    .pc-eta-title {
+      font-family: Cambria, Georgia, serif;
+      font-size: 16.5px; font-weight: 800; color: #ffffff; line-height: 1.22;
+    }
+    .pc-eta-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px; color: rgba(255, 255, 255, 0.86); margin-top: 2px;
+    }
+    .pc-eta-date-box {
+      padding: 7px 14px; border-radius: 10px; text-align: right;
+      background: rgba(0, 0, 0, 0.30); border: 1.5px solid rgba(255, 255, 255, 0.28); min-width: 172px;
+    }
+    .pc-eta-date-lbl {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255, 255, 255, 0.78);
+    }
+    .pc-eta-date-val {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 19px; font-weight: 900; color: #fef08a; line-height: 1.18; margin-top: 1px;
+    }
+    .eta-early .pc-eta-date-val { color: #6ee7b7; }
+    .eta-delayed .pc-eta-date-val { color: #fecaca; }
+    .pc-eta-date-delta {
+      font-family: 'Roboto', sans-serif !important;
+      font-size: 11px; font-weight: 800; color: rgba(255, 255, 255, 0.90); margin-top: 1px;
+    }
+    .pc-eta-timeline-wrap {
+      background: rgba(0, 0, 0, 0.24); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px; padding: 10px 13px 9px;
+    }
+    .pc-eta-track {
+      position: relative; height: 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16); margin: 16px 0 8px;
+    }
+    .pc-eta-fill {
+      position: relative; height: 100%; border-radius: 999px; overflow: hidden; transition: width 0.55s ease;
+    }
+    .eta-achieved .pc-eta-fill { background: linear-gradient(90deg, #34d399, #fde047); }
+    .eta-early .pc-eta-fill    { background: linear-gradient(90deg, #38bdf8, #34d399); }
+    .eta-ontrack .pc-eta-fill  { background: linear-gradient(90deg, #60a5fa, #fbbf24); }
+    .eta-delayed .pc-eta-fill  { background: linear-gradient(90deg, #f87171, #fb923c); }
+    .eta-idle .pc-eta-fill     { background: #94a3b8; }
+    .pc-eta-fill::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
+      transform: translateX(-100%); animation: pcEtaBarGlide 2.2s linear infinite;
+    }
+    @keyframes pcEtaBarGlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
+    .pc-eta-pin {
+      position: absolute; top: 50%; transform: translate(-50%, -50%);
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2.5px solid #ffffff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); z-index: 3;
+    }
+    .pc-eta-pin.pin-today { width: 11px; height: 11px; background: #ffffff; border-color: #0f172a; z-index: 2; }
+    .pc-eta-pin.pin-eta { background: #facc15; animation: pcEtaPinPulse 1.8s ease-in-out infinite; }
+    .eta-early .pc-eta-pin.pin-eta   { background: #34d399; }
+    .eta-delayed .pc-eta-pin.pin-eta { background: #ef4444; }
+    @keyframes pcEtaPinPulse { 0%,100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.22); } }
+    .pc-eta-pin-tag {
+      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+      font-family: 'Roboto', sans-serif !important; font-size: 9.8px; font-weight: 800;
+      padding: 1px 6px; border-radius: 4px; background: rgba(15, 23, 42, 0.88);
+      color: #fef08a; white-space: nowrap; border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .pc-eta-axis {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Roboto', sans-serif !important; font-size: 11px; font-weight: 700;
+      color: rgba(255, 255, 255, 0.85); gap: 8px; flex-wrap: wrap;
+    }
+    .pc-eta-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 860px) { .pc-eta-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    body.mobile-view .pc-eta-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .pc-eta-m-box {
+      padding: 7px 10px; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.11); border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .pc-eta-m-lbl { font-family: Cambria, Georgia, serif; font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.78); }
+    .pc-eta-m-val { font-family: 'Roboto', sans-serif !important; font-size: 14.5px; font-weight: 900; color: #ffffff; }
+    .pc-eta-m-sub { font-family: 'Roboto', sans-serif !important; font-size: 10.5px; font-weight: 600; color: rgba(255, 255, 255, 0.78); }
+    .capture-exporting .pc-eta-bg-sweep::before,
+    .capture-exporting .pc-eta-fill::after,
+    .capture-exporting .pc-eta-emblem,
+    .capture-exporting .pc-eta-emblem::after,
+    .capture-exporting .pc-eta-pin { animation: none !important; }
 
   </style>
 </head>
@@ -10486,6 +10792,7 @@
       reportGroupLevel = 'div';
       dbuDivViewMode = 'offices';
       connViewAllBos = false;
+      connSelectedDayOffset = 0;
       clearAllCompactTableFilters();
       syncReportGroupLevelPills();
       const pm = document.getElementById('fPeriodMode');
@@ -12548,12 +12855,63 @@
       wrap.classList.toggle('no-vscroll', !needScroll);
     }
 
+    /* Universal Full-Dataset Sort Engine — sorts ALL offices (e.g. all 2,889 BOs) BEFORE 100-row pagination */
+    let fullTableSortState = {};
+
+    function applyFullDatasetSort(list, sortKey, getColValue) {
+      const st = fullTableSortState[sortKey];
+      if (!st || st.dir === 'none' || !Array.isArray(list) || list.length <= 1) return list;
+      const indexed = list.map((item, idx) => ({ item, idx, v: getColValue(item, st.colIdx, idx) }));
+      indexed.sort((a, b) => {
+        const va = a.v, vb = b.v;
+        let cmp = 0;
+        if (typeof va === 'number' && typeof vb === 'number') {
+          cmp = (Number.isFinite(va) ? va : -Infinity) - (Number.isFinite(vb) ? vb : -Infinity);
+        } else {
+          cmp = String(va ?? '').localeCompare(String(vb ?? ''), undefined, { numeric: true, sensitivity: 'base' });
+        }
+        return cmp !== 0 ? (st.dir === 'asc' ? cmp : -cmp) : (a.idx - b.idx);
+      });
+      return indexed.map(x => x.item);
+    }
+
+    function registerFullTableSort(tblOrSel, sortKey, rerenderFn) {
+      const nodes = (typeof tblOrSel === 'string') ? [...document.querySelectorAll(tblOrSel)] : (tblOrSel ? [tblOrSel] : []);
+      const st = fullTableSortState[sortKey];
+      nodes.forEach(tbl => {
+        tbl._fullSortMeta = { sortKey, rerenderFn };
+        if (tbl.tHead) {
+          tbl.tHead.querySelectorAll('th.sortable-th').forEach(h => {
+            const isCur = Boolean(st && st.dir !== 'none' && Number(h.dataset.sortCol) === st.colIdx);
+            h.classList.toggle('sort-asc', isCur && st.dir === 'asc');
+            h.classList.toggle('sort-desc', isCur && st.dir === 'desc');
+            h.dataset.sortDir = isCur ? st.dir : 'none';
+          });
+        }
+      });
+    }
+
+    function fullSortStatusTag(sortKey, totalCount) {
+      const st = fullTableSortState[sortKey];
+      return (st && st.dir !== 'none')
+        ? ` <span style="display:inline-block;padding:1px 8px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-size:11px;font-weight:800;margin-left:4px;">Sorted across all ${fmt(totalCount)} rows (${st.dir === 'asc' ? '▲ Asc' : '▼ Desc'})</span>`
+        : '';
+    }
+
     function sortTableByColumn(tbl, th, colIdx) {
-      const tbody = tbl.tBodies && tbl.tBodies[0];
-      if (!tbody) return;
       const prevDir = th.dataset.sortDir || 'none';
       const nextDir = prevDir === 'none' ? 'asc' : (prevDir === 'asc' ? 'desc' : 'none');
 
+      // Full-Dataset Sorting hook for all windowed/paginated reports
+      if (tbl && tbl._fullSortMeta) {
+        const { sortKey, rerenderFn } = tbl._fullSortMeta;
+        fullTableSortState[sortKey] = { colIdx, dir: nextDir };
+        if (typeof rerenderFn === 'function') rerenderFn();
+        return;
+      }
+
+      const tbody = tbl.tBodies && tbl.tBodies[0];
+      if (!tbody) return;
       tbl.tHead.querySelectorAll('th.sortable-th').forEach(h => {
         h.classList.remove('sort-asc', 'sort-desc');
         h.dataset.sortDir = 'none';
@@ -12647,6 +13005,7 @@
       updateResetFilterButton();
       syncCompactTableDivSelects();
       tableRowLimits = {};
+      fullTableSortState = {};
       lbOffShowLimit = 100;
       const div = getSelectedDiv(), isDiv = Boolean(div), sub = document.getElementById('fSubDivision').value, mode = document.getElementById('fPeriodMode').value, isR = mode==='range';
       const scopeData = isR ? buildRangeMergedRecords(false) : filterByScope(activeRecords, false);
@@ -12795,6 +13154,24 @@
         <th class="center bp-col-comp anubandh-col-head">Completed<div style="font-size:10.5px;font-weight:600;opacity:0.92;">(Out of ${totalMand})</div></th>
       </tr>`;
 
+      const bpSortKey = 'boprogress_' + (isBO ? 'BO' : 'PO') + '_' + (showDiv ? '1' : '0') + (showSub ? '1' : '0');
+      const bpDivCol = showDiv ? 2 : -1;
+      const bpSubCol = showSub ? (showDiv ? 3 : 2) : -1;
+      const bpSegStart = 2 + (showDiv ? 1 : 0) + (showSub ? 1 : 0);
+      const bpCompCol = bpSegStart + displaySegs.length;
+      filtered = applyFullDatasetSort(filtered, bpSortKey, (item, colIdx, origIdx) => {
+        if (colIdx === 0) return origIdx;
+        if (colIdx === 1) return item.r.poName || '';
+        if (colIdx === bpDivCol) return item.r.division || '';
+        if (colIdx === bpSubCol) return item.r.subDivision || '';
+        if (colIdx >= bpSegStart && colIdx < bpCompCol) {
+          const s = displaySegs[colIdx - bpSegStart];
+          const si = item.segInfo[s.key];
+          return (!isBO && si.tgtRaw <= 0) ? -1 : si.p;
+        }
+        if (colIdx === bpCompCol) return (!isBO && isBpcOffice(item.r)) ? -1 : (item.metCnt * 1000 + item.avgPct);
+        return origIdx;
+      });
       const limKey = 'bo_prog_rows', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
       const shown = filtered.length > lim ? filtered.slice(0, lim) : filtered;
       const rem = filtered.length - shown.length;
@@ -12872,12 +13249,13 @@
           ${cells.replace(/class="bp-seg-cell/g, 'class="bp-seg-cell bp-col-seg')}
           <td class="center bp-col-comp" data-sort="${item.metCnt}"><span class="bp-comp-badge ${compCls}">${compHtml}</span></td>
         </tr>`;
-      }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${colSpan}">Showing ${shown.length} of ${fmt(filtered.length)} ${unitLbl} <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderBoProgressMatrix(cachedRenderCtx.data)">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${filtered.length};renderBoProgressMatrix(cachedRenderCtx.data)">Show All (${fmt(filtered.length)})</button></td></tr>` : '');
+      }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${colSpan}">Showing ${shown.length} of ${fmt(filtered.length)} ${unitLbl}${fullSortStatusTag(bpSortKey, filtered.length)} <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderBoProgressMatrix(cachedRenderCtx.data)">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${filtered.length};renderBoProgressMatrix(cachedRenderCtx.data)">Show All (${fmt(filtered.length)})</button></td></tr>` : '');
 
       if (!shown.length) {
         document.getElementById('boProgressBody').innerHTML = `<tr><td colspan="${colSpan}" class="center" style="padding:20px;color:var(--muted);">No ${unitLbl.toLowerCase()} match the current filter.</td></tr>`;
       }
       applyTableSortingTo('#tableBoProgress');
+      registerFullTableSort('#tableBoProgress', bpSortKey, () => renderBoProgressMatrix(cachedRenderCtx ? cachedRenderCtx.data : currentFilteredData));
       applyDirectTableDomFilter('boprogress');
     }
 
@@ -12905,19 +13283,31 @@
       ];
       const blocksToShow = allBlocks.filter(b => b.key === activeBoMonitorSlab);
       document.getElementById('boMonitorSections').innerHTML = blocksToShow.map(blk => {
-        const rows = groups[blk.key] || [];
+        const bmSortKey = 'bomonitor_' + blk.key;
+        const rows = applyFullDatasetSort(groups[blk.key] || [], bmSortKey, (r, colIdx, origIdx) => {
+          if (colIdx === 0) return origIdx;
+          if (colIdx === 1) return r.poName || '';
+          if (colIdx === 2) return r.division || '';
+          if (colIdx === 3) return r.subDivision || '';
+          if (colIdx >= 4 && colIdx < 4 + BO_SCHEMA.length) return getBoSegmentConnections(r, BO_SCHEMA[colIdx - 4]);
+          if (colIdx === 4 + BO_SCHEMA.length) return getBoWeightedOverallPct(r, false);
+          return origIdx;
+        });
         const limKey = 'bo_' + blk.key, lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
         const shownRows = rows.length > lim ? rows.slice(0, lim) : rows;
         const remCnt = rows.length - shownRows.length;
-        const moreRowHtml = remCnt > 0 ? `<tr class="load-more-row no-print"><td colspan="${BO_SCHEMA.length+5}">Showing ${shownRows.length} of ${rows.length} BOs <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'bomonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remCnt)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${rows.length},'bomonitor')">Show All (${rows.length})</button></td></tr>` : '';
+        const moreRowHtml = remCnt > 0 ? `<tr class="load-more-row no-print"><td colspan="${BO_SCHEMA.length+5}">Showing ${shownRows.length} of ${rows.length} BOs${fullSortStatusTag(bmSortKey, rows.length)} <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'bomonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remCnt)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${rows.length},'bomonitor')">Show All (${rows.length})</button></td></tr>` : '';
         const bodyHtml = rows.length ? shownRows.map((r, i) => {
           const ovPct = getBoWeightedOverallPct(r, false);
           const cp = Math.min(100, ovPct);
           return `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td>${BO_SCHEMA.map(s => `<td class="num"><strong>${fmtConn(getBoSegmentConnections(r,s))}c</strong><div style="font-size:11px;color:var(--muted);">${fmtVal(r[s.key+'Ach']||0,s)}</div></td>`).join('')}<td class="num anubandh-col-cell" style="min-width:142px;" data-sort="${ovPct.toFixed(2)}" title="Overall % (Conn.-Weighted, max 100%/seg): ${ovPct.toFixed(1)}% • Raw Conn: ${fmtConn(r.totalConn)}/500"><div><strong>${fmtConn(r.totalConn)} / 500</strong>${r.isAnu?' <span class="star-100">★</span>':''} ${badge(ovPct)}</div><div class="glow-track sm" style="margin-top:3px;"><div class="glow-fill ${glowBarClass(cp)}" style="width:${cp.toFixed(1)}%;"></div></div></td></tr>`;
         }).join('') + moreRowHtml : `<tr><td colspan="${BO_SCHEMA.length+5}" class="center" style="padding:14px;color:var(--muted);">No BOs in ${esc(blk.title)}.</td></tr>`;
-        return `<div class="slab-group-block"><div class="slab-group-head ${blk.headCls}" style="cursor:default;"><span>${esc(blk.title)}</span><span>${rows.length} BOs (${pct(rows.length,total).toFixed(1)}%)</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>BO Name</th><th>Division</th><th>Sub-Division</th>${BO_SCHEMA.map(s => `<th class="num">${esc(s.short)} (${s.isSubSegment ? 'of POSB*' : s.connections+'c'})</th>`).join('')}<th class="num anubandh-col-head">Total Conn.</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
+        return `<div class="slab-group-block"><div class="slab-group-head ${blk.headCls}" style="cursor:default;"><span>${esc(blk.title)}</span><span>${rows.length} BOs (${pct(rows.length,total).toFixed(1)}%)</span></div><div class="table-wrap"><table data-sortkey="${bmSortKey}"><thead><tr class="single-head"><th class="center">#</th><th>BO Name</th><th>Division</th><th>Sub-Division</th>${BO_SCHEMA.map(s => `<th class="num">${esc(s.short)} (${s.isSubSegment ? 'of POSB*' : s.connections+'c'})</th>`).join('')}<th class="num anubandh-col-head">Total Conn.</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
       }).join('');
       applyTableSortingTo('#viewBoMonitor table');
+      document.querySelectorAll('#viewBoMonitor table[data-sortkey]').forEach(t => {
+        registerFullTableSort(t, t.dataset.sortkey, () => renderBoMonitorReport(currentFilteredData));
+      });
     }
 
     /* SEGMENT-WISE MONITOR REPORT (BOTH DBU & SDBU — NO "ALL SEGMENTS" TAB, NO EXPAND/COLLAPSE ALL) */
@@ -12999,16 +13389,30 @@
       cardsEl.innerHTML = cardsHtml;
 
       let sectionsHtml = '';
+      const smSortKey = 'segmonitor_' + (isBO ? 'BO' : 'PO') + '_' + activeSegMonitorKey;
       if (activeSegMonitorKey === 'anubandh') {
+        const sortedAnu = applyFullDatasetSort(anuRows, smSortKey, (r, colIdx, origIdx) => {
+          if (colIdx === 0) return origIdx;
+          if (colIdx === 1) return r.poName || '';
+          if (colIdx === 2) return r.officeType || '';
+          if (colIdx === 3) return r.division || '';
+          if (colIdx === 4) return r.subDivision || '';
+          if (colIdx >= 5 && colIdx < 5 + tsc.length) {
+            const s = tsc[colIdx - 5];
+            return pct(r[s.key + 'Ach'] || 0, r[s.key + 'Tgt'] || 0);
+          }
+          if (isBO && colIdx === 5 + tsc.length) return getBoTotalConnections(r);
+          return origIdx;
+        });
         const limKey = 'seg_anubandh', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
-        const shownAnu = anuRows.length > lim ? anuRows.slice(0, lim) : anuRows;
-        const remAnu = anuRows.length - shownAnu.length;
-        const moreAnuHtml = remAnu > 0 ? `<tr class="load-more-row no-print"><td colspan="${tsc.length+(isBO?6:5)}">Showing ${shownAnu.length} of ${anuRows.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remAnu)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${anuRows.length},'segmonitor')">Show All (${anuRows.length})</button></td></tr>` : '';
-        const anuBody = anuRows.length ? shownAnu.map((r, i) => {
+        const shownAnu = sortedAnu.length > lim ? sortedAnu.slice(0, lim) : sortedAnu;
+        const remAnu = sortedAnu.length - shownAnu.length;
+        const moreAnuHtml = remAnu > 0 ? `<tr class="load-more-row no-print"><td colspan="${tsc.length+(isBO?6:5)}">Showing ${shownAnu.length} of ${sortedAnu.length} offices${fullSortStatusTag(smSortKey, sortedAnu.length)} <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remAnu)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${sortedAnu.length},'segmonitor')">Show All (${sortedAnu.length})</button></td></tr>` : '';
+        const anuBody = sortedAnu.length ? shownAnu.map((r, i) => {
           const totalConn = isBO ? getBoTotalConnections(r) : 0;
           return `<tr><td class="center" data-sort="${i+1}"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td>${tsc.map(s => { const sp = pct(r[s.key+'Ach']||0, r[s.key+'Tgt']||0); const ev = evaluateSegmentPace(sp, pace); return `<td class="num ${ev.cellCls}" data-sort="${sp.toFixed(2)}">${badge(sp)}</td>`; }).join('')}${isBO ? `<td class="num anubandh-col-cell seg-cell-met" data-sort="${totalConn}"><strong>${fmtConn(totalConn)} / 500</strong> ★</td>` : ''}</tr>`;
         }).join('') + moreAnuHtml : `<tr><td colspan="${tsc.length+(isBO?6:5)}" class="center" style="padding:14px;color:var(--muted);">No Anubandh Achieved offices in this scope yet.</td></tr>`;
-        sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head sg-anubandh" style="cursor:default;"><span>★ Anubandh Achieved Offices (100% in All ${getMandatorySchema(sc).length} Mandatory Segments)</span><span>${anuRows.length}/${anuTotalOff} Achieved (${anuPct.toFixed(1)}%)</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>${getSubUnitLabel(isBO)}</th>${tsc.map(s => `<th class="num">${esc(s.short)} %</th>`).join('')}${isBO?'<th class="num anubandh-col-head">Total Conn.</th>':''}</tr></thead><tbody>${anuBody}</tbody></table></div></div>`;
+        sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head sg-anubandh" style="cursor:default;"><span>★ Anubandh Achieved Offices (100% in All ${getMandatorySchema(sc).length} Mandatory Segments)</span><span>${sortedAnu.length}/${anuTotalOff} Achieved (${anuPct.toFixed(1)}%)</span></div><div class="table-wrap"><table data-sortkey="${smSortKey}"><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>${getSubUnitLabel(isBO)}</th>${tsc.map(s => `<th class="num">${esc(s.short)} %</th>`).join('')}${isBO?'<th class="num anubandh-col-head">Total Conn.</th>':''}</tr></thead><tbody>${anuBody}</tbody></table></div></div>`;
       } else {
         const seg = sc.find(s => s.key === activeSegMonitorKey) || sc[0];
         const tSum = totStats[seg.key+'Tgt'], aSum = totStats[seg.key+'Ach'], pSum = pct(aSum, tSum), metCnt = totStats[seg.key+'Cnt'];
@@ -13016,24 +13420,48 @@
           const pSeg = sc.find(x => x.key === seg.parentKey) || sc[0];
           const pAchSum = totStats[pSeg.key + 'Ach'] || 0;
           const shSum = pAchSum > 0 ? (aSum / pAchSum) * 100 : 0;
-          const sortedRows = [...list].sort((x, y) => (y[seg.key+'Ach']||0) - (x[seg.key+'Ach']||0) || x.poName.localeCompare(y.poName));
+          let sortedRows = [...list].sort((x, y) => (y[seg.key+'Ach']||0) - (x[seg.key+'Ach']||0) || x.poName.localeCompare(y.poName));
+          sortedRows = applyFullDatasetSort(sortedRows, smSortKey, (r, colIdx, origIdx) => {
+            if (colIdx === 0) return origIdx;
+            if (colIdx === 1) return r.poName || '';
+            if (colIdx === 2) return r.officeType || '';
+            if (colIdx === 3) return r.division || '';
+            if (colIdx === 4) return r.subDivision || '';
+            if (colIdx === 5) return isR ? (r[seg.key + 'Gain'] || 0) : (r[seg.key + 'Ach'] || 0);
+            if (colIdx === 6) { const pA = r[pSeg.key + 'Ach'] || 0; return pA > 0 ? ((r[seg.key + 'Ach'] || 0) / pA) * 100 : 0; }
+            return origIdx;
+          });
           const limKey = 'seg_' + seg.key, lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
           const shownSeg = sortedRows.length > lim ? sortedRows.slice(0, lim) : sortedRows;
           const remSeg = sortedRows.length - shownSeg.length;
-          const moreSegHtml = remSeg > 0 ? `<tr class="load-more-row no-print"><td colspan="7">Showing ${shownSeg.length} of ${sortedRows.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remSeg)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${sortedRows.length},'segmonitor')">Show All (${sortedRows.length})</button></td></tr>` : '';
+          const moreSegHtml = remSeg > 0 ? `<tr class="load-more-row no-print"><td colspan="7">Showing ${shownSeg.length} of ${sortedRows.length} offices${fullSortStatusTag(smSortKey, sortedRows.length)} <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remSeg)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${sortedRows.length},'segmonitor')">Show All (${sortedRows.length})</button></td></tr>` : '';
           const bodyHtml = sortedRows.length ? shownSeg.map((r, i) => {
             const a = r[seg.key+'Ach']||0, g = r[seg.key+'Gain']||0, pA = r[pSeg.key+'Ach']||0, sh = pA>0 ? (a/pA)*100 : 0;
             const zCls = a <= 0 ? 'seg-cell-focus' : (sh >= 20 ? 'seg-cell-ahead' : '');
             return `<tr><td class="center" data-sort="${i+1}"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td><td class="num ${zCls}" data-sort="${isR?g:a}"><strong>${isR ? fmtSigned(g) : fmtVal(a, seg)}</strong>${a<=0?' <span class="seg-cell-tag t-focus">🚨 Zero</span>':''}</td><td class="num" data-sort="${sh.toFixed(2)}">${sh.toFixed(1)}%</td></tr>`;
           }).join('') + moreSegHtml : `<tr><td colspan="7" class="center" style="padding:14px;color:var(--muted);">No offices found.</td></tr>`;
-          sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head" style="background:linear-gradient(90deg,#334155,#475569);cursor:default;"><span>${seg.icon} ${esc(seg.label)} (Revenue Component) — ${fmtVal(aSum,seg)} (${shSum.toFixed(1)}% of ${esc(pSeg.short)})</span><span>Ach. Only • Day ${pace.elapsedDays}/${pace.totalDays}</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>${getSubUnitLabel(isBO)}</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">% of ${esc(pSeg.short)}</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
+          sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head" style="background:linear-gradient(90deg,#334155,#475569);cursor:default;"><span>${seg.icon} ${esc(seg.label)} (Revenue Component) — ${fmtVal(aSum,seg)} (${shSum.toFixed(1)}% of ${esc(pSeg.short)})</span><span>Ach. Only • Day ${pace.elapsedDays}/${pace.totalDays}</span></div><div class="table-wrap"><table data-sortkey="${smSortKey}"><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>${getSubUnitLabel(isBO)}</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">% of ${esc(pSeg.short)}</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
         } else {
           const segEv = evaluateSegmentPace(pSum, pace);
-          const sortedRows = [...list].sort((x, y) => pct(y[seg.key+'Ach']||0, y[seg.key+'Tgt']||0) - pct(x[seg.key+'Ach']||0, x[seg.key+'Tgt']||0) || x.poName.localeCompare(y.poName));
+          let sortedRows = [...list].sort((x, y) => pct(y[seg.key+'Ach']||0, y[seg.key+'Tgt']||0) - pct(x[seg.key+'Ach']||0, x[seg.key+'Tgt']||0) || x.poName.localeCompare(y.poName));
+          sortedRows = applyFullDatasetSort(sortedRows, smSortKey, (r, colIdx, origIdx) => {
+            const t = r[seg.key + 'Tgt'] || 0, a = r[seg.key + 'Ach'] || 0, g = r[seg.key + 'Gain'] || 0;
+            if (colIdx === 0) return origIdx;
+            if (colIdx === 1) return r.poName || '';
+            if (colIdx === 2) return r.officeType || '';
+            if (colIdx === 3) return r.division || '';
+            if (colIdx === 4) return r.subDivision || '';
+            if (colIdx === 5) return t;
+            if (colIdx === 6) return isR ? g : a;
+            if (colIdx === 7) return Math.max(0, t - a);
+            if (isBO && colIdx === 8) return getBoSegmentConnections(r, seg);
+            if (colIdx === (isBO ? 9 : 8)) return pct(a, t);
+            return origIdx;
+          });
           const limKey = 'seg_' + seg.key, lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
           const shownSeg = sortedRows.length > lim ? sortedRows.slice(0, lim) : sortedRows;
           const remSeg = sortedRows.length - shownSeg.length;
-          const moreSegHtml = remSeg > 0 ? `<tr class="load-more-row no-print"><td colspan="${isBO?10:9}">Showing ${shownSeg.length} of ${sortedRows.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remSeg)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${sortedRows.length},'segmonitor')">Show All (${sortedRows.length})</button></td></tr>` : '';
+          const moreSegHtml = remSeg > 0 ? `<tr class="load-more-row no-print"><td colspan="${isBO?10:9}">Showing ${shownSeg.length} of ${sortedRows.length} offices${fullSortStatusTag(smSortKey, sortedRows.length)} <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'segmonitor')">Show +${Math.min(TABLE_PAGE_SIZE,remSeg)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${sortedRows.length},'segmonitor')">Show All (${sortedRows.length})</button></td></tr>` : '';
           const bodyHtml = sortedRows.length ? shownSeg.map((r, i) => {
             const t = r[seg.key+'Tgt']||0, a = r[seg.key+'Ach']||0, g = r[seg.key+'Gain']||0, pend = Math.max(0, t - a), p = pct(a, t), conn = isBO ? getBoSegmentConnections(r, seg) : 0;
             const ev = evaluateSegmentPace(p, pace);
@@ -13041,11 +13469,14 @@
             const pendCellCls = (pend <= 0 && t > 0) ? 'seg-cell-met' : (ev.tier === 'focus' ? 'seg-cell-focus' : (ev.tier === 'lag' ? 'seg-cell-lag' : ''));
             return `<tr><td class="center" data-sort="${i+1}"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td class="center">${formatOfficeTypeBadge(r.officeType)}</td><td>${esc(r.division.replace(/\s*Division$/i,''))}</td><td>${esc(fmtSubShort(r.subDivision))}</td><td class="num" data-sort="${t}">${fmtVal(t, seg)}</td><td class="num ${achCellCls}" data-sort="${isR?g:a}"><strong>${isR ? fmtSigned(g) : fmtVal(a, seg)}</strong></td><td class="num ${pendCellCls}" data-sort="${pend}">${pend <= 0 && t > 0 ? '<span style="color:#15803d;font-weight:800;">0 ★</span>' : fmtVal(pend, seg)}</td>${isBO ? `<td class="num ${ev.cellCls}" data-sort="${conn}"><strong>${fmtConn(conn)} / ${seg.connections}c</strong></td>` : ''}<td class="num ${ev.cellCls}" style="min-width:148px;" data-sort="${p.toFixed(2)}"><div>${badge(p)}<span class="seg-cell-tag ${ev.tagCls}">${ev.badgeTxt}</span></div><div class="glow-track sm" style="margin-top:3px;"><div class="glow-fill ${glowBarClass(p)}" style="width:${Math.min(100,p).toFixed(1)}%;"></div></div></td></tr>`;
           }).join('') + moreSegHtml : `<tr><td colspan="${isBO?10:9}" class="center" style="padding:14px;color:var(--muted);">No offices found.</td></tr>`;
-          sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head ${isBO?'sg-seg-bo':'sg-seg-po'}" style="cursor:default;"><span>${seg.icon} ${esc(seg.label)} — ${pSum.toFixed(1)}% (${fmtVal(aSum,seg)} / ${fmtVal(tSum,seg)}) • ${segEv.shortTxt}</span><span>${metCnt}/${anuTotalOff} Achieved</span></div><div class="table-wrap"><table><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>${getSubUnitLabel(isBO)}</th><th class="num">Target</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">Pending</th>${isBO?'<th class="num">Connections</th>':''}<th class="num">% Achieved &amp; Pace</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
+          sectionsHtml = `<div class="slab-group-block"><div class="slab-group-head ${isBO?'sg-seg-bo':'sg-seg-po'}" style="cursor:default;"><span>${seg.icon} ${esc(seg.label)} — ${pSum.toFixed(1)}% (${fmtVal(aSum,seg)} / ${fmtVal(tSum,seg)}) • ${segEv.shortTxt}</span><span>${metCnt}/${anuTotalOff} Achieved</span></div><div class="table-wrap"><table data-sortkey="${smSortKey}"><thead><tr class="single-head"><th class="center">#</th><th>Office Name</th><th class="center">Type</th><th>Division</th><th>${getSubUnitLabel(isBO)}</th><th class="num">Target</th><th class="num">${isR?'Gain':'Achieved'}</th><th class="num">Pending</th>${isBO?'<th class="num">Connections</th>':''}<th class="num">% Achieved &amp; Pace</th></tr></thead><tbody>${bodyHtml}</tbody></table></div></div>`;
         }
       }
       document.getElementById('segMonitorSections').innerHTML = sectionsHtml;
       applyTableSortingTo('#viewSegMonitor table');
+      document.querySelectorAll('#viewSegMonitor table[data-sortkey]').forEach(t => {
+        registerFullTableSort(t, t.dataset.sortkey, () => renderSegMonitorReport(currentFilteredData));
+      });
     }
 
         async function captureSegMonitorPNG() {
@@ -13189,7 +13620,8 @@
       try {
         const canvas = await captureElementFullCanvas(targetEl, { backgroundColor:isDarkMode()?'#0f172a':'#ffffff' });
         const prefix = (reportKind === 'boprogress' && reportType !== 'BO') ? 'DBU_Office_Progress' : cfg.prefix;
-        downloadCanvasPng(canvas, `${prefix}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
+        const connDateSuffix = (reportKind === 'conn' && lastConnMovementState && lastConnMovementState.deltaCtx && lastConnMovementState.deltaCtx.curDateISO) ? `_${lastConnMovementState.deltaCtx.curDateISO}` : '';
+        downloadCanvasPng(canvas, `${prefix}${connDateSuffix}_${currentScopeText.replace(/[^a-zA-Z0-9]+/g,'_')}.png`);
         showStatus(restoreLim && restoreLim.capped
           ? `${cfg.label} Screenshot saved (first ${PNG_MAX_AUTO_ROWS} rows — filter by Division/Sub-Division or use Excel/PDF for all ${fmt(currentFilteredData.length)} rows).`
           : `${cfg.label} Complete HD Screenshot saved!`, 'success', 3500);
@@ -14184,16 +14616,36 @@
 
       if (isSingleOffice && singleOid) {
         const cached = singleOfficeTrendCache[reportType + '::' + singleOid];
+        const liveRec = currentFilteredData[0] || (isBO ? boLiveRecords : poLiveRecords).find(x => x.officeId === singleOid) || null;
+        const hydrateOffSnap = (it) => {
+          if (!liveRec) return it;
+          const out = Object.assign({}, it);
+          sc.forEach(s => {
+            if (!(Number(out[s.key + 'Tgt'] || 0) > 0) && Number(liveRec[s.key + 'Tgt'] || 0) > 0) out[s.key + 'Tgt'] = liveRec[s.key + 'Tgt'];
+          });
+          if (!out.officeType) out.officeType = liveRec.officeType;
+          return out;
+        };
         if (cached) {
-          let ser = mainLineMode === 'weekly' ? (cached.weekly || []) : (cached.monthly || []);
+          let ser = (mainLineMode === 'weekly' ? (cached.weekly || []) : (cached.monthly || [])).map(hydrateOffSnap);
           if (mainLineMode === 'weekly' && !showArchivedWeeks[reportType]) ser = ser.slice(-6);
           pts = ser.map((it, idx) => {
             const lbl = mainLineMode === 'weekly' ? (it.weekLabel || formatWeekDisplayLabel(it.weekKey, it.weekLabel)) : it.monthLabel;
             const useRec = isPerWeek ? buildOfficeStandaloneRecord(it, idx > 0 ? ser[idx - 1] : null) : it;
             return makeSinglePt(lbl, useRec);
           });
+          if (mainLineMode === 'weekly' && liveRec && ser.length) {
+            const lastSnap = ser[ser.length - 1];
+            const mandSc = getMandatorySchema(sc);
+            const snapSum = mandSc.reduce((a, s) => a + Number(lastSnap[s.key + 'Ach'] || 0), 0);
+            const curLiveSum = mandSc.reduce((a, s) => a + Number(liveRec[s.key + 'Ach'] || 0), 0);
+            if (Math.abs(curLiveSum - snapSum) > 0.5) {
+              const liveUse = isPerWeek ? buildOfficeStandaloneRecord(liveRec, lastSnap) : liveRec;
+              pts.push(makeSinglePt(isPerWeek ? 'This Week (Live)' : 'Current Live', liveUse));
+            }
+          }
         }
-        if (!pts.length && currentFilteredData.length) pts = [makeSinglePt('Current Live', currentFilteredData[0])];
+        if (!pts.length && liveRec) pts = [makeSinglePt('Current Live', liveRec)];
       } else {
         const div = getSelectedDiv(), sub = document.getElementById('fSubDivision').value;
         const sumHist = getEffectiveHistSummary(isBO, false);
@@ -14565,18 +15017,56 @@
       return '';
     }
 
-    let _boPrevDayCtxCache = { refPayload: null, refCfg: null, refToday: '', val: null };
+    let connSelectedDayOffset = 0; // 0 = Today (newest working day), 1 = Previous Working Day 1, 2 = Previous Working Day 2
+    let _boPrevDayCtxCache = { refPayload: null, refCfg: null, refToday: '', refOffset: -1, val: null };
 
-    /* Memoized Helper: Uses Today's Working Date with Previous Working Date (NEVER skips back to yesterday when today is 0!) */
-    function getBoPrevDayConnDeltaContext() {
+    /* Reconstruct BO record as on the selected working date by subtracting all active slots strictly AFTER that date */
+    function getBoRecordAsOfDate(r, deltaCtx) {
+      if (!r || !deltaCtx || !deltaCtx.loaded || !deltaCtx.afterRawById || deltaCtx.afterRawById.size === 0) {
+        return r;
+      }
+      const keyU = String(r.officeId || '').trim().toUpperCase();
+      const afterRaw = deltaCtx.afterRawById.get(keyU);
+      if (!afterRaw || (!afterRaw[0] && !afterRaw[1] && !afterRaw[2])) return r;
+      return {
+        ...r,
+        _totConn: undefined,
+        _isAnu: undefined,
+        _capConn: undefined,
+        _capConnTgt: undefined,
+        _capConnPct: undefined,
+        _avgPct: undefined,
+        _capAvgPct: undefined,
+        m3Ach: (r.m3Ach || 0) - afterRaw[0],
+        m4Ach: (r.m4Ach || 0) - afterRaw[1],
+        m5Ach: (r.m5Ach || 0) - afterRaw[2]
+      };
+    }
+
+    /* Memoized Helper: Supports Today (offset 0) & Previous Two Working Days (offsets 1 and 2) with exact daily comparison */
+    function getBoPrevDayConnDeltaContext(dayOffsetOpt) {
+      const reqOffset = Math.max(0, Math.min(2, Number(dayOffsetOpt !== undefined ? dayOffsetOpt : connSelectedDayOffset) || 0));
       const todayISO = getTodayISTISO();
-      if (_boPrevDayCtxCache.val && _boPrevDayCtxCache.refPayload === dailyPayloadData && _boPrevDayCtxCache.refCfg === activeWeekConfig && _boPrevDayCtxCache.refToday === todayISO) {
+      if (
+        _boPrevDayCtxCache.val &&
+        _boPrevDayCtxCache.refPayload === dailyPayloadData &&
+        _boPrevDayCtxCache.refCfg === activeWeekConfig &&
+        _boPrevDayCtxCache.refToday === todayISO &&
+        _boPrevDayCtxCache.refOffset === reqOffset
+      ) {
         return _boPrevDayCtxCache.val;
       }
       const byId = new Map();
       const rawById = new Map();
+      const afterRawById = new Map();
       if (!dailyPayloadData) {
-        return { loaded: false, dateLabel: '', curDateISO: todayISO, prevDateISO: '', curDateLong: formatIsoDateLong(todayISO), curDateMed: formatIsoDateMed(todayISO), curDateShort: formatIsoDateShort(todayISO), prevDateMed: '', prevDateShort: '', byId, rawById };
+        return {
+          loaded: false, selectedOffset: 0, dayOptions: [],
+          dateLabel: '', curDateISO: todayISO, prevDateISO: '',
+          curDateLong: formatIsoDateLong(todayISO), curDateMed: formatIsoDateMed(todayISO), curDateShort: formatIsoDateShort(todayISO),
+          prevDateMed: '', prevDateShort: '',
+          byId, rawById, afterRawById
+        };
       }
       const wkCfg = (dailyPayloadData && dailyPayloadData.weekConfig) || activeWeekConfig || getDefaultRollingConfigFallback();
       const rawSlots = (wkCfg.slots && wkCfg.slots.length === 7) ? wkCfg.slots : getDefaultRollingConfigFallback().slots;
@@ -14586,38 +15076,71 @@
       const rawRows = !dailyPayloadData.sparse ? (dailyPayloadData.boDailyRows || []) : null;
 
       // Always anchor on Today's slot if present in active rolling slots; otherwise use newest working slot in sheet
-      let targetIdxInChrono = chronoSlots.findIndex(s => s.dateISO === todayISO);
-      let targetSlot = null;
-      let prevSlot = null;
-      if (targetIdxInChrono >= 0) {
-        targetSlot = chronoSlots[targetIdxInChrono];
-        prevSlot = targetIdxInChrono > 0 ? chronoSlots[targetIdxInChrono - 1] : null;
-      } else if (chronoSlots.length) {
-        targetIdxInChrono = chronoSlots.length - 1;
-        targetSlot = chronoSlots[targetIdxInChrono];
-        prevSlot = targetIdxInChrono > 0 ? chronoSlots[targetIdxInChrono - 1] : null;
+      let anchorIdx = chronoSlots.findIndex(s => s.dateISO === todayISO);
+      if (anchorIdx < 0) anchorIdx = chronoSlots.length - 1;
+
+      // Build selectable working-day buttons: 0 = Today/Latest, 1 = Prev Working Day 1, 2 = Prev Working Day 2
+      const dayOptions = [];
+      let prevFallbackISO = (anchorIdx >= 0 && chronoSlots[anchorIdx]) ? chronoSlots[anchorIdx].dateISO : todayISO;
+      for (let off = 0; off < 3; off++) {
+        const idx = anchorIdx - off;
+        const sl = idx >= 0 ? chronoSlots[idx] : null;
+        const iso = sl ? sl.dateISO : (off === 0 ? todayISO : stepPrevWorkingDateISO(prevFallbackISO, wkCfg));
+        prevFallbackISO = iso || prevFallbackISO;
+        dayOptions.push({
+          offset: off,
+          keyNum: String(off + 1),
+          dateISO: iso,
+          shortDate: formatIsoDateShort(iso),
+          medDate: formatIsoDateMed(iso),
+          longDate: formatIsoDateLong(iso),
+          tag: off === 0 ? (iso === todayISO ? 'Today' : 'Latest') : `Prev-${off}`,
+          available: Boolean(sl)
+        });
       }
+
+      // Clamp selected offset to an available working-day slot
+      let effOffset = reqOffset;
+      while (effOffset > 0 && (!dayOptions[effOffset] || !dayOptions[effOffset].available)) effOffset--;
+      connSelectedDayOffset = effOffset;
+
+      const targetIdxInChrono = anchorIdx - effOffset;
+      const targetSlot = targetIdxInChrono >= 0 ? chronoSlots[targetIdxInChrono] : null;
+      const prevSlot = targetIdxInChrono > 0 ? chronoSlots[targetIdxInChrono - 1] : null;
+      const curDateISO = (targetSlot && targetSlot.dateISO) ? targetSlot.dateISO : todayISO;
+
+      // Active slots strictly AFTER curDateISO must be subtracted from live cumulative data to reconstruct curDateISO's exact position
+      const afterSlotIndices = chronoSlots.filter(s => s.dateISO > curDateISO).map(s => s.slotIdx);
 
       if (targetSlot) {
         const tIdx = targetSlot.slotIdx;
-        const pushRow = (oidKey, sl) => {
+        const processOfficeSlots = (oidKey, slotsArr) => {
+          if (!slotsArr) return;
+          const keyU = String(oidKey || '').trim().toUpperCase();
+          if (afterSlotIndices.length) {
+            let s0 = 0, s1 = 0, s2 = 0;
+            for (let k = 0; k < afterSlotIndices.length; k++) {
+              const asl = slotsArr[afterSlotIndices[k]];
+              if (asl) { s0 += Number(asl[0] || 0); s1 += Number(asl[1] || 0); s2 += Number(asl[2] || 0); }
+            }
+            if (s0 || s1 || s2) afterRawById.set(keyU, [s0, s1, s2]);
+          }
+          const sl = slotsArr[tIdx];
           if (!sl) return;
           const a0 = Number(sl[0] || 0), a1 = Number(sl[1] || 0), a2 = Number(sl[2] || 0);
           if (!a0 && !a1 && !a2) return;
-          const keyU = String(oidKey || '').trim().toUpperCase();
           rawById.set(keyU, [a0, a1, a2]);
           const c3 = Math.round(a0 / 500), c4 = Math.round(a1 / 500), c5 = Math.round(a2 / 50);
           byId.set(keyU, { m1: 0, m2: 0, m3: c3, m4: c4, m5: c5, m6: 0, m7: 0, m8: 0, total: c3 + c4 + c5 });
         };
         if (dMap) {
           const keys = Object.keys(dMap);
-          for (let i = 0; i < keys.length; i++) pushRow(keys[i], dMap[keys[i]] && dMap[keys[i]][tIdx]);
+          for (let i = 0; i < keys.length; i++) processOfficeSlots(keys[i], dMap[keys[i]]);
         } else if (rawRows) {
-          for (let i = 0; i < rawRows.length; i++) pushRow(rawRows[i][0], rawRows[i][6] && rawRows[i][6][tIdx]);
+          for (let i = 0; i < rawRows.length; i++) processOfficeSlots(rawRows[i][0], rawRows[i][6]);
         }
       }
 
-      const curDateISO = (targetSlot && targetSlot.dateISO) ? targetSlot.dateISO : todayISO;
       const prevDateISO = (prevSlot && prevSlot.dateISO && prevSlot.dateISO < curDateISO)
         ? prevSlot.dateISO
         : stepPrevWorkingDateISO(curDateISO, wkCfg);
@@ -14627,6 +15150,8 @@
 
       const res = {
         loaded: true,
+        selectedOffset: effOffset,
+        dayOptions,
         dateLabel,
         curDateISO,
         prevDateISO,
@@ -14636,19 +15161,46 @@
         prevDateMed: formatIsoDateMed(prevDateISO),
         prevDateShort: formatIsoDateShort(prevDateISO),
         byId,
-        rawById
+        rawById,
+        afterRawById
       };
-      _boPrevDayCtxCache = { refPayload: dailyPayloadData, refCfg: activeWeekConfig, refToday: todayISO, val: res };
+      _boPrevDayCtxCache = { refPayload: dailyPayloadData, refCfg: activeWeekConfig, refToday: todayISO, refOffset: effOffset, val: res };
       return res;
     }
 
-    /* Exact Previous-Day Reconstruction per BO: Subtracts today's raw values (accurately handles both gains and movebacks by subtracting) */
+    function buildConnDateSwitcherHtml(deltaCtx) {
+      if (!deltaCtx || !deltaCtx.loaded || !Array.isArray(deltaCtx.dayOptions) || !deltaCtx.dayOptions.length) return '';
+      const btns = deltaCtx.dayOptions.map(opt => {
+        const isAct = (opt.offset === deltaCtx.selectedOffset);
+        const disAttr = opt.available ? '' : 'disabled';
+        const tip = opt.available
+          ? `View Position as on ${opt.longDate} (Short key: ${opt.keyNum} or Alt+${opt.keyNum}, ←/→)`
+          : `No daily slot saved for ${opt.medDate}`;
+        return `<button type="button" class="conn-day-btn${isAct ? ' active' : ''}" ${disAttr} onclick="setConnSlabDayOffset(${opt.offset})" title="${esc(tip)}" aria-pressed="${isAct}"><kbd class="conn-kbd">${opt.keyNum}</kbd><span>${esc(opt.shortDate)}</span><span class="conn-day-tag">${esc(opt.tag)}</span></button>`;
+      }).join('');
+      return `<div class="conn-day-switcher no-print" role="group" aria-label="Switch SDBU Connection Slab Report Date">${btns}</div>`;
+    }
+
+    function setConnSlabDayOffset(offset) {
+      const next = Math.max(0, Math.min(2, Number(offset) || 0));
+      if (connSelectedDayOffset === next && _boPrevDayCtxCache.refOffset === next) return;
+      connSelectedDayOffset = next;
+      _boPrevDayCtxCache.refOffset = -1;
+      if (cachedRenderCtx && reportType === 'BO') {
+        const c = cachedRenderCtx;
+        renderConnSlabReport(c.data, c.isDiv, c.div, c.sub, (!c.isDiv && reportGroupLevel === 'sub'));
+      }
+    }
+
+    /* Exact Selected-Date & Previous-Day Reconstruction per BO (works identically for Today, Prev-1, and Prev-2) */
     function computeBoPrevDaySnapshot(r, deltaCtx) {
-      const curTc = getBoTotalConnections(r);
+      const curRec = getBoRecordAsOfDate(r, deltaCtx);
+      const curTc = getBoTotalConnections(curRec);
       const curSlabIdx = getConnSlabIndex(curTc);
-      const curAnu = isAllCategories100(r, BO_SCHEMA);
+      const curAnu = isAllCategories100(curRec, BO_SCHEMA);
       if (!deltaCtx || !deltaCtx.loaded) {
         return {
+          curRec, prevRec: curRec,
           curTc, prevTc: curTc, deltaTc: 0,
           curSlabIdx, prevSlabIdx: curSlabIdx,
           curAnu, prevAnu: curAnu,
@@ -14660,6 +15212,7 @@
       const raw = deltaCtx.rawById.get(keyU);
       if (!raw || (!raw[0] && !raw[1] && !raw[2])) {
         return {
+          curRec, prevRec: curRec,
           curTc, prevTc: curTc, deltaTc: 0,
           curSlabIdx, prevSlabIdx: curSlabIdx,
           curAnu, prevAnu: curAnu,
@@ -14668,20 +15221,27 @@
         };
       }
       const prevRec = {
-        ...r,
+        ...curRec,
         _totConn: undefined,
-        m3Ach: (r.m3Ach || 0) - raw[0],
-        m4Ach: (r.m4Ach || 0) - raw[1],
-        m5Ach: (r.m5Ach || 0) - raw[2]
+        _isAnu: undefined,
+        _capConn: undefined,
+        _capConnTgt: undefined,
+        _capConnPct: undefined,
+        _avgPct: undefined,
+        _capAvgPct: undefined,
+        m3Ach: (curRec.m3Ach || 0) - raw[0],
+        m4Ach: (curRec.m4Ach || 0) - raw[1],
+        m5Ach: (curRec.m5Ach || 0) - raw[2]
       };
       const prevTc = getBoTotalConnections(prevRec);
       const prevSlabIdx = getConnSlabIndex(prevTc);
       const prevAnu = isAllCategories100(prevRec, BO_SCHEMA);
       const s3 = BO_SCHEMA[2], s4 = BO_SCHEMA[3], s5 = BO_SCHEMA[4];
-      const d3 = getBoSegmentConnections(r, s3) - getBoSegmentConnections(prevRec, s3);
-      const d4 = getBoSegmentConnections(r, s4) - getBoSegmentConnections(prevRec, s4);
-      const d5 = getBoSegmentConnections(r, s5) - getBoSegmentConnections(prevRec, s5);
+      const d3 = getBoSegmentConnections(curRec, s3) - getBoSegmentConnections(prevRec, s3);
+      const d4 = getBoSegmentConnections(curRec, s4) - getBoSegmentConnections(prevRec, s4);
+      const d5 = getBoSegmentConnections(curRec, s5) - getBoSegmentConnections(prevRec, s5);
       return {
+        curRec, prevRec,
         curTc, prevTc, deltaTc: curTc - prevTc,
         curSlabIdx, prevSlabIdx,
         curAnu, prevAnu,
@@ -14765,7 +15325,7 @@
       const modalTitle = `${grpTitle} — ${labelPart} (${list.length} BO${list.length===1?'':'s'} • ${datePairTxt})`;
       currentAchieversModalExport = {
         title: modalTitle,
-        filePrefix: `Slab_Movement_${slabKey}_${grpTitle.replace(/[^a-zA-Z0-9]+/g, '_')}`,
+        filePrefix: `Slab_Movement_${slabKey}_${(dCtx.curDateISO || 'today')}_${grpTitle.replace(/[^a-zA-Z0-9]+/g, '_')}`,
         count: list.length
       };
       const exSlabBtn = document.getElementById('btnAchModalExcel');
@@ -14774,7 +15334,7 @@
       document.getElementById('achieversModalSub').textContent = `${netStr} | ${dCtx.curDateMed || 'Today'} vs ${dCtx.prevDateMed || 'Previous Working Day'}`;
 
       const prevColLbl = dCtx.prevDateShort ? `Prev (${dCtx.prevDateShort})` : 'Prev Day';
-      const curColLbl  = dCtx.curDateShort  ? `Today (${dCtx.curDateShort})` : 'Today';
+      const curColLbl  = dCtx.curDateShort  ? `${dCtx.selectedOffset ? 'As on' : 'Today'} (${dCtx.curDateShort})` : 'Today';
       document.getElementById('achieversHeadRow').innerHTML = `<th class="center">#</th><th>BO Name</th><th>Division</th><th>Sub-Division</th><th class="num">${esc(prevColLbl)}</th><th class="num">${esc(curColLbl)}</th><th class="num">Change</th><th class="center">Effect on Slab</th><th class="center">Slab Movement</th><th>Daily Segment Cause</th>`;
 
       document.getElementById('achieversBody').innerHTML = list.length ? list.map((mv, i) => {
@@ -14804,7 +15364,7 @@
 
         return `<tr>
           <td class="center" data-sort="${i + 1}"><strong>${i + 1}</strong></td>
-          <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td>
+          <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r, BO_SCHEMA)}</td>
           <td>${esc(r.division.replace(/\s*Division$/i, ''))}</td>
           <td>${esc(fmtSubShort(r.subDivision))}</td>
           <td class="num" data-sort="${mv.prevTc}">${fmtConn(mv.prevTc)}c</td>
@@ -14822,9 +15382,9 @@
 
     function fmtConnIncSuffix(deltaVal) {
       const d = Math.round(Number(deltaVal || 0));
-      if (d > 0) return `<span class="conn-inc-pos" title="Increased by +${fmtConn(d)} connections from previous day">(+${fmtConn(d)}c)</span>`;
-      if (d < 0) return `<span class="conn-inc-neg" title="Changed by ${fmtConn(d)} connections from previous day">(${fmtConn(d)}c)</span>`;
-      return `<span class="conn-inc-zero" title="No change from previous day">(+0c)</span>`;
+      if (d > 0) return `<span class="conn-inc-pos" title="Increased by +${fmtConn(d)} connections from previous working day">(+${fmtConn(d)}c)</span>`;
+      if (d < 0) return `<span class="conn-inc-neg" title="Changed by ${fmtConn(d)} connections from previous working day">(${fmtConn(d)}c)</span>`;
+      return `<span class="conn-inc-zero" title="No change from previous working day">(+0c)</span>`;
     }
 
     /* In-place Connections Slab drill-down handlers (NO pop-out, NO tab switch to Slab Monitor) */
@@ -14905,30 +15465,56 @@
       const isSubBoView = Boolean(selS || selOid);
       const isFlatAllBosView = !isSubBoView && Boolean(connViewAllBos);
 
-      // MODE A: Sub-Division Clicked (or Single BO Selected) -> In-place BO table with Segment Headers + Connections & Prev-Day Increase (+Xc)
+      const deltaCtx = isLiveMode
+        ? getBoPrevDayConnDeltaContext(connSelectedDayOffset)
+        : { loaded: false, selectedOffset: 0, dayOptions: [], dateLabel: '', curDateLong: '', curDateMed: '', curDateShort: '', prevDateMed: '', prevDateShort: '', byId: new Map(), rawById: new Map(), afterRawById: new Map() };
+      if (isLiveMode && !deltaCtx.loaded && typeof ensureDailyLoadedAndRender === 'function') {
+        ensureDailyLoadedAndRender();
+      }
+      const trackDaily = Boolean(isLiveMode && deltaCtx.loaded);
+      const daySwitcherHtml = trackDaily ? buildConnDateSwitcherHtml(deltaCtx) : '';
+      const pillCls = `conn-pos-pill${deltaCtx.selectedOffset > 0 ? ' is-past-day' : ''}`;
+
+      // MODE A: Sub-Division Clicked (or Single BO Selected) -> In-place BO table with Segment Headers + Connections & Daily Change
       if (isSubBoView) {
         if (tbl) tbl.classList.add('conn-bo-mode');
-        if (posBanner) posBanner.classList.add('hidden');
-        const deltaCtx = isLiveMode ? getBoPrevDayConnDeltaContext() : { loaded: true, dateLabel: '', byId: new Map(), rawById: new Map() };
-        if (isLiveMode && !deltaCtx.loaded && typeof ensureDailyLoadedAndRender === 'function') {
-          ensureDailyLoadedAndRender();
+        if (posBanner) {
+          if (isLiveMode) {
+            posBanner.classList.remove('hidden');
+            posBanner.innerHTML = trackDaily
+              ? `<div class="conn-pos-left"><span class="${pillCls}">Position as on ${esc(deltaCtx.curDateLong)}</span><span class="conn-pos-sub">${esc(deltaCtx.curDateMed)} vs ${esc(deltaCtx.prevDateMed || 'Previous Working Day')}</span></div>${daySwitcherHtml}`
+              : `<div class="conn-pos-left"><span class="conn-pos-pill">Position as on ${esc(deltaCtx.curDateLong || 'Today')}</span><span class="conn-pos-sub">⏳ Syncing daily comparison...</span></div>`;
+          } else {
+            posBanner.classList.add('hidden');
+          }
         }
-        const rows = (data || []).map(r => {
+
+        const connASortKey = 'conn_modeA';
+        let rows = (data || []).map(r => {
           const snap = computeBoPrevDaySnapshot(r, deltaCtx);
+          const asOfRec = snap.curRec;
           return {
-            r,
+            r: asOfRec,
             totalConn: snap.curTc,
-            ovPct: getBoWeightedOverallPct(r, false),
+            ovPct: getBoWeightedOverallPct(asOfRec, false),
             isAnu: snap.curAnu,
             delta: snap.segDelta
           };
         }).sort((a, b) => b.ovPct - a.ovPct || b.totalConn - a.totalConn || a.r.poName.localeCompare(b.r.poName));
+        rows = applyFullDatasetSort(rows, connASortKey, (it, colIdx, origIdx) => {
+          if (colIdx === 0) return origIdx;
+          if (colIdx === 1) return it.r.poName || '';
+          if (colIdx >= 2 && colIdx < 2 + BO_SCHEMA.length) return getBoSegmentConnections(it.r, BO_SCHEMA[colIdx - 2]);
+          if (colIdx === 2 + BO_SCHEMA.length) return it.totalConn;
+          if (colIdx === 3 + BO_SCHEMA.length) return it.ovPct;
+          return origIdx;
+        });
 
         const scopeTitleTxt = selOid && rows.length ? `${rows[0].r.poName} (${fmtSubShort(rows[0].r.subDivision)})` : `${fmtSubShort(selS || currentScopeText)}`;
         document.getElementById('connReportTitle').textContent = `BOs Segment Connections & Daily Growth — ${scopeTitleTxt} (${fmt(rows.length)} BOs)`;
         if (noteBar) {
           noteBar.classList.remove('hidden');
-          noteBar.innerHTML = `<span>📊 Segment-wise connections per BO with daily change${deltaCtx.curDateMed ? ` (<strong>${esc(deltaCtx.curDateMed)}</strong>${deltaCtx.prevDateMed ? ' vs ' + esc(deltaCtx.prevDateMed) : ''})` : (isLiveMode && !deltaCtx.loaded ? ' (⏳ Loading daily tracker...)' : '')}</span><span>Daily tracked: PLI, RPLI &amp; PO Booking • Weighted Overall %</span>`;
+          noteBar.innerHTML = `<span>📊 Segment-wise connections per BO with daily change${deltaCtx.curDateMed ? ` (<strong>${esc(deltaCtx.curDateMed)}</strong>${deltaCtx.prevDateMed ? ' vs ' + esc(deltaCtx.prevDateMed) : ''})` : (isLiveMode && !deltaCtx.loaded ? ' (⏳ Loading daily tracker...)' : '')}</span><span>Daily tracked: PLI, RPLI &amp; PO Booking • Weighted Overall % • Keys 1/2/3 switch date</span>`;
         }
 
         const limKey = 'conn_bos', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
@@ -14954,7 +15540,7 @@
           });
         });
 
-        const moreHtml = rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${colSpan}">Showing ${shown.length} of ${fmt(rows.length)} BOs <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'conn')">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${rows.length},'conn')">Show All (${fmt(rows.length)})</button></td></tr>` : '';
+        const moreHtml = rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${colSpan}">Showing ${shown.length} of ${fmt(rows.length)} BOs${fullSortStatusTag(connASortKey, rows.length)} <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'conn')">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${rows.length},'conn')">Show All (${fmt(rows.length)})</button></td></tr>` : '';
 
         document.getElementById('connBody').innerHTML = shown.length ? shown.map((it, i) => {
           const r = it.r;
@@ -14967,7 +15553,7 @@
           }).join('');
           return `<tr>
             <td class="center" data-sort="${i + 1}"><strong>${i + 1}</strong></td>
-            <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td>
+            <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r, BO_SCHEMA)}</td>
             ${segCells}
             <td class="num anubandh-col-cell" data-sort="${it.totalConn}"><div><strong>${fmtConn(it.totalConn)} / 500</strong> ${fmtConnIncSuffix(it.delta.total)}</div></td>
             <td class="num anubandh-col-cell" style="min-width:120px;" data-sort="${it.ovPct.toFixed(2)}" title="Connection-weighted Overall % across 7 mandatory segments (max 100%/seg)"><div>${badge(it.ovPct)}</div><div class="glow-track sm" style="margin-top:3px;"><div class="glow-fill ${glowBarClass(cp)}" style="width:${cp.toFixed(1)}%;"></div></div></td>
@@ -14976,27 +15562,52 @@
 
         const subOvPct = subBucket.pos ? getBoWeightedOverallPct(subBucket, true) : 0;
         document.getElementById('connFoot').innerHTML = `<tr><td class="center">—</td><td>Total (${fmt(rows.length)} BOs)</td>${BO_SCHEMA.map(s => `<td class="num"><strong>${fmtConn(segTotals[s.key])}c</strong> ${fmtConnIncSuffix(segDeltaTotals[s.key])}</td>`).join('')}<td class="num anubandh-col-cell"><strong>${fmtConn(grandConn)}c</strong> ${fmtConnIncSuffix(grandDelta)}</td><td class="num anubandh-col-cell">${rows.length ? badge(subOvPct) : '-'}</td></tr>`;
-        applyTableSortingTo('#tableConn'); applyDirectTableDomFilter('conn');
+        applyTableSortingTo('#tableConn'); registerFullTableSort('#tableConn', connASortKey, () => { if (cachedRenderCtx) { const c = cachedRenderCtx; renderConnSlabReport(c.data, c.isDiv, c.div, c.sub, (!c.isDiv && reportGroupLevel === 'sub')); } }); applyDirectTableDomFilter('conn');
         return;
       }
 
-      // MODE B: One-Click All BOs Flat View (Under Selected Division OR Entire Region — Slab Monitor format, NO slab-wise distribution)
+      // MODE B: One-Click All BOs Flat View (Under Selected Division OR Entire Region)
       if (isFlatAllBosView) {
         if (tbl) tbl.classList.add('conn-bo-mode');
-        if (posBanner) posBanner.classList.add('hidden');
+        if (posBanner) {
+          if (isLiveMode) {
+            posBanner.classList.remove('hidden');
+            posBanner.innerHTML = trackDaily
+              ? `<div class="conn-pos-left"><span class="${pillCls}">Position as on ${esc(deltaCtx.curDateLong)}</span><span class="conn-pos-sub">${esc(deltaCtx.curDateMed)} vs ${esc(deltaCtx.prevDateMed || 'Previous Working Day')}</span></div>${daySwitcherHtml}`
+              : `<div class="conn-pos-left"><span class="conn-pos-pill">Position as on ${esc(deltaCtx.curDateLong || 'Today')}</span><span class="conn-pos-sub">⏳ Syncing daily comparison...</span></div>`;
+          } else {
+            posBanner.classList.add('hidden');
+          }
+        }
         const showDivCol = !isDiv;
-        const rows = (data || []).map(r => ({
-          r,
-          totalConn: getBoTotalConnections(r),
-          ovPct: getBoWeightedOverallPct(r, false),
-          isAnu: isAllCategories100(r, BO_SCHEMA)
-        })).sort((a, b) => b.ovPct - a.ovPct || b.totalConn - a.totalConn || a.r.poName.localeCompare(b.r.poName));
+        const connBSortKey = 'conn_modeB_' + (showDivCol ? '1' : '0');
+        let rows = (data || []).map(r => {
+          const asOfRec = trackDaily ? getBoRecordAsOfDate(r, deltaCtx) : r;
+          return {
+            r: asOfRec,
+            totalConn: getBoTotalConnections(asOfRec),
+            ovPct: getBoWeightedOverallPct(asOfRec, false),
+            isAnu: isAllCategories100(asOfRec, BO_SCHEMA)
+          };
+        }).sort((a, b) => b.ovPct - a.ovPct || b.totalConn - a.totalConn || a.r.poName.localeCompare(b.r.poName));
+        const bDivCol = showDivCol ? 2 : -1;
+        const bSubCol = showDivCol ? 3 : 2;
+        const bSegStart = bSubCol + 1;
+        rows = applyFullDatasetSort(rows, connBSortKey, (it, colIdx, origIdx) => {
+          if (colIdx === 0) return origIdx;
+          if (colIdx === 1) return it.r.poName || '';
+          if (colIdx === bDivCol) return it.r.division || '';
+          if (colIdx === bSubCol) return it.r.subDivision || '';
+          if (colIdx >= bSegStart && colIdx < bSegStart + BO_SCHEMA.length) return getBoSegmentConnections(it.r, BO_SCHEMA[colIdx - bSegStart]);
+          if (colIdx === bSegStart + BO_SCHEMA.length) return it.ovPct;
+          return origIdx;
+        });
 
         const scopeNm = isDiv ? selD : 'Ajmer Region';
         document.getElementById('connReportTitle').textContent = `All BOs Connections Report (Flat List) — ${scopeNm} (${fmt(rows.length)} BOs)`;
         if (noteBar) {
           noteBar.classList.remove('hidden');
-          noteBar.innerHTML = `<span>🏘️ Showing all <strong>${fmt(rows.length)} BOs</strong> under <strong>${esc(scopeNm)}</strong> in Slab Monitor format • Sorted by Weighted Overall %</span><span>Click any BO Name for Performance Card</span>`;
+          noteBar.innerHTML = `<span>🏘️ Showing all <strong>${fmt(rows.length)} BOs</strong> under <strong>${esc(scopeNm)}</strong>${trackDaily ? ` (as on <strong>${esc(deltaCtx.curDateMed)}</strong>)` : ''} • Sorted by Weighted Overall %</span><span>Click any BO Name for Performance Card • Keys 1/2/3 switch date</span>`;
         }
 
         const limKey = 'conn_bos', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
@@ -15020,13 +15631,13 @@
           });
         });
 
-        const moreHtml = rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${colSpan}">Showing ${shown.length} of ${fmt(rows.length)} BOs <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'conn')">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${rows.length},'conn')">Show All (${fmt(rows.length)})</button></td></tr>` : '';
+        const moreHtml = rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${colSpan}">Showing ${shown.length} of ${fmt(rows.length)} BOs${fullSortStatusTag(connBSortKey, rows.length)} <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'conn')">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${rows.length},'conn')">Show All (${fmt(rows.length)})</button></td></tr>` : '';
 
         document.getElementById('connBody').innerHTML = shown.length ? shown.map((it, i) => {
           const r = it.r, cp = Math.min(100, it.ovPct);
           return `<tr>
             <td class="center" data-sort="${i + 1}"><strong>${i + 1}</strong></td>
-            <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td>
+            <td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r, BO_SCHEMA)}</td>
             ${showDivCol ? `<td>${esc(r.division.replace(/\s*Division$/i, ''))}</td>` : ''}
             <td>${esc(fmtSubShort(r.subDivision))}</td>
             ${BO_SCHEMA.map(s => `<td class="num" data-sort="${getBoSegmentConnections(r, s)}"><strong>${fmtConn(getBoSegmentConnections(r, s))}c</strong><div style="font-size:11px;color:var(--muted);">${fmtVal(r[s.key + 'Ach'] || 0, s)}</div></td>`).join('')}
@@ -15036,19 +15647,13 @@
 
         const aggOvPct = aggB.pos ? getBoWeightedOverallPct(aggB, true) : 0;
         document.getElementById('connFoot').innerHTML = `<tr><td class="center">—</td><td>Total (${fmt(rows.length)} BOs)</td>${showDivCol ? '<td>All Div.</td>' : ''}<td>All Sub-Div.</td>${BO_SCHEMA.map(s => `<td class="num"><strong>${fmtConn(segTotals[s.key])}c</strong></td>`).join('')}<td class="num anubandh-col-cell"><strong>${fmtConn(grandConn)}c</strong> ${rows.length ? badge(aggOvPct) : ''}</td></tr>`;
-        applyTableSortingTo('#tableConn'); applyDirectTableDomFilter('conn');
+        applyTableSortingTo('#tableConn'); registerFullTableSort('#tableConn', connBSortKey, () => { if (cachedRenderCtx) { const c = cachedRenderCtx; renderConnSlabReport(c.data, c.isDiv, c.div, c.sub, (!c.isDiv && reportGroupLevel === 'sub')); } }); applyDirectTableDomFilter('conn');
         return;
       }
 
-      // MODE C (Default): Division-wise (Region) OR Sub-Division-wise Connections Slab Table WITH DAILY MOVEMENT TRACKER!
-      if (tbl) tbl.classList.remove('conn-bo-mode');
+      // MODE C (Default): Division-wise (Region) OR Sub-Division-wise Connections Slab Table WITH DAILY MOVEMENT TRACKER & 3-WORKING-DAY SWITCHER!
+      if (tbl) { tbl.classList.remove('conn-bo-mode'); delete tbl._fullSortMeta; }
       if (noteBar) noteBar.classList.add('hidden');
-
-      const deltaCtx = isLiveMode ? getBoPrevDayConnDeltaContext() : { loaded: false, curDateLong: '', curDateMed: '', curDateShort: '', prevDateMed: '', prevDateShort: '', byId: new Map(), rawById: new Map() };
-      if (isLiveMode && !deltaCtx.loaded && typeof ensureDailyLoadedAndRender === 'function') {
-        ensureDailyLoadedAndRender();
-      }
-      const trackDaily = Boolean(isLiveMode && deltaCtx.loaded);
 
       const map = {}, tot = emptySlabBucket();
       const bySub = isDiv || Boolean(forceAllSubs), showDivCol = (!isDiv && Boolean(forceAllSubs));
@@ -15062,6 +15667,7 @@
         if (!map[k]) map[k] = emptySlabBucket();
         const m = map[k];
         const snap = trackDaily ? computeBoPrevDaySnapshot(r, deltaCtx) : {
+          curRec: r, prevRec: r,
           curTc: getBoTotalConnections(r), prevTc: getBoTotalConnections(r), deltaTc: 0,
           curSlabIdx: getConnSlabIndex(getBoTotalConnections(r)), prevSlabIdx: getConnSlabIndex(getBoTotalConnections(r)),
           curAnu: isAllCategories100(r, BO_SCHEMA), prevAnu: isAllCategories100(r, BO_SCHEMA),
@@ -15078,7 +15684,7 @@
         if (trackDaily && snap.curSlabIdx !== snap.prevSlabIdx) {
           const isUp = snap.curSlabIdx > snap.prevSlabIdx;
           const mvRec = {
-            r,
+            r: snap.curRec,
             dir: isUp ? 'up' : 'down',
             fromKey: prevSl.key, toKey: curSl.key,
             fromLabel: prevSl.label, toLabel: curSl.label,
@@ -15104,7 +15710,7 @@
         if (trackDaily && snap.curAnu !== snap.prevAnu) {
           const isUp = snap.curAnu && !snap.prevAnu;
           const anuMv = {
-            r, dir: isUp ? 'up' : 'down',
+            r: snap.curRec, dir: isUp ? 'up' : 'down',
             fromKey: isUp ? 'pending' : 'anubandh',
             toKey: isUp ? 'anubandh' : 'pending',
             fromLabel: isUp ? 'Pending' : '★ Anubandh',
@@ -15120,12 +15726,12 @@
 
       lastConnMovementState = { map, tot, bySub, deltaCtx };
 
-      // Position Date Banner: Date Comparison Mentioned ONCE at Top + Refined Corner Tags Legend
+      // Position Date Banner: Position Pill + Date Comparison + Date-Wise Short-Key Switcher + Corner Legend
       if (posBanner) {
         if (isLiveMode) {
           posBanner.classList.remove('hidden');
           if (trackDaily && deltaCtx.curDateLong) {
-            posBanner.innerHTML = `<div class="conn-pos-left"><span class="conn-pos-pill">Position as on ${esc(deltaCtx.curDateLong)}</span><span class="conn-pos-sub">${esc(deltaCtx.curDateMed)} vs ${esc(deltaCtx.prevDateMed || 'Previous Working Day')}</span></div><span class="conn-corner-legend"><span class="conn-leg-chip cl-in">↖ Top-Left: +IN (Entered)</span><span class="conn-leg-chip cl-out">↗ Top-Right: −OUT (Promoted ↑)</span><span class="conn-leg-chip cl-back">▼ Red: Moved Back ↓</span></span>`;
+            posBanner.innerHTML = `<div class="conn-pos-left"><span class="${pillCls}">Position as on ${esc(deltaCtx.curDateLong)}</span><span class="conn-pos-sub">${esc(deltaCtx.curDateMed)} vs ${esc(deltaCtx.prevDateMed || 'Previous Working Day')}</span></div>${daySwitcherHtml}<span class="conn-corner-legend"><span class="conn-leg-chip cl-in">↖ Top-Left: +IN (Entered)</span><span class="conn-leg-chip cl-out">↗ Top-Right: −OUT (Promoted ↑)</span><span class="conn-leg-chip cl-back">▼ Red: Moved Back ↓</span></span>`;
           } else {
             posBanner.innerHTML = `<div class="conn-pos-left"><span class="conn-pos-pill">Position as on ${esc(deltaCtx.curDateLong || 'Today')}</span><span class="conn-pos-sub">⏳ Syncing daily comparison...</span></div>`;
           }
@@ -15140,7 +15746,6 @@
         ? `${deltaCtx.curDateShort} vs ${deltaCtx.prevDateShort}`
         : '';
 
-      // Clean Single-Line Column Headers (Comparison date is already shown once at the top banner)
       document.getElementById('connHead').innerHTML = `<tr class="single-head">
         <th>${col1Title}</th>
         ${showDivCol ? '<th>Division</th>' : ''}
@@ -15149,7 +15754,6 @@
         <th class="num anubandh-col-head">★ Anubandh BOs</th>
       </tr>`;
 
-      // Build Refined Corner Movement Tags (Top-Left = IN (+N), Top-Right = OUT (−N)) for each slab & Anubandh column
       const buildMoveCorners = (bucket, grpKey, isS, slKey, isFooter) => {
         if (!trackDaily) return { cornersHtml: '', cellTint: '', hasMoves: false };
         const isAnuCol = (slKey === 'anubandh');
@@ -15164,7 +15768,6 @@
           return { cornersHtml: '', cellTint: '', hasMoves: false };
         }
 
-        // Top-Left Corner: IN (+N)
         let inHtml = '';
         if (inCnt > 0) {
           let inCls = 'cb-in-good', inSym = '▲';
@@ -15176,7 +15779,6 @@
           inHtml = `<a href="javascript:void(0)" class="conn-corner-badge corner-in ${inCls}" onclick="event.stopPropagation();openSlabMovementModal('${esc(grpKey)}',${isS},'${slKey}','in')" title="${esc(inTipParts.join(' • '))}">${inSym}+${inCnt}</a>`;
         }
 
-        // Top-Right Corner: OUT (−N)
         let outHtml = '';
         if (outCnt > 0) {
           let outCls = (slKey === 's0') ? 'cb-out-good' : 'cb-out-promo', outSym = '▲';
@@ -15208,7 +15810,7 @@
         const pctTone = k === 's5' ? 'bg-green' : (k === 's0' ? 'bg-dred' : (k === 's1' ? 'bg-lred' : 'bg-byel'));
         const topLine = c === 0
           ? `<span class="conn-rect-tile rt-zero">0</span><span class="conn-pct-sm is-zero">(0.0%)</span>`
-          : `<a href="javascript:void(0)" class="conn-rect-tile${k==='s5'?' rt-green':''}" onclick="openSlabDetailModal('${esc(g)}',${isS},'${k}')" title="Click to view ${c} BO(s) in this slab">${c}</a><span class="conn-pct-sm ${pctTone}">(${pct(c,t).toFixed(1)}%)</span>`;
+          : `<a href="javascript:void(0)" class="conn-rect-tile${k==='s5'?' rt-green':''}" onclick="openSlabDetailModal('${esc(g)}',${isS},'${k}')" title="Click to view ${c} BO(s) in this slab${trackDaily ? ' as on ' + esc(deltaCtx.curDateMed) : ''}">${c}</a><span class="conn-pct-sm ${pctTone}">(${pct(c,t).toFixed(1)}%)</span>`;
         return `<td class="num conn-slab-td ${cls} ${mv.cellTint}" data-sort="${c}"><div class="${wrapCls}">${mv.cornersHtml}<div class="conn-slab-top">${topLine}</div></div></td>`;
       };
 
@@ -15258,17 +15860,35 @@
 
       applyTableSortingTo('#tableConn'); applyDirectTableDomFilter('conn');
     }
+
     function openSlabDetailModal(g, isS, k) {
       const sl = CONN_SLABS.find(x => x.key===k); if (!sl) return;
-      const list = currentFilteredData.filter(r => (g==='__ALL__' || (isS?normSub(r.subDivision)===normSub(g):normDiv(r.division)===normDiv(g))) && sl.test(getBoTotalConnections(r))).map(r => ({...r, tc:getBoTotalConnections(r)})).sort((a,b) => b.tc-a.tc);
-      const slabTitle = `${g==='__ALL__'?currentScopeText:g} — ${sl.label} Connections (${list.length} BOs)`;
-      currentAchieversModalExport = { title: slabTitle, filePrefix: `Slab_${sl.label.replace(/[^a-zA-Z0-9]+/g,'_')}_${(g==='__ALL__'?currentScopeText:g).replace(/[^a-zA-Z0-9]+/g,'_')}`, count: list.length };
+      const isLiveMode = ((document.getElementById('fPeriodMode') && document.getElementById('fPeriodMode').value) || 'live') === 'live';
+      const dCtx = (isLiveMode && lastConnMovementState && lastConnMovementState.deltaCtx && lastConnMovementState.deltaCtx.loaded)
+        ? lastConnMovementState.deltaCtx
+        : null;
+      const list = currentFilteredData
+        .filter(r => (g==='__ALL__' || (isS?normSub(r.subDivision)===normSub(g):normDiv(r.division)===normDiv(g))))
+        .map(r => {
+          const rec = dCtx ? getBoRecordAsOfDate(r, dCtx) : r;
+          return { ...rec, tc: getBoTotalConnections(rec) };
+        })
+        .filter(r => sl.test(r.tc))
+        .sort((a,b) => b.tc-a.tc);
+
+      const asOfTag = dCtx && dCtx.curDateMed ? ` • As on ${dCtx.curDateMed}` : '';
+      const slabTitle = `${g==='__ALL__'?currentScopeText:g} — ${sl.label} Connections (${list.length} BOs${asOfTag})`;
+      currentAchieversModalExport = {
+        title: slabTitle,
+        filePrefix: `Slab_${sl.label.replace(/[^a-zA-Z0-9]+/g,'_')}_${dCtx && dCtx.curDateISO ? dCtx.curDateISO + '_' : ''}${(g==='__ALL__'?currentScopeText:g).replace(/[^a-zA-Z0-9]+/g,'_')}`,
+        count: list.length
+      };
       const exSlabBtn = document.getElementById('btnAchModalExcel');
       if (exSlabBtn) exSlabBtn.textContent = `📊 Download Excel (${list.length})`;
       document.getElementById('achieversModalTitle').textContent = slabTitle;
-      document.getElementById('achieversModalSub').textContent = 'Click any BO Name for Line Chart • Use Excel / Screenshot below to export';
+      document.getElementById('achieversModalSub').textContent = `${dCtx && dCtx.curDateLong ? 'Position as on ' + dCtx.curDateLong + ' • ' : ''}Click any BO Name for Line Chart • Use Excel / Screenshot below to export`;
       document.getElementById('achieversHeadRow').innerHTML = `<th class="center">#</th><th>BO Name</th><th>Division</th><th>Sub Division</th>${BO_SCHEMA.map(s=>`<th class="num">${esc(s.short)} (${s.connections}c)</th>`).join('')}<th class="num anubandh-col-head">Total Conn.</th>`;
-      document.getElementById('achieversBody').innerHTML = list.length ? list.map((r,i) => `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r)}</td><td>${esc(r.division)}</td><td>${esc(fmtSubShort(r.subDivision))}</td>${BO_SCHEMA.map(s => `<td class="num">${fmtConn(getBoSegmentConnections(r,s))}</td>`).join('')}<td class="num anubandh-col-cell">${fmtConn(r.tc)}${r.tc>=500?' ★':''}</td></tr>`).join('') : `<tr><td colspan="13" class="center">No BOs found.</td></tr>`;
+      document.getElementById('achieversBody').innerHTML = list.length ? list.map((r,i) => `<tr><td class="center"><strong>${i+1}</strong></td><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(r.officeId)}')">${esc(r.poName)}</a>${anubandhBadge(r, BO_SCHEMA)}</td><td>${esc(r.division)}</td><td>${esc(fmtSubShort(r.subDivision))}</td>${BO_SCHEMA.map(s => `<td class="num">${fmtConn(getBoSegmentConnections(r,s))}</td>`).join('')}<td class="num anubandh-col-cell">${fmtConn(r.tc)}${r.tc>=500?' ★':''}</td></tr>`).join('') : `<tr><td colspan="13" class="center">No BOs found.</td></tr>`;
       applyTableSortingTo('#achieversModal table'); document.getElementById('achieversModal').classList.add('open');
     }
 
@@ -15313,15 +15933,54 @@
         renderConnSlabReport(c.data, c.isDiv, c.div, c.sub, (!c.isDiv && reportGroupLevel === 'sub'));
       }
     }
+    function getDetailColSortValue(r, colIdx, isR) {
+      const sc = getSchema(), isBO = (reportType === 'BO');
+      let c = 0;
+      if (colIdx === c++) return r.poName || '';
+      if (colIdx === c++) return r.officeId || '';
+      if (!isBO) { if (colIdx === c++) return r.officeType || ''; }
+      if (colIdx === c++) return r.division || '';
+      if (colIdx === c++) return r.subDivision || '';
+      for (let i = 0; i < sc.length; i++) {
+        const s = sc[i];
+        const t = r[s.key + 'Tgt'] || 0, a = r[s.key + 'Ach'] || 0, g = r[s.key + 'Gain'] || 0;
+        if (s.achOnly) {
+          if (isR) {
+            if (colIdx === c++) return g;
+            if (colIdx === c++) return a;
+          } else {
+            if (colIdx === c++) return a;
+          }
+        } else {
+          if (colIdx === c++) return isR ? g : t;
+          if (colIdx === c++) return a;
+          if (colIdx === c++) return pct(a, t);
+        }
+      }
+      const mandSc = getMandatorySchema(sc);
+      const isBpc = !isBO && isBpcOffice(r);
+      const metCnt = isBpc ? 0 : mandSc.filter(s => isSegmentAchieved(r, s.key)).length;
+      if (isBO) {
+        if (colIdx === c++) return getBoTotalConnections(r);
+        if (colIdx === c++) return getBoCappedConnProgress(r).val;
+        if (colIdx === c++) return metCnt;
+      } else {
+        if (colIdx === c++) return isBpc ? -1 : metCnt;
+      }
+      return r.poName || '';
+    }
     function renderDetail(data, isR) {
-      const filtered = filterOfficeListByCompactQuery(data, 'detail');
+      const detSortKey = 'detail_' + reportType + '_' + (isR ? 'R' : 'L');
+      let filtered = filterOfficeListByCompactQuery(data, 'detail');
       updateCompactFilterBadge('detail', filtered.length, (data || []).length);
+      filtered = applyFullDatasetSort(filtered, detSortKey, (r, colIdx) => getDetailColSortValue(r, colIdx, isR));
       const sA = isAdmin && !isR, limKey = 'detail_all', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
       const shown = filtered.length > lim ? filtered.slice(0, lim) : filtered, rem = filtered.length - shown.length;
-      const moreHtml = rem > 0 ? `<tr class="load-more-row no-print"><td colspan="30">Showing ${shown.length} of ${filtered.length} offices <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'detail')">Show +${Math.min(TABLE_PAGE_SIZE,rem)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${filtered.length},'detail')">Show All (${filtered.length})</button></td></tr>` : '';
+      const moreHtml = rem > 0 ? `<tr class="load-more-row no-print"><td colspan="30">Showing ${shown.length} of ${filtered.length} offices${fullSortStatusTag(detSortKey, filtered.length)} <button class="btn-load-more" onclick="expandTableLimit('${limKey}',${lim + TABLE_PAGE_SIZE},'detail')">Show +${Math.min(TABLE_PAGE_SIZE,rem)} More</button><button class="btn-load-more" onclick="expandTableLimit('${limKey}',${filtered.length},'detail')">Show All (${filtered.length})</button></td></tr>` : '';
       document.getElementById('detailHead').innerHTML = buildDetailedTableHeader(isR, sA);
       document.getElementById('detailBody').innerHTML = filtered.length ? shown.map(r => buildDetailRowHtml(r, isR, sA)).join('') + moreHtml : `<tr><td colspan="30" class="center">No matching offices found.</td></tr>`;
       applyTableSortingTo('#tableDetail');
+      registerFullTableSort('#tableDetail', detSortKey, () => renderDetail(currentFilteredData, document.getElementById('fPeriodMode').value === 'range'));
     }
     let lastGroupModalState = { g:'', isS:false, limit:TABLE_PAGE_SIZE };
     function expandGroupModalLimit(newLim) {
@@ -15329,15 +15988,20 @@
       openGroupDetailModal(lastGroupModalState.g, lastGroupModalState.isS, newLim);
     }
     function openGroupDetailModal(g, isS, customLim) {
-      const isR = document.getElementById('fPeriodMode').value==='range', offs = currentFilteredData.filter(r => isS ? (r._subNorm || normSub(r.subDivision))===normSub(g) : (r._divNorm || normDiv(r.division))===normDiv(g));
+      const isR = document.getElementById('fPeriodMode').value==='range';
+      const grpSortKey = 'groupModal_' + reportType + '_' + (isR ? 'R' : 'L');
+      let offs = currentFilteredData.filter(r => isS ? (r._subNorm || normSub(r.subDivision))===normSub(g) : (r._divNorm || normDiv(r.division))===normDiv(g));
+      offs = applyFullDatasetSort(offs, grpSortKey, (r, colIdx) => getDetailColSortValue(r, colIdx, isR));
       const lim = customLim || TABLE_PAGE_SIZE;
       lastGroupModalState = { g, isS, limit:lim };
       const shown = offs.length > lim ? offs.slice(0, lim) : offs, rem = offs.length - shown.length;
-      const moreHtml = rem > 0 ? `<tr class="load-more-row no-print"><td colspan="30">Showing ${shown.length} of ${offs.length} offices <button class="btn-load-more" onclick="expandGroupModalLimit(${lim + TABLE_PAGE_SIZE})">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="expandGroupModalLimit(${offs.length})">Show All (${offs.length})</button></td></tr>` : '';
+      const moreHtml = rem > 0 ? `<tr class="load-more-row no-print"><td colspan="30">Showing ${shown.length} of ${offs.length} offices${fullSortStatusTag(grpSortKey, offs.length)} <button class="btn-load-more" onclick="expandGroupModalLimit(${lim + TABLE_PAGE_SIZE})">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="expandGroupModalLimit(${offs.length})">Show All (${offs.length})</button></td></tr>` : '';
       document.getElementById('groupModalTitle').textContent = `${g} — Detailed Report (${offs.length} Offices)`;
       document.getElementById('groupModalHead').innerHTML = buildDetailedTableHeader(isR, false);
       document.getElementById('groupModalBody').innerHTML = offs.length ? shown.map(r => buildDetailRowHtml(r, isR, false)).join('') + moreHtml : `<tr><td colspan="30" class="center">No offices found.</td></tr>`;
-      applyTableSortingTo('#groupDetailModal table'); document.getElementById('groupDetailModal').classList.add('open');
+      applyTableSortingTo('#groupDetailModal table');
+      registerFullTableSort('#groupDetailModal table', grpSortKey, () => openGroupDetailModal(lastGroupModalState.g, lastGroupModalState.isS, lastGroupModalState.limit));
+      document.getElementById('groupDetailModal').classList.add('open');
     }
 
     function isPcDbuTeamMode() {
@@ -15669,8 +16333,16 @@
       let weekPts = [], monthPts = [];
       if (opts.officeRec) {
         const cached = singleOfficeTrendCache[rt + '::' + opts.officeRec.officeId];
+        const hydratePcSnap = (it) => {
+          const out = Object.assign({}, it);
+          sc.forEach(s => {
+            if (!(Number(out[s.key + 'Tgt'] || 0) > 0) && Number(opts.officeRec[s.key + 'Tgt'] || 0) > 0) out[s.key + 'Tgt'] = opts.officeRec[s.key + 'Tgt'];
+          });
+          if (!out.officeType) out.officeType = opts.officeRec.officeType;
+          return out;
+        };
         if (cached) {
-          let wSer = cached.weekly || [];
+          let wSer = (cached.weekly || []).map(hydratePcSnap);
           if (!showArchivedWeeks[rt]) wSer = wSer.slice(-6);
           weekPts = wSer.map((it, idx) => {
             const useRec = pcPerWk ? (() => {
@@ -15680,7 +16352,21 @@
             })() : it;
             return makeSinglePt(it.weekLabel || formatWeekDisplayLabel(it.weekKey, it.weekLabel), useRec);
           });
-          monthPts = (cached.monthly || []).map(it => makeSinglePt(it.monthLabel, it));
+          if (wSer.length) {
+            const lastSnap = wSer[wSer.length - 1];
+            const mandSc = getMandatorySchema(sc);
+            const snapSum = mandSc.reduce((a, s) => a + Number(lastSnap[s.key + 'Ach'] || 0), 0);
+            const liveSum = mandSc.reduce((a, s) => a + Number(opts.officeRec[s.key + 'Ach'] || 0), 0);
+            if (Math.abs(liveSum - snapSum) > 0.5) {
+              const liveUse = pcPerWk ? (() => {
+                const out = Object.assign({}, opts.officeRec);
+                sc.forEach(s => { out[s.key + 'Ach'] = Math.max(0, Number(opts.officeRec[s.key + 'Ach'] || 0) - Number(lastSnap[s.key + 'Ach'] || 0)); });
+                return out;
+              })() : opts.officeRec;
+              weekPts.push(makeSinglePt(pcPerWk ? 'This Week (Live)' : 'Current Live', liveUse));
+            }
+          }
+          monthPts = (cached.monthly || []).map(it => makeSinglePt(it.monthLabel, hydratePcSnap(it)));
         }
         if (!weekPts.length) weekPts = [makeSinglePt('Current Live', opts.officeRec)];
         if (!monthPts.length) monthPts = [makeSinglePt('Current Live', opts.officeRec)];
@@ -15779,6 +16465,126 @@
           </div>
         </div>`
       };
+    }
+
+    /* v80: Animated Anubandh Badge ETA Predictor (01.11.2026 -> 31.03.2027) with 5 Dynamic Speed-Based Themes */
+    function buildAnubandhEtaPredictorHtml(opts) {
+      const o = opts || {};
+      const CAMPAIGN_START = '2026-11-01';
+      const CAMPAIGN_END   = '2027-03-31';
+      const DAY_MS = 86400000;
+      const toNoon = iso => {
+        const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+        return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0) : new Date();
+      };
+      const fmtEtaDate = dt => dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+      const startDt = toNoon(CAMPAIGN_START);
+      const endDt   = toNoon(CAMPAIGN_END);
+      const todayDt = toNoon(getTodayISTISO());
+      const totalDays   = Math.max(1, Math.round((endDt - startDt) / DAY_MS) + 1);
+      const elapsedDays = Math.max(1, Math.min(totalDays, Math.round((todayDt - startDt) / DAY_MS) + 1));
+      const daysLeft    = Math.max(0, Math.round((endDt - todayDt) / DAY_MS));
+      const todayPosPct = Math.max(2, Math.min(98, (elapsedDays / totalDays) * 100));
+
+      const progPct    = Math.max(0, Math.min(100, Number(o.progressPct || 0)));
+      const isAchieved = Boolean(o.isAchieved);
+      const speedPerDay = progPct / elapsedDays;
+      const reqSpeedPerDay = daysLeft > 0 ? Math.max(0, 100 - progPct) / daysLeft : (100 - progPct);
+
+      let themeCls = 'eta-idle', icon = '⏳', title = 'Kickoff Needed — Progress Not Yet Started';
+      let dateMain = 'Needs Kickoff', deltaTxt = `${daysLeft} days left till 31 Mar 2027`;
+      let etaPinPct = todayPosPct, etaPinLbl = 'Start', varianceVal = '0% Done', varianceSub = 'Immediate action required';
+      let subtitle = o.subtitle || 'Estimated achievement date calculated from campaign start (01 Nov 2026) progress speed';
+
+      if (isAchieved) {
+        themeCls = 'eta-achieved';
+        icon = '🏆';
+        title = '★ Anubandh Badge Achieved!';
+        dateMain = 'ACHIEVED ★';
+        deltaTxt = daysLeft > 0 ? `Completed ${daysLeft} days ahead of deadline` : 'Completed within drive window';
+        etaPinPct = todayPosPct;
+        etaPinLbl = '★ Achieved';
+        varianceVal = `${daysLeft}d Early`;
+        varianceSub = 'All mandatory targets met';
+      } else if (speedPerDay > 0.0001) {
+        const daysNeeded = Math.ceil(Math.max(0, 100 - progPct) / speedPerDay);
+        const etaDt = new Date(todayDt.getTime() + daysNeeded * DAY_MS);
+        const diffVsEnd = Math.round((endDt - etaDt) / DAY_MS);
+        dateMain = fmtEtaDate(etaDt);
+        const etaDaysFromStart = Math.round((etaDt - startDt) / DAY_MS) + 1;
+        etaPinPct = Math.max(5, Math.min(95, (etaDaysFromStart / totalDays) * 100));
+
+        if (diffVsEnd >= 15) {
+          themeCls = 'eta-early';
+          icon = '🚀';
+          title = 'Ahead of Schedule — High-Velocity Pace';
+          deltaTxt = `${diffVsEnd} days BEFORE 31 Mar 2027`;
+          etaPinLbl = `Est. ${fmtEtaDate(etaDt)}`;
+          varianceVal = `${diffVsEnd}d Early`;
+          varianceSub = 'Surpassing campaign timeline';
+        } else if (diffVsEnd >= 0) {
+          themeCls = 'eta-ontrack';
+          icon = '⚡';
+          title = 'On Track — Projected Within Drive Window';
+          deltaTxt = diffVsEnd === 0 ? 'Right on 31 Mar 2027 deadline' : `${diffVsEnd} days before 31 Mar 2027`;
+          etaPinLbl = `Est. ${fmtEtaDate(etaDt)}`;
+          varianceVal = diffVsEnd === 0 ? 'Exact Day' : `${diffVsEnd}d Buffer`;
+          varianceSub = 'Maintain steady daily momentum';
+        } else {
+          const lateDays = Math.abs(diffVsEnd);
+          const mult = speedPerDay > 0 ? (reqSpeedPerDay / speedPerDay) : 0;
+          themeCls = 'eta-delayed';
+          icon = '🔥';
+          title = 'Acceleration Needed — Projected Past Deadline';
+          deltaTxt = `${lateDays} days AFTER 31 Mar 2027`;
+          etaPinPct = 96;
+          etaPinLbl = `+${lateDays}d Past End`;
+          varianceVal = `+${lateDays}d Late`;
+          varianceSub = mult > 1 ? `Needs ${mult.toFixed(1)}× faster pace` : 'Boost daily output immediately';
+        }
+      }
+
+      const focusLbl = o.focusLabel || 'Key Focus';
+      const focusVal = o.focusVal || (isAchieved ? 'All Met ★' : `${(100 - progPct).toFixed(1)}% Left`);
+      const focusSub = o.focusSub || `Day ${elapsedDays} of ${totalDays} (${daysLeft}d left)`;
+
+      return `<div class="pc-eta-card ${themeCls}">
+        <div class="pc-eta-bg-sweep" aria-hidden="true"></div>
+        <div class="pc-eta-top">
+          <div class="pc-eta-lead">
+            <div class="pc-eta-emblem">${icon}</div>
+            <div>
+              <div class="pc-eta-kicker">★ Anubandh Badge ETA Predictor • Drive: 01 Nov 2026 → 31 Mar 2027</div>
+              <div class="pc-eta-title">${esc(title)}</div>
+              <div class="pc-eta-sub">${esc(subtitle)}</div>
+            </div>
+          </div>
+          <div class="pc-eta-date-box">
+            <div class="pc-eta-date-lbl">Estimated Badge Date</div>
+            <div class="pc-eta-date-val">${esc(dateMain)}</div>
+            <div class="pc-eta-date-delta">${esc(deltaTxt)}</div>
+          </div>
+        </div>
+        <div class="pc-eta-timeline-wrap">
+          <div class="pc-eta-track">
+            <div class="pc-eta-fill" style="width:${(isAchieved ? 100 : progPct).toFixed(1)}%;"></div>
+            <div class="pc-eta-pin pin-today" style="left:${todayPosPct.toFixed(1)}%;" title="Today: Day ${elapsedDays}/${totalDays}"></div>
+            <div class="pc-eta-pin pin-eta" style="left:${etaPinPct.toFixed(1)}%;" title="${esc(etaPinLbl)}"><span class="pc-eta-pin-tag">${esc(etaPinLbl)}</span></div>
+          </div>
+          <div class="pc-eta-axis">
+            <span>🚩 Start: 01 Nov 2026</span>
+            <span>📍 Today: Day ${elapsedDays}/${totalDays} (${progPct.toFixed(1)}% Progress)</span>
+            <span>🏁 Drive End: 31 Mar 2027 (${daysLeft}d left)</span>
+          </div>
+        </div>
+        <div class="pc-eta-metrics">
+          <div class="pc-eta-m-box"><div class="pc-eta-m-lbl">⚡ Current Speed</div><div class="pc-eta-m-val">${speedPerDay.toFixed(2)}% / day</div><div class="pc-eta-m-sub">${progPct.toFixed(1)}% in ${elapsedDays} days</div></div>
+          <div class="pc-eta-m-box"><div class="pc-eta-m-lbl">🎯 Required Pace</div><div class="pc-eta-m-val">${isAchieved ? '0.00% / day' : (reqSpeedPerDay.toFixed(2) + '% / day')}</div><div class="pc-eta-m-sub">${isAchieved ? 'Target complete' : `${(100 - progPct).toFixed(1)}% across ${daysLeft}d`}</div></div>
+          <div class="pc-eta-m-box"><div class="pc-eta-m-lbl">📅 Schedule Variance</div><div class="pc-eta-m-val">${esc(varianceVal)}</div><div class="pc-eta-m-sub">${esc(varianceSub)}</div></div>
+          <div class="pc-eta-m-box"><div class="pc-eta-m-lbl">🔍 ${esc(focusLbl)}</div><div class="pc-eta-m-val">${esc(focusVal)}</div><div class="pc-eta-m-sub">${esc(focusSub)}</div></div>
+        </div>
+      </div>`;
     }
 
     function buildOfficePerfCardHtml(rec, isBO, includeFooter) {
@@ -15882,11 +16688,32 @@
         ? buildPerfCardChartsSuiteHtml({ isBO, isRegion: false, div: rec.division, sub: rec.subDivision, officeRec: rec, allowStreamSwitch: false }).html
         : '';
 
+      // Compute Single-Office Animated Anubandh Badge ETA Predictor (excluded for BPC)
+      let officeEtaHtml = '';
+      if (!isBpc) {
+        let weakestSeg = null, weakestPct = Infinity;
+        mandSc.forEach(s => {
+          const tV = (isBO && s.key === 'm1') ? 100 : (rec[s.key + 'Tgt'] || 0);
+          const sp = pct(rec[s.key + 'Ach'] || 0, tV);
+          if (sp < weakestPct) { weakestPct = sp; weakestSeg = s; }
+        });
+        officeEtaHtml = buildAnubandhEtaPredictorHtml({
+          progressPct: ovScore,
+          isAchieved: isAnu,
+          subtitle: isAnu
+            ? `${rec.poName} has met 100% in all ${mandSc.length} mandatory segments!`
+            : `Based on ${rec.poName}'s ${ovScore.toFixed(1)}% overall progress (${met}/${mandSc.length} mandatory segments achieved)`,
+          focusLabel: isAnu ? 'Badge Status' : 'Bottleneck Segment',
+          focusVal: isAnu ? '★ Qualified' : (weakestSeg ? `${weakestSeg.short} (${weakestPct.toFixed(1)}%)` : `${met}/${mandSc.length} Seg.`),
+          focusSub: isAnu ? `${mandSc.length}/${mandSc.length} segments at 100%` : `${mandSc.length - met} mandatory seg. remaining`
+        });
+      }
+
       const pcOffUnitLbl = isBO ? rec.subDivision : (`DBU Team: ${rec.subDivision}`);
       const pcOffPillsHtml = isBpc
         ? `<div class="pc-count-box"><div class="pc-count-num">₹${fmt(rec.m1Ach||0)}</div><div class="pc-count-lbl">Total Rev.</div></div><div class="pc-count-box"><div class="pc-count-num">BPC</div><div class="pc-count-lbl">DBU Contrib.</div></div>`
         : `<div class="pc-count-box" title="${isBO ? 'Weighted across all 7 mandatory segments by connection target (100/100/100/100/25/25/50 = 500c), each segment capped at max 100%' : 'Average across all 3 mandatory segments (each capped at max 100%)'}"><div class="pc-count-num">${ovScore.toFixed(1)}%</div><div class="pc-count-lbl">Overall %</div></div><div class="${mandBoxCls}"><div class="pc-count-num">${met} / ${mandSc.length}</div><div class="pc-count-lbl">Segments</div></div>${isBO?`<div class="${connBoxCls}"><div class="pc-count-num">${fmtConn(totBoConn)} / 500</div><div class="pc-count-lbl">Connections</div></div>`:''}`;
-      return `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • ${esc(oCat)} Executive Performance Report Card (${isBO?'SDBU':'DBU'})</div><div class="pc-banner-title">${esc(rec.poName)} ${formatOfficeTypeBadge(rec.officeType)} ${isAnu?'<span class="anubandh-seal">★ ANUBANDH</span>':(isBpc?'<span class="otype-tag otype-bpc" style="margin-left:6px;vertical-align:middle;">Excluded from Anubandh</span>':'')}</div><div class="pc-banner-sub">Office ID: ${esc(rec.officeId)} • ${esc(rec.division)} → ${esc(pcOffUnitLbl)} • ${dateStr}</div></div><div class="pc-office-pills">${pcOffPillsHtml}</div></div><div class="pc-body"><div class="pc-metric-grid ${!isBO?'dbu-pc-3col':''}">${tilesHtml}</div>${chartsBlock}</div>${includeFooter ? `<div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer • Campaign: 01.11.2026 – 31.03.2027</span><span>Generated: ${dateStr}</span></div>` : ''}`;
+      return `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • ${esc(oCat)} Executive Performance Report Card (${isBO?'SDBU':'DBU'})</div><div class="pc-banner-title">${esc(rec.poName)} ${formatOfficeTypeBadge(rec.officeType)} ${isAnu?'<span class="anubandh-seal">★ ANUBANDH</span>':(isBpc?'<span class="otype-tag otype-bpc" style="margin-left:6px;vertical-align:middle;">Excluded from Anubandh</span>':'')}</div><div class="pc-banner-sub">Office ID: ${esc(rec.officeId)} • ${esc(rec.division)} → ${esc(pcOffUnitLbl)} • ${dateStr}</div></div><div class="pc-office-pills">${pcOffPillsHtml}</div></div><div class="pc-body">${officeEtaHtml}<div class="pc-metric-grid ${!isBO?'dbu-pc-3col':''}">${tilesHtml}</div>${chartsBlock}</div>${includeFooter ? `<div class="pc-card-footer"><span>Office of the PMG, Southern Region, Ajmer • Campaign: 01.11.2026 – 31.03.2027</span><span>Generated: ${dateStr}</span></div>` : ''}`;
     }
 
     function renderPerfCard() {
@@ -16193,12 +17020,40 @@
         <div class="pc-seg-stack">${dbuSegCardHtml}${sdbuSegCardHtml}</div>
       </div>` : '';
 
+      // Compute Scope-Level Animated Anubandh Badge ETA Predictor (Region / Division / Sub-Division / DBU Team)
+      const dbuMandAvg = showDbu ? ((Math.min(100, pct(pS.m1Ach, pS.m1Tgt)) + Math.min(100, pct(pS.m6Ach, pS.m6Tgt)) + Math.min(100, pct(pS.m5Ach, pS.m5Tgt))) / 3) : 0;
+      const scopeProgPct = (showDbu && showSdbu)
+        ? ((dbuMandAvg * Math.max(1, pS.anuPos) + boWeightedPct * Math.max(1, bS.pos)) / Math.max(1, pS.anuPos + bS.pos))
+        : (showSdbu ? boWeightedPct : dbuMandAvg);
+      const scopeAllAnu = totOff > 0 && totAnu >= totOff;
+      let scopeWeakLbl = 'All Targets Met ★', scopeWeakSub = `${fmt(totAnu)}/${fmt(totOff)} offices qualified`;
+      if (!scopeAllAnu) {
+        const segChecks = [];
+        if (showDbu) getMandatorySchema(PO_SCHEMA).forEach(s => segChecks.push({ lbl: 'DBU ' + s.short, p: pct(pS[s.key + 'Ach'], pS[s.key + 'Tgt']) }));
+        if (showSdbu) getMandatorySchema(BO_SCHEMA).forEach(s => segChecks.push({ lbl: 'SDBU ' + s.short, p: pct(bS[s.key + 'Ach'], bS[s.key + 'Tgt']) }));
+        segChecks.sort((a, b) => a.p - b.p);
+        if (segChecks.length) {
+          scopeWeakLbl = `${segChecks[0].lbl} (${segChecks[0].p.toFixed(1)}%)`;
+          scopeWeakSub = `${fmt(Math.max(0, totOff - totAnu))} offices pending badge`;
+        }
+      }
       const kickerTxt = isRegion ? 'Regional' : (sub ? (useDbuMode ? 'DBU Team' : 'Sub-Division') : 'Division');
       const titleTxt = isRegion ? 'Ajmer Region' : (sub || div);
+      const scopeEtaHtml = buildAnubandhEtaPredictorHtml({
+        progressPct: scopeProgPct,
+        isAchieved: scopeAllAnu,
+        subtitle: scopeAllAnu
+          ? `All ${fmt(totOff)} eligible offices under ${titleTxt} have achieved the ★ Anubandh Badge!`
+          : `${titleTxt} composite Anubandh pace: ${scopeProgPct.toFixed(1)}% • ${fmt(totAnu)}/${fmt(totOff)} offices qualified so far`,
+        focusLabel: scopeAllAnu ? 'Scope Status' : 'Slowest Segment',
+        focusVal: scopeWeakLbl,
+        focusSub: scopeWeakSub
+      });
+
       const subBannerTxt = isRegion ? `Office of the PMG, Southern Region, Ajmer • All 9 Divisions • ${dateStr}` : `${sub ? (div + ' • ') : ''}Southern Region, Ajmer • ${dateStr}`;
       const fmtRankName = o => isRegion ? `${esc(o.poName)} <span style="font-size:11px;font-weight:500;color:var(--muted);">(${esc(o.division.replace(/\s*Division$/i,''))})</span>` : esc(o.poName);
 
-      cv.innerHTML = `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • ${kickerTxt} Executive Performance Report Card${typeTag}</div><div class="pc-banner-title">${esc(titleTxt)}</div><div class="pc-banner-sub">${subBannerTxt}</div></div><div class="pc-office-pills">${(!oType || oType==='HO')?`<div class="pc-count-box"><div class="pc-count-num">${hoC}</div><div class="pc-count-lbl">HOs</div></div>`:''}${(!oType || oType==='SO')?`<div class="pc-count-box"><div class="pc-count-num">${soC}</div><div class="pc-count-lbl">SOs</div></div>`:''}${((!oType || oType==='BPC') && bpcC>0)?`<div class="pc-count-box"><div class="pc-count-num">${bpcC}</div><div class="pc-count-lbl">BPCs</div></div>`:''}${(!oType || oType==='BO')?`<div class="pc-count-box"><div class="pc-count-num">${bos.length}</div><div class="pc-count-lbl">BOs</div></div>`:''}</div></div><div class="pc-body">${execStripHtml}${ringsHtml}${segTableHtml}${dbuTeamCardHtml}${chartsObj.html}<div class="pc-spotlights-grid">
+      cv.innerHTML = `<div class="pc-banner"><div><div class="pc-banner-kicker">India Post • ${kickerTxt} Executive Performance Report Card${typeTag}</div><div class="pc-banner-title">${esc(titleTxt)}</div><div class="pc-banner-sub">${subBannerTxt}</div></div><div class="pc-office-pills">${(!oType || oType==='HO')?`<div class="pc-count-box"><div class="pc-count-num">${hoC}</div><div class="pc-count-lbl">HOs</div></div>`:''}${(!oType || oType==='SO')?`<div class="pc-count-box"><div class="pc-count-num">${soC}</div><div class="pc-count-lbl">SOs</div></div>`:''}${((!oType || oType==='BPC') && bpcC>0)?`<div class="pc-count-box"><div class="pc-count-num">${bpcC}</div><div class="pc-count-lbl">BPCs</div></div>`:''}${(!oType || oType==='BO')?`<div class="pc-count-box"><div class="pc-count-num">${bos.length}</div><div class="pc-count-lbl">BOs</div></div>`:''}</div></div><div class="pc-body">${execStripHtml}${scopeEtaHtml}${ringsHtml}${segTableHtml}${dbuTeamCardHtml}${chartsObj.html}<div class="pc-spotlights-grid">
         <div class="pc-spot-box top-box">
           <div class="pc-spot-title" title="Each segment capped at 100% max">🏆 Top 3 Offices <span style="font-size:11px;font-weight:400;color:var(--muted);">(max 100%/seg)</span></div>
           ${top3.length ? top3.map((o,i)=>`<div class="pc-rank-item is-clickable" onclick="openOfficeAnalysisModal('${esc(o.officeId)}', ${o._isBO})" title="Click for office performance details"><div class="pc-rank-left"><span class="pc-medal medal-${i+1}">${i+1}</span><div class="pc-rank-name">${fmtRankName(o)}</div></div>${badge(o.score)}</div>`).join('') : '<div style="color:var(--muted)">No offices</div>'}
@@ -16348,6 +17203,14 @@
       if (mode === 'low') list.sort((a, b) => a.score - b.score || a.rec.poName.localeCompare(b.rec.poName));
       else list.sort((a, b) => b.score - a.score || a.rec.poName.localeCompare(b.rec.poName));
 
+      const pcRmSortKey = 'pc_ranked_' + mode + '_' + (ot || 'ALL');
+      list = applyFullDatasetSort(list, pcRmSortKey, (it, colIdx, origIdx) => {
+        if (colIdx === 0) return origIdx;
+        if (colIdx === 1) return it.rec.poName || '';
+        if (colIdx === 2) return it.rec.subDivision || '';
+        if (colIdx === 3 || colIdx === 4) return it.score;
+        return origIdx;
+      });
       pcRmState.lastRows = list;
 
       const typeLbl = ot ? `${ot}s Only` : 'All Office Types (HO / SO / BO)';
@@ -16382,9 +17245,10 @@
           <td>${buildOfficeBriefProgressHtml(r, it.isBO)}</td>
           <td class="num">${badge(it.score)}</td>
         </tr>`;
-      }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="5">Showing ${fmt(shown.length)} of ${fmt(list.length)} offices <button type="button" class="btn-load-more" onclick="pcRmState.limit=${lim + 50};renderPcRankedModalTable()">Show +${Math.min(50, rem)} More</button><button type="button" class="btn-load-more" onclick="pcRmState.limit=${list.length};renderPcRankedModalTable()">Show All (${fmt(list.length)})</button></td></tr>` : '');
+      }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="5">Showing ${fmt(shown.length)} of ${fmt(list.length)} offices${fullSortStatusTag(pcRmSortKey, list.length)} <button type="button" class="btn-load-more" onclick="pcRmState.limit=${lim + 50};renderPcRankedModalTable()">Show +${Math.min(50, rem)} More</button><button type="button" class="btn-load-more" onclick="pcRmState.limit=${list.length};renderPcRankedModalTable()">Show All (${fmt(list.length)})</button></td></tr>` : '');
 
       applyTableSortingTo('#tablePcRankedModal');
+      registerFullTableSort('#tablePcRankedModal', pcRmSortKey, () => renderPcRankedModalTable());
     }
 
     async function capturePcRankedModalPNG() {
@@ -16928,9 +17792,12 @@
         exportDetailedReportXlsx(filtered, { isBO: reportType === 'BO', isR, scopeLabel: currentScopeText, btnId: 'btnDetailExcel' });
         return;
       }
-      const tbl = getExportableTableClone(t).outerHTML, html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:#7f1d1d;color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}</style></head><body><h2>Ajmer Region — ${esc(currentScopeText)}</h2>${tbl}</body></html>`; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8;'})); a.download=`Ajmer_${t}_${getActiveSheetName()}.xls`; a.click();
+      const connDateMeta = (t === 'conn' && reportType === 'BO' && ((document.getElementById('fPeriodMode')?.value || 'live') === 'live') && lastConnMovementState && lastConnMovementState.deltaCtx && lastConnMovementState.deltaCtx.curDateLong) ? lastConnMovementState.deltaCtx : null;
+      const connDateSub = connDateMeta ? `<p style="margin:2px 0 8px;font-weight:bold;">Position as on ${esc(connDateMeta.curDateLong)} (${esc(connDateMeta.curDateMed)} vs ${esc(connDateMeta.prevDateMed || 'Previous Working Day')})</p>` : '';
+      const connFileTag = connDateMeta && connDateMeta.curDateISO ? `_${connDateMeta.curDateISO}` : '';
+      const tbl = getExportableTableClone(t).outerHTML, html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;width:100%;}th{background:#7f1d1d;color:#fff;border:1px solid #999;padding:5px;}td{border:1px solid #ccc;padding:4px 6px;}</style></head><body><h2>Ajmer Region — ${esc(currentScopeText)}</h2>${connDateSub}${tbl}</body></html>`; const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel;charset=utf-8;'})); a.download=`Ajmer_${t}${connFileTag}_${getActiveSheetName()}.xls`; a.click();
     }
-    function downloadReportPDF(t) { const tbl = getExportableTableClone(t).outerHTML, w = window.open('','_blank'); if (!w) return alert('Allow pop-ups'); w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Georgia,serif;font-size:11px;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #ccc;padding:4px 6px;}thead th{background:#7f1d1d;color:#fff;-webkit-print-color-adjust:exact;}a{color:#111;text-decoration:none;}</style></head><body><h2>Ajmer Region — ${esc(currentScopeText)}</h2>${tbl}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`); w.document.close(); }
+    function downloadReportPDF(t) { const connDateMeta = (t === 'conn' && reportType === 'BO' && ((document.getElementById('fPeriodMode')?.value || 'live') === 'live') && lastConnMovementState && lastConnMovementState.deltaCtx && lastConnMovementState.deltaCtx.curDateLong) ? lastConnMovementState.deltaCtx : null; const connDateSub = connDateMeta ? `<p style="margin:2px 0 8px;font-weight:bold;">Position as on ${esc(connDateMeta.curDateLong)} (${esc(connDateMeta.curDateMed)} vs ${esc(connDateMeta.prevDateMed || 'Previous Working Day')})</p>` : ''; const tbl = getExportableTableClone(t).outerHTML, w = window.open('','_blank'); if (!w) return alert('Allow pop-ups'); w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><style>@page{size:A4 landscape;margin:8mm;}body{font-family:'Bookman Old Style',Georgia,serif;font-size:11px;}table{width:100%;border-collapse:collapse;}th,td{border:1px solid #ccc;padding:4px 6px;}thead th{background:#7f1d1d;color:#fff;-webkit-print-color-adjust:exact;}a{color:#111;text-decoration:none;}</style></head><body><h2>Ajmer Region — ${esc(currentScopeText)}</h2>${connDateSub}${tbl}<script>window.onload=function(){setTimeout(function(){window.print();},250);};<\/script></body></html>`); w.document.close(); }
 
     function openAchieversModal(k, t) { openCountDetailModal('__ALL__', false, k, t); }
     let currentOfficeIsBO = false;
@@ -17059,7 +17926,16 @@
         const tUse = (isBO && m.key === 'm1') ? 100 : ((isBO && m.key === 'm2') ? 50 : (it[m.key+'Tgt'] || 0));
         return { label, ach:it[m.key+'Ach']||0, val:pct(it[m.key+'Ach']||0, tUse), conn: isBO ? getBoSegmentConnections(it, m) : null };
       };
-      let offWkSeries = officeChartMode==='weekly' ? consolidateBaselineWeeks(currentOfficeHistory.weekly||[]) : (currentOfficeHistory.monthly||[]);
+      const hydrateModalSnap = (it) => {
+        if (!currentOfficeRec) return it;
+        const out = Object.assign({}, it);
+        sc.forEach(s => {
+          if (!(Number(out[s.key + 'Tgt'] || 0) > 0) && Number(currentOfficeRec[s.key + 'Tgt'] || 0) > 0) out[s.key + 'Tgt'] = currentOfficeRec[s.key + 'Tgt'];
+        });
+        if (!out.officeType) out.officeType = currentOfficeRec.officeType;
+        return out;
+      };
+      let offWkSeries = (officeChartMode==='weekly' ? consolidateBaselineWeeks(currentOfficeHistory.weekly||[]) : (currentOfficeHistory.monthly||[])).map(hydrateModalSnap);
       if (officeChartMode === 'weekly' && currentOfficeHistory && currentOfficeHistory._hideArchived) offWkSeries = offWkSeries.slice(-6);
       let ser = offWkSeries.map((it, idx) => {
         const useIt = isPerWeek ? (() => {
@@ -17069,6 +17945,20 @@
         })() : it;
         return calcOffPt(officeChartMode==='weekly'?formatWeekDisplayLabel(it.weekKey, it.weekLabel):it.monthLabel, useIt);
       });
+      if (officeChartMode === 'weekly' && currentOfficeRec && offWkSeries.length) {
+        const lastSnap = offWkSeries[offWkSeries.length - 1];
+        const mandSc = getMandatorySchema(sc);
+        const snapSum = mandSc.reduce((a, s) => a + Number(lastSnap[s.key + 'Ach'] || 0), 0);
+        const liveSum = mandSc.reduce((a, s) => a + Number(currentOfficeRec[s.key + 'Ach'] || 0), 0);
+        if (Math.abs(liveSum - snapSum) > 0.5) {
+          const liveUse = isPerWeek ? (() => {
+            const out = Object.assign({}, currentOfficeRec);
+            sc.forEach(s => { out[s.key + 'Ach'] = Math.max(0, Number(currentOfficeRec[s.key + 'Ach'] || 0) - Number(lastSnap[s.key + 'Ach'] || 0)); });
+            return out;
+          })() : currentOfficeRec;
+          ser.push(calcOffPt(isPerWeek ? 'This Week (Live)' : 'Current Live', liveUse));
+        }
+      }
       if (!ser.length && currentOfficeRec) ser = [calcOffPt('Current Live', currentOfficeRec)];
       document.getElementById('officeChartBox').innerHTML = buildMultiColorLineChartSVG(ser, 'offLine', { perWeekMode: isPerWeek });
     }
@@ -18075,17 +18965,30 @@
       };
 
       let bodyHtml = '';
+      const dailyOffSortKey = 'daily_off_' + (isBO ? 'BO' : 'PO') + '_' + (showSubCol ? '1' : '0');
       if (isOff) {
-        const sortedOff = scoped.map(it => {
+        let sortedOff = scoped.map(it => {
           const valsBySlot = {}; let tot = 0;
           chronoSlots.forEach(sl => { const v = sl.isHoliday ? 0 : getSlotVal(it.raw, sl.slotIdx); valsBySlot[sl.slotIdx] = v; tot += v; });
           return { ...it, valsBySlot, tot };
         }).sort((a, b) => b.tot - a.tot || a.poName.localeCompare(b.poName));
+        const dSubCol = showSubCol ? 1 : -1;
+        const dTypeCol = showSubCol ? 2 : 1;
+        const dDayStart = dTypeCol + 1;
+        sortedOff = applyFullDatasetSort(sortedOff, dailyOffSortKey, (it, colIdx) => {
+          if (colIdx === 0) return it.poName || '';
+          if (colIdx === dSubCol) return it.subDivision || '';
+          if (colIdx === dTypeCol) return it.officeType || '';
+          if (colIdx >= dDayStart && colIdx < dDayStart + chronoSlots.length) return it.valsBySlot[chronoSlots[colIdx - dDayStart].slotIdx] || 0;
+          if (colIdx === dDayStart + chronoSlots.length) return it.tot;
+          if (colIdx === dDayStart + chronoSlots.length + 1) return it.tot / activeDayCnt;
+          return it.poName || '';
+        });
         const limKey = 'daily_off', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
         const shown = sortedOff.length > lim ? sortedOff.slice(0, lim) : sortedOff;
         const rem = sortedOff.length - shown.length;
         bodyHtml = shown.map(it => `<tr><td><a href="javascript:void(0)" class="po-link" onclick="openOfficeAnalysisModal('${esc(it.officeId)}')">${esc(it.poName)}</a></td>${showSubCol ? `<td>${esc(fmtSubShort(it.subDivision))}</td>` : ''}<td class="center">${formatOfficeTypeBadge(it.officeType)}</td>${chronoSlots.map(sl => renderDailyCell(sl, it.valsBySlot[sl.slotIdx])).join('')}<td class="num anubandh-col-cell"><strong>${fmtMetric(it.tot)}</strong></td><td class="num">${fmtMetric(it.tot / activeDayCnt)}</td></tr>`).join('')
-          + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${chronoSlots.length + (showSubCol ? 5 : 4)}">Showing ${shown.length} of ${sortedOff.length} offices <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderDailyMonitor()">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${sortedOff.length};renderDailyMonitor()">Show All (${sortedOff.length})</button></td></tr>` : '');
+          + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${chronoSlots.length + (showSubCol ? 5 : 4)}">Showing ${shown.length} of ${sortedOff.length} offices${fullSortStatusTag(dailyOffSortKey, sortedOff.length)} <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderDailyMonitor()">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${sortedOff.length};renderDailyMonitor()">Show All (${sortedOff.length})</button></td></tr>` : '');
       } else {
         const grpMap = {}, subMapRef = getActiveSubMap(isBO);
         const initKeys = !bySub ? Object.keys(DIV_SUBDIV_MAP) : (isDiv ? (subMapRef[selDiv] || []) : Object.keys(DIV_SUBDIV_MAP).flatMap(d => subMapRef[d] || []));
@@ -18118,7 +19021,11 @@
           ? `<td class="num daily-today-cell"><span class="daily-today-val-wrap"><span class="pulse-live-dot sm"></span><span>${fmtMetric(slotTotals[sl.slotIdx] || 0)}</span></span></td>`
           : `<td class="num">${fmtMetric(slotTotals[sl.slotIdx] || 0)}</td>`;
       }).join('')}<td class="num anubandh-col-cell">${fmtMetric(grandTot)}</td><td class="num">${fmtMetric(grandTot / activeDayCnt)}</td></tr>`;
-      applyTableSortingTo('#tableDaily'); applyDirectTableDomFilter('daily');
+      applyTableSortingTo('#tableDaily');
+      const _dailyTbl = document.getElementById('tableDaily');
+      if (isOff) registerFullTableSort(_dailyTbl, dailyOffSortKey, () => renderDailyMonitor());
+      else if (_dailyTbl) delete _dailyTbl._fullSortMeta;
+      applyDirectTableDomFilter('daily');
     }
 
     function downloadDailyExcel() {
@@ -19078,7 +19985,23 @@
           return { name: gk, sub: `${g.cnt} ${isBO ? 'BOs' : 'Offices'}`, fullDiv: fullDivName, div: fullDivName.replace(/\s*Division$/i, ''), d0V, d1V, d2V, series: g.series, w4Pts };
         });
       }
+      const pulseSortKey = 'pulse_' + (isBO ? 'BO' : 'PO') + '_' + (showDivCol ? '1' : '0');
       rowsModel.sort((a, b) => b.d0V - a.d0V || b.d1V - a.d1V || b.d2V - a.d2V || a.name.localeCompare(b.name));
+      const pDivCol = showDivCol ? 1 : -1;
+      const pDataStart = showDivCol ? 2 : 1;
+      rowsModel = applyFullDatasetSort(rowsModel, pulseSortKey, (rm, colIdx) => {
+        if (colIdx === 0) return rm.name || '';
+        if (colIdx === pDivCol) return rm.div || '';
+        if (colIdx === pDataStart) return rm.d2V || 0;
+        if (colIdx === pDataStart + 1) return rm.d1V || 0;
+        if (colIdx === pDataStart + 2) return rm.d0V || 0;
+        if (colIdx === pDataStart + 3) {
+          const lastW = (rm.w4Pts && rm.w4Pts.length) ? rm.w4Pts[rm.w4Pts.length - 1] : null;
+          return lastW ? Number(lastW.cumPct || lastW.perWkVal || 0) : 0;
+        }
+        if (colIdx === pDataStart + 4) return (rm.series || []).reduce((acc, v) => acc + Number(v || 0), 0);
+        return rm.name || '';
+      });
 
       const limKey = 'pulse_rows', lim = tableRowLimits[limKey] || TABLE_PAGE_SIZE;
       const shown = rowsModel.length > lim ? rowsModel.slice(0, lim) : rowsModel;
@@ -19102,7 +20025,7 @@
           <td class="pulse-combo-cell">${buildInline4WeekComboSVG(rm.w4Pts, isBO, activePill, fmtMetric)}</td>
           <td class="pulse-spark-cell">${buildInline7DayBarSVG(rm.series, dateLabels, isBO, fmtMetric, 'r' + idx)}</td>
         </tr>`;
-      }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${showDivCol ? 7 : 6}">Showing ${shown.length} of ${rowsModel.length} rows <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderDailyPulseReport()">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${rowsModel.length};renderDailyPulseReport()">Show All (${rowsModel.length})</button></td></tr>` : '');
+      }).join('') + (rem > 0 ? `<tr class="load-more-row no-print"><td colspan="${showDivCol ? 7 : 6}">Showing ${shown.length} of ${rowsModel.length} rows${fullSortStatusTag(pulseSortKey, rowsModel.length)} <button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${lim + TABLE_PAGE_SIZE};renderDailyPulseReport()">Show +${Math.min(TABLE_PAGE_SIZE, rem)} More</button><button class="btn-load-more" onclick="tableRowLimits['${limKey}']=${rowsModel.length};renderDailyPulseReport()">Show All (${rowsModel.length})</button></td></tr>` : '');
 
       document.getElementById('pulseFoot').innerHTML = `<tr>
         <td>Total (${scoped.length} ${isBO ? 'BOs' : 'Offices'})</td>
@@ -19113,7 +20036,9 @@
         <td class="pulse-combo-cell">${buildInline4WeekComboSVG(totW4Pts, isBO, activePill, fmtMetric)}</td>
         <td class="pulse-spark-cell">${buildInline7DayBarSVG(dayTotals.map(d => d.val), dateLabels, isBO, fmtMetric, 'ft')}</td>
       </tr>`;
-      applyTableSortingTo('#tablePulse'); applyDirectTableDomFilter('pulse');
+      applyTableSortingTo('#tablePulse');
+      registerFullTableSort('#tablePulse', pulseSortKey, () => renderDailyPulseReport());
+      applyDirectTableDomFilter('pulse');
     }
 
     function render7DayProgressChartCard() {
@@ -19900,6 +20825,33 @@
           const topM = openModals[openModals.length - 1];
           if (topM.id === 'fullScreenReportModal') closeFullScreenReport();
           else topM.classList.remove('open');
+        }
+        return;
+      }
+
+      // SDBU Connections Slab Report — Date-Wise Short Keys (1/2/3, Alt+1/2/3, ArrowLeft/ArrowRight)
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+      if (e.ctrlKey || e.metaKey) return;
+      if (reportType !== 'BO' || activeTab !== 'conn') return;
+      if (((document.getElementById('fPeriodMode') && document.getElementById('fPeriodMode').value) || 'live') !== 'live') return;
+      const blockingModal = [...document.querySelectorAll('.modal-backdrop.open')].some(m => m.id !== 'fullScreenReportModal');
+      if (blockingModal) return;
+
+      if (e.key === '1' || e.key === '2' || e.key === '3') {
+        const idx = Number(e.key) - 1;
+        const dCtx = getBoPrevDayConnDeltaContext(connSelectedDayOffset);
+        if (dCtx && dCtx.dayOptions && dCtx.dayOptions[idx] && dCtx.dayOptions[idx].available) {
+          e.preventDefault();
+          setConnSlabDayOffset(idx);
+        }
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        const dCtx = getBoPrevDayConnDeltaContext(connSelectedDayOffset);
+        if (!dCtx || !dCtx.dayOptions) return;
+        const nextIdx = e.key === 'ArrowLeft' ? Math.min(2, connSelectedDayOffset + 1) : Math.max(0, connSelectedDayOffset - 1);
+        if (nextIdx !== connSelectedDayOffset && dCtx.dayOptions[nextIdx] && dCtx.dayOptions[nextIdx].available) {
+          e.preventDefault();
+          setConnSlabDayOffset(nextIdx);
         }
       }
     });
@@ -20698,7 +21650,19 @@
       else if (svBoFilter === 'pend') baseList = baseList.filter(r => !r.isSv);
       let list = filterOfficeListByCompactQuery(baseList, 'sv_bo');
       updateCompactFilterBadge('sv_bo', list.length, baseList.length);
+      const svBoSortKey = 'sv_bo_table';
       list.sort((a,b) => b.totalBooking - a.totalBooking || a.boName.localeCompare(b.boName));
+      list = applyFullDatasetSort(list, svBoSortKey, (r, colIdx, origIdx) => {
+        if (colIdx === 0) return origIdx;
+        if (colIdx === 1) return r.boName || '';
+        if (colIdx === 2) return r.division || '';
+        if (colIdx === 3) return r.subDivision || '';
+        if (colIdx === 4) return r.target || 0;
+        if (colIdx === 5) return r.totalBooking || 0;
+        if (colIdx === 6) return r.shortfall || 0;
+        if (colIdx === 7) return r.isSv ? 1 : 0;
+        return origIdx;
+      });
 
       document.getElementById('svBoTitle').textContent = `🏘️ BO Status List (${list.length} BOs • ${svScopeText})`;
       document.getElementById('svBoHead').innerHTML = `<tr class="single-head"><th class="sv-c">#</th><th>BO Name</th><th>Division</th><th>Sub-Division</th><th class="sv-r">Target (₹)</th><th class="sv-r">Net Booking Done (₹)</th><th class="sv-r">Shortfall (₹)</th><th class="sv-c">Status</th></tr>`;
@@ -20707,7 +21671,7 @@
       let tTgt = 0, tBook = 0, tShort = 0;
       list.forEach(r => { tTgt += r.target; tBook += r.totalBooking; tShort += r.shortfall; });
 
-      const moreHtml = rem > 0 ? `<tr class="load-more-row no-print"><td colspan="8">Showing ${shown.length} of ${list.length} BOs <button class="btn-load-more" onclick="svBoLimit+=${TABLE_PAGE_SIZE};renderSvBoTable()">Show +${Math.min(TABLE_PAGE_SIZE,rem)} More</button><button class="btn-load-more" onclick="svBoLimit=${list.length};renderSvBoTable()">Show All (${list.length})</button></td></tr>` : '';
+      const moreHtml = rem > 0 ? `<tr class="load-more-row no-print"><td colspan="8">Showing ${shown.length} of ${list.length} BOs${fullSortStatusTag(svBoSortKey, list.length)} <button class="btn-load-more" onclick="svBoLimit+=${TABLE_PAGE_SIZE};renderSvBoTable()">Show +${Math.min(TABLE_PAGE_SIZE,rem)} More</button><button class="btn-load-more" onclick="svBoLimit=${list.length};renderSvBoTable()">Show All (${list.length})</button></td></tr>` : '';
 
       document.getElementById('svBoBody').innerHTML = shown.length ? shown.map((r, i) => `<tr>
         <td class="sv-c sv-num">${i + 1}</td>
@@ -20731,6 +21695,7 @@
         <td class="sv-c sv-num">${list.filter(r=>r.isSv).length} ★</td>
       </tr>`;
       applyTableSortingTo('#svBoTable');
+      registerFullTableSort('#svBoTable', svBoSortKey, () => renderSvBoTable());
     }
 
     /* Full 15-Day Drive Timeline Helper (09.12.2026 -> 23.12.2026) */
